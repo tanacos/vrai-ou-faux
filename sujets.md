@@ -6,10 +6,18 @@ seulement présumés. Barre une piste (~~ainsi~~) quand elle a servi, et ajoute 
 
 ## Prochain épisode (déjà annoncé)
 
-- **Épisode 16 — les animaux (suite)** : idée 1 imposée « Les autruches cachent leur tête dans le sable. » (FAUX
-  présumé ; National Geographic Kids « Animal Myths Busted », McGill OSS et Live Science lus le 26/11 : elles
-  baissent la tête pour retourner leurs œufs ou se plaquent au sol). Restent possibles : le rouge rend les taureaux
-  furieux (faux présumé).
+- **Épisode 17 — le Moyen Âge** : idée 1 imposée « Au Moyen Âge, on croyait que la Terre était plate. » (FAUX
+  présumé ; repérés le 30/11, non lus : History Today « Inventing the Flat Earth », Haverford College (D. Hayton)
+  « Washington Irving's Columbus and the flat earth », NPR). À vérifier sur 2 sources lues ; ton neutre, sans
+  angle religieux.
+
+## Déjà traité (épisode 16, les animaux suite)
+
+- ~~autruches et tête dans le sable~~ (FAUX), ~~les éléphants ne peuvent pas sauter~~ (VRAI), ~~eau dans la bosse du
+  chameau~~ (FAUX), ~~empreintes digitales des koalas~~ (VRAI). Retirés pour la durée (voix) : autruches plaquées au
+  sol, taille de l'éléphant comme protection, chameau près d'une semaine sans boire. Écarté : le rouge et les
+  taureaux (corrida, sujet sensible). Chiffres d'eau bue d'un coup par un chameau : sources discordantes (20, 30 ou
+  40 gallons), à éviter.
 
 ## Déjà traité (épisode 15, les grands savants)
 

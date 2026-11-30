@@ -5,7 +5,7 @@ démarrage, puis complétée à la fin.
 
 | Date (Paris) | Mode | Résultat |
 |---|---|---|
-| 2026-11-30 06:09 | normal | démarré |
+| 2026-11-30 06:09 | normal | programmé : épisode 16 (les animaux, suite), samedi 05/12 à 18:00, Metricool 447228493 (avec voix ; 3 panneaux retirés pour tenir en 90,6 s) |
 | 2026-11-26 06:09 | normal | programmé : épisode 15 (les grands savants), mercredi 02/12 à 18:00, Metricool 442685023 (sans voix : alignement de la prise à 84,7 % < 90 %) |
 | 2026-11-23 06:08 | normal | programmé : épisode 14 (la technologie), samedi 28/11 à 18:00, Metricool 438327555 (sans voix : 2 phrases non vérifiées par la transcription, i2_affirmation et i2_p3, toutes deux avec « SMS ») |
 | 2026-11-19 06:09 | normal | programmé : épisode 13 (la mer), mercredi 25/11 à 18:00, Metricool 433801224 (sans voix : alignement de la prise à 89,6 % < 90 %) |

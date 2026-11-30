@@ -737,8 +737,11 @@
     }
    ],
    "prochain": "« Au Moyen Âge, on croyait que la Terre était plate. »",
-   "statut": "hébergé",
-   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/cc5edb192ddb874b55730578935d40a42248da6a/vrai_ou_faux_16_animaux2.mp4"
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/cc5edb192ddb874b55730578935d40a42248da6a/vrai_ou_faux_16_animaux2.mp4",
+   "publication": "2026-12-05T18:00:00+01:00",
+   "metricool_id": "447228493",
+   "metricool_uuid": "7442722333587689463"
   }
  ]
 }
