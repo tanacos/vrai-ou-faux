@@ -1,7 +1,7 @@
 {
  "description": "Journal de la série : un épisode par entrée. Tenu à jour par la routine après chaque programmation.",
- "dernier_numero": 15,
- "prochaine_affirmation": "« Les autruches cachent leur tête dans le sable. »",
+ "dernier_numero": 16,
+ "prochaine_affirmation": "« Au Moyen Âge, on croyait que la Terre était plate. »",
  "episodes": [
   {
    "numero": 1,
@@ -694,6 +694,50 @@
    "publication": "2026-12-02T18:00:00+01:00",
    "metricool_id": "442685023",
    "metricool_uuid": "-3589817185600189654"
+  },
+  {
+   "numero": 16,
+   "slug": "animaux2",
+   "titre": "4 IDÉES REÇUES SUR LES ANIMAUX",
+   "theme": "les animaux (suite)",
+   "idees": [
+    {
+     "affirmation": "« Les autruches cachent leur tête dans le sable. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://livescience.com/animals/birds/do-ostriches-really-bury-their-heads-in-the-sand",
+      "https://kids.nationalgeographic.com/nature/article/animal-myths-busted",
+      "https://www.mcgill.ca/oss/article/did-you-know/ostriches-their-heads-sand"
+     ]
+    },
+    {
+     "affirmation": "« Les éléphants ne peuvent pas sauter. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-can-elephants-jump-180957921/",
+      "https://livescience.com/54606-why-elephants-cannot-jump.html"
+     ]
+    },
+    {
+     "affirmation": "« Le chameau garde de l'eau dans sa bosse. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.britannica.com/story/do-camels-store-water-in-their-humps",
+      "https://www.loc.gov/everyday-mysteries/zoology/item/how-much-water-does-a-camels-hump-hold/",
+      "https://www.worldwildlife.org/stories/what-do-camels-store-in-their-humps-and-other-camel-superpowers"
+     ]
+    },
+    {
+     "affirmation": "« Les koalas ont des empreintes digitales presque identiques aux nôtres. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.pbs.org/wgbh/nova/article/koala-fingerprints",
+      "https://www.livescience.com/14007-koalas-human-fingerprints.html"
+     ]
+    }
+   ],
+   "prochain": "« Au Moyen Âge, on croyait que la Terre était plate. »",
+   "statut": "fabriqué"
   }
  ]
 }
