@@ -36,12 +36,6 @@
      "suffixe": " km/h",
      "legende": "leur vitesse maximale",
      "voix": "Pour fuir, elles courent jusqu'à soixante-dix kilomètres-heure."
-    },
-    {
-     "type": "texte",
-     "titre": "Et si c'est impossible",
-     "texte": "Elles se plaquent parfois au sol, le cou tendu.",
-     "voix": "Et si c'est impossible, elles se plaquent parfois au sol, le cou tendu."
     }
    ],
    "sources": [
@@ -89,12 +83,6 @@
      "titre": "Et pour décoller…",
      "texte": "Les muscles du bas des pattes sont faibles, les chevilles peu souples.",
      "voix": "Et pour décoller, les muscles du bas des pattes sont faibles, et les chevilles peu souples."
-    },
-    {
-     "type": "texte",
-     "titre": "Pas besoin de toute façon",
-     "texte": "Leur taille est déjà une protection.",
-     "voix": "Pas besoin de toute façon : leur taille est déjà une protection."
     }
    ],
    "sources": [
@@ -137,12 +125,6 @@
      "titre": "À quoi elle sert",
      "texte": "C'est une réserve d'énergie quand la nourriture manque.",
      "voix": "C'est une réserve d'énergie, quand la nourriture manque."
-    },
-    {
-     "type": "texte",
-     "titre": "Pourtant, côté eau",
-     "texte": "Il peut tenir près d'une semaine sans boire.",
-     "voix": "Pourtant, côté eau, il peut tenir près d'une semaine sans boire."
     }
    ],
    "sources": [
@@ -231,5 +213,17 @@
    "#culturegenerale",
    "#apprendresurtiktok"
   ]
+ },
+ "voix": {
+  "fournisseur": "Kyutai",
+  "modele": "kyutai/tts-1.6b-en_fr",
+  "nom": "Estelle",
+  "voix_16b": "unmute-prod-website/developpeuse-3.wav",
+  "tempo": 1.0,
+  "eclaircir": true,
+  "prise": "voix/prise.mp3",
+  "mots": "voix/prise_mots.json",
+  "horodatage": "faster-whisper medium (transcription indépendante)",
+  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0"
  }
 }
