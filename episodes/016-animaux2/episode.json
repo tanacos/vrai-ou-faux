@@ -1,0 +1,235 @@
+{
+ "numero": 16,
+ "slug": "animaux2",
+ "theme": "les animaux (suite)",
+ "titre": [
+  "4 IDÉES REÇUES",
+  "SUR LES ANIMAUX"
+ ],
+ "fond": "nature",
+ "ambiance": "nature",
+ "voix_intro": "Vrai ou faux ? Quatre idées reçues sur les animaux.",
+ "idees": [
+  {
+   "affirmation": "« Les autruches cachent leur tête dans le sable. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:ostrich",
+    "satellites": [
+     "gi:nest-eggs"
+    ],
+    "marque": "barre",
+    "fond": "chaud"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Ce qu'on voit en fait",
+     "texte": "Elles baissent la tête dans leur nid pour retourner leurs œufs.",
+     "voix": "Ce qu'on voit en fait : elles baissent la tête dans leur nid pour retourner leurs œufs."
+    },
+    {
+     "type": "chiffre",
+     "titre": "Pour fuir, elles courent jusqu'à",
+     "valeur": 70,
+     "suffixe": " km/h",
+     "legende": "leur vitesse maximale",
+     "voix": "Pour fuir, elles courent jusqu'à soixante-dix kilomètres-heure."
+    },
+    {
+     "type": "texte",
+     "titre": "Et si c'est impossible",
+     "texte": "Elles se plaquent parfois au sol, le cou tendu.",
+     "voix": "Et si c'est impossible, elles se plaquent parfois au sol, le cou tendu."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Live Science",
+     "titre": "Do ostriches really bury their heads in the sand?",
+     "url": "https://livescience.com/animals/birds/do-ostriches-really-bury-their-heads-in-the-sand",
+     "extrait": "But do ostriches really bury their heads? No, they do not, but they sometimes look like they are. […] Both parents rotate the eggs several times a day to ensure they are kept warm. […] they sometimes lie extremely flat on the ground, with their necks extended. […] a maximum speed of 43 mph (70 km/h)"
+    },
+    {
+     "editeur": "National Geographic Kids",
+     "titre": "Animal Myths Busted",
+     "url": "https://kids.nationalgeographic.com/nature/article/animal-myths-busted",
+     "extrait": "Ostriches don't bury their heads in the sand—they wouldn't be able to breathe! […] Several times a day, a bird puts her head in the hole and turns the eggs."
+    },
+    {
+     "editeur": "McGill University (Office for Science and Society)",
+     "titre": "Ostriches Do Not Really Stick Their Heads in the Sand",
+     "url": "https://www.mcgill.ca/oss/article/did-you-know/ostriches-their-heads-sand",
+     "extrait": "They routinely use their beaks to check on and turn their eggs"
+    }
+   ]
+  },
+  {
+   "affirmation": "« Les éléphants ne peuvent pas sauter. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:elephant",
+    "satellites": [
+     "pi:arrow-fat-up"
+    ],
+    "marque": "coche",
+    "fond": "chaud"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Des pattes comme des piliers",
+     "texte": "Tous les os de leurs pattes pointent droit vers le bas.",
+     "voix": "Des pattes comme des piliers : tous les os de leurs pattes pointent droit vers le bas."
+    },
+    {
+     "type": "texte",
+     "titre": "Et pour décoller…",
+     "texte": "Les muscles du bas des pattes sont faibles, les chevilles peu souples.",
+     "voix": "Et pour décoller, les muscles du bas des pattes sont faibles, et les chevilles peu souples."
+    },
+    {
+     "type": "texte",
+     "titre": "Pas besoin de toute façon",
+     "texte": "Leur taille est déjà une protection.",
+     "voix": "Pas besoin de toute façon : leur taille est déjà une protection."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Smithsonian Magazine",
+     "titre": "Ask Smithsonian: Can Elephants Jump?",
+     "url": "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-can-elephants-jump-180957921/",
+     "extrait": "But we do know that elephants can't jump. […] All the bones are pointed straight down. […] It is not a good design for leaping,"
+    },
+    {
+     "editeur": "Live Science",
+     "titre": "Why Can't Elephants Jump?",
+     "url": "https://livescience.com/54606-why-elephants-cannot-jump.html",
+     "extrait": "really wimpy lower-leg muscles and not very flexible ankles. […] being big is a defense in and of itself"
+    }
+   ]
+  },
+  {
+   "affirmation": "« Le chameau garde de l'eau dans sa bosse. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:camel",
+    "satellites": [
+     "pi:drop",
+     "pi:sun"
+    ],
+    "marque": "barre",
+    "fond": "chaud"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Dans la bosse",
+     "texte": "De la graisse, pas de l'eau.",
+     "voix": "Dans la bosse, il y a de la graisse, pas de l'eau."
+    },
+    {
+     "type": "texte",
+     "titre": "À quoi elle sert",
+     "texte": "C'est une réserve d'énergie quand la nourriture manque.",
+     "voix": "C'est une réserve d'énergie, quand la nourriture manque."
+    },
+    {
+     "type": "texte",
+     "titre": "Pourtant, côté eau",
+     "texte": "Il peut tenir près d'une semaine sans boire.",
+     "voix": "Pourtant, côté eau, il peut tenir près d'une semaine sans boire."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Britannica",
+     "titre": "Do Camels Store Water in Their Humps?",
+     "url": "https://www.britannica.com/story/do-camels-store-water-in-their-humps",
+     "extrait": "camels’ humps actually store fatty tissue, not water, which is used as a source of nourishment when food is scarce. […] they are able to go nearly a week without drinking."
+    },
+    {
+     "editeur": "Library of Congress",
+     "titre": "How much water does a camel’s hump hold?",
+     "url": "https://www.loc.gov/everyday-mysteries/zoology/item/how-much-water-does-a-camels-hump-hold/",
+     "extrait": "A camel’s hump does not hold water at all – it actually stores fat."
+    },
+    {
+     "editeur": "WWF",
+     "titre": "What do camels store in their humps? And other camel superpowers",
+     "url": "https://www.worldwildlife.org/stories/what-do-camels-store-in-their-humps-and-other-camel-superpowers",
+     "extrait": "A common misconception is that camels store water in their humps, but this is far from true. […] Their humps store fat, which provides them with energy for long distances. […] Camels can survive a week without water"
+    }
+   ]
+  },
+  {
+   "affirmation": "« Les koalas ont des empreintes digitales presque identiques aux nôtres. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:koala",
+    "satellites": [
+     "pi:fingerprint",
+     "pi:hand"
+    ],
+    "marque": "coche",
+    "fond": "nature"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Même au microscope",
+     "texte": "Difficile de distinguer leurs empreintes des nôtres.",
+     "voix": "Même au microscope, il est difficile de distinguer leurs empreintes des nôtres."
+    },
+    {
+     "type": "texte",
+     "titre": "Chimpanzés et gorilles",
+     "texte": "En ont aussi… mais le koala n'est pas un primate.",
+     "voix": "Les chimpanzés et les gorilles en ont aussi… mais le koala, lui, n'est pas un primate."
+    },
+    {
+     "type": "texte",
+     "titre": "Une évolution convergente",
+     "texte": "Ses empreintes seraient apparues indépendamment des nôtres.",
+     "voix": "Une évolution convergente : ses empreintes seraient apparues indépendamment des nôtres."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "PBS NOVA",
+     "titre": "Koalas have fingerprints almost identical to ours",
+     "url": "https://www.pbs.org/wgbh/nova/article/koala-fingerprints",
+     "extrait": "Koalas are the only non-primates with fingerprints. […] not even careful analysis under a microscope could help distinguish […] The answer is what’s called “convergent evolution,”"
+    },
+    {
+     "editeur": "Live Science",
+     "titre": "Koalas Have Human-like Fingerprints",
+     "url": "https://www.livescience.com/14007-koalas-human-fingerprints.html",
+     "extrait": "fingerprints that are almost identical to human ones. […] Not even careful analysis under a microscope can easily distinguish […] Close human relatives such as chimps and gorillas have them as well. […] The remarkable thing about koala prints is that they seem to have evolved independently."
+    }
+   ]
+  }
+ ],
+ "sources_ecran": "Live Science · National Geographic Kids · Université McGill · Smithsonian · Britannica · Bibliothèque du Congrès · WWF · PBS NOVA",
+ "prochain": {
+  "affirmation": "« Au Moyen Âge, on croyait que la Terre était plate. »"
+ },
+ "voix_score": "Alors, ton score ?",
+ "voix_prochain": "Prochain épisode : au Moyen Âge, on croyait que la Terre était plate.",
+ "publication": {
+  "legende": "Vrai ou faux ? 🐘 4 idées reçues sur les animaux. Dis ton score en commentaire 👇\n#vraioufaux #animaux #nature #science #culturegenerale #apprendresurtiktok",
+  "hashtags": [
+   "#vraioufaux",
+   "#animaux",
+   "#nature",
+   "#science",
+   "#culturegenerale",
+   "#apprendresurtiktok"
+  ]
+ }
+}
