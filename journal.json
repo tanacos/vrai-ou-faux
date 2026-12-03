@@ -785,7 +785,8 @@
     }
    ],
    "prochain": "« Un chewing-gum avalé reste 7 ans dans l'estomac. »",
-   "statut": "fabriqué"
+   "statut": "hébergé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/f4fd66d7948a0030b5b261759b4ffc10e9546a72/vrai_ou_faux_17_moyenage.mp4"
   }
  ]
 }
