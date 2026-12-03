@@ -1,7 +1,7 @@
 {
  "description": "Journal de la série : un épisode par entrée. Tenu à jour par la routine après chaque programmation.",
- "dernier_numero": 16,
- "prochaine_affirmation": "« Au Moyen Âge, on croyait que la Terre était plate. »",
+ "dernier_numero": 17,
+ "prochaine_affirmation": "« Un chewing-gum avalé reste 7 ans dans l'estomac. »",
  "episodes": [
   {
    "numero": 1,
@@ -742,6 +742,50 @@
    "publication": "2026-12-05T18:00:00+01:00",
    "metricool_id": "447228493",
    "metricool_uuid": "7442722333587689463"
+  },
+  {
+   "numero": 17,
+   "slug": "moyenage",
+   "titre": "4 IDÉES REÇUES SUR LE MOYEN ÂGE",
+   "theme": "le Moyen Âge",
+   "idees": [
+    {
+     "affirmation": "« Au Moyen Âge, on croyait que la Terre était plate. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.historytoday.com/archive/inventing-flat-earth",
+      "https://dhayton.haverford.edu/blog/2014/12/02/washington-irvings-columbus-and-the-flat-earth/",
+      "https://www.medievalists.net/2023/05/the-myth-of-the-flat-earth/"
+     ]
+    },
+    {
+     "affirmation": "« Des Vikings ont mis le pied en Amérique avant Christophe Colomb. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.cbsnews.com/news/vikings-north-america-470-years-before-christopher-columbus",
+      "https://www.npr.org/2021/10/21/1047797376/researchers-discovered-the-date-vikings-arrived-in-canada",
+      "https://www.rug.nl/news/2021/10/europeans-in-the-americas-1000-years-ago"
+     ]
+    },
+    {
+     "affirmation": "« Les lunettes de vue ont été inventées au Moyen Âge. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.cabinet.ox.ac.uk/node/10901",
+      "https://sites.utexas.edu/ransomcentermagazine/2012/04/17/medieval-spectacles/"
+     ]
+    },
+    {
+     "affirmation": "« Les chevaliers en armure devaient être hissés à cheval avec une grue. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.metmuseum.org/toah/hd/aams/hd_aams.htm",
+      "https://www.smithsonianmag.com/smart-news/study-shows-knights-were-pretty-spry-their-suits-armor-180959699/"
+     ]
+    }
+   ],
+   "prochain": "« Un chewing-gum avalé reste 7 ans dans l'estomac. »",
+   "statut": "fabriqué"
   }
  ]
 }
