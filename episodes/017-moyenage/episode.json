@@ -1,0 +1,212 @@
+{
+ "numero": 17,
+ "slug": "moyenage",
+ "theme": "le Moyen Âge",
+ "titre": [
+  "4 IDÉES REÇUES",
+  "SUR LE MOYEN ÂGE"
+ ],
+ "fond": "nuit",
+ "ambiance": "feu",
+ "voix_intro": "Vrai ou faux ? Quatre idées reçues sur le Moyen Âge.",
+ "idees": [
+  {
+   "affirmation": "« Au Moyen Âge, on croyait que la Terre était plate. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:globe-hemisphere-east",
+    "satellites": [
+     "pi:scroll"
+    ],
+    "marque": "barre",
+    "fond": "espace"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "Partout en Europe, les gens instruits savaient que la Terre est une sphère.",
+     "voix": "En réalité, partout en Europe, les gens instruits savaient que la Terre est une sphère."
+    },
+    {
+     "type": "texte",
+     "titre": "D'où vient le mythe ?",
+     "texte": "En partie d'un récit romancé sur Colomb, publié en 1828.",
+     "sous_texte": "par l'écrivain Washington Irving",
+     "voix": "D'où vient le mythe ? En partie d'un récit romancé sur Christophe Colomb, publié en mille huit cent vingt-huit."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "History Today",
+     "titre": "Inventing the Flat Earth (Jeffrey Burton Russell)",
+     "url": "https://www.historytoday.com/archive/inventing-flat-earth",
+     "extrait": "educated people throughout Europe knew the earth's spherical shape"
+    },
+    {
+     "editeur": "Haverford College (Darin Hayton)",
+     "titre": "Washington Irving's Columbus and the Flat Earth",
+     "url": "https://dhayton.haverford.edu/blog/2014/12/02/washington-irvings-columbus-and-the-flat-earth/",
+     "extrait": "The only problem, as any historian or historian of science will tell you: it's a myth. […] Columbus and all his detractors knew that the earth was round"
+    },
+    {
+     "editeur": "Medievalists.net",
+     "titre": "The Myth of the Flat Earth",
+     "url": "https://www.medievalists.net/2023/05/the-myth-of-the-flat-earth/",
+     "extrait": "medieval people did not actually think the world was flat […] In 1828, Washington Irving published"
+    }
+   ]
+  },
+  {
+   "affirmation": "« Des Vikings ont mis le pied en Amérique avant Christophe Colomb. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "frise",
+    "reperes": [
+     {
+      "annee": 1021,
+      "libelle": "Vikings au Canada"
+     },
+     {
+      "annee": 1492,
+      "libelle": "Colomb arrive"
+     }
+    ],
+    "fond": "ocean"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "La preuve dans le bois",
+     "texte": "Du bois coupé par des Vikings à Terre-Neuve, au Canada, date de 1021.",
+     "voix": "La preuve est dans le bois : du bois coupé par des Vikings à Terre-Neuve, au Canada, date de l'an mille vingt-et-un."
+    },
+    {
+     "type": "chiffre",
+     "titre": "Avance sur Christophe Colomb",
+     "valeur": 471,
+     "suffixe": " ans",
+     "legende": "Colomb n'arrive qu'en 1492",
+     "voix": "Soit quatre cent soixante et onze ans avant Christophe Colomb."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "CBS News",
+     "titre": "Vikings landed in North America more than 470 years before Christopher Columbus, new research shows",
+     "url": "https://www.cbsnews.com/news/vikings-north-america-470-years-before-christopher-columbus",
+     "extrait": "three pieces of wood from three different trees that had been chopped by Vikings at L'Anse aux Meadows, a national historic site in Newfoundland, Canada. […] in 1021. […] proving that Vikings arrived in North America 471 years before Christopher Columbus"
+    },
+    {
+     "editeur": "NPR",
+     "titre": "Researchers pinpoint when the Vikings came to Canada. It was exactly 1,000 years ago",
+     "url": "https://www.npr.org/2021/10/21/1047797376/researchers-discovered-the-date-vikings-arrived-in-canada",
+     "extrait": "1021, exactly 1,000 years ago […] beating the arrival of Christopher Columbus by nearly 500 years"
+    },
+    {
+     "editeur": "Université de Groningue",
+     "titre": "Europeanen precies 1000 jaar geleden al in Amerika",
+     "url": "https://www.rug.nl/news/2021/10/europeans-in-the-americas-1000-years-ago",
+     "extrait": "De Vikingen waren in het jaar 1021 aanwezig in Noord-Amerika. […] vóór de komst van Columbus in 1492"
+    }
+   ]
+  },
+  {
+   "affirmation": "« Les lunettes de vue ont été inventées au Moyen Âge. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:eyeglasses",
+    "satellites": [
+     "pi:book-open"
+    ],
+    "marque": "coche",
+    "fond": "labo"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Où et quand ?",
+     "texte": "En Italie, à la fin du XIIIe siècle.",
+     "voix": "Où et quand ? En Italie, à la fin du treizième siècle."
+    },
+    {
+     "type": "texte",
+     "titre": "Par qui ?",
+     "texte": "Un artisan resté anonyme, sans doute près de Pise.",
+     "voix": "Par qui ? Un artisan resté anonyme, sans doute près de Pise."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Université d'Oxford (Cabinet)",
+     "titre": "Spectacles: technology unknown to the ancients, c. 1290",
+     "url": "https://www.cabinet.ox.ac.uk/node/10901",
+     "extrait": "Eyeglasses were first manufactured in Italy, most probably in Pisa, around 1290."
+    },
+    {
+     "editeur": "Harry Ransom Center (Université du Texas à Austin)",
+     "titre": "Early printed book contains rare evidence of medieval spectacles",
+     "url": "https://sites.utexas.edu/ransomcentermagazine/2012/04/17/medieval-spectacles/",
+     "extrait": "they were probably invented at the end of the thirteenth century by a craftsman living near Pisa. […] The evidence originates from a passage by Friar Giordano da Pisa who recounts having met the anonymous craftsman in 1286."
+    }
+   ]
+  },
+  {
+   "affirmation": "« Les chevaliers en armure devaient être hissés à cheval avec une grue. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:mounted-knight",
+    "marque": "barre",
+    "fond": "chaud"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Le poids réel",
+     "texte": "Une armure de combat pesait en général 20 à 25 kg.",
+     "voix": "Le poids réel : une armure de combat pesait en général vingt à vingt-cinq kilos."
+    },
+    {
+     "type": "texte",
+     "titre": "Pour monter à cheval",
+     "texte": "La plupart montaient avec un pied à l'étrier, sans aide.",
+     "voix": "Pour monter à cheval, la plupart mettaient un pied à l'étrier, sans aide."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "The Metropolitan Museum of Art",
+     "titre": "Arms and Armor—Common Misconceptions and Frequently Asked Questions",
+     "url": "https://www.metmuseum.org/toah/hd/aams/hd_aams.htm",
+     "extrait": "An entire suit of field armor (that is, armor for battle) usually weighs between 45 and 55 lbs. (20 to 25 kg) […] Most men-at-arms would have been able to simply put one foot in a stirrup and mount their horse without assistance. […] a crane, however, was absolutely unnecessary."
+    },
+    {
+     "editeur": "Smithsonian Magazine",
+     "titre": "Study Shows Knights Were Pretty Spry in Their Suits of Armor",
+     "url": "https://www.smithsonianmag.com/smart-news/study-shows-knights-were-pretty-spry-their-suits-armor-180959699/",
+     "extrait": "though there is little to no evidence for the practice. […] the wearer retained most of his range of motion."
+    }
+   ]
+  }
+ ],
+ "sources_ecran": "History Today · Haverford College · CBS News · NPR · Université d'Oxford · Met Museum · Smithsonian",
+ "prochain": {
+  "affirmation": "« Un chewing-gum avalé reste 7 ans dans l'estomac. »"
+ },
+ "voix_score": "Alors, ton score ?",
+ "voix_prochain": "Prochain épisode : un chewing-gum avalé reste sept ans dans l'estomac.",
+ "publication": {
+  "legende": "Vrai ou faux ? 🏰 4 idées reçues sur le Moyen Âge. Dis ton score en commentaire 👇\n#vraioufaux #moyenage #histoire #science #culturegenerale #apprendresurtiktok",
+  "hashtags": [
+   "#vraioufaux",
+   "#moyenage",
+   "#histoire",
+   "#science",
+   "#culturegenerale",
+   "#apprendresurtiktok"
+  ]
+ }
+}
