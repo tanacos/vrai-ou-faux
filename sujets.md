@@ -6,10 +6,17 @@ seulement présumés. Barre une piste (~~ainsi~~) quand elle a servi, et ajoute 
 
 ## Prochain épisode (déjà annoncé)
 
-- **Épisode 17 — le Moyen Âge** : idée 1 imposée « Au Moyen Âge, on croyait que la Terre était plate. » (FAUX
-  présumé ; repérés le 30/11, non lus : History Today « Inventing the Flat Earth », Haverford College (D. Hayton)
-  « Washington Irving's Columbus and the flat earth », NPR). À vérifier sur 2 sources lues ; ton neutre, sans
-  angle religieux.
+- **Épisode 18 — le corps humain (suite)** : idée 1 imposée « Un chewing-gum avalé reste 7 ans dans l'estomac. »
+  (FAUX présumé ; repérés le 03/12 : Mayo Clinic « Swallowing gum: Is it harmful? », Scientific American « Fact or
+  Fiction?: Chewing Gum Takes Seven Years to Digest », Duke Health ; à relire au moment de la fabrication). Sujet
+  santé : rester sur le mythe, sans conseil.
+
+## Déjà traité (épisode 17, le Moyen Âge)
+
+- ~~Terre plate au Moyen Âge~~ (FAUX), ~~Vikings en Amérique avant Colomb~~ (VRAI), ~~lunettes inventées au Moyen
+  Âge~~ (VRAI), ~~chevaliers hissés à cheval avec une grue~~ (FAUX). Écarté : « le Moyen Âge a duré environ mille
+  ans » (Britannica : fin variable selon les régions, du XIIIe au XVe siècle : pas de verdict net). Restent
+  possibles : « au Moyen Âge, on ne se lavait pas » (faux présumé, étuves), procès d'animaux (sujet violent : éviter).
 
 ## Déjà traité (épisode 16, les animaux suite)
 

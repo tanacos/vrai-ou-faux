@@ -8,7 +8,7 @@
  ],
  "fond": "nuit",
  "ambiance": "feu",
- "voix_intro": "Vrai ou faux ? Quatre idées reçues sur le Moyen Âge.",
+ "voix_intro": "Vrai ou faux ? 4 idées reçues sur le Moyen Âge.",
  "idees": [
   {
    "affirmation": "« Au Moyen Âge, on croyait que la Terre était plate. »",
@@ -34,7 +34,7 @@
      "titre": "D'où vient le mythe ?",
      "texte": "En partie d'un récit romancé sur Colomb, publié en 1828.",
      "sous_texte": "par l'écrivain Washington Irving",
-     "voix": "D'où vient le mythe ? En partie d'un récit romancé sur Christophe Colomb, publié en mille huit cent vingt-huit."
+     "voix": "D'où vient le mythe ? En partie d'un récit romancé sur Christophe Colomb, publié en 1828."
     }
    ],
    "sources": [
@@ -80,7 +80,7 @@
      "type": "texte",
      "titre": "La preuve dans le bois",
      "texte": "Du bois coupé par des Vikings à Terre-Neuve, au Canada, date de 1021.",
-     "voix": "La preuve est dans le bois : du bois coupé par des Vikings à Terre-Neuve, au Canada, date de l'an mille vingt-et-un."
+     "voix": "La preuve est dans le bois : du bois coupé par des Vikings à Terre-Neuve, au Canada, date de l'an 1021."
     },
     {
      "type": "chiffre",
@@ -88,7 +88,7 @@
      "valeur": 471,
      "suffixe": " ans",
      "legende": "Colomb n'arrive qu'en 1492",
-     "voix": "Soit quatre cent soixante et onze ans avant Christophe Colomb."
+     "voix": "Soit 471 ans avant Christophe Colomb."
     }
    ],
    "sources": [
@@ -167,7 +167,7 @@
      "type": "texte",
      "titre": "Le poids réel",
      "texte": "Une armure de combat pesait en général 20 à 25 kg.",
-     "voix": "Le poids réel : une armure de combat pesait en général vingt à vingt-cinq kilos."
+     "voix": "Le poids réel : une armure de combat pesait en général 20 à 25 kg."
     },
     {
      "type": "texte",
@@ -197,7 +197,7 @@
   "affirmation": "« Un chewing-gum avalé reste 7 ans dans l'estomac. »"
  },
  "voix_score": "Alors, ton score ?",
- "voix_prochain": "Prochain épisode : un chewing-gum avalé reste sept ans dans l'estomac.",
+ "voix_prochain": "Prochain épisode : un chewing gum avalé reste 7 ans dans l'estomac.",
  "publication": {
   "legende": "Vrai ou faux ? 🏰 4 idées reçues sur le Moyen Âge. Dis ton score en commentaire 👇\n#vraioufaux #moyenage #histoire #science #culturegenerale #apprendresurtiktok",
   "hashtags": [
@@ -208,5 +208,17 @@
    "#culturegenerale",
    "#apprendresurtiktok"
   ]
+ },
+ "voix": {
+  "fournisseur": "Kyutai",
+  "modele": "kyutai/tts-1.6b-en_fr",
+  "nom": "Estelle",
+  "voix_16b": "unmute-prod-website/developpeuse-3.wav",
+  "tempo": 1.0,
+  "eclaircir": true,
+  "prise": "voix/prise.mp3",
+  "mots": "voix/prise_mots.json",
+  "horodatage": "faster-whisper medium (transcription indépendante)",
+  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0"
  }
 }
