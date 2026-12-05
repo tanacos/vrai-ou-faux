@@ -148,8 +148,22 @@
    "publication": "2026-12-07T18:00:00+01:00",
    "metricool_id": "445174159",
    "metricool_uuid": "-6412174799612000479"
+  },
+  {
+   "numero": 7,
+   "slug": "atomes-cheveu",
+   "titre": "Combien d'atomes pour traverser un cheveu ?",
+   "dossier": "series/infiniment/ep07",
+   "sources": [
+    "https://www.open.edu/openlearn/mod/oucontent/view.php?id=20665&section=9",
+    "https://www.nano.gov/about-nanotechnology/just-how-small-is-nano",
+    "https://science.org.au/curious/nanoscience",
+    "https://education.mrsec.wisc.edu/what-is-the-nanoscale-size-and-scale/"
+   ],
+   "prochain": "Combien de temps la lumière met-elle pour traverser la Voie lactée ? (épisode 8, vers le grand ; sources repérées : NASA Imagine the Universe « about 100,000 light years » et « nearly a hundred thousand years » à la vitesse de la lumière ; Harvard CfA « 100,000 years to travel across it » ; Britannica ≈ 100 000 années-lumière ; nuance : étude de 2018 (Space.com) jusqu'à 200 000 années-lumière pour le disque)",
+   "statut": "voix faite"
   }
  ],
- "dernier_numero": 6,
- "prochain_sujet": "Combien d'atomes faut-il aligner pour traverser un cheveu ? (épisode 7, vers le petit)"
+ "dernier_numero": 7,
+ "prochain_sujet": "Combien de temps la lumière met-elle pour traverser la Voie lactée ? (épisode 8, vers le grand ; sources repérées : NASA Imagine the Universe « about 100,000 light years » et « nearly a hundred thousand years » à la vitesse de la lumière ; Harvard CfA « 100,000 years to travel across it » ; Britannica ≈ 100 000 années-lumière ; nuance : étude de 2018 (Space.com) jusqu'à 200 000 années-lumière pour le disque)"
 }

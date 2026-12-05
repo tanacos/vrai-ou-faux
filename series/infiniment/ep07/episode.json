@@ -524,5 +524,22 @@
   ],
   "contenu_ia": false
  },
- "prochain": "Combien de temps la lumière met-elle pour traverser la Voie lactée ? (épisode 8, vers le grand ; sources repérées : NASA Imagine the Universe « about 100,000 light years » et « nearly a hundred thousand years » à la vitesse de la lumière ; Harvard CfA « 100,000 years to travel across it » ; Britannica ≈ 100 000 années-lumière ; nuance : étude de 2018 (Space.com) jusqu'à 200 000 années-lumière pour le disque)"
+ "prochain": "Combien de temps la lumière met-elle pour traverser la Voie lactée ? (épisode 8, vers le grand ; sources repérées : NASA Imagine the Universe « about 100,000 light years » et « nearly a hundred thousand years » à la vitesse de la lumière ; Harvard CfA « 100,000 years to travel across it » ; Britannica ≈ 100 000 années-lumière ; nuance : étude de 2018 (Space.com) jusqu'à 200 000 années-lumière pour le disque)",
+ "voix": {
+  "fournisseur": "Kyutai",
+  "modele": "kyutai/tts-1.6b-en_fr",
+  "nom": "Estelle",
+  "voix_16b": "unmute-prod-website/developpeuse-3.wav",
+  "tempo": 1.0,
+  "eclaircir": true,
+  "prise": "voix/prise.mp3",
+  "mots": "voix/prise_mots.json",
+  "horodatage": "faster-whisper medium (transcription indépendante)",
+  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0",
+  "respirations": {
+   "hook": 0.8,
+   "calcul": 0.8,
+   "echelle": 0.8
+  }
+ }
 }
