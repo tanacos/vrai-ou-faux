@@ -83,8 +83,8 @@ le support s'étire pendant le trajet, image de l'expansion) ; `mesures: {"quand
 
 `soleil`, `etoile` (`couleur`), `terre`, `lune`, `planete` (`couleur`, `anneau`), `cmb` (fond diffus, carte
 illustrative), `galaxie` (`inclinaison` 0 face … 0,8 tranche, `angle`, `eclat`), `univers` (toile cosmique),
-`trou_noir`, `atome` (noyau pas à l'échelle : le dire), `molecule` (H₂O), `cellule`, `virus`, `goutte`, `verre`,
-`sucre`, `fourmi`, `lumiere`, `point`, `icone` (`nom` : pictogramme de `moteur/vf/icons.py`, vérifier avec
+`trou_noir`, `atome` (noyau pas à l'échelle : le dire ; `sans_noyau` pour le masquer), `molecule` (H₂O), `cellule`, `virus`, `goutte`, `verre`,
+`sucre`, `fourmi`, `lumiere`, `point`, `cheveu` (`epaisseur`), `icone` (`nom` : pictogramme de `moteur/vf/icons.py`, vérifier avec
 `python3 -m vf.icons chercher …`). Options : `taille` (1 = 185 px de rayon), `couleur` (cyan, ambre, blanc, vert,
 corail, violet, clair, bleu, or, rouge, rose, gris), `mention` (petit texte sous l'objet : `"ILLUSTRATION"` pour une
 carte ou une texture inventée, `"PAS À L'ÉCHELLE"`, `"AGRANDI"`).

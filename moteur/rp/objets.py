@@ -333,6 +333,8 @@ def atome(cv, gl, s, cx, cy, R, a, t):
     x = p[:, 0] * math.cos(an) + p[:, 2] * math.sin(an)
     add_pts(gl, cx + x * R * 0.55, cy + p[:, 1] * R * 0.55, 0.12 * a, couleur(s.get("couleur"), "cyan"))
     gcircle(gl, (cx, cy), R * 0.5, CYAN * 0.02 * a, -1)
+    if s.get("sans_noyau"):      # noyau omis (il serait invisible à cette échelle)
+        return
     gcircle(gl, (cx, cy), 6, AMBER * 2.0 * a, -1)
     crisp_dot(cv, cx, cy, 3.2, (1.0, 0.85, 0.6), a)
 
