@@ -71,7 +71,7 @@
    "sens": "entree",
    "ambiance": "emerveillement",
    "titre": [
-    "TON *CHEVEU*",
+    "UN CHEVEU *ÉPAIS*",
     "≈ 0,1 MM DE LARGE"
    ],
    "objet": {
@@ -190,7 +190,7 @@
     "infos": [
      {
       "quand": "hydrogene",
-      "texte": "À L'ÉCHELLE : ≈ 3 POUR 1"
+      "texte": "À PEU PRÈS 3 POUR 1"
      }
     ]
    }
@@ -354,13 +354,34 @@
       ]
      }
     ],
-    "objet": {
-     "type": "atome",
-     "couleur": "cyan",
-     "taille": 0.25,
-     "mention": "À LA MÊME ÉCHELLE"
-    },
-    "objet_quand": "hydrogene"
+    "objets": [
+     {
+      "objet": {
+       "type": "atome",
+       "couleur": "or",
+       "taille": 0.6,
+       "mention": "OR"
+      },
+      "quand": "hydrogene",
+      "dx": -150
+     },
+     {
+      "objet": {
+       "type": "atome",
+       "couleur": "cyan",
+       "taille": 0.2,
+       "mention": "HYDROGÈNE"
+      },
+      "quand": "hydrogene",
+      "dx": 130
+     }
+    ],
+    "infos": [
+     {
+      "quand": "hydrogene",
+      "texte": "À LA MÊME ÉCHELLE"
+     }
+    ]
    }
   ],
   "ongles": [
@@ -483,8 +504,8 @@
    "sert_a": "ongles ≈ 1 nm par seconde, taille des atomes selon l'élément (0,1 à 0,3 nm), largeur des cheveux"
   }
  ],
- "calcul": "Cheveu : ≈ 0,1 mm (Open University) = 0,1 × 10⁻³ m = 10⁻⁴ m = 100 000 nm (1 nm = 10⁻⁹ m ; nano.gov : 80 000 à 100 000 nm, borne haute retenue, celle de « environ 0,1 mm »). Atome d'or ≈ 1/3 nm (nano.gov) → 3 atomes par nanomètre ; 100 000 × 3 = 300 000 atomes d'or. Atome d'hydrogène : 10 par nanomètre (Académie des sciences d'Australie) → 100 000 × 10 = 1 000 000 atomes d'hydrogène. Les deux calculs retrouvent la fourchette de l'Open University (300 000 à 1 000 000) ; l'Open University l'attribue à l'épaisseur du cheveu, le calcul montre que le choix de l'atome joue aussi : d'où « tout dépend de l'épaisseur du cheveu, et des atomes que tu alignes ». Agrandissement : atome d'or 1/3 nm → 1 mm, facteur 1 mm ÷ (1/3 × 10⁻⁶ mm) = 3 × 10⁶ ; cheveu 0,1 mm × 3 × 10⁶ = 300 000 mm = 300 m ; atome d'hydrogène 0,1 nm = 10⁻⁷ mm × 3 × 10⁶ = 0,3 mm (« à peine un tiers de millimètre »). Ongles ≈ 1 nm par seconde (Univ. du Wisconsin) ÷ 1/3 nm par atome d'or = 3 atomes d'or par seconde (« à peu près »). Puissances de dix (règle) : cheveu 10⁻⁴ m (expo −4) ; nanomètre 10⁻⁹ m (−9) ; atome d'or ≈ 3,3 × 10⁻¹⁰ m (expo −9,48, affiché 10⁻¹⁰) ; atome d'hydrogène ≈ 10⁻¹⁰ m (−10).",
- "images": "Le cheveu est un dessin (courbe, couleur ambre illustrative : la couleur d'un cheveu varie), marqué ILLUSTRATION. Les atomes sont des nuages d'électrons ; le noyau n'est pas à l'échelle (mention). Couleurs or et cyan : codes visuels pour distinguer or et hydrogène, pas des couleurs réelles. Dans la scène « atomes », l'atome d'or (taille 0,6) et l'atome d'hydrogène (taille 0,2) sont dessinés dans un rapport ≈ 3 pour 1, comme 1/3 nm et 1/10 nm (écrit à l'écran). La scène « perles » montre un atome qui va d'un bord à l'autre : expérience de pensée (écrit à l'écran), pas la structure réelle d'un cheveu. Dans « échelle », l'atome agrandi est marqué IMAGINE ; l'atome d'hydrogène « à la même échelle » est dessiné plus petit (0,25 contre 0,4, rapport illustratif, l'écran donne les tailles). La main (pictogramme) illustre les ongles.",
+ "calcul": "Cheveu : ≈ 0,1 mm (Open University) = 0,1 × 10⁻³ m = 10⁻⁴ m = 100 000 nm (1 nm = 10⁻⁹ m ; nano.gov : 80 000 à 100 000 nm, borne haute retenue, celle de « environ 0,1 mm »). Atome d'or ≈ 1/3 nm (nano.gov) → 3 atomes par nanomètre ; 100 000 × 3 = 300 000 atomes d'or. Atome d'hydrogène : 10 par nanomètre (Académie des sciences d'Australie) → 100 000 × 10 = 1 000 000 atomes d'hydrogène. Les deux calculs retrouvent la fourchette de l'Open University (300 000 à 1 000 000) ; l'Open University l'attribue à l'épaisseur du cheveu, le calcul montre que le choix de l'atome joue aussi : d'où « tout dépend de l'épaisseur du cheveu, et même des atomes que tu choisis d'aligner ». Les deux calculs prennent un cheveu épais (≈ 0,1 mm, dit « épais » dans la narration) ; rapport des tailles or/hydrogène ≈ 3 : ordre de grandeur (la taille d'un atome dépend de la définition retenue), écrit « À PEU PRÈS 3 POUR 1 » à l'écran. Agrandissement : atome d'or 1/3 nm → 1 mm, facteur 1 mm ÷ (1/3 × 10⁻⁶ mm) = 3 × 10⁶ ; cheveu 0,1 mm × 3 × 10⁶ = 300 000 mm = 300 m ; atome d'hydrogène 0,1 nm = 10⁻⁷ mm × 3 × 10⁶ = 0,3 mm (« à peine un tiers de millimètre »). Ongles ≈ 1 nm par seconde (Univ. du Wisconsin) ÷ 1/3 nm par atome d'or = 3 atomes d'or par seconde (« à peu près »). Puissances de dix (règle) : cheveu 10⁻⁴ m (expo −4) ; nanomètre 10⁻⁹ m (−9) ; atome d'or ≈ 3,3 × 10⁻¹⁰ m (expo −9,48, affiché 10⁻¹⁰) ; atome d'hydrogène ≈ 10⁻¹⁰ m (−10).",
+ "images": "Le cheveu est un dessin (courbe, couleur ambre illustrative : la couleur d'un cheveu varie), marqué ILLUSTRATION. Les atomes sont des nuages d'électrons ; le noyau n'est pas à l'échelle (mention). Couleurs or et cyan : codes visuels pour distinguer or et hydrogène, pas des couleurs réelles. Dans la scène « atomes », l'atome d'or (taille 0,6) et l'atome d'hydrogène (taille 0,2) sont dessinés dans un rapport ≈ 3 pour 1, comme 1/3 nm et 1/10 nm (écrit à l'écran). La scène « perles » montre un atome qui va d'un bord à l'autre : expérience de pensée (écrit à l'écran), pas la structure réelle d'un cheveu. Dans « échelle », l'atome agrandi est marqué IMAGINE ; l'atome d'or (taille 0,6) et l'atome d'hydrogène (taille 0,2) sont redessinés côte à côte « à la même échelle », rapport 3 pour 1 comme 1 mm et 1/3 mm. La main (pictogramme) illustre les ongles.",
  "publication": {
   "titre": "Combien d'atomes pour traverser un cheveu ?",
   "legende": "Pour traverser un seul cheveu, il faudrait aligner entre 300 000 et 1 million d'atomes. INFINIMENT, épisode 7.\nSources : The Open University (atomes dans un cheveu), National Nanotechnology Coordination Office, nano.gov (cheveu, atome d'or), Académie des sciences d'Australie (atome d'hydrogène), Université du Wisconsin-Madison (ongles, atomes).\n#infiniment #science #atomes #nanotechnologie #physique #culturegenerale #apprendresurtiktok",

@@ -1,6 +1,6 @@
-Pour traverser un seul cheveu, il faudrait aligner entre 300 000 et 1 million d'atomes. Tout dépend de l'épaisseur du cheveu, et des atomes que tu alignes.
+Pour traverser un seul cheveu, il faudrait aligner entre 300 000 et 1 million d'atomes. Tout dépend de l'épaisseur du cheveu, et même des atomes que tu choisis d'aligner.
 
-Pars de ton cheveu : environ 0,1 millimètre de large. Zoome. 0,1 millimètre, c'est 100 000 nanomètres. Et un nanomètre, c'est un milliardième de mètre.
+Pars d'un cheveu épais : environ 0,1 millimètre de large. Zoome. 0,1 millimètre, c'est 100 000 nanomètres. Et un nanomètre, c'est un milliardième de mètre.
 
 Descends encore. Voici les atomes, bien trop petits pour un microscope ordinaire. Un atome d'or mesure environ un tiers de nanomètre. Un atome d'hydrogène, à peu près un dixième.
 
