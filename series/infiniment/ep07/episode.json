@@ -1,0 +1,503 @@
+{
+ "serie": "INFINIMENT",
+ "numero": 7,
+ "slug": "atomes-cheveu",
+ "titre": "Combien d'atomes pour traverser un cheveu ?",
+ "narration": "narration.txt",
+ "blocs": [
+  "hook",
+  "descente",
+  "atomes",
+  "perles",
+  "calcul",
+  "echelle",
+  "ongles",
+  "outro"
+ ],
+ "scenes": {
+  "hook": [
+   {
+    "type": "heros",
+    "ambiance": "mystere",
+    "couverture": [
+     "COMBIEN D'*ATOMES*",
+     "POUR UN CHEVEU ?"
+    ],
+    "objet": {
+     "type": "cheveu",
+     "taille": 0.75,
+     "mention": "ILLUSTRATION"
+    },
+    "objet_quand": "debut",
+    "expo": -4,
+    "chiffres": [
+     {
+      "quand": "300000",
+      "valeur": 300000,
+      "affichage": "300 000",
+      "unite": "À 1 *MILLION* D'ATOMES",
+      "jusqua": "tout",
+      "source": "SOURCE : OPEN UNIVERSITY"
+     }
+    ],
+    "impacts": [
+     "300000"
+    ]
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "tout",
+    "ambiance": "mystere",
+    "expo": -4,
+    "titres": [
+     {
+      "quand": "tout",
+      "lignes": [
+       "SELON LE *CHEVEU*",
+       "ET LES *ATOMES*"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "cheveu",
+     "taille": 0.6,
+     "mention": "ILLUSTRATION"
+    },
+    "objet_quand": "tout"
+   }
+  ],
+  "descente": {
+   "type": "zoom",
+   "sens": "entree",
+   "ambiance": "emerveillement",
+   "titre": [
+    "TON *CHEVEU*",
+    "≈ 0,1 MM DE LARGE"
+   ],
+   "objet": {
+    "type": "cheveu",
+    "taille": 0.7,
+    "mention": "ILLUSTRATION",
+    "mention_position": "dedans"
+   },
+   "expo_depart": -4,
+   "paliers": [
+    {
+     "quand": "zoome",
+     "objet": {
+      "type": "icone",
+      "nom": "PiMagnifyingGlassPlusFill",
+      "taille": 0.45
+     },
+     "titre": [
+      "0,1 MM",
+      "= *100 000* NANOMÈTRES"
+     ],
+     "expo": -4
+    },
+    {
+     "quand": "nanometre",
+     "objet": {
+      "type": "icone",
+      "nom": "PiRulerFill",
+      "taille": 0.45
+     },
+     "titre": [
+      "1 *NANOMÈTRE*",
+      "= 1 MILLIARDIÈME DE MÈTRE"
+     ],
+     "expo": -9
+    }
+   ]
+  },
+  "atomes": [
+   {
+    "type": "heros",
+    "ambiance": "emerveillement",
+    "expo": -9.48,
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "VOICI LES *ATOMES*"
+      ]
+     },
+     {
+      "quand": "microscope",
+      "lignes": [
+       "INVISIBLES AU",
+       "MICROSCOPE *ORDINAIRE*"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "atome",
+     "taille": 0.6,
+     "mention": "NOYAU PAS À L'ÉCHELLE"
+    },
+    "objet_quand": "debut"
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "atome",
+    "ambiance": "emerveillement",
+    "expo": [
+     [
+      "atome",
+      -9.48
+     ],
+     [
+      "hydrogene",
+      -10
+     ]
+    ],
+    "titres": [
+     {
+      "quand": "atome",
+      "lignes": [
+       "UN ATOME D'*OR*",
+       "≈ 1/3 DE NANOMÈTRE"
+      ]
+     },
+     {
+      "quand": "hydrogene",
+      "lignes": [
+       "UN ATOME D'*HYDROGÈNE*",
+       "≈ 1/10 DE NANOMÈTRE"
+      ]
+     }
+    ],
+    "objets": [
+     {
+      "objet": {
+       "type": "atome",
+       "couleur": "or",
+       "taille": 0.6
+      },
+      "quand": "atome",
+      "dx": -170
+     },
+     {
+      "objet": {
+       "type": "atome",
+       "couleur": "cyan",
+       "taille": 0.2
+      },
+      "quand": "hydrogene",
+      "dx": 170
+     }
+    ],
+    "infos": [
+     {
+      "quand": "hydrogene",
+      "texte": "À L'ÉCHELLE : ≈ 3 POUR 1"
+     }
+    ]
+   }
+  ],
+  "perles": [
+   {
+    "type": "trajet",
+    "ambiance": "tension",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "ALIGNE-LES",
+       "COMME DES *PERLES*"
+      ]
+     },
+     {
+      "quand": "experience",
+      "lignes": [
+       "UNE EXPÉRIENCE",
+       "DE *PENSÉE*"
+      ]
+     }
+    ],
+    "depart": {
+     "objet": {
+      "type": "point",
+      "couleur": "ambre"
+     },
+     "texte": "BORD"
+    },
+    "arrivee": {
+     "objet": {
+      "type": "point",
+      "couleur": "ambre"
+     },
+     "texte": "AUTRE BORD"
+    },
+    "mobile": {
+     "type": "atome",
+     "couleur": "or"
+    },
+    "debut": "aligneles",
+    "fin": "autre"
+   }
+  ],
+  "calcul": [
+   {
+    "type": "heros",
+    "ambiance": "tension",
+    "expo": -4,
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "*3* ATOMES D'OR",
+       "PAR NANOMÈTRE"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "atome",
+     "couleur": "or",
+     "taille": 0.5,
+     "mention": "NOYAU PAS À L'ÉCHELLE"
+    },
+    "objet_quand": "debut",
+    "chiffres": [
+     {
+      "quand": "300000",
+      "valeur": 300000,
+      "affichage": "≈ 300 000",
+      "unite": "ATOMES D'*OR*",
+      "jusqua": "10",
+      "source": "CALCUL D'APRÈS NANO.GOV"
+     }
+    ],
+    "impacts": [
+     "300000"
+    ]
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "10",
+    "ambiance": "triomphe",
+    "expo": -4,
+    "titres": [
+     {
+      "quand": "10",
+      "lignes": [
+       "*10* ATOMES D'HYDROGÈNE",
+       "PAR NANOMÈTRE"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "atome",
+     "couleur": "cyan",
+     "taille": 0.5,
+     "mention": "NOYAU PAS À L'ÉCHELLE"
+    },
+    "objet_quand": "10",
+    "chiffres": [
+     {
+      "quand": "1",
+      "valeur": 1000000,
+      "affichage": "≈ 1",
+      "unite": "MILLION D'ATOMES D'*HYDROGÈNE*",
+      "source": "CALCUL D'APRÈS ACAD. SCIENCES AUSTRALIE"
+     }
+    ],
+    "impacts": [
+     "1"
+    ]
+   }
+  ],
+  "echelle": [
+   {
+    "type": "heros",
+    "ambiance": "emerveillement",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "IMAGINE : UN ATOME",
+       "D'OR DE *1 MM*"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "atome",
+     "couleur": "or",
+     "taille": 0.4,
+     "mention": "IMAGINE"
+    },
+    "objet_quand": "debut",
+    "chiffres": [
+     {
+      "quand": "300",
+      "valeur": 300,
+      "affichage": "≈ 300 M",
+      "unite": "DE LARGE POUR TON *CHEVEU*",
+      "jusqua": "hydrogene",
+      "source": "CALCUL D'APRÈS NANO.GOV"
+     }
+    ],
+    "impacts": [
+     "300"
+    ]
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "hydrogene",
+    "ambiance": "resolution",
+    "titres": [
+     {
+      "quand": "hydrogene",
+      "lignes": [
+       "UN ATOME D'*HYDROGÈNE*",
+       "≈ 1/3 DE MM"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "atome",
+     "couleur": "cyan",
+     "taille": 0.25,
+     "mention": "À LA MÊME ÉCHELLE"
+    },
+    "objet_quand": "hydrogene"
+   }
+  ],
+  "ongles": [
+   {
+    "type": "heros",
+    "ambiance": "mystere",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "UN NANOMÈTRE,",
+       "C'EST *RIEN* ?"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "icone",
+     "nom": "PiHandFill",
+     "taille": 0.5
+    },
+    "objet_quand": "debut",
+    "chiffres": [
+     {
+      "quand": "1",
+      "valeur": 1,
+      "affichage": "≈ 1 NM",
+      "unite": "PAR SECONDE : TES *ONGLES*",
+      "jusqua": "ca",
+      "source": "SOURCE : UNIV. DU WISCONSIN"
+     }
+    ],
+    "impacts": [
+     "1"
+    ]
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "ca",
+    "ambiance": "resolution",
+    "titres": [],
+    "objet": {
+     "type": "atome",
+     "couleur": "or",
+     "taille": 0.45,
+     "mention": "NOYAU PAS À L'ÉCHELLE"
+    },
+    "objet_quand": "ca",
+    "chiffres": [
+     {
+      "quand": "3",
+      "valeur": 3,
+      "affichage": "≈ 3",
+      "unite": "ATOMES D'*OR* PAR SECONDE",
+      "source": "CALCUL : NANO.GOV, U. WISCONSIN"
+     }
+    ]
+   }
+  ],
+  "outro": {
+   "type": "fin",
+   "ambiance": "triomphe",
+   "prochain": [
+    "LA LUMIÈRE À TRAVERS",
+    "LA *VOIE LACTÉE*"
+   ],
+   "quand": "lumiere",
+   "sources_quand": "sources",
+   "objet": {
+    "type": "galaxie",
+    "inclinaison": 0.2
+   }
+  }
+ },
+ "voix_libre": {
+  "moteur": "kyutai-1.6b"
+ },
+ "sources": [
+  {
+   "editeur": "The Open University (OpenLearn)",
+   "titre": "Basic science: understanding numbers, Week 1, 1.9 Small things, small numbers",
+   "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=20665&section=9",
+   "extraits": [
+    "a human hair, for example, is about a tenth of a millimetre across",
+    "Depending on how thick the hair is, it might be 300,000 to 1,000,000 atoms from one side to the other.",
+    "An individual atom is far too small to be seen with an ordinary microscope"
+   ],
+   "sert_a": "fait central (300 000 à 1 million d'atomes d'un bord à l'autre d'un cheveu, selon son épaisseur), largeur du cheveu ≈ 0,1 mm, atome invisible au microscope ordinaire"
+  },
+  {
+   "editeur": "National Nanotechnology Coordination Office (NNCO, gouvernement des États-Unis)",
+   "titre": "Just How Small Is \"Nano\"?",
+   "url": "https://www.nano.gov/about-nanotechnology/just-how-small-is-nano",
+   "extraits": [
+    "A human hair is approximately 80,000–100,000 nanometers wide.",
+    "A single gold atom is about a third of a nanometer in diameter.",
+    "therefore, one nanometer is one-billionth of a meter."
+   ],
+   "sert_a": "fait central, 2e éditeur par le calcul (cheveu ≈ 100 000 nm ÷ atome d'or ≈ 1/3 nm ≈ 300 000 atomes d'or), largeur du cheveu en nanomètres, taille d'un atome d'or, définition du nanomètre"
+  },
+  {
+   "editeur": "Australian Academy of Science (Curious)",
+   "titre": "Nanoscience: thinking big, working small",
+   "url": "https://science.org.au/curious/nanoscience",
+   "extraits": [
+    "10 hydrogen atoms laid side by side measure a nanometre across",
+    "A human hair is between 50,000 and 100,000 nanometres thick",
+    "A nanometre is one billionth of a metre."
+   ],
+   "sert_a": "atome d'hydrogène ≈ 1/10 de nanomètre (10 par nanomètre), calcul des ≈ 1 million d'atomes d'hydrogène, largeur maximale d'un cheveu ≈ 100 000 nm"
+  },
+  {
+   "editeur": "MRSEC Education Group, University of Wisconsin–Madison",
+   "titre": "What is the Nanoscale – Size and Scale",
+   "url": "https://education.mrsec.wisc.edu/what-is-the-nanoscale-size-and-scale/",
+   "extraits": [
+    "Your fingernails grow one nanometer every second.",
+    "One atom measures ~0.1-0.3 nm, depending on the element.",
+    "A human hair measures roughly 50,000 to 100,000 nanometers in diameter."
+   ],
+   "sert_a": "ongles ≈ 1 nm par seconde, taille des atomes selon l'élément (0,1 à 0,3 nm), largeur des cheveux"
+  }
+ ],
+ "calcul": "Cheveu : ≈ 0,1 mm (Open University) = 0,1 × 10⁻³ m = 10⁻⁴ m = 100 000 nm (1 nm = 10⁻⁹ m ; nano.gov : 80 000 à 100 000 nm, borne haute retenue, celle de « environ 0,1 mm »). Atome d'or ≈ 1/3 nm (nano.gov) → 3 atomes par nanomètre ; 100 000 × 3 = 300 000 atomes d'or. Atome d'hydrogène : 10 par nanomètre (Académie des sciences d'Australie) → 100 000 × 10 = 1 000 000 atomes d'hydrogène. Les deux calculs retrouvent la fourchette de l'Open University (300 000 à 1 000 000) ; l'Open University l'attribue à l'épaisseur du cheveu, le calcul montre que le choix de l'atome joue aussi : d'où « tout dépend de l'épaisseur du cheveu, et des atomes que tu alignes ». Agrandissement : atome d'or 1/3 nm → 1 mm, facteur 1 mm ÷ (1/3 × 10⁻⁶ mm) = 3 × 10⁶ ; cheveu 0,1 mm × 3 × 10⁶ = 300 000 mm = 300 m ; atome d'hydrogène 0,1 nm = 10⁻⁷ mm × 3 × 10⁶ = 0,3 mm (« à peine un tiers de millimètre »). Ongles ≈ 1 nm par seconde (Univ. du Wisconsin) ÷ 1/3 nm par atome d'or = 3 atomes d'or par seconde (« à peu près »). Puissances de dix (règle) : cheveu 10⁻⁴ m (expo −4) ; nanomètre 10⁻⁹ m (−9) ; atome d'or ≈ 3,3 × 10⁻¹⁰ m (expo −9,48, affiché 10⁻¹⁰) ; atome d'hydrogène ≈ 10⁻¹⁰ m (−10).",
+ "images": "Le cheveu est un dessin (courbe, couleur ambre illustrative : la couleur d'un cheveu varie), marqué ILLUSTRATION. Les atomes sont des nuages d'électrons ; le noyau n'est pas à l'échelle (mention). Couleurs or et cyan : codes visuels pour distinguer or et hydrogène, pas des couleurs réelles. Dans la scène « atomes », l'atome d'or (taille 0,6) et l'atome d'hydrogène (taille 0,2) sont dessinés dans un rapport ≈ 3 pour 1, comme 1/3 nm et 1/10 nm (écrit à l'écran). La scène « perles » montre un atome qui va d'un bord à l'autre : expérience de pensée (écrit à l'écran), pas la structure réelle d'un cheveu. Dans « échelle », l'atome agrandi est marqué IMAGINE ; l'atome d'hydrogène « à la même échelle » est dessiné plus petit (0,25 contre 0,4, rapport illustratif, l'écran donne les tailles). La main (pictogramme) illustre les ongles.",
+ "publication": {
+  "titre": "Combien d'atomes pour traverser un cheveu ?",
+  "legende": "Pour traverser un seul cheveu, il faudrait aligner entre 300 000 et 1 million d'atomes. INFINIMENT, épisode 7.\nSources : The Open University (atomes dans un cheveu), National Nanotechnology Coordination Office, nano.gov (cheveu, atome d'or), Académie des sciences d'Australie (atome d'hydrogène), Université du Wisconsin-Madison (ongles, atomes).\n#infiniment #science #atomes #nanotechnologie #physique #culturegenerale #apprendresurtiktok",
+  "hashtags": [
+   "#infiniment",
+   "#science",
+   "#atomes",
+   "#nanotechnologie",
+   "#physique",
+   "#culturegenerale",
+   "#apprendresurtiktok"
+  ],
+  "contenu_ia": false
+ },
+ "prochain": "Combien de temps la lumière met-elle pour traverser la Voie lactée ? (épisode 8, vers le grand ; sources repérées : NASA Imagine the Universe « about 100,000 light years » et « nearly a hundred thousand years » à la vitesse de la lumière ; Harvard CfA « 100,000 years to travel across it » ; Britannica ≈ 100 000 années-lumière ; nuance : étude de 2018 (Space.com) jusqu'à 200 000 années-lumière pour le disque)"
+}

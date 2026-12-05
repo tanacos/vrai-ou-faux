@@ -5,7 +5,7 @@
 
 spec = {"type": …, "couleur": …, "taille": 1.0, …} ; R = rayon en pixels, a = opacité, t = temps (s).
 Types : soleil, etoile, terre, lune, planete, cmb, galaxie, univers, trou_noir, atome, molecule, cellule, virus,
-goutte, verre, sucre, fourmi, lumiere, point, icone (pictogramme de vf.icons, « nom »).
+goutte, verre, sucre, fourmi, lumiere, point, cheveu, icone (pictogramme de vf.icons, « nom »).
 
 Une image est une affirmation : quand deux objets sont comparés, la scène les dessine à l'échelle (voir scenes.py) ;
 les couleurs suivent la réalité quand elle est connue (Proxima du Centaure est une naine rouge, etc.)."""
@@ -18,7 +18,7 @@ from .base import (W, H, HW, HH, CYAN, AMBER, WHITE, VIOLET, LIGHT, WARM, GREEN,
                    add_pts_col, gline, gcircle, crisp_lines, crisp_fill, crisp_dot, circle_poly, coller, txt, F_DBOLD)
 
 TYPES = ("soleil", "etoile", "terre", "lune", "planete", "cmb", "galaxie", "univers", "trou_noir", "atome",
-         "molecule", "cellule", "virus", "goutte", "verre", "sucre", "fourmi", "lumiere", "point", "icone")
+         "molecule", "cellule", "virus", "goutte", "verre", "sucre", "fourmi", "lumiere", "point", "icone", "cheveu")
 _r = np.random.default_rng(1234)
 
 
@@ -495,6 +495,23 @@ def point(cv, gl, s, cx, cy, R, a, t):
     crisp_dot(cv, cx, cy, max(R * 0.28, 3), np.minimum(c + 0.25, 1), a)
 
 
+def cheveu(cv, gl, s, cx, cy, R, a, t):
+    """Mèche : un seul cheveu, courbe douce qui traverse l'objet ; « epaisseur » relative à R (0,10 par défaut),
+    « couleur » (ambre par défaut : la couleur d'un cheveu varie, c'est une illustration)."""
+    c = couleur(s.get("couleur"), "ambre")
+    e = float(s.get("epaisseur", 0.10))
+    u = np.linspace(-1.0, 1.0, 120)
+    ph = t * 0.6
+    x = cx + u * R * 1.7
+    y = cy - u * R * 0.55 + np.sin(u * 2.6 + ph) * R * 0.18
+    pts = np.stack([x, y], 1)
+    halo(gl, cx, cy, R * 1.3, c, 0.06 * a)
+    crisp_lines(cv, [pts], c * 0.55, a, max(int(R * e * 1.25), 2))
+    crisp_lines(cv, [pts], c * 0.9, a, max(int(R * e), 2))
+    crisp_lines(cv, [pts + np.array([0, -R * e * 0.22])], np.minimum(c + 0.3, 1), 0.55 * a,
+                max(int(R * e * 0.25), 1))
+
+
 def icone(cv, gl, s, cx, cy, R, a, t):
     from vf import icons as IC
     n = int(R * 2)
@@ -512,7 +529,8 @@ def icone(cv, gl, s, cx, cy, R, a, t):
 
 FONCTIONS = dict(soleil=soleil, etoile=etoile, terre=terre, lune=lune, planete=planete, cmb=cmb, galaxie=galaxie,
                  univers=univers, trou_noir=trou_noir, atome=atome, molecule=molecule, cellule=cellule, virus=virus,
-                 goutte=goutte, verre=verre, sucre=sucre, fourmi=fourmi, lumiere=lumiere, point=point, icone=icone)
+                 goutte=goutte, verre=verre, sucre=sucre, fourmi=fourmi, lumiere=lumiere, point=point, icone=icone,
+                 cheveu=cheveu)
 
 
 def dessiner(cv, gl, spec, cx, cy, R, a, t):
