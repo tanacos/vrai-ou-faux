@@ -6,10 +6,19 @@ seulement présumés. Barre une piste (~~ainsi~~) quand elle a servi, et ajoute 
 
 ## Prochain épisode (déjà annoncé)
 
-- **Épisode 18 — le corps humain (suite)** : idée 1 imposée « Un chewing-gum avalé reste 7 ans dans l'estomac. »
-  (FAUX présumé ; repérés le 03/12 : Mayo Clinic « Swallowing gum: Is it harmful? », Scientific American « Fact or
-  Fiction?: Chewing Gum Takes Seven Years to Digest », Duke Health ; à relire au moment de la fabrication). Sujet
-  santé : rester sur le mythe, sans conseil.
+- **Épisode 19** : idée 1 imposée « Le verre des vieilles fenêtres a coulé vers le bas. » (FAUX présumé ; repérés le
+  07/12 : Scientific American « Fact or Fiction?: Glass Is a (Supercooled) Liquid » (lu : « Whatever flow glass
+  manages, however, does not explain why some antique windows are thicker at the bottom »), Penn State « Researcher
+  uses Westminster Abbey windows to shine light on glass myth », DoITPoMS (Cambridge) ; à relire au moment de la
+  fabrication). Thème possible : la matière / la physique du quotidien.
+
+## Déjà traité (épisode 18, le corps humain suite)
+
+- ~~chewing-gum avalé 7 ans dans l'estomac~~ (FAUX), ~~plus grand le matin que le soir~~ (VRAI, jusqu'à 2 cm :
+  Université de Manchester), ~~carte des goûts sur la langue~~ (FAUX), ~~autant de poils qu'un chimpanzé~~ (VRAI,
+  densité de follicules). Écarté : « environ 40 heures » pour le transit du chewing-gum (Cleveland Clinic seule, et
+  contradictoire sur la même page). Restent possibles : le cœur s'arrête quand on éternue (faux présumé), le sang
+  est bleu dans les veines (faux présumé), on n'a que 5 sens.
 
 ## Déjà traité (épisode 17, le Moyen Âge)
 

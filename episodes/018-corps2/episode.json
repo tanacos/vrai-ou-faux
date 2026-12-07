@@ -1,0 +1,243 @@
+{
+ "numero": 18,
+ "slug": "corps2",
+ "theme": "le corps humain (suite)",
+ "titre": [
+  "4 IDÉES REÇUES",
+  "SUR LE CORPS HUMAIN"
+ ],
+ "fond": "nuit",
+ "ambiance": "labo",
+ "voix_intro": "Vrai ou faux ? 4 idées reçues sur le corps humain.",
+ "idees": [
+  {
+   "affirmation": "« Un chewing-gum avalé reste 7 ans dans l'estomac. »",
+   "voix_affirmation": "Un chewing gum avalé reste 7 ans dans l'estomac.",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:stomach",
+    "satellites": [
+     "pi:clock"
+    ],
+    "marque": "barre",
+    "fond": "chaud"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "Le corps ne digère pas la gomme, mais elle ne reste pas dans l'estomac.",
+     "voix": "En réalité, le corps ne digère pas la gomme, mais elle ne reste pas dans l'estomac."
+    },
+    {
+     "type": "texte",
+     "titre": "Où va-t-elle ?",
+     "texte": "Elle traverse l'intestin presque intacte, puis ressort avec les selles.",
+     "voix": "Où va-t-elle ? Elle traverse l'intestin presque intacte, puis ressort avec les selles."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Mayo Clinic",
+     "titre": "Swallowing gum: Is it harmful?",
+     "url": "https://www.mayoclinic.org/digestive-system/expert-answers/faq-20058446",
+     "extrait": "Folklore suggests that swallowed gum sits in your stomach for seven years before it can be digested. […] But this isn't true. […] It is true that your body can't digest chewing gum. […] But if you swallow it, the gum doesn't stay in your stomach. […] It moves relatively intact through your digestive system and passes out of your body in your stool."
+    },
+    {
+     "editeur": "Duke Health",
+     "titre": "Myth or Fact: It Takes Seven Years to Digest Chewing Gum",
+     "url": "https://www.dukehealth.org/blog/myth-or-fact-it-takes-seven-years-digest-chewing-gum",
+     "extrait": "Instead of hanging around for years, gum simply travels the same path as food and is excreted in stool."
+    },
+    {
+     "editeur": "Cleveland Clinic",
+     "titre": "What Happens If You Swallow Gum?",
+     "url": "https://health.clevelandclinic.org/what-happens-when-you-swallow-gum",
+     "extrait": "So don't worry: Gum doesn't stay in your stomach for seven years or even seven days."
+    }
+   ]
+  },
+  {
+   "affirmation": "« On est plus grand le matin que le soir. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "duel",
+    "fond": "aurore",
+    "couleur": "or",
+    "gauche": {
+     "icone": "pi:sun",
+     "libelle": "Le matin"
+    },
+    "droite": {
+     "icone": "pi:moon",
+     "libelle": "Le soir"
+    },
+    "signe": ">",
+    "gagnant": "gauche"
+   },
+   "panneaux": [
+    {
+     "type": "chiffre",
+     "titre": "Le matin, on mesure jusqu'à",
+     "valeur": 2,
+     "suffixe": " cm de plus",
+     "legende": "qu'au moment d'aller se coucher",
+     "voix": "Le matin, on mesure jusqu'à 2 centimètres de plus qu'au moment d'aller se coucher."
+    },
+    {
+     "type": "texte",
+     "titre": "Pourquoi ?",
+     "texte": "Le jour, la gravité tasse la colonne vertébrale.",
+     "sous_texte": "La nuit, elle se décompresse.",
+     "voix": "Pourquoi ? Le jour, la gravité tasse la colonne vertébrale. La nuit, elle se décompresse."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Université de Manchester",
+     "titre": "Back pain link to 24-hour body clock revealed",
+     "url": "https://www.manchester.ac.uk/discover/news/back-pain-link-to-24-hour-body-clock-revealed/",
+     "extrait": "we are taller in the mornings by up to 2cm more than when we go to bed."
+    },
+    {
+     "editeur": "Université de l'Illinois (Mechanical Science & Engineering)",
+     "titre": "How to get taller at any age",
+     "url": "https://mechse.illinois.edu/news/blogs/how-get-taller-any-age",
+     "extrait": "During the day, gravity acts along the Y-axis, causing compression in the spine as well as joints such as knees and ankles. […] The absence of forces acting in the Y direction allow your spine and joints to decompress, gaining back the half inch or so that was lost during the day. […] Because of this, you are taller in the morning that you are at night."
+    },
+    {
+     "editeur": "New Zealand Herald",
+     "titre": "The big question: People are taller in the morning",
+     "url": "https://www.nzherald.co.nz/nz/ithe-big-questioni-people-are-taller-in-the-morning/Z6M4RQSTPCJH6RRTA5XPP4AVI4",
+     "extrait": "The most marked effect, however, occurring even after growth has ceased, is caused by postural compression of the spine under gravity."
+    }
+   ]
+  },
+  {
+   "affirmation": "« Chaque zone de la langue ne perçoit qu'un seul goût. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:tongue",
+    "satellites": [
+     "gi:lemon",
+     "gi:salt-shaker",
+     "gi:candy-canes"
+    ],
+    "marque": "barre",
+    "fond": "nuit"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "Toutes les zones de la langue peuvent percevoir toutes les saveurs.",
+     "sous_texte": "certaines un peu mieux que d'autres",
+     "voix": "En réalité, toutes les zones de la langue peuvent percevoir toutes les saveurs, certaines un peu mieux que d'autres."
+    },
+    {
+     "type": "texte",
+     "titre": "D'où vient la carte ?",
+     "texte": "D'un graphique mal interprété, tiré d'une étude allemande de 1901.",
+     "voix": "D'où vient la carte ? D'un graphique mal interprété, tiré d'une étude allemande de 1901."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Live Science",
+     "titre": "The Tongue Map: Tasteless Myth Debunked",
+     "url": "https://www.livescience.com/7113-tongue-map-tasteless-myth-debunked.html",
+     "extrait": "The notion that the tongue is mapped into four areas—sweet, sour, salty and bitter—is wrong. […] the entire tongue can sense all of these tastes more or less equally. […] The tongue map dates back to research by a German scientist named D.P. Hanig, published in 1901. […] other scientists assumed areas of lower sensitivity were areas of no sensitivity."
+    },
+    {
+     "editeur": "Smithsonian Magazine",
+     "titre": "The Taste Map of the Tongue You Learned in School Is All Wrong",
+     "url": "https://www.smithsonianmag.com/arts-culture/neat-and-tidy-map-tastes-on-tongue-you-learned-school-all-wrong-180963407/",
+     "extrait": "The ability to taste sweet, salty, sour and bitter isn't sectioned off to different parts of the tongue. […] That familiar but not-quite-right map has its roots in a 1901 paper"
+    },
+    {
+     "editeur": "Université McGill (Office for Science and Society)",
+     "titre": "The Tongue Map Trap",
+     "url": "https://www.mcgill.ca/oss/node/11820",
+     "extrait": "All parts of it can detect all basic tastes, though some areas may be slightly more sensitive to certain ones."
+    }
+   ]
+  },
+  {
+   "affirmation": "« On a à peu près autant de poils qu'un chimpanzé. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "duel",
+    "fond": "nature",
+    "couleur": "vert",
+    "gauche": {
+     "icone": "pi:person",
+     "libelle": "Humain"
+    },
+    "droite": {
+     "icone": "gi:monkey",
+     "libelle": "Chimpanzé"
+    },
+    "signe": "=",
+    "gagnant": "aucun"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Même densité",
+     "texte": "À surface égale, notre peau a autant de follicules pileux que celle du chimpanzé.",
+     "voix": "Même densité : à surface égale, notre peau a autant de follicules pileux que celle du chimpanzé."
+    },
+    {
+     "type": "texte",
+     "titre": "La différence",
+     "texte": "Nos poils sont surtout très fins et presque invisibles.",
+     "voix": "La différence : nos poils sont surtout très fins et presque invisibles."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Journal of Human Evolution (Kamberov et al., 2018)",
+     "titre": "Comparative evidence for the independent evolution of hair and sweat gland traits in primates",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6289065",
+     "extrait": "we find that humans have a chimpanzee-like hair density that is significantly lower than that of macaques. […] humans are indistinguishable in terms of hair follicle density from chimpanzees"
+    },
+    {
+     "editeur": "Discover Magazine",
+     "titre": "What Happened When Humans Became Hairless",
+     "url": "https://www.discovermagazine.com/what-happened-when-humans-became-hairless-41030",
+     "extrait": "H. sapiens have 10 times more eccrine glands than chimpanzees, but similar hair follicle density. […] Most human follicles develop what’s known as vellus hair — the fine, barely visible type — rather than terminal hair […] Humans have about as much hair as chimps, but ours isn't as thick."
+    }
+   ]
+  }
+ ],
+ "sources_ecran": "Mayo Clinic · Duke Health · Cleveland Clinic · Univ. de Manchester · Live Science · Smithsonian · McGill · J. of Human Evolution · Discover",
+ "prochain": {
+  "affirmation": "« Le verre des vieilles fenêtres a coulé vers le bas. »"
+ },
+ "voix_score": "Alors, ton score ?",
+ "voix_prochain": "Prochain épisode : le verre des vieilles fenêtres a coulé vers le bas.",
+ "publication": {
+  "legende": "Vrai ou faux ? 👅 4 idées reçues sur le corps humain. Dis ton score en commentaire 👇\n#vraioufaux #corpshumain #science #culturegenerale #apprendresurtiktok",
+  "hashtags": [
+   "#vraioufaux",
+   "#corpshumain",
+   "#science",
+   "#culturegenerale",
+   "#apprendresurtiktok"
+  ]
+ },
+ "voix": {
+  "fournisseur": "Kyutai",
+  "modele": "kyutai/tts-1.6b-en_fr",
+  "nom": "Estelle",
+  "voix_16b": "unmute-prod-website/developpeuse-3.wav",
+  "tempo": 1.0,
+  "eclaircir": true,
+  "prise": "voix/prise.mp3",
+  "mots": "voix/prise_mots.json",
+  "horodatage": "faster-whisper medium (transcription indépendante)",
+  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0"
+ }
+}
