@@ -834,8 +834,11 @@
     }
    ],
    "prochain": "« Le verre des vieilles fenêtres a coulé vers le bas. »",
-   "statut": "hébergé",
-   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/e43ebedea5f65ed95d8fd3df2d8b5f08d24dfa68/vrai_ou_faux_18_corps2.mp4"
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/e43ebedea5f65ed95d8fd3df2d8b5f08d24dfa68/vrai_ou_faux_18_corps2.mp4",
+   "publication": "2026-12-12T18:00:00+01:00",
+   "metricool_id": "457248705",
+   "metricool_uuid=-6517732637437771242": "--video"
   }
  ]
 }
