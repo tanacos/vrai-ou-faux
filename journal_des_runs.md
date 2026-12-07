@@ -5,6 +5,7 @@ démarrage, puis complétée à la fin.
 
 | Date (Paris) | Mode | Résultat |
 |---|---|---|
+| 2026-12-07 06:08 | normal | démarré |
 | 2026-12-03 06:09 | normal | programmé : épisode 17 (le Moyen Âge), mercredi 09/12 à 18:00, Metricool 452061607 (avec voix, alignement 91,1 % après 2 reprises de blocs ; 90,9 s) |
 | 2026-11-30 06:09 | normal | programmé : épisode 16 (les animaux, suite), samedi 05/12 à 18:00, Metricool 447228493 (avec voix ; 3 panneaux retirés pour tenir en 90,6 s) |
 | 2026-11-26 06:09 | normal | programmé : épisode 15 (les grands savants), mercredi 02/12 à 18:00, Metricool 442685023 (sans voix : alignement de la prise à 84,7 % < 90 %) |
