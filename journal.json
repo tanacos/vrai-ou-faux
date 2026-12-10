@@ -886,8 +886,11 @@
     }
    ],
    "prochain": "« Le sang est bleu dans les veines. »",
-   "statut": "hébergé",
-   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/1c007fc73427740da49ad1a966ff4074b3a5518c/vrai_ou_faux_19_physique.mp4"
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/1c007fc73427740da49ad1a966ff4074b3a5518c/vrai_ou_faux_19_physique.mp4",
+   "publication": "2026-12-16T18:00:00+01:00",
+   "metricool_id": "461918514",
+   "metricool_uuid": "3132974396741995851"
   }
  ]
 }

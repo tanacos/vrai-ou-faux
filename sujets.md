@@ -6,11 +6,19 @@ seulement présumés. Barre une piste (~~ainsi~~) quand elle a servi, et ajoute 
 
 ## Prochain épisode (déjà annoncé)
 
-- **Épisode 19** : idée 1 imposée « Le verre des vieilles fenêtres a coulé vers le bas. » (FAUX présumé ; repérés le
-  07/12 : Scientific American « Fact or Fiction?: Glass Is a (Supercooled) Liquid » (lu : « Whatever flow glass
-  manages, however, does not explain why some antique windows are thicker at the bottom »), Penn State « Researcher
-  uses Westminster Abbey windows to shine light on glass myth », DoITPoMS (Cambridge) ; à relire au moment de la
-  fabrication). Thème possible : la matière / la physique du quotidien.
+- **Épisode 20** : idée 1 imposée « Le sang est bleu dans les veines. » (FAUX présumé ; repérés le 10/12 : Live
+  Science « If blood is red, why do veins look bluish? » (lu : « there is never a time when human blood is blue »),
+  Cleveland Clinic « What Color Is Blood? » (lu : « Blood is not blue »), Ask A Biologist (Arizona State University),
+  West Texas A&M (C. Baird) ; à relire au moment de la fabrication). Thème possible : le corps humain (3) ou les couleurs.
+
+## Déjà traité (épisode 19, la physique du quotidien)
+
+- ~~verre des vieilles fenêtres qui a coulé~~ (FAUX), ~~l'eau bout toujours à 100 °C~~ (FAUX, Everest ≈ 70 °C :
+  LibreTexts), ~~le verre est fait de sable~~ (VRAI, sable fondu > 1 700 °C : Britannica, CMoG), ~~plume et
+  marteau tombent pareil dans le vide~~ (VRAI, Apollo 15, 1971). Chiffres discordants selon les sources sur le temps
+  d'écoulement du verre (millions, milliards, 10^23 années) : rester qualitatif. Écarté d'office : l'eau chaude gèle
+  plus vite (effet Mpemba, débattu). Restent possibles : le métal est plus froid que le bois à la même température
+  (faux présumé), la glace flotte car moins dense (vrai présumé).
 
 ## Déjà traité (épisode 18, le corps humain suite)
 
