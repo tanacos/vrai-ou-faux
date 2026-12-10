@@ -886,7 +886,8 @@
     }
    ],
    "prochain": "« Le sang est bleu dans les veines. »",
-   "statut": "fabriqué"
+   "statut": "hébergé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/1c007fc73427740da49ad1a966ff4074b3a5518c/vrai_ou_faux_19_physique.mp4"
   }
  ]
 }
