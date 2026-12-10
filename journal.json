@@ -1,7 +1,7 @@
 {
  "description": "Journal de la série : un épisode par entrée. Tenu à jour par la routine après chaque programmation.",
- "dernier_numero": 18,
- "prochaine_affirmation": "« Le verre des vieilles fenêtres a coulé vers le bas. »",
+ "dernier_numero": 19,
+ "prochaine_affirmation": "« Le sang est bleu dans les veines. »",
  "episodes": [
   {
    "numero": 1,
@@ -839,6 +839,54 @@
    "publication": "2026-12-12T18:00:00+01:00",
    "metricool_id": "457248705",
    "metricool_uuid": "-6517732637437771242"
+  },
+  {
+   "numero": 19,
+   "slug": "physique",
+   "titre": "4 IDÉES REÇUES SUR LA PHYSIQUE",
+   "theme": "la physique du quotidien",
+   "idees": [
+    {
+     "affirmation": "« Le verre des vieilles fenêtres a coulé vers le bas. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.scientificamerican.com/article/fact-fiction-glass-liquid/",
+      "https://www.psu.edu/news/research/story/researcher-uses-westminster-abbey-windows-shine-light-glass-myth",
+      "https://ceramics.org/news/glass-viscosity-calculations-definitively-debunk-the-myth-of-observable-flow-in-medieval-windows/",
+      "https://oldblog.cmog.org/?p=7689",
+      "https://www.doitpoms.ac.uk/tlplib/glass-transition/myth.php"
+     ]
+    },
+    {
+     "affirmation": "« L'eau bout toujours à 100 °C. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://britannica.com/question/When-does-water-boil",
+      "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_%28CK-12%29/13%3A_States_of_Matter/13.09%3A_Boiling",
+      "https://hyperphysics.gsu.edu/hbase/Kinetic/vappre.html"
+     ]
+    },
+    {
+     "affirmation": "« Le verre est fabriqué avec du sable. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.britannica.com/topic/glass",
+      "https://libanswers.cmog.org/faq/143798",
+      "https://www.corning.com/worldwide/en/innovation/materials-science/glass/how-glass-made.html"
+     ]
+    },
+    {
+     "affirmation": "« Dans le vide, une plume et un marteau tombent à la même vitesse. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html",
+      "https://science.nasa.gov/image-article/apod-2011-november-1-hammer-versus-feather-on-the-moon/",
+      "https://www.sfu.ca/phys/demos/demoindex/mechanics/mech1c/coin_and_feather.html"
+     ]
+    }
+   ],
+   "prochain": "« Le sang est bleu dans les veines. »",
+   "statut": "fabriqué"
   }
  ]
 }
