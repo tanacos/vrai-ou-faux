@@ -1,0 +1,100 @@
+{
+ "numero": 19,
+ "slug": "physique",
+ "theme": "la physique du quotidien",
+ "titre": ["4 IDÉES REÇUES", "SUR LA PHYSIQUE"],
+ "fond": "nuit",
+ "ambiance": "labo",
+ "voix_intro": "Vrai ou faux ? 4 idées reçues sur la physique.",
+ "idees": [
+  {
+   "affirmation": "« Le verre des vieilles fenêtres a coulé vers le bas. »",
+   "verdict": "FAUX",
+   "scene": {"type": "pictogramme", "icone": "md:window", "satellites": ["pi:clock"], "marque": "barre", "fond": "nuit"},
+   "panneaux": [
+    {"type": "texte", "titre": "En réalité", "texte": "À température ambiante, le verre ne coule pas de façon visible.",
+     "sous_texte": "Il faudrait des milliards d'années pour une infime déformation.",
+     "voix": "En réalité, à température ambiante, le verre ne coule pas de façon visible. Il faudrait des milliards d'années pour une infime déformation."},
+    {"type": "texte", "titre": "Pourquoi plus épais en bas ?", "texte": "Les vitres anciennes n'étaient pas d'épaisseur régulière : on posait le côté épais en bas.",
+     "voix": "Pourquoi plus épais en bas ? Les vitres anciennes n'étaient pas d'épaisseur régulière : on posait le côté épais en bas."}
+   ],
+   "sources": [
+    {"editeur": "Scientific American", "titre": "Fact or Fiction?: Glass Is a (Supercooled) Liquid", "url": "https://www.scientificamerican.com/article/fact-fiction-glass-liquid/",
+     "extrait": "Whatever flow glass manages, however, does not explain why some antique windows are thicker at the bottom. […] The resulting pieces may never have been uniformly flat"},
+    {"editeur": "Penn State", "titre": "Researcher uses Westminster Abbey windows to shine light on glass myth", "url": "https://www.psu.edu/news/research/story/researcher-uses-westminster-abbey-windows-shine-light-glass-myth",
+     "extrait": "However, the transition is still far too slow for a noticeable difference. […] For example, it would still take billions of years to cause nano-sized alterations to the shape of the glass."},
+    {"editeur": "American Ceramic Society", "titre": "Glass viscosity calculations definitively debunk the myth of observable flow in medieval windows", "url": "https://ceramics.org/news/glass-viscosity-calculations-definitively-debunk-the-myth-of-observable-flow-in-medieval-windows/",
+     "extrait": "much too high to observe measurable viscous flow on human time scale […] Given non-uniform glass, it is only natural to orient the thicker part of the glass at the bottom"},
+    {"editeur": "Corning Museum of Glass", "titre": "A Common Misconception", "url": "https://oldblog.cmog.org/?p=7689",
+     "extrait": "Older window glass is thicker at the bottom due to how it was made."},
+    {"editeur": "DoITPoMS (Université de Cambridge)", "titre": "The cathedral glass myth", "url": "https://www.doitpoms.ac.uk/tlplib/glass-transition/myth.php",
+     "extrait": "The explanation for why cathedral glasses are thicker at their bottom than at their tops lies in the manufacture of ancient glass."}
+   ]
+  },
+  {
+   "affirmation": "« L'eau bout toujours à 100 °C. »",
+   "voix_affirmation": "L'eau bout toujours à 100 degrés.",
+   "verdict": "FAUX",
+   "scene": {"type": "pictogramme", "icone": "pi:thermometer-hot", "satellites": ["pi:mountains"], "marque": "barre", "fond": "chaud"},
+   "panneaux": [
+    {"type": "texte", "titre": "La règle", "texte": "100 °C, c'est au niveau de la mer. Plus on monte, plus l'eau bout à basse température.",
+     "voix": "La règle : 100 degrés, c'est au niveau de la mer. Plus on monte, plus l'eau bout à basse température."},
+    {"type": "chiffre", "titre": "Au sommet de l'Everest, l'eau bout vers", "valeur": 70, "suffixe": " °C", "legende": "car la pression de l'air y est plus faible",
+     "voix": "Au sommet de l'Everest, l'eau bout vers 70 degrés, car la pression de l'air y est plus faible."}
+   ],
+   "sources": [
+    {"editeur": "Britannica", "titre": "When does water boil?", "url": "https://britannica.com/question/When-does-water-boil",
+     "extrait": "At sea level, atmospheric pressure is high, and water boils at 100 °C (212 °F) […] at higher altitudes it is lower, so water boils at a lower temperature."},
+    {"editeur": "LibreTexts Chemistry (CK-12)", "titre": "13.9: Boiling", "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_%28CK-12%29/13%3A_States_of_Matter/13.09%3A_Boiling",
+     "extrait": "the boiling point on top of Mount Everest is only about 70 °C. […] As the altitude increases, the boiling point decreases."},
+    {"editeur": "HyperPhysics (Georgia State University)", "titre": "Saturated Vapor Pressure", "url": "https://hyperphysics.gsu.edu/hbase/Kinetic/vappre.html",
+     "extrait": "for pressure less than 760 mmHg (e.g., at altitudes above sea level), the boiling point will be lower than 100°C."}
+   ]
+  },
+  {
+   "affirmation": "« Le verre est fabriqué avec du sable. »",
+   "verdict": "VRAI",
+   "scene": {"type": "pictogramme", "icone": "gi:wine-glass", "satellites": ["gi:sands-of-time", "pi:fire"], "marque": "coche", "fond": "chaud"},
+   "panneaux": [
+    {"type": "texte", "titre": "La recette", "texte": "Le verre courant est fait de sable fondu, mélangé à de la soude et du calcaire.",
+     "voix": "La recette : le verre courant est fait de sable fondu, mélangé à de la soude et du calcaire."},
+    {"type": "chiffre", "titre": "Pour fondre, le sable seul demande plus de", "valeur": 1700, "suffixe": " °C", "legende": "la soude abaisse cette température",
+     "voix": "Pour fondre, le sable seul demande plus de 1700 degrés. La soude abaisse cette température."}
+   ],
+   "sources": [
+    {"editeur": "Britannica", "titre": "Glass", "url": "https://www.britannica.com/topic/glass",
+     "extrait": "Such glasses are made from three main materials—sand (silicon dioxide, or SiO2) […] as the melting point of sand (crystalline silica) is above 1,700 °C (3,092 °F)"},
+    {"editeur": "Corning Museum of Glass", "titre": "Rakow Library FAQ", "url": "https://libanswers.cmog.org/faq/143798",
+     "extrait": "Sodium oxide is usually added to lower the melting temperature of sand (over 1700C)."},
+    {"editeur": "Corning", "titre": "How Glass is Made", "url": "https://www.corning.com/worldwide/en/innovation/materials-science/glass/how-glass-made.html",
+     "extrait": "At a high level, glass is sand that’s been melted down and chemically transformed."}
+   ]
+  },
+  {
+   "affirmation": "« Dans le vide, une plume et un marteau tombent à la même vitesse. »",
+   "verdict": "VRAI",
+   "scene": {"type": "duel", "fond": "espace", "couleur": "cyan", "gauche": {"icone": "pi:feather", "libelle": "Plume"}, "droite": {"icone": "pi:hammer", "libelle": "Marteau"}, "signe": "=", "gagnant": "aucun"},
+   "panneaux": [
+    {"type": "texte", "titre": "Testé sur la Lune", "texte": "En 1971, l'astronaute David Scott y a lâché un marteau et une plume.",
+     "sous_texte": "Ils ont touché le sol en même temps.",
+     "voix": "Testé sur la Lune : en 1971, l'astronaute David Scott y a lâché un marteau et une plume. Ils ont touché le sol en même temps."},
+    {"type": "texte", "titre": "Pourquoi ?", "texte": "Sans résistance de l'air, tous les objets tombent à la même vitesse.",
+     "voix": "Pourquoi ? Sans résistance de l'air, tous les objets tombent à la même vitesse."}
+   ],
+   "sources": [
+    {"editeur": "NASA (NSSDC)", "titre": "Apollo 15 Hammer-Feather Drop", "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html",
+     "extrait": "He held out a geologic hammer and a feather and dropped them at the same time. […] Because they were essentially in a vacuum, there was no air resistance and the feather fell at the same rate as the hammer"},
+    {"editeur": "NASA (APOD)", "titre": "Hammer versus Feather on the Moon", "url": "https://science.nasa.gov/image-article/apod-2011-november-1-hammer-versus-feather-on-the-moon/",
+     "extrait": "in 1971, Apollo 15 astronaut David Scott dropped both a hammer and a feather together toward the surface of the Moon. […] they reached the lunar surface at the same time."},
+    {"editeur": "Université Simon Fraser", "titre": "Coin and Feather", "url": "https://www.sfu.ca/phys/demos/demoindex/mechanics/mech1c/coin_and_feather.html",
+     "extrait": "Apollo 15 commander David R. Scott confirms Galileo's hypothesis that in the absense of air resistance all objects fall with the same velocity."}
+   ]
+  }
+ ],
+ "sources_ecran": "Scientific American · Penn State · American Ceramic Society · Corning Museum of Glass · Cambridge (DoITPoMS) · Britannica · LibreTexts · HyperPhysics · NASA · Univ. Simon Fraser",
+ "prochain": {"affirmation": "« Le sang est bleu dans les veines. »"},
+ "voix_score": "Alors, ton score ?",
+ "voix_prochain": "Prochain épisode : le sang est bleu dans les veines.",
+ "publication": {"legende": "Vrai ou faux ? 🔬 4 idées reçues sur la physique. Dis ton score en commentaire 👇\n#vraioufaux #physique #science #culturegenerale #apprendresurtiktok",
+                 "hashtags": ["#vraioufaux", "#physique", "#science", "#culturegenerale", "#apprendresurtiktok"]}
+}
