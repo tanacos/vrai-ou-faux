@@ -189,8 +189,11 @@
     "https://skyandtelescope.org/astronomy-news/meet-proxima-centauri-closest-star/"
    ],
    "prochain": "Un virus, une bactérie, une cellule : lequel est le plus petit, et de combien ? (épisode 9, vers le petit ; sources repérées : LibreTexts Microbiologie (Kaiser) « most viruses range in size from 5 to 300 nanometers » et « Viruses are usually much smaller than bacteria » ; LibreTexts (Boundless, Microbe Size) « Viruses are about 1/10th the size of other microbes such as bacteria » et microbes « about 1/10th the size of a typical human cell » ; ASU Ask a Biologist (bactéries ≈ 1 à 2 microns de diamètre, à relire mot pour mot) ; manque une source chiffrée pour la taille d'une cellule humaine)",
-   "statut": "hébergé",
-   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/04f43ec0b68c59b88fec8807f079e9aecf8c00ac/infiniment_08_lumiere-voie-lactee.mp4"
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/04f43ec0b68c59b88fec8807f079e9aecf8c00ac/infiniment_08_lumiere-voie-lactee.mp4",
+   "publication": "2026-12-21T18:00:00+01:00",
+   "metricool_id": "464883864",
+   "metricool_uuid": "8711882571578167213"
   }
  ],
  "dernier_numero": 8,
