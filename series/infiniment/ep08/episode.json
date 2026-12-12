@@ -1,0 +1,561 @@
+{
+ "serie": "INFINIMENT",
+ "numero": 8,
+ "slug": "lumiere-voie-lactee",
+ "titre": "Combien de temps pour traverser la Voie lactée ?",
+ "narration": "narration.txt",
+ "blocs": [
+  "hook",
+  "voyage",
+  "centre",
+  "disque",
+  "calcul",
+  "orbite",
+  "doute",
+  "outro"
+ ],
+ "scenes": {
+  "hook": {
+   "type": "heros",
+   "ambiance": "mystere",
+   "couverture": [
+    "TRAVERSER LA",
+    "*VOIE LACTÉE* ?"
+   ],
+   "objet": {
+    "type": "galaxie",
+    "inclinaison": 0.3,
+    "taille": 0.9,
+    "mention": "ILLUSTRATION"
+   },
+   "objet_quand": "debut",
+   "expo": 20.98,
+   "infos": [
+    {
+     "quand": "debut",
+     "texte": "À LA VITESSE DE LA LUMIÈRE"
+    }
+   ],
+   "chiffres": [
+    {
+     "quand": "100000",
+     "valeur": 100000,
+     "affichage": "≈ 100 000",
+     "unite": "*ANS*",
+     "source": "SOURCE : NASA, HARVARD CFA"
+    }
+   ],
+   "impacts": [
+    "100000"
+   ]
+  },
+  "voyage": {
+   "type": "zoom",
+   "sens": "sortie",
+   "ambiance": "emerveillement",
+   "titre": [
+    "PARS DE LA *TERRE*"
+   ],
+   "objet": {
+    "type": "terre",
+    "taille": 0.5
+   },
+   "expo_depart": 7.11,
+   "paliers": [
+    {
+     "quand": "soleil",
+     "objet": {
+      "type": "soleil",
+      "taille": 0.55
+     },
+     "titre": [
+      "LE *SOLEIL*",
+      "≈ 8 MIN-LUMIÈRE"
+     ],
+     "expo": 11.17,
+     "info": "SMITHSONIAN, SKY AT NIGHT"
+    },
+    {
+     "quand": "proxima",
+     "objet": {
+      "type": "etoile",
+      "couleur": "corail",
+      "taille": 0.45
+     },
+     "titre": [
+      "*PROXIMA* DU CENTAURE",
+      "UN PEU PLUS DE 4 ANS"
+     ],
+     "expo": 16.6,
+     "info": "EARTHSKY, SKY & TELESCOPE"
+    }
+   ]
+  },
+  "centre": [
+   {
+    "type": "heros",
+    "ambiance": "emerveillement",
+    "expo": 20.39,
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "LE SOLEIL N'EST PAS",
+       "AU *CENTRE*"
+      ]
+     }
+    ],
+    "objets": [
+     {
+      "objet": {
+       "type": "galaxie",
+       "inclinaison": 0.0,
+       "taille": 0.95,
+       "mention": "ILLUSTRATION"
+      },
+      "quand": "debut"
+     },
+     {
+      "objet": {
+       "type": "point",
+       "couleur": "ambre",
+       "taille": 0.12,
+       "mention": "SOLEIL"
+      },
+      "quand": "tourne",
+      "dx": 70
+     }
+    ],
+    "chiffres": [
+     {
+      "quand": "26000",
+      "valeur": 26000,
+      "affichage": "≈ 26 000",
+      "unite": "ANNÉES-LUMIÈRE DU *CENTRE*",
+      "source": "SOURCES : LIVE SCIENCE, UNIV. TODAY",
+      "jusqua": "lumiere"
+     }
+    ]
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "lumiere",
+    "ambiance": "tension",
+    "expo": 20.39,
+    "titres": [
+     {
+      "quand": "lumiere",
+      "lignes": [
+       "LA LUMIÈRE",
+       "DU *CENTRE*"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "galaxie",
+     "inclinaison": 0.0,
+     "taille": 0.7,
+     "mention": "ILLUSTRATION",
+     "mention_position": "dedans"
+    },
+    "objet_quand": "lumiere",
+    "chiffres": [
+     {
+      "quand": "26000",
+      "valeur": 26000,
+      "affichage": "≈ 26 000",
+      "unite": "*ANS* POUR NOUS PARVENIR",
+      "source": "SOURCE : NASA"
+     }
+    ],
+    "impacts": [
+     "26000"
+    ]
+   }
+  ],
+  "disque": [
+   {
+    "type": "heros",
+    "ambiance": "tension",
+    "expo": 20.98,
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "D'UN BORD",
+       "À L'*AUTRE* ?"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "galaxie",
+     "inclinaison": 0.75,
+     "taille": 1.0,
+     "mention": "ILLUSTRATION"
+    },
+    "objet_quand": "debut",
+    "chiffres": [
+     {
+      "quand": "100000",
+      "valeur": 100000,
+      "affichage": "≈ 100 000",
+      "unite": "*ANNÉES-LUMIÈRE*",
+      "source": "SOURCE : NASA",
+      "jusqua": "anneelumiere"
+     }
+    ],
+    "impacts": [
+     "100000"
+    ]
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "anneelumiere",
+    "ambiance": "calme",
+    "expo": 15.98,
+    "titres": [
+     {
+      "quand": "anneelumiere",
+      "lignes": [
+       "1 *ANNÉE-LUMIÈRE*",
+       "LA LUMIÈRE EN 1 AN"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "lumiere",
+     "taille": 0.5
+    },
+    "objet_quand": "anneelumiere",
+    "chiffres": [
+     {
+      "quand": "9500",
+      "valeur": 9500000000000.0,
+      "affichage": "≈ 9 500",
+      "unite": "MILLIARDS DE *KM*",
+      "source": "SOURCE : ACAD. SCIENCES AUSTRALIE"
+     }
+    ]
+   }
+  ],
+  "calcul": {
+   "type": "heros",
+   "ambiance": "triomphe",
+   "expo": 20.98,
+   "titres": [
+    {
+     "quand": "debut",
+     "lignes": [
+      "100 000",
+      "× *9 500 MILLIARDS* DE KM"
+     ]
+    }
+   ],
+   "objet": {
+    "type": "galaxie",
+    "inclinaison": 0.75,
+    "taille": 0.8,
+    "mention": "ILLUSTRATION"
+   },
+   "objet_quand": "debut",
+   "chiffres": [
+    {
+     "quand": "1",
+     "valeur": 9.5e+17,
+     "affichage": "≈ 10¹⁸ KM",
+     "unite": "1 MILLIARD DE *MILLIARDS* DE KM",
+     "source": "CALCUL ; NASA : ≈ 10¹⁸ KM"
+    }
+   ],
+   "impacts": [
+    "1"
+   ]
+  },
+  "orbite": {
+   "type": "heros",
+   "ambiance": "calme",
+   "expo": 20.98,
+   "titres": [
+    {
+     "quand": "debut",
+     "lignes": [
+      "ET LE *SOLEIL* ?"
+     ]
+    },
+    {
+     "quand": "tour",
+     "lignes": [
+      "UN TOUR DU CENTRE",
+      "DE LA *GALAXIE*"
+     ]
+    }
+   ],
+   "objet": {
+    "type": "galaxie",
+    "inclinaison": 0.0,
+    "taille": 0.7,
+    "mention": "ILLUSTRATION",
+    "mention_position": "dedans"
+   },
+   "objet_quand": "debut",
+   "chiffres": [
+    {
+     "quand": "230",
+     "valeur": 230000000,
+     "affichage": "≈ 230",
+     "unite": "MILLIONS D'*ANNÉES*",
+     "source": "SOURCE : LIVE SCIENCE, NASA"
+    }
+   ],
+   "impacts": [
+    "230"
+   ]
+  },
+  "doute": [
+   {
+    "type": "heros",
+    "ambiance": "mystere",
+    "expo": [
+     [
+      "debut",
+      20.98
+     ],
+     [
+      "200000",
+      21.28
+     ]
+    ],
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "100 000 ANNÉES-LUMIÈRE,",
+       "*VRAIMENT* ?"
+      ]
+     },
+     {
+      "quand": "2018",
+      "lignes": [
+       "ÉTUDE DE *2018*",
+       "DES ÉTOILES DU DISQUE"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "galaxie",
+     "inclinaison": 0.3,
+     "taille": 0.7,
+     "mention": "ILLUSTRATION",
+     "mention_position": "dedans"
+    },
+    "objet_quand": "debut",
+    "chiffres": [
+     {
+      "quand": "200000",
+      "valeur": 200000,
+      "affichage": "≈ 200 000",
+      "unite": "ANNÉES-LUMIÈRE : LE *DISQUE* ?",
+      "source": "SOURCE : IAC (PHYS.ORG, SPACE.COM)",
+      "jusqua": "galaxie"
+     }
+    ],
+    "impacts": [
+     "200000"
+    ]
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "galaxie",
+    "ambiance": "resolution",
+    "titres": [
+     {
+      "quand": "galaxie",
+      "lignes": [
+       "PAS DE *MUR*",
+       "DE MOINS EN MOINS D'ÉTOILES"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "galaxie",
+     "inclinaison": 0.3,
+     "taille": 1.0,
+     "mention": "ILLUSTRATION"
+    },
+    "objet_quand": "galaxie"
+   }
+  ],
+  "outro": {
+   "type": "fin",
+   "ambiance": "triomphe",
+   "prochain": [
+    "VIRUS, BACTÉRIE,",
+    "*CELLULE*"
+   ],
+   "quand": "virus",
+   "sources_quand": "sources",
+   "objet": {
+    "type": "virus"
+   }
+  }
+ },
+ "voix_libre": {
+  "moteur": "kyutai-1.6b"
+ },
+ "sources": [
+  {
+   "editeur": "NASA (Goddard, Imagine the Universe)",
+   "titre": "The Milky Way Galaxy",
+   "url": "https://imagine.gsfc.nasa.gov/features/cosmic/milkyway_info.html",
+   "extraits": [
+    "The Milky Way is about 1,000,000,000,000,000,000 km (about 100,000 light years or about 30 kpc) across.",
+    "Even traveling at the speed of light, it would take nearly a hundred thousand years!",
+    "It lies about 8 kpc from the center on what is known as the Orion Arm of the Milky Way.",
+    "If it could travel at the speed of light, an impossibility due to Special Relativity, it would still take over 26,000 years to arrive!"
+   ],
+   "sert_a": "fait central : ≈ 100 000 années-lumière, ≈ 100 000 ans à la vitesse de la lumière, ≈ 10¹⁸ km ; trajet Soleil-centre à la vitesse de la lumière : plus de 26 000 ans (exemple de Voyager)"
+  },
+  {
+   "editeur": "Harvard-Smithsonian Center for Astrophysics (Structure and Evolution of the Universe Forum)",
+   "titre": "How Far Away Is It? Across the Galaxy",
+   "url": "https://lweb.cfa.harvard.edu/seuforum/howfar/across.html",
+   "extraits": [
+    "Our Milky Way galaxy of stars is so huge that even at the speed of light it would take 100,000 years to travel across it!"
+   ],
+   "sert_a": "fait central (2e éditeur) : 100 000 ans à la vitesse de la lumière"
+  },
+  {
+   "editeur": "NASA (Goddard, Imagine the Universe)",
+   "titre": "The Milky Way (objects)",
+   "url": "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html",
+   "extraits": [
+    "These stars form a large disk whose diameter is about 100,000 light years.",
+    "Our Solar System is about 25,000 light years away from the center of our galaxy",
+    "It takes 250 million years for our Sun and the solar system to go all the way around the center of the Milky Way."
+   ],
+   "sert_a": "diamètre du disque ≈ 100 000 a.-l. ; ordre de grandeur de la distance au centre et de la période (fourchette avec Live Science)"
+  },
+  {
+   "editeur": "Académie des sciences d'Australie (Curious)",
+   "titre": "The Milky Way",
+   "url": "https://www.science.org.au/curious/node/743",
+   "extraits": [
+    "The total diameter of the Milky Way is between 100,000 to 150,000 light years",
+    "a light year is the distance light travels in one year, equal to 9.5 x 1012 kilometres"
+   ],
+   "sert_a": "année-lumière ≈ 9 500 milliards de km ; diamètre 100 000 à 150 000 a.-l. (le chiffre dépend de la mesure)"
+  },
+  {
+   "editeur": "Live Science",
+   "titre": "How many times has the sun traveled around the Milky Way?",
+   "url": "https://www.livescience.com/space/cosmology/how-many-times-has-the-sun-traveled-around-the-milky-way",
+   "extraits": [
+    "We are currently located around 26,100 light-years from the galaxy's center.",
+    "At the sun's current speed, it takes around 230 million years for our home star to complete one trip around the Milky Way."
+   ],
+   "sert_a": "Soleil à ≈ 26 000 a.-l. du centre ; un tour ≈ 230 millions d'années"
+  },
+  {
+   "editeur": "Universe Today",
+   "titre": "Sun Orbit",
+   "url": "https://www.universetoday.com/articles/sun-orbit",
+   "extraits": [
+    "Since the Sun is 26,000 light-years from the center of the Milky Way",
+    "it takes the Sun 226 million years to completely orbit around the center of the Milky Way"
+   ],
+   "sert_a": "Soleil à ≈ 26 000 a.-l. du centre ; un tour ≈ 226 millions d'années (2e éditeur)"
+  },
+  {
+   "editeur": "NASA (StarChild, Goddard)",
+   "titre": "StarChild Question of the Month for February 2000",
+   "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html",
+   "extraits": [
+    "it still takes us about 230 million years to make one complete orbit around the Milky Way!",
+    "The diameter of the Milky Way is about 100,000 light-years"
+   ],
+   "sert_a": "un tour ≈ 230 millions d'années ; diamètre ≈ 100 000 a.-l."
+  },
+  {
+   "editeur": "Phys.org (communiqué de l'Instituto de Astrofísica de Canarias, 2018)",
+   "titre": "The disc of the Milky Way is bigger than we thought",
+   "url": "https://m.phys.org/news/2018-05-disc-milky-bigger-thought.html",
+   "extraits": [
+    "The disc of our galaxy is huge, around 200 thousand light-years in diameter,",
+    "beyond certain radius there are very few stars left"
+   ],
+   "sert_a": "étude de 2018 (López-Corredoira et al., Astronomy & Astrophysics) : disque ≈ 200 000 a.-l. ; contexte : les disques n'ont presque plus d'étoiles au-delà d'un certain rayon"
+  },
+  {
+   "editeur": "ScienceDaily (communiqué de l'IAC, 2018)",
+   "titre": "The disc of the Milky Way is bigger than we thought",
+   "url": "https://www.sciencedaily.com/releases/2018/06/180607112746.htm",
+   "extraits": [
+    "The disc of our Galaxy is huge, around 200 thousand light years in diameter"
+   ],
+   "sert_a": "étude de 2018 (2e relais)"
+  },
+  {
+   "editeur": "Space.com",
+   "titre": "It Would Take 200,000 Years at Light Speed to Cross the Milky Way",
+   "url": "https://www.space.com/41047-milky-way-galaxy-size-bigger-than-thought.html",
+   "extraits": [
+    "The new study estimates the size of the Milky Way's disk at 200,000 light-years across.",
+    "Past studies have suggested the Milky Way is between 100,000 light-years and 160,000 light-years across."
+   ],
+   "sert_a": "étude de 2018 : disque ≈ 200 000 a.-l. ; estimations antérieures 100 000 à 160 000"
+  },
+  {
+   "editeur": "Smithsonian National Air and Space Museum",
+   "titre": "How long does it take light from the Sun to get to Earth?",
+   "url": "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth",
+   "extraits": [
+    "it takes a photon of light about 8 minutes and 20 seconds to travel from the Sun to Earth."
+   ],
+   "sert_a": "lumière du Soleil ≈ 8 minutes"
+  },
+  {
+   "editeur": "BBC Sky at Night Magazine",
+   "titre": "How long does it take for light from the Sun to reach Earth?",
+   "url": "https://skyatnightmagazine.com/space-science/how-take-light-from-sun-reach-earth",
+   "extraits": [
+    "It takes light from the Sun 8 minutes and 20 seconds to reach us on Earth – on average."
+   ],
+   "sert_a": "lumière du Soleil ≈ 8 minutes (2e éditeur)"
+  },
+  {
+   "editeur": "EarthSky",
+   "titre": "Proxima Centauri: Our sun's nearest neighbor",
+   "url": "https://earthsky.org/space/proxima-centauri-our-suns-nearest-neighbor",
+   "extraits": [
+    "The star Proxima Centauri is the closest star to our sun, at 4.2 light-years away."
+   ],
+   "sert_a": "Proxima, l'étoile la plus proche après le Soleil, ≈ 4,2 a.-l. : un peu plus de 4 ans de trajet pour sa lumière"
+  },
+  {
+   "editeur": "Sky & Telescope",
+   "titre": "Meet Proxima Centauri, the closest star",
+   "url": "https://skyandtelescope.org/astronomy-news/meet-proxima-centauri-closest-star/",
+   "extraits": [
+    "Proxima is about 4.24 light-years from our neighborhood"
+   ],
+   "sert_a": "Proxima ≈ 4,24 a.-l. (2e éditeur)"
+  }
+ ],
+ "calcul": "Année-lumière ≈ 9,5 × 10¹² km (Acad. sciences Australie). 100 000 × 9,5 × 10¹² km = 9,5 × 10¹⁷ km ≈ 10¹⁸ km, soit environ 1 milliard de milliards de km (1 suivi de 18 zéros), cohérent avec NASA « about 1,000,000,000,000,000,000 km ». Temps de traversée : distance en années-lumière = durée en années à la vitesse de la lumière (définition de l'année-lumière) : 100 000 a.-l. → ≈ 100 000 ans ; 26 000 a.-l. → ≈ 26 000 ans (NASA : « over 26,000 years »). Distance au centre : 26 000 (Universe Today), 26 100 (Live Science), 25 000 (NASA, objets), 28 000 (NASA StarChild, 2000), 8 kpc ≈ 26 100 a.-l. (NASA) → « environ 26 000 ». Période : 226 (Universe Today), 230 (Live Science, NASA StarChild), 250 (NASA objets) millions d'années → « environ 230 millions ». Règle (m) : Terre 1,27 × 10⁷ → 7,11 ; Terre-Soleil 1,5 × 10¹¹ → 11,17 ; Proxima 4,24 a.-l. = 4,0 × 10¹⁶ → 16,6 ; 26 000 a.-l. = 2,46 × 10²⁰ → 20,39 ; 100 000 a.-l. = 9,46 × 10²⁰ → 20,98 ; 200 000 a.-l. = 1,89 × 10²¹ → 21,28 ; 1 a.-l. = 9,46 × 10¹⁵ → 15,98.",
+ "images": "Les galaxies sont des spirales dessinées (ILLUSTRATION), pas une carte de la Voie lactée : on ne peut pas photographier notre galaxie de l'extérieur. Le point « SOLEIL » est placé à peu près à mi-rayon du disque dessiné (≈ 26 000 sur ≈ 50 000 a.-l.), position illustrative. Terre, Soleil et Proxima du voyage d'échelle ne sont pas dessinés à l'échelle entre eux (paliers successifs, la règle donne l'ordre de grandeur de chaque distance). La lumière est un trait lumineux symbolique.",
+ "publication": {
+  "titre": "Combien de temps pour traverser la Voie lactée ?",
+  "legende": "Un rayon de lumière mettrait environ 100 000 ans pour traverser la Voie lactée d'un bord à l'autre, selon la mesure classique (une étude de 2018 estime le disque à environ 200 000 années-lumière). INFINIMENT, épisode 8.\nSources : NASA (Imagine the Universe, StarChild), Harvard-Smithsonian Center for Astrophysics, Académie des sciences d'Australie (année-lumière), Live Science et Universe Today (orbite du Soleil), Instituto de Astrofísica de Canarias via Phys.org, ScienceDaily et Space.com (étude de 2018), Smithsonian et BBC Sky at Night (Soleil), EarthSky et Sky & Telescope (Proxima).\n#infiniment #science #espace #astronomie #voielactee #culturegenerale #apprendresurtiktok",
+  "hashtags": [
+   "#infiniment",
+   "#science",
+   "#espace",
+   "#astronomie",
+   "#voielactee",
+   "#culturegenerale",
+   "#apprendresurtiktok"
+  ],
+  "contenu_ia": false
+ },
+ "prochain": "Un virus, une bactérie, une cellule : lequel est le plus petit, et de combien ? (épisode 9, vers le petit ; sources repérées : LibreTexts Microbiologie (Kaiser) « most viruses range in size from 5 to 300 nanometers » et « Viruses are usually much smaller than bacteria » ; LibreTexts (Boundless, Microbe Size) « Viruses are about 1/10th the size of other microbes such as bacteria » et microbes « about 1/10th the size of a typical human cell » ; ASU Ask a Biologist (bactéries ≈ 1 à 2 microns de diamètre, à relire mot pour mot) ; manque une source chiffrée pour la taille d'une cellule humaine)"
+}

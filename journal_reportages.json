@@ -166,8 +166,32 @@
    "publication": "2026-12-14T18:00:00+01:00",
    "metricool_id": "455087813",
    "metricool_uuid": "3908437593357044510"
+  },
+  {
+   "numero": 8,
+   "slug": "lumiere-voie-lactee",
+   "titre": "Combien de temps pour traverser la Voie lactée ?",
+   "dossier": "series/infiniment/ep08",
+   "sources": [
+    "https://imagine.gsfc.nasa.gov/features/cosmic/milkyway_info.html",
+    "https://lweb.cfa.harvard.edu/seuforum/howfar/across.html",
+    "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html",
+    "https://www.science.org.au/curious/node/743",
+    "https://www.livescience.com/space/cosmology/how-many-times-has-the-sun-traveled-around-the-milky-way",
+    "https://www.universetoday.com/articles/sun-orbit",
+    "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html",
+    "https://m.phys.org/news/2018-05-disc-milky-bigger-thought.html",
+    "https://www.sciencedaily.com/releases/2018/06/180607112746.htm",
+    "https://www.space.com/41047-milky-way-galaxy-size-bigger-than-thought.html",
+    "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth",
+    "https://skyatnightmagazine.com/space-science/how-take-light-from-sun-reach-earth",
+    "https://earthsky.org/space/proxima-centauri-our-suns-nearest-neighbor",
+    "https://skyandtelescope.org/astronomy-news/meet-proxima-centauri-closest-star/"
+   ],
+   "prochain": "Un virus, une bactérie, une cellule : lequel est le plus petit, et de combien ? (épisode 9, vers le petit ; sources repérées : LibreTexts Microbiologie (Kaiser) « most viruses range in size from 5 to 300 nanometers » et « Viruses are usually much smaller than bacteria » ; LibreTexts (Boundless, Microbe Size) « Viruses are about 1/10th the size of other microbes such as bacteria » et microbes « about 1/10th the size of a typical human cell » ; ASU Ask a Biologist (bactéries ≈ 1 à 2 microns de diamètre, à relire mot pour mot) ; manque une source chiffrée pour la taille d'une cellule humaine)",
+   "statut": "en attente de voix"
   }
  ],
- "dernier_numero": 7,
- "prochain_sujet": "Combien de temps la lumière met-elle pour traverser la Voie lactée ? (épisode 8, vers le grand ; sources repérées : NASA Imagine the Universe « about 100,000 light years » et « nearly a hundred thousand years » à la vitesse de la lumière ; Harvard CfA « 100,000 years to travel across it » ; Britannica ≈ 100 000 années-lumière ; nuance : étude de 2018 (Space.com) jusqu'à 200 000 années-lumière pour le disque)"
+ "dernier_numero": 8,
+ "prochain_sujet": "Un virus, une bactérie, une cellule : lequel est le plus petit, et de combien ? (épisode 9, vers le petit ; sources repérées : LibreTexts Microbiologie (Kaiser) « most viruses range in size from 5 to 300 nanometers » et « Viruses are usually much smaller than bacteria » ; LibreTexts (Boundless, Microbe Size) « Viruses are about 1/10th the size of other microbes such as bacteria » et microbes « about 1/10th the size of a typical human cell » ; ASU Ask a Biologist (bactéries ≈ 1 à 2 microns de diamètre, à relire mot pour mot) ; manque une source chiffrée pour la taille d'une cellule humaine)"
 }
