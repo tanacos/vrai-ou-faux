@@ -36,6 +36,16 @@ puissances de dix d'INFINIMENT) : `"chapitres": ["LE MYSTÈRE", "L'ENQUÊTE", "L
 - Jamais d'écran vide : si les objets arrivent sur un mot tardif, mettre un objet d'attente dès `debut`
   (`jusqua` le mot suivant).
 
+## Leçons des contre-vérifications
+
+- 13/12/2026 (ép. 1) : une température de réaction est un **seuil** (« au-delà de 130 à 150 °C environ, selon les
+  sources »), pas une fenêtre (« entre … et … ») : une bande de thermomètre va du seuil jusqu'en haut de l'échelle,
+  la zone d'incertitude en dégradé ; « au niveau de la mer » se source (USDA, USGS) ; une réaction « s'emballe »
+  (elle existe, lente, à basse température), elle ne « se déclenche » pas ; « certains sucres » (les sucres
+  réducteurs) ; Maillard « participe » à la couleur du pain ou du café (la caramélisation aussi) ; une astuce
+  annoncée pour l'épisode suivant a elle aussi besoin de 2 sources (l'« oignon froid » est contredit par Live
+  Science : à démonter, pas à conseiller).
+
 ## Ton
 
 Tutoiement, phrases courtes, une idée par phrase, verbes d'action. 230 à 245 mots (≈ 85 s avec Estelle). Nombres
@@ -76,7 +86,7 @@ son réaliste, et la voix d'Estelle en est un. La légende reste simple (ni ment
 
 | N° | Dossier | Sujet | Statut |
 |---|---|---|---|
-| 1 | `ep01` | Pourquoi la viande bouillie reste grise ? (réaction de Maillard ; tient la promesse du pilote) | voir `journal_assiette.json` |
+| 1 | `ep01` | Pourquoi la viande bouillie reste grise ? (réaction de Maillard ; tient la promesse du pilote) | fabriqué le 13/12/2026 (conforme, 85,6 s), programmé pour le lundi 28/12/2026 18:00 |
 | 2 | à écrire | Pourquoi l'oignon te fait pleurer, et comment l'éviter (sources repérées : Library of Congress, Live Science / étude PNAS 2025 sur la découpe) | — |
 
 ## Pistes (à vérifier avant écriture)
