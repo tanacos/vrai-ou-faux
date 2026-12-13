@@ -110,7 +110,7 @@ class Scene:
 
     def chiffre_visible(self, t):
         fin = self.chiffres[-1].get("jusqua") if self.chiffres else None
-        k_fin = (1 - sstep(self.q(fin) - 0.05, self.q(fin) + 0.20, t)) if fin else 1.0
+        k_fin = (1 - sstep(self.q(fin) - 0.30, self.q(fin) - 0.08, t)) if fin else 1.0
         return max([a for _, a in self._sequence(self.chiffres, t)] + [0.0]) * k_fin
 
     def zone_chiffres(self, t):
@@ -125,7 +125,7 @@ class Scene:
 
     def dessiner_chiffres(self, cv, t):
         fin = self.chiffres[-1].get("jusqua") if self.chiffres else None
-        k_fin = (1 - sstep(self.q(fin) - 0.05, self.q(fin) + 0.20, t)) if fin else 1.0
+        k_fin = (1 - sstep(self.q(fin) - 0.30, self.q(fin) - 0.08, t)) if fin else 1.0   # sorti avant le titre
         for c, a in self._sequence(self.chiffres, t):
             a *= k_fin
             if a <= 0.003:

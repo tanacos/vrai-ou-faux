@@ -1,6 +1,32 @@
 {
  "serie": "LA SCIENCE DANS L'ASSIETTE",
- "dernier_numero": 0,
- "prochain_sujet": "Pourquoi la viande bouillie reste grise ? (annoncé à la fin du pilote GOÛT MOLÉCULAIRE du 03/12/2026 sur le piment)",
- "episodes": []
+ "dernier_numero": 1,
+ "prochain_sujet": "Pourquoi l'oignon te fait pleurer, et comment l'éviter (épisode 2 ; sources repérées : Library of Congress, Everyday Mysteries (irritant syn-propanéthial-S-oxyde, enzyme LFS, études japonaises de 2002) ; Live Science (D. Coffey, mis à jour le 17/10/2025) « Keep knives sharp, and cut gently to spray less. » ; Cornell Chronicle (étude PNAS d'octobre 2025, Z. Wu et S. Jung) « Cut onions slowly with a sharpened blade. » ; attention : Live Science rapporte que les oignons sortis du frigo projettent davantage de gouttelettes : « oignon froid » est une idée reçue à démonter, pas une astuce)",
+ "episodes": [
+  {
+   "numero": 1,
+   "slug": "viande-grise",
+   "titre": "Pourquoi la viande bouillie reste grise ?",
+   "dossier": "series/assiette/ep01",
+   "sources": [
+    "https://www.ricardocuisine.com/en/articles/food-chemistry/326-how-to-brown-meat",
+    "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/high-altitude-cooking",
+    "https://usgs.gov/observatories/yvo/news/how-hot-are-yellowstones-boiling-waters-some-are-hotter-others",
+    "https://theconversation.edu.au/kitchen-science-from-sizzling-brisket-to-fresh-baked-bread-the-chemical-reaction-that-makes-our-favourite-foods-taste-so-good-58577",
+    "https://www.livescience.com/chemistry/what-happens-to-meat-as-it-s-cooked",
+    "https://www.alimentarium.org/fr/savoir/la-reaction-de-maillard",
+    "https://cals.ncsu.edu/news/the-science-of-steak-on-the-grill/",
+    "https://grow.cals.wisc.edu/deprecated/food-systems/five-things-everyone-should-know-about-the-maillard-reaction",
+    "https://www.jessicagavin.com/maillard-reaction/",
+    "https://www.williams-sonoma.com/recipe/tip/searing-basics.html",
+    "https://www.scientificamerican.com/podcast/episode/food-chemists-celebrate-tasty-cente-12-10-10/",
+    "https://search.acs.org/content/dam/acsorg/pressroom/reactions/infographics/why-does-your-coffee-taste-and-smell-delicious.pdf",
+    "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+    "https://www.livescience.com/32299-why-does-slicing-onions-make-me-cry.html",
+    "https://www.news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry"
+   ],
+   "prochain": "Pourquoi l'oignon te fait pleurer, et comment l'éviter (épisode 2 ; sources repérées : Library of Congress, Everyday Mysteries (irritant syn-propanéthial-S-oxyde, enzyme LFS, études japonaises de 2002) ; Live Science (D. Coffey, mis à jour le 17/10/2025) « Keep knives sharp, and cut gently to spray less. » ; Cornell Chronicle (étude PNAS d'octobre 2025, Z. Wu et S. Jung) « Cut onions slowly with a sharpened blade. » ; attention : Live Science rapporte que les oignons sortis du frigo projettent davantage de gouttelettes : « oignon froid » est une idée reçue à démonter, pas une astuce)",
+   "statut": "fabriqué"
+  }
+ ]
 }

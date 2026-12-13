@@ -81,7 +81,8 @@ def lignes_scene(s):
         for r in s.get("reperes", []):
             out.append(f"repère à {r['valeur']} : « {r.get('texte', '')} » (sur « {r.get('quand')} »)")
         for b in s.get("bandes", []):
-            out.append(f"bande de {b['de']} à {b['a']} : « {b.get('texte', '')} » (sur « {b.get('quand')} »)")
+            out.append(f"bande de {b['de']} à {b['a']} : « {b.get('texte', '')} » (sur « {b.get('quand')} »)"
+                       + (f" ; dégradé de {b['seuil'][0]} à {b['seuil'][1]} (zone du seuil)" if b.get("seuil") else ""))
     if s.get("type") == "reaction":
         out.append(f"choc des deux réactifs sur « {s.get('choc')} » ; nuage de produits (points de couleur, illustratif)"
                    + (f" ; puis objet {json.dumps((s.get('apres') or {}).get('objet'), ensure_ascii=False)}"

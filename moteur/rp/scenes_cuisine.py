@@ -184,8 +184,25 @@ class Jauge(Scene):
             col = couleur(b.get("couleur"), "ambre")
             w = 1 - eout((t - b["t"]) / 0.6) if b["t"] > 0 else 0.0
             xr = X + 40 + (560 - 40) * (1 - w)
-            crisp_fill(cv, [np.array([[X - 40, ya], [xr, ya], [xr, yb], [X - 40, yb]])], col, 0.20 * a)
-            crisp_lines(cv, [[(X - 40, ya), (xr, ya)], [(X - 40, yb), (xr, yb)]], col, 0.8 * a, 2)
+            sl = b.get("seuil")
+            if sl:                              # zone du seuil en dégradé (incertitude), plein au-delà
+                n = 8
+                for j in range(n):
+                    v0 = sl[0] + (sl[1] - sl[0]) * j / n
+                    v1 = sl[0] + (sl[1] - sl[0]) * (j + 1) / n
+                    crisp_fill(cv, [np.array([[X - 40, self.y(v1)], [xr, self.y(v1)], [xr, self.y(v0)],
+                                              [X - 40, self.y(v0)]])], col, 0.20 * a * (j + 0.5) / n)
+                ys = self.y(sl[1])
+                crisp_fill(cv, [np.array([[X - 40, ya], [xr, ya], [xr, ys], [X - 40, ys]])], col, 0.20 * a)
+                crisp_lines(cv, [[(X - 40, ya), (xr, ya)]], col, 0.8 * a, 2)
+                seg, x = [], X - 40
+                while x < xr:
+                    seg.append([(x, yb), (min(x + 12, xr), yb)])
+                    x += 22
+                crisp_lines(cv, seg, col, 0.6 * a, 2)
+            else:
+                crisp_fill(cv, [np.array([[X - 40, ya], [xr, ya], [xr, yb], [X - 40, yb]])], col, 0.20 * a)
+                crisp_lines(cv, [[(X - 40, ya), (xr, ya)], [(X - 40, yb), (xr, yb)]], col, 0.8 * a, 2)
             gcircle(gl, (X, (ya + yb) / 2), 50, col * 0.25 * a, -1)
         # tube
         tube = rrect(X - 27, Y1 - 30, X + 27, Y0 + 10, 27, 8)
@@ -355,6 +372,12 @@ class Etapes(Scene):
     def preparer(self):
         super().preparer()
         self.et = [dict(e, t=self.q(e.get("quand"), self.s0)) for e in self.spec.get("etapes", [])]
+        # une seule taille pour toutes les lignes (la plus petite qui tient partout)
+        self.sz = 50
+        for k, e in enumerate(self.et):
+            y = self.Y_PREM + k * self.PAS
+            lim = (XMAX_BAS if y + 25 > 840 else 950) - self.XT - (64 if e.get("coche", True) else 0)
+            self.sz = min(self.sz, _ajuste(e["texte"], F_DBLACK, 50, lim, 1.0))
 
     def rendre(self, t):
         cv, gl = self.fond(t)
@@ -376,8 +399,7 @@ class Etapes(Scene):
                 continue
             y = self.Y_PREM + k * self.PAS
             txt(cv, str(k + 1), self.XB, y, 44, F_DBLACK, (0.10, 0.06, 0.03), a)
-            lim = (XMAX_BAS if y + 25 > 840 else 950) - self.XT - (64 if e.get("coche", True) else 0)
-            sz = _ajuste(e["texte"], F_DBLACK, 50, lim, 1.0)
+            sz = self.sz
             glisse = 30 * (1 - eout((t - e["t"]) / 0.35))
             txt(cv, e["texte"], self.XT + glisse, y, sz, F_DBLACK, WHITE, a, -1, 1.0)
             if e.get("coche", True):

@@ -160,7 +160,7 @@
      "valeur": 100,
      "affichage": "100 °C",
      "unite": "AU NIVEAU DE LA *MER*",
-     "source": "RICARDO, THE CONVERSATION",
+     "source": "RICARDO, THE CONVERSATION, USDA",
      "jusqua": "surface"
     }
    ]
@@ -382,8 +382,8 @@
     {
      "quand": "rapide",
      "lignes": [
-      "RAPIDE ENTRE",
-      "*130 ET 150 °C*"
+      "RAPIDE AU-DELÀ DE",
+      "*130 À 150 °C*"
      ]
     },
     {
@@ -397,7 +397,7 @@
    "infos": [
     {
      "quand": "selon",
-     "texte": "SELON LES SOURCES"
+     "texte": "SEUIL SELON LES SOURCES"
     }
    ],
    "niveaux": [
@@ -410,7 +410,11 @@
    "bandes": [
     {
      "de": 130,
-     "a": 150,
+     "a": 200,
+     "seuil": [
+      130,
+      150
+     ],
      "texte": "MAILLARD RAPIDE",
      "quand": "130",
      "couleur": "ambre"
@@ -459,7 +463,7 @@
      },
      {
       "quand": "surcharge",
-      "texte": "PAS TROP DE MORCEAUX"
+      "texte": "PAS DE SURCHARGE"
      }
     ]
    },
@@ -621,6 +625,16 @@
   "moteur": "kyutai-1.6b"
  },
  "voix": {
+  "fournisseur": "Kyutai",
+  "modele": "kyutai/tts-1.6b-en_fr",
+  "nom": "Estelle",
+  "voix_16b": "unmute-prod-website/developpeuse-3.wav",
+  "tempo": 1.0,
+  "eclaircir": true,
+  "prise": "voix/prise.mp3",
+  "mots": "voix/prise_mots.json",
+  "horodatage": "faster-whisper medium (transcription indépendante)",
+  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0",
   "respirations": {
    "hook": 0.9,
    "indice1": 0.8,
@@ -644,7 +658,25 @@
     "The surface of the meat will not reach the temperature required to trigger the Maillard reaction if the pan is not hot enough and is overcrowded with meat.",
     "This browning, called the Maillard reaction, happens when meat proteins join with sugar to form new molecules responsible for roasted aromas and flavours."
    ],
-   "sert_a": "viande bouillie grise ; eau à 100 °C ; Maillard vers 150 °C ; le jus s'évapore au contact d'une poêle chaude ; poêle surchargée"
+   "sert_a": "viande bouillie grise ; eau à 100 °C ; Maillard vers 150 °C ; le jus s'évapore au contact d'une poêle chaude ; poêle surchargée (NB : « 215 °F » est une coquille de la source, 100 °C = 212 °F ; jamais repris à l'écran)"
+  },
+  {
+   "editeur": "USDA, Food Safety and Inspection Service",
+   "titre": "High Altitude Cooking",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/high-altitude-cooking",
+   "extraits": [
+    "At sea level, water boils at 212 °F."
+   ],
+   "sert_a": "100 °C au niveau de la mer (212 °F = (212 − 32) × 5/9 = 100 °C)"
+  },
+  {
+   "editeur": "USGS, Yellowstone Volcano Observatory (Shaul Hurwitz)",
+   "titre": "How hot are Yellowstone's boiling waters? Some are hotter than others",
+   "url": "https://usgs.gov/observatories/yvo/news/how-hot-are-yellowstones-boiling-waters-some-are-hotter-others",
+   "extraits": [
+    "At sea level, where air pressure is one atmosphere, pure water (with no salts or gas) boils at 100 °C (212 °F)."
+   ],
+   "sert_a": "100 °C au niveau de la mer"
   },
   {
    "editeur": "The Conversation (Les Copeland, Université de Sydney)",
@@ -652,11 +684,10 @@
    "url": "https://theconversation.edu.au/kitchen-science-from-sizzling-brisket-to-fresh-baked-bread-the-chemical-reaction-that-makes-our-favourite-foods-taste-so-good-58577",
    "extraits": [
     "first described by a French physician and biochemist, Louis-Camille Maillard, in 1912",
-    "These reactions produce hundreds of chemical compounds",
+    "These reactions produce hundreds of chemical compounds that give colour and aroma to some of our favourite foods such as roast meat, potato chips, bread and other bakery products, coffee, chocolate and confectionery.",
     "These reactions occur most rapidly under conditions of low moisture and at temperatures above about 130°C.",
     "Foods cooked by boiling or steaming do not turn brown",
-    "the temperature only reaches about 100°C",
-    "roast meat, potato chips, bread and other bakery products, coffee, chocolate and confectionery"
+    "the temperature only reaches about 100°C"
    ],
    "sert_a": "1912 ; des centaines de composés (couleur, arômes) ; rapide au-dessus d'environ 130 °C ; la cuisson à l'eau ne brunit pas, ≈ 100 °C ; pain, chips, café"
   },
@@ -678,7 +709,7 @@
     "Ainsi, dès 115°C, la réaction augmente et, dès 130°C, elle se déroule très rapidement.",
     "Pour augmenter sa vitesse, il faut que la surface de l'aliment dépasse le point d'ébullition de l'eau (100°C).",
     "De nouvelles molécules sont formées à partir des acides aminés et certains sucres simples.",
-    "Louis Camille Maillard (1878-1936)"
+    "le chimiste français Louis Camille Maillard (1878-1936)"
    ],
    "sert_a": "lente à basse température ; très rapide dès 130 °C ; dépasser 100 °C ; acides aminés et sucres ; chimiste français"
   },
@@ -688,8 +719,8 @@
    "url": "https://cals.ncsu.edu/news/the-science-of-steak-on-the-grill/",
    "extraits": [
     "A steak also contains moisture that needs to evaporate before Maillard can begin.",
-    "Water holds down the temperature of the meat, so as it leaves, surface temperatures rise to around 350 degrees",
-    "One of the first important steps to getting a Maillard reaction going is this surface dehydration.",
+    "Water holds down the temperature of the meat, so as it leaves, surface temperatures rise to around 350 degrees Fahrenheit and beyond.",
+    "One of the first important steps to getting a Maillard reaction going is this surface dehydration, […]",
     "a French physician and chemist who first described the reaction in 1912"
    ],
    "sert_a": "l'eau doit s'évaporer ; la surface sèche et monte vers 350 °F (≈ 177 °C) ; 1912"
@@ -701,7 +732,7 @@
    "extraits": [
     "Water tends to slow or stop the reaction, which is why boiling doesn't cause foods to brown."
    ],
-   "sert_a": "la cuisson à l'eau ne brunit pas"
+   "sert_a": "la cuisson à l'eau ne brunit pas (NB : cette page date la découverte de 1913, chiffre minoritaire ; date retenue : 1912, The Conversation, NC State, Scientific American)"
   },
   {
    "editeur": "Jessica Gavin (scientifique culinaire)",
@@ -760,13 +791,22 @@
     "Keep knives sharp, and cut gently to spray less."
    ],
    "sert_a": "épisode suivant (comment éviter les larmes)"
+  },
+  {
+   "editeur": "Cornell University, Cornell Chronicle",
+   "titre": "'Mist opportunity' reveals how onions make cooks cry",
+   "url": "https://www.news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry",
+   "extraits": [
+    "Cut onions slowly with a sharpened blade."
+   ],
+   "sert_a": "épisode suivant (comment éviter les larmes ; étude PNAS d'octobre 2025, Z. Wu et S. Jung)"
   }
  ],
- "calcul": "Aucun calcul. 350 °F (NC State) = (350 − 32) × 5/9 ≈ 177 °C : le niveau du thermomètre de la poêle (175 °C) est un ordre de grandeur illustratif cohérent avec cette source, sans chiffre affiché. 100 °C : ébullition de l'eau au niveau de la mer (Ricardo, The Conversation, Jessica Gavin). Seuil « entre 130 et 150 °C environ, selon les sources » : 130 °C (The Conversation, Alimentarium), 141 °C (Live Science), 150 °C (Ricardo).",
- "images": "Steaks dessinés (couleurs fidèles : cru rouge, bouilli gris, saisi brun). Thermomètre : graduations de 0 à 200 °C ; niveaux : 20 °C au départ (illustratif), 100 °C (eau qui bout), ≈ 175 °C pour la poêle (illustratif, cohérent avec ≈ 350 °F de NC State) ; bande 130-150 °C = plage où les sources placent la réaction rapide. Molécules : schémas simplifiés (affiché « SCHÉMAS SIMPLIFIÉS ») d'un sucre (cycle de 6 atomes) et d'un acide aminé ; le nuage de points de couleur illustre de nouvelles molécules, ce n'est pas un décompte. Poêle « trop chargée » : illustration. Pain, frites, grain de café, oignon : illustrations.",
+ "calcul": "Aucun calcul affiché. 350 °F (NC State) = (350 − 32) × 5/9 ≈ 177 °C : le niveau du thermomètre de la poêle (175 °C) est un ordre de grandeur cohérent avec cette source, sans chiffre affiché. 100 °C : ébullition de l'eau (Ricardo, The Conversation, Jessica Gavin) ; au niveau de la mer : USDA (212 °F = 100 °C), USGS. Seuil « au-delà de 130 à 150 °C environ, selon les sources » : 130 °C (The Conversation, Alimentarium), 141 °C (Live Science ; 285 °F = 140,6 °C), 150 °C (Ricardo). Date 1912 : The Conversation, NC State, Scientific American (UW-Madison donne 1913, minoritaire).",
+ "images": "Steaks dessinés (couleurs fidèles : cru rouge, bouilli gris, saisi brun). Thermomètre : graduations de 0 à 200 °C ; niveaux : 20 °C au départ (illustratif), 100 °C (eau qui bout), ≈ 175 °C pour la poêle (illustratif, cohérent avec ≈ 350 °F de NC State). Bande « MAILLARD RAPIDE » de 130 à 200 °C (haut de l'échelle) : la réaction est rapide au-delà du seuil ; la partie 130-150 °C, en dégradé, est la zone où les sources placent ce seuil (texte « SEUIL SELON LES SOURCES »). Molécules : schémas simplifiés (affiché « SCHÉMAS SIMPLIFIÉS ») d'un sucre (cycle de 6 atomes) et d'un acide aminé ; le nuage de points de couleur illustre de nouvelles molécules, ce n'est pas un décompte. Poêle « trop chargée » : illustration. Pain, frites, grain de café, oignon : illustrations.",
  "publication": {
   "titre": "Pourquoi la viande bouillie reste grise ?",
-  "legende": "Un steak bouilli reste gris, le même à la poêle devient brun : tout se joue à la température. LA SCIENCE DANS L'ASSIETTE, épisode 1.\nSources : Ricardo Cuisine (C. Blais), The Conversation (L. Copeland, Univ. de Sydney), Live Science, Alimentarium, NC State University, Univ. du Wisconsin-Madison, Jessica Gavin, Williams Sonoma, Scientific American, American Chemical Society ; oignon : Library of Congress, Live Science.\n#sciencedanslassiette #cuisine #science #chimie #astucecuisine #culturegenerale #apprendresurtiktok",
+  "legende": "Un steak bouilli reste gris, le même à la poêle devient brun : tout se joue à la température et à l'eau. LA SCIENCE DANS L'ASSIETTE, épisode 1.\nSources : Ricardo Cuisine (C. Blais), The Conversation (L. Copeland, Univ. de Sydney), Live Science, Alimentarium, NC State University, Univ. du Wisconsin-Madison, Jessica Gavin, Williams Sonoma, Scientific American, American Chemical Society, USDA, USGS ; oignon : Library of Congress, Live Science, Cornell University.\n#sciencedanslassiette #cuisine #science #chimie #astucecuisine #culturegenerale #apprendresurtiktok",
   "hashtags": [
    "#sciencedanslassiette",
    "#cuisine",
@@ -778,5 +818,5 @@
   ],
   "contenu_ia": true
  },
- "prochain": "Pourquoi l'oignon te fait pleurer, et comment l'éviter (épisode 2 ; sources repérées : Library of Congress, Everyday Mysteries, « Onions produce the chemical irritant known as syn-Propanethial-S-oxide. » ; Live Science, étude PNAS de 2025 sur la découpe filmée à grande vitesse, « Keep knives sharp, and cut gently to spray less. » ; à compléter : enzyme LFS (études japonaises de 2002), astuces (oignon froid) à sourcer)"
+ "prochain": "Pourquoi l'oignon te fait pleurer, et comment l'éviter (épisode 2 ; sources repérées : Library of Congress, Everyday Mysteries (irritant syn-propanéthial-S-oxyde, enzyme LFS, études japonaises de 2002) ; Live Science (D. Coffey, mis à jour le 17/10/2025) « Keep knives sharp, and cut gently to spray less. » ; Cornell Chronicle (étude PNAS d'octobre 2025, Z. Wu et S. Jung) « Cut onions slowly with a sharpened blade. » ; attention : Live Science rapporte que les oignons sortis du frigo projettent davantage de gouttelettes : « oignon froid » est une idée reçue à démonter, pas une astuce)"
 }
