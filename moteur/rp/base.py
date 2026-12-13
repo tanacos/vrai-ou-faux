@@ -308,8 +308,45 @@ STAR_B = (rng.uniform(0.15, 1.0, STAR_N) ** 3 * 1.6).astype(np.float32)
 STAR_P = rng.uniform(0, 2 * np.pi, STAR_N).astype(np.float32)
 
 
+# ---------------------------------------------------------------- thème « cuisine » (LA SCIENCE DANS L'ASSIETTE)
+THEME = ["espace"]            # fixé par rendu.setup d'après episode.json → "theme" ("espace" par défaut)
+BG_CUISINE = (np.array([0.022, 0.014, 0.010], np.float32) * (1 - _y) + np.array([0.050, 0.030, 0.019], np.float32) * _y)
+BG_CUISINE = np.repeat(BG_CUISINE, W, axis=1)
+_hy, _hx = np.mgrid[0:HH, 0:HW].astype(np.float32)
+POOL = (np.exp(-(((_hx - CX * 0.5) / 230.0) ** 2 + ((_hy - CY * 0.5) / 200.0) ** 2))[..., None]
+        * np.array([0.060, 0.034, 0.016], np.float32)).astype(np.float32)          # lumière chaude sur le plan
+del _hy, _hx
+MOTE_V = (14 + 26 * rng.uniform(0, 1, STAR_N)).astype(np.float32)                    # vitesse de montée (px/s)
+MOTE_COL = np.array([1.0, 0.80, 0.55], np.float32)
+
+
+def est_cuisine():
+    return THEME[0] == "cuisine"
+
+
+def _frame_cuisine(t, stars=1.0, flux=0.0, flux_sens=1.0):
+    """Fond brun chaud, halo de lumière sur le plan de travail, poussières dorées qui montent (vapeur, farine)."""
+    cv = BG_CUISINE.copy()
+    gl = POOL * (0.9 + 0.1 * math.sin(t * 0.7))
+    if stars > 0:
+        ys = (STAR_Y - t * MOTE_V) % H
+        xs = STAR_X + 10 * np.sin(STAR_P + t * 0.6)
+        b = STAR_B * 0.22 * (0.7 + 0.3 * np.sin(STAR_P + t * 1.3)) * stars
+        if flux > 0.01:
+            dx, dy = xs - CX, ys - CY
+            k = 1 + 0.07 * flux * flux_sens
+            for j in range(4):
+                f = 1 + (k - 1) * j / 3
+                add_pts(gl, CX + dx * f, CY + dy * f, b * (0.6 if j else 1.0), MOTE_COL)
+        else:
+            add_pts(gl, xs, ys, b, MOTE_COL)
+    return cv, gl
+
+
 def new_frame(t, stars=1.0, neb=1.0, flux=0.0, flux_sens=1.0):
     """Canevas et calque de lueur ; flux > 0 étire les étoiles depuis le centre (sensation de voyage)."""
+    if THEME[0] == "cuisine":
+        return _frame_cuisine(t, stars, flux, flux_sens)
     cv = BG.copy()
     gl = np.zeros((HH, HW, 3), np.float32)
     if neb > 0:
@@ -390,6 +427,47 @@ def entete(img, t, serie, numero, a_head, expo, a_rule):
     wl = text_width(lab, F_DBLACK, 34)
     xl = clamp(x, RX0 + wl / 2 - 30, RX1 - wl / 2 + 30)
     txt(img, lab, xl, RY - 46, 34, F_DBLACK, AMBER, a_rule)
+
+
+def entete_cuisine(img, t, serie, numero, a_head, chap, chapitres, t_chap, a_chap):
+    """En-tête de « LA SCIENCE DANS L'ASSIETTE » : nom de la série et numéro, puis la barre des chapitres de
+    l'enquête (le mystère, l'enquête, la révélation, l'astuce) : où en est-on dans l'histoire ?
+    chap : index (0..) du chapitre en cours ou None ; t_chap : instant où il a commencé."""
+    if a_head > 0.003:
+        lab2 = f"ÉP. {numero}"
+        sz, tr = 32, 6.0
+        while sz > 22 and text_width(serie, F_DBOLD, sz, tr) + 22 + text_width(lab2, F_DBOLD, sz - 2, 3.0) > 800:
+            sz -= 1
+            tr = max(3.0, tr - 0.3)
+        w1 = text_width(serie, F_DBOLD, sz, tr)
+        w2 = text_width(lab2, F_DBOLD, sz - 2, 3.0)
+        x0 = 540 - (w1 + 22 + w2) / 2
+        txt(img, serie, x0, 296, sz, F_DBOLD, WHITE, 0.95 * a_head, -1, tr)
+        txt(img, lab2, x0 + w1 + 22, 296, sz - 2, F_DBOLD, AMBER, 0.95 * a_head, -1, 3.0)
+    if a_chap <= 0.003 or chap is None or not chapitres:
+        return
+    n = len(chapitres)
+    gap = 14.0
+    wseg = (RX1 - RX0 - gap * (n - 1)) / n
+    yb = RY + 2
+    entree = 1.0 if t_chap <= 0.05 else eout((t - t_chap) / 0.55)
+    for k in range(n):
+        x0 = RX0 + k * (wseg + gap)
+        x1 = x0 + wseg
+        fond = rrect(x0, yb - 5, x1, yb + 5, 5, 4)
+        crisp_fill(img, [fond], LIGHT, 0.16 * a_chap)
+        if k < chap:
+            crisp_fill(img, [fond], LIGHT, 0.55 * a_chap)
+        elif k == chap:
+            xe = x0 + (x1 - x0) * entree
+            if xe - x0 > 10:
+                crisp_fill(img, [rrect(x0, yb - 5, xe, yb + 5, 5, 4)], AMBER, a_chap)
+    lab = f"{chap + 1} · {chapitres[chap]}"
+    a_lab = a_chap * (1.0 if t_chap <= 0.05 else sstep(t_chap, t_chap + 0.35, t))
+    xc = RX0 + chap * (wseg + gap) + wseg / 2
+    wl = text_width(lab, F_DBOLD, 30, 4.0)
+    xl = clamp(xc, RX0 + wl / 2, RX1 - wl / 2)
+    txt(img, lab, xl, yb - 38, 30, F_DBOLD, AMBER, a_lab, 0, 4.0)
 
 
 # ---------------------------------------------------------------- sous-titres mot à mot

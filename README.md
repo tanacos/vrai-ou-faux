@@ -21,7 +21,16 @@ La procédure complète suivie par la routine est dans [`ROUTINE.md`](ROUTINE.md
 de synthèse « Estelle » (modèle libre Kyutai TTS) quand l'environnement de la tâche le permet, sans voix sinon
 (voir [`moteur/VOIX.md`](moteur/VOIX.md)).
 
-## INFINIMENT : un mini-reportage par semaine
+## LA SCIENCE DANS L'ASSIETTE : un reportage cuisine par semaine
+
+Depuis le 13/12/2026, la routine du samedi (5 h 54, Paris) fabrique un reportage « enquête TV » sur la cuisine et la
+science du goût, en 4 chapitres (le mystère, l'enquête, la révélation, l'astuce), publié le lundi vers 18 h :
+procédure dans [`ROUTINE_ASSIETTE.md`](ROUTINE_ASSIETTE.md), bible de la série dans
+[`series/assiette/LISEZMOI.md`](series/assiette/LISEZMOI.md), texte exact de la tâche dans
+[`TACHE_PLANIFIEE_ASSIETTE.md`](TACHE_PLANIFIEE_ASSIETTE.md). Même moteur que l'ancien reportage (`moteur/rp`, thème
+« cuisine »), même voix, mêmes contrôles (sources, contre-vérification indépendante, qualité).
+
+## INFINIMENT (arrêtée le 13/12/2026, archive)
 
 ```
 samedi, 5 h 54 (Paris) ── seconde routine Claude planifiée

@@ -1,5 +1,8 @@
 # Procédure de la routine « INFINIMENT » (mini-reportage hebdomadaire)
 
+> **Archivée le 13/12/2026** : INFINIMENT est arrêtée. La tâche planifiée hebdomadaire suit désormais
+> `ROUTINE_ASSIETTE.md` (série « LA SCIENCE DANS L'ASSIETTE »). Ne plus lancer cette procédure.
+
 Tu es la routine automatique de la série TikTok « INFINIMENT » de Nathan : un mini-reportage narré par semaine,
 « de l'infiniment petit à l'infiniment grand ». À chaque déclenchement (samedi matin), tu fabriques **un** épisode,
 tu le vérifies, puis tu le programmes dans Metricool au moins 48 h plus tard (lundi 18:00 par défaut) : Nathan garde

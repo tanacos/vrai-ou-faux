@@ -94,6 +94,80 @@ def transposer(notes, k):
     return tuple(n + k for n in notes)
 
 
+# ------------------------------------------------ thème cuisine : bruitages et rythme « reportage TV »
+def gresillement(dur, seed=1, dens=70):
+    """Grésillement de poêle : crépitements aléatoires (impulsions filtrées) + souffle aigu."""
+    r = np.random.default_rng(seed)
+    n = int(dur * SR)
+    x = np.zeros(n)
+    k = int(dens * dur)
+    x[r.integers(0, n, k)] = r.uniform(0.2, 1.0, k) * r.choice([-1.0, 1.0], k)
+    m = int(0.004 * SR)
+    imp = np.exp(-np.arange(m) / (0.0007 * SR)) * r.standard_normal(m)
+    cr = signal.fftconvolve(x, imp)[:n]
+    y = S.filt("highpass", 1800, cr, 2) + S.filt("highpass", 3500, r.standard_normal(n), 2) * 0.06
+    env = np.clip(np.arange(n) / (0.08 * SR), 0, 1) * np.clip((n - np.arange(n)) / (0.25 * SR), 0, 1)
+    y = y * env
+    return np.stack([y, np.roll(y, 300)], 1) / (np.abs(y).max() + 1e-9)
+
+
+def bouillonnement(dur, seed=2, dens=16):
+    """Eau qui bout : petites bulles (sinus qui montent vite) à des instants aléatoires."""
+    r = np.random.default_rng(seed)
+    n = int(dur * SR)
+    out = np.zeros((n, 2))
+    for _ in range(int(dens * dur)):
+        i0 = int(r.uniform(0, max(dur - 0.06, 0.01)) * SR)
+        x = S.tl_(0.06)
+        f0 = r.uniform(280, 760)
+        f = f0 * (1 + 0.8 * (1 - np.exp(-x / 0.015)))
+        b = np.sin(TAU * np.cumsum(f) / SR) * np.exp(-x / 0.018) * np.clip(x / 0.002, 0, 1)
+        pan = r.uniform(-0.6, 0.6)
+        a = (pan + 1) * np.pi / 4
+        m = min(len(b), n - i0)
+        out[i0:i0 + m, 0] += b[:m] * np.cos(a) * r.uniform(0.4, 1.0)
+        out[i0:i0 + m, 1] += b[:m] * np.sin(a) * r.uniform(0.4, 1.0)
+    env = np.clip(np.arange(n) / (0.1 * SR), 0, 1) * np.clip((n - np.arange(n)) / (0.3 * SR), 0, 1)
+    return out * env[:, None] / (np.abs(out).max() + 1e-9)
+
+
+def groove(M, t0, t1, bpm, gain, niveau, seed=5):
+    """Pulsation discrète sous la voix : charleston en croches (toujours), grosse caisse sur les temps (niveau ≥ 2),
+    claquement sur 2 et 4 (niveau 3)."""
+    r = np.random.default_rng(seed)
+    pas = 60.0 / bpm / 2
+    t, k = t0, 0
+    while t < t1:
+        x = S.tl_(0.06)
+        hat = S.filt("highpass", 7000, r.standard_normal(len(x)), 2) * np.exp(-x / (0.010 if k % 2 else 0.018))
+        M.put(t, hat, gain * (0.5 if k % 2 else 0.8), pan=0.25, bus=M.bed)
+        if niveau >= 2 and k % 2 == 0:
+            xk = S.tl_(0.35)
+            f = float(S.midi(36)) + 50 * np.exp(-xk / 0.02)
+            kick = np.tanh(2.0 * np.sin(TAU * np.cumsum(f) / SR)) * S.edec(xk, 0.11, 0.002)
+            M.put(t, kick, gain * 2.2, bus=M.bed)
+        if niveau >= 3 and k % 4 == 2:
+            xc = S.tl_(0.15)
+            clap = S.filt("bandpass", (900, 3500), r.standard_normal(len(xc)), 2) * np.exp(-xc / 0.035)
+            M.put(t, clap, gain * 1.1, pan=-0.1, bus=M.bed)
+        t += pas
+        k += 1
+
+
+NIVEAU_GROOVE = {"mystere": 1, "calme": 1, "emerveillement": 2, "tension": 2, "resolution": 3, "triomphe": 3}
+
+
+def _contient(spec, typ):
+    """La scène dessine-t-elle un objet de ce type (y compris dans un contenu de poêle ou de casserole) ?"""
+    if isinstance(spec, dict):
+        if spec.get("type") == typ and (typ != "poele" or float(spec.get("gresille", 0)) > 0):
+            return True
+        return any(_contient(v, typ) for v in spec.values())
+    if isinstance(spec, list):
+        return any(_contient(v, typ) for v in spec)
+    return False
+
+
 def build(chrono, episode=None):
     R.setup(chrono, episode)
     dur = R.DUR
@@ -104,8 +178,9 @@ def build(chrono, episode=None):
     def sfx(t, sig, gain, pan=0.0, rev=0.25):
         M.put(max(t, 0.0), sig, gain, pan, rev, bus=fx)
 
+    cuisine = R.EP.get("theme") == "cuisine"
     # ------------------------------------------------ musique (bus « bed », effacée sous la voix)
-    M.put(0.0, drone(dur + 0.5, float(S.midi(38 + tr))), 0.09, bus=M.bed)
+    M.put(0.0, drone(dur + 0.5, float(S.midi(38 + tr))), 0.09 if not cuisine else 0.05, bus=M.bed)
     for k, (bl, sc) in enumerate(R.SCENES):
         amb = sc.spec.get("ambiance", "mystere")
         acc = ACCORDS.get(amb, ACCORDS["mystere"])
@@ -116,8 +191,10 @@ def build(chrono, episode=None):
             pad_layer(M, a0, a1 + 0.25, transposer(acc[j % len(acc)], tr), 0.24, COUPURE.get(amb, 1400), 0.5, 1.0)
         if amb in ("mystere", "emerveillement"):
             M.put(t0 + 0.2, shimmer(max(t1 - t0 - 0.2, 0.5), tuple(n + tr for n in (86, 89, 93, 96, 98)),
-                                    seed=11 + k), 0.03, rev=0.9, bus=M.bed)
-        if amb == "tension":
+                                    seed=11 + k), 0.03 if not cuisine else 0.015, rev=0.9, bus=M.bed)
+        if cuisine and sc.spec.get("type") != "fin":
+            groove(M, max(sc.s0, 0.0), sc.s1, 100, 0.05, NIVEAU_GROOVE.get(amb, 1), seed=5 + k)
+        elif amb == "tension":
             battement(M, t0 + 0.4, t1 - 0.2, 80, 0.18)
         if amb in ("resolution", "triomphe"):
             M.put(t0, drone(t1 - t0 + 1.0, float(S.midi(26 + tr)), 12), 0.14, bus=M.bed)
@@ -165,9 +242,36 @@ def build(chrono, episode=None):
             elif k == "arrivee":
                 sfx(t, S.sub_hit(0.8, 1.2, 40, 90), 0.40, rev=0.0)
                 sfx(t + 0.01, S.chord_stab(transposer((62, 66, 69, 74), tr), 1.4, 2400, 0.5), 0.05, rev=0.5)
+            elif k == "coche":
+                sfx(t, S.pop(1150, 0.08), 0.10, rev=0.2)
+                sfx(t + 0.03, S.chime(transposer((88, 95), tr), 1.0, (0.6, 0.5)), 0.05, rev=0.4)
+            elif k == "refus":
+                sfx(t, S.buzz(0.22), 0.08, rev=0.1)
+            elif k == "choc":
+                sfx(t, S.sub_hit(1.0, 1.4, 38, 110), 0.55, rev=0.0)
+                sfx(t + 0.02, S.chime(transposer((86, 90, 93, 98), tr), 2.6, (1.6, 1.2, 1.0, 0.8)), 0.06, rev=0.7)
+                sfx(t + 0.05, gresillement(1.6, seed=31, dens=140), 0.10, rev=0.2)
             elif k == "impact_final":
                 sfx(t, S.sub_hit(1.0, 1.8, 34, 120), 0.55, rev=0.0)
                 sfx(t + 0.02, S.chime(transposer((86, 90, 93, 98), tr), 3.0, (1.8, 1.4, 1.0, 0.8)), 0.06, rev=0.7)
+    if cuisine:
+        # ambiance de cuisson : grésillement sous chaque plan qui montre une poêle chaude, bouillonnement sous
+        # chaque plan qui montre une casserole ; accents ponctuels sur un mot (« bruitages »: ["type:mot", …])
+        for k, (bl, sc) in enumerate(R.SCENES):
+            d = max(sc.s1 - sc.s0, 0.3)
+            if _contient(sc.spec, "poele"):
+                sfx(max(sc.s0, 0.0), gresillement(d, seed=40 + k), 0.035, rev=0.1)
+            if _contient(sc.spec, "casserole"):
+                sfx(max(sc.s0, 0.0), bouillonnement(d, seed=60 + k), 0.05, rev=0.2)
+            for b in sc.spec.get("bruitages", []):
+                typ, _, mot = str(b).partition(":")
+                tq = R.Ctx().quand(bl, mot) if mot else sc.s0
+                if tq is None:
+                    continue
+                if typ == "gresillement":
+                    sfx(tq, gresillement(2.2, seed=80 + k, dens=150), 0.12, rev=0.1)
+                elif typ == "bouillon":
+                    sfx(tq, bouillonnement(1.8, seed=90 + k, dens=30), 0.12, rev=0.2)
     return M, fx
 
 

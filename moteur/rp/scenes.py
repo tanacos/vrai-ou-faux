@@ -11,8 +11,9 @@ import math
 import numpy as np
 
 from . import objets as O
+from . import base as B
 from .base import (CX, R_VIS, Y_TITRE, Y_INFO, WHITE, AMBER, CYAN, LIGHT, F_DBLACK, F_DBOLD, F_SEMI, text_width,
-                   couleur, clamp, sstep, eout, einout, lerp, txt, titre, ligne_mixte, new_frame, compose_glow,
+                   couleur, clamp, sstep, eout, eback, einout, lerp, txt, titre, ligne_mixte, new_frame, compose_glow,
                    crisp_lines, crisp_dot, cercle_pointille, gcircle, gline, add_pts, format_nombre, rng)
 
 CY_OBJ = 905                  # centre des objets
@@ -96,7 +97,10 @@ class Scene:
     def dessiner_titres(self, cv, t, y0=Y_TITRE, size=86):
         k = 1 - self.zone_chiffres(t)
         for (t0, lignes), a in self._sequence(self.titres, t):
-            titre(cv, lignes, a * k, y0=y0, size=size)
+            sz = size
+            if B.est_cuisine() and t0 > 0:          # titre qui « tape » à l'entrée (rythme reportage)
+                sz = int(size * (1 + 0.12 * (1 - eout((t - t0) / 0.28))))
+            titre(cv, lignes, a * k, y0=y0, size=sz)
 
     def dessiner_infos(self, cv, t, y=Y_INFO, size=50):
         k = 1 - self.zone_chiffres(t)
@@ -105,7 +109,9 @@ class Scene:
                         a * k, 3.0)
 
     def chiffre_visible(self, t):
-        return max([a for _, a in self._sequence(self.chiffres, t)] + [0.0])
+        fin = self.chiffres[-1].get("jusqua") if self.chiffres else None
+        k_fin = (1 - sstep(self.q(fin) - 0.05, self.q(fin) + 0.20, t)) if fin else 1.0
+        return max([a for _, a in self._sequence(self.chiffres, t)] + [0.0]) * k_fin
 
     def zone_chiffres(self, t):
         """1 tant que des chiffres occupent la zone du titre (du premier chiffre à la fin de la scène, ou au repère
@@ -118,7 +124,12 @@ class Scene:
         return sstep(t0 - 0.30, t0 - 0.08, t) * (1 - sstep(t1 - 0.05, t1 + 0.20, t))
 
     def dessiner_chiffres(self, cv, t):
+        fin = self.chiffres[-1].get("jusqua") if self.chiffres else None
+        k_fin = (1 - sstep(self.q(fin) - 0.05, self.q(fin) + 0.20, t)) if fin else 1.0
         for c, a in self._sequence(self.chiffres, t):
+            a *= k_fin
+            if a <= 0.003:
+                continue
             dur = float(c.get("duree", 0.9))
             prog = (t - c["t"] + 0.25) / dur
             v0 = float(c.get("de", 0.0))
@@ -147,6 +158,8 @@ class Scene:
         return v
 
     def regle(self, t):
+        if B.est_cuisine():
+            return 1.0 if self.spec.get("chapitre") else 0.0
         return 1.0 if self.expos else 0.0
 
     def sous_titres(self, t):
@@ -206,8 +219,13 @@ class Heros(Scene):
         dim = 1 - 0.45 * self.chiffre_visible(t)
         prog = clamp((t - self.s0) / max(self.s1 - self.s0, 1))
         lent = 1 + float(self.spec.get("zoom_lent", 0.06)) * prog
+        cuisine = B.est_cuisine()
+        if cuisine:                                    # poussée de caméra à l'entrée du plan
+            lent *= 1 + 0.08 * (1 - eout((t - self.s0) / 0.4))
         for o in self.objs:
             e = eout((t - o["t"] + 0.1) / 0.7)
+            if cuisine and o["t"] > 0:
+                e = 0.4 + 0.6 * eback((t - o["t"] + 0.1) / 0.55)
             a = sstep(o["t"] - 0.15, o["t"] + 0.3, t)
             if o["t_fin"] is not None:
                 a *= 1 - sstep(o["t_fin"] - 0.2, o["t_fin"] + 0.2, t)
@@ -569,7 +587,9 @@ class Fin(Scene):
         return 0.0
 
     def rendre(self, t):
-        cv, gl = new_frame(t, stars=0.3)
+        cv, gl = new_frame(t, stars=0.3 if not B.est_cuisine() else 1.0)
+        if B.est_cuisine():
+            return self._rendre_cuisine(cv, gl, t)
         u = t - self.s0
         speed = 0.08 + 0.55 * sstep(0, 3.0, u)
         z = (WZ - (u * speed) % 1.0) % 1.0 + 0.02
@@ -600,6 +620,30 @@ class Fin(Scene):
                                                                                self.t_sources + 0.3, t))
         return cv
 
+    def _rendre_cuisine(self, cv, gl, t):
+        """Fin du thème cuisine : lumière chaude qui s'ouvre, objet du prochain épisode, titre, sources."""
+        k0 = sstep(self.s0, self.s0 + 0.8, t)
+        gcircle(gl, (CX, CY_OBJ + 40), 260 + 60 * math.sin(t * 1.3), np.array([1.0, 0.6, 0.25]) * 0.10 * k0, -1)
+        if self.spec.get("objet"):
+            k = sstep(self.t_prochain - 0.3, self.t_prochain + 0.5, t)
+            e = eback((t - self.t_prochain + 0.1) / 0.6)
+            O.dessiner(cv, gl, self.spec["objet"], CX, CY_OBJ + 50, R_VIS * 0.72 * (0.7 + 0.3 * e), k, t)
+        compose_glow(cv, gl)
+        a = sstep(self.s0, self.s0 + 0.6, t)
+        txt(cv, "PROCHAIN ÉPISODE", 540, 500, 44, F_DBOLD, AMBER, a, 0, 10.0)
+        b2 = sstep(self.t_prochain - 0.4, self.t_prochain + 0.2, t)
+        lignes = self.spec.get("prochain", [])
+        sz = 88
+        for s in lignes:
+            while sz > 50 and text_width(s.replace("*", ""), F_DBLACK, sz) > 820:
+                sz -= 2
+        for i, s in enumerate(lignes):
+            ligne_mixte(cv, s, 540, 590 + i * 98, sz, F_DBLACK, WHITE, AMBER, b2)
+        ys = 1205 if self.spec.get("objet") else 1000
+        txt(cv, "Sources en description ↓", 540, ys, 34, F_SEMI, WHITE, sstep(self.t_sources - 0.2,
+                                                                               self.t_sources + 0.3, t))
+        return cv
+
     def moments(self):
         return [self.t_prochain + 0.6, self.t_fin]
 
@@ -610,6 +654,10 @@ class Fin(Scene):
 
 TYPES = {"heros": Heros, "objet": Heros, "titre": Heros, "chiffre": Heros, "zoom": Zoom, "anneaux": Anneaux,
          "trajet": Trajet, "fin": Fin}
+
+# scènes « enquête TV » du thème cuisine (duel, jauge, reaction, etapes) : moteur/rp/scenes_cuisine.py
+from . import scenes_cuisine as _SC  # noqa: E402
+TYPES.update(_SC.TYPES)
 
 
 def creer(ctx, bloc, spec):

@@ -1,5 +1,7 @@
 # Tâche planifiée Claude « INFINIMENT » (texte exact envoyé à chaque déclenchement)
 
+> **Archivée le 13/12/2026** : la même tâche suit maintenant `TACHE_PLANIFIEE_ASSIETTE.md`.
+
 Tâche créée le 21/10/2026 dans le compte Claude de Nathan : « INFINIMENT — mini-reportage hebdomadaire »
 (approbations automatiques, notifications par push et e-mail ; premier déclenchement le samedi 24/10/2026).
 

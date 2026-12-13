@@ -107,3 +107,43 @@ python3 moteur/voix_libre.py generer series/infiniment/epNN --declarer     # voi
 python3 series/infiniment/fabriquer.py voix       series/infiniment/epNN   # chronologie réelle
 python3 series/infiniment/fabriquer.py tout       series/infiniment/epNN   # vidéo + contrôles (« conforme »)
 ```
+
+## Thème cuisine (série « LA SCIENCE DANS L'ASSIETTE », `series/assiette/`)
+
+Dans `episode.json` : `"theme": "cuisine"` et `"chapitres": ["LE MYSTÈRE", "L'ENQUÊTE", "LA RÉVÉLATION",
+"L'ASTUCE"]` ; chaque scène porte `"chapitre": 1…4` (la scène `fin` n'en a pas). Le thème change :
+- le fond (brun chaud, lumière sur le plan de travail, poussières dorées qui montent) ;
+- l'en-tête : nom de la série + numéro, puis la **barre des chapitres** (le chapitre en cours en ambre, son nom
+  au-dessus) à la place de la règle des puissances de dix (`expo` est ignoré) ;
+- le rythme : coupes de 0,18 s, poussée de caméra à chaque plan, titres qui « tapent », objets qui arrivent avec
+  un rebond ; bande-son avec charleston / grosse caisse discrets, grésillement sous les poêles, bouillonnement sous
+  les casseroles, coches ; `"bruitages": ["gresillement:mot", "bouillon:mot"]` ajoute un accent sur un mot.
+
+Le dernier chiffre d'une scène s'efface à son repère `jusqua` (tous thèmes) : les titres suivants reviennent.
+
+### Scènes « enquête » (moteur/rp/scenes_cuisine.py)
+
+**`duel`** : deux cas côte à côte. `gauche` / `droite` : `{"objet", "quand", "texte", "texte_quand", "valeur",
+"valeur_quand", "couleur", "couleur_valeur", "verdict": "oui" | "non", "verdict_quand", "taille"}` ; `"vs": true`
+(pastille VS au centre, `vs_quand`). Les étiquettes (y ≈ 742) et les valeurs (y ≈ 796) restent au-dessus de 840 :
+largeur ≤ 330 px.
+
+**`jauge`** : thermomètre vertical à gauche, objet d'accompagnement en bas à droite (`objet` ou `objets`).
+`min`, `max`, `pas` (graduations), `graduations` (valeurs étiquetées à gauche), `unite` (« °C »),
+`niveaux: [{"quand", "valeur", "de", "duree"}]` (le liquide va d'un niveau au suivant), `reperes: [{"valeur",
+"texte", "quand", "couleur", "style": "plafond"}]` (ligne pointillée + texte), `bandes: [{"de", "a", "texte",
+"quand", "couleur"}]` (plage de température). Un niveau est une affirmation : le justifier dans `images`.
+
+**`reaction`** : deux réactifs (`gauche` / `droite` : `{"objet", "texte"}`) qui accélèrent l'un vers l'autre,
+`choc` (repère de la rencontre : éclair + bruitage), `produits: {"quand", "objet"}` (défaut : nuage `aromes`),
+`apres: {"objet", "quand"}` (objet qui apparaît au centre ensuite).
+
+**`etapes`** : l'astuce, geste par geste. `etapes: [{"quand", "texte", "objet", "coche"}]` : pastille numérotée,
+texte, coche verte 0,5 s plus tard. Textes courts (≤ 20 signes).
+
+### Objets de cuisine (moteur/rp/objets_cuisine.py)
+
+`steak` (`cuisson` : cru, bouilli, saisi ; `vapeur`, `ecrase`, `angle`, `graine`), `poele` (`contenu` ou
+`contenus: [{"objet", "dx", "dy", "taille"}]`, `gresille` 0..1, `vapeur`, `manche` gauche | droite, `feu`),
+`casserole` (`contenu`, `bouillons` 0..1, `vapeur`, `feu`), `vapeur`, `sucre_mol` et `acide_amine` (schémas :
+le dire à l'écran), `aromes` (nuage de molécules, `expansion`), `pain` (`grille` 0..1), `frites`, `cafe`, `oignon`.

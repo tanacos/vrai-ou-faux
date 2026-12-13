@@ -37,6 +37,25 @@
     ],
     "file_max": 2,
     "duree_min_s": 61,
+    "duree_max_s": 95,
+    "arretee_le": "2026-12-13",
+    "remplacee_par": "assiette"
+  },
+  "assiette": {
+    "serie": "LA SCIENCE DANS L'ASSIETTE",
+    "hashtag": "#sciencedanslassiette",
+    "journal": "journal_assiette.json",
+    "dossier": "series/assiette",
+    "jours_publication": [
+      "lundi"
+    ],
+    "heure_defaut": "18:00",
+    "fenetre_horaire": [
+      "17:00",
+      "20:30"
+    ],
+    "file_max": 2,
+    "duree_min_s": 61,
     "duree_max_s": 95
   }
 }

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Mise en ligne d'une vidéo terminée et tenue du journal, pour les deux séries : « Vrai ou faux ? » (journal.json,
-#vraioufaux) et le mini-reportage INFINIMENT (journal_reportages.json, #infiniment). La série d'un épisode se lit
-dans son episode.json ; pour « etat » et « creneau », --serie infiniment choisit le reportage.
+"""Mise en ligne d'une vidéo terminée et tenue du journal, pour les séries : « Vrai ou faux ? » (journal.json,
+#vraioufaux), le reportage « LA SCIENCE DANS L'ASSIETTE » (journal_assiette.json, #sciencedanslassiette) et
+l'ancien reportage INFINIMENT (journal_reportages.json, #infiniment ; arrêté le 13/12/2026). La série d'un épisode se
+lit dans son episode.json ; pour « etat » et « creneau », --serie assiette (ou infiniment) choisit le reportage.
 
   python3 moteur/publier.py heberger episodes/004-sommeil SORTIE/video.mp4
       -> dépose la vidéo dans la branche « videos » du dépôt public et affiche son lien direct
@@ -15,10 +16,10 @@ dans son episode.json ; pour « etat » et « creneau », --serie infiniment cho
   python3 moteur/publier.py legende episodes/004-sommeil [RAPPORT.json]
       -> légende finale = légende du script, sans rien y ajouter (légende simple depuis le 28/10/2026 : ni
          mention de la voix, ni crédit ; le crédit des pictogrammes sous licence est affiché dans la vidéo).
-  python3 moteur/publier.py etat [--serie infiniment] [JSON_DES_POSTS_METRICOOL]
+  python3 moteur/publier.py etat [--serie assiette] [JSON_DES_POSTS_METRICOOL]
       -> point de départ de la routine : pause ?, file pleine ?, épisode à reprendre (statut « fabriqué » ou
          « hébergé » après un run interrompu) ou nouveau numéro, publications Metricool absentes du journal.
-         Chaque série ne compte que ses propres publications (mot-dièse #vraioufaux ou #infiniment).
+         Chaque série ne compte que ses propres publications (son mot-dièse : #vraioufaux, #sciencedanslassiette…).
 """
 import datetime as dt
 import json
@@ -34,6 +35,7 @@ CONFIG = json.load(open(os.path.join(ROOT, "config.json"), encoding="utf-8"))
 TZ = ZoneInfo(CONFIG.get("fuseau", "Europe/Paris"))
 JOURS = {"lundi": 0, "mardi": 1, "mercredi": 2, "jeudi": 3, "vendredi": 4, "samedi": 5, "dimanche": 6}
 _REP = CONFIG.get("reportage", {})
+_ASS = CONFIG.get("assiette", {})
 SERIES = {
     "vraioufaux": dict(journal="journal.json", hashtag="#vraioufaux", prefixe="vrai_ou_faux", pauses=("PAUSE",),
                        jours=CONFIG["jours_publication"], heure=CONFIG.get("heure_defaut", "18:00"),
@@ -42,11 +44,21 @@ SERIES = {
                        prefixe="infiniment", pauses=("PAUSE", "PAUSE_REPORTAGE"),
                        jours=_REP.get("jours_publication", ["lundi"]), heure=_REP.get("heure_defaut", "18:00"),
                        file_max=_REP.get("file_max", 2)),
+    "assiette": dict(journal=_ASS.get("journal", "journal_assiette.json"),
+                     hashtag=_ASS.get("hashtag", "#sciencedanslassiette"), prefixe="assiette",
+                     pauses=("PAUSE", "PAUSE_ASSIETTE"), jours=_ASS.get("jours_publication", ["lundi"]),
+                     heure=_ASS.get("heure_defaut", "18:00"), file_max=_ASS.get("file_max", 2)),
 }
+REPORTAGES = ("infiniment", "assiette")         # séries narrées (moteur rp) : même journal, même reprise
 
 
 def serie_de(spec):
-    return "infiniment" if str(spec.get("serie", "")).upper() == "INFINIMENT" else "vraioufaux"
+    s = str(spec.get("serie", "")).upper()
+    if s == "INFINIMENT":
+        return "infiniment"
+    if s == "LA SCIENCE DANS L'ASSIETTE":          # (pas d'après « theme » : les quiz ont aussi un champ theme)
+        return "assiette"
+    return "vraioufaux"
 
 
 def lire_journal(serie):
@@ -165,13 +177,13 @@ def etat(posts_json=None, serie="vraioufaux"):
     J = lire_journal(serie)
     eps = sorted(J.get("episodes", []), key=lambda e: e["numero"])
     out = dict(serie=serie, pause=any(os.path.exists(os.path.join(ROOT, f)) for f in cfg["pauses"]))
-    reprises = ("fabriqué", "hébergé") + (("en attente de voix", "voix faite") if serie == "infiniment" else ())
+    reprises = ("fabriqué", "hébergé") + (("en attente de voix", "voix faite") if serie in REPORTAGES else ())
     en_cours = [e for e in eps if e.get("statut") in reprises]
     if en_cours:
         e = en_cours[0]
         dossier = e.get("dossier") or f"episodes/{int(e['numero']):03d}-{e.get('slug', '')}"
         out.update(action="reprendre", numero=e["numero"], statut=e["statut"], dossier=dossier, video=e.get("video"))
-    elif serie == "infiniment":
+    elif serie in REPORTAGES:
         out.update(action="nouveau", numero=int(J.get("dernier_numero", 0)) + 1,
                    sujet_impose=J.get("prochain_sujet"))
     else:
@@ -237,7 +249,7 @@ def journal(ep_dir, kv):
     if e is None:
         e = dict(numero=num, slug=slug)
         eps.append(e)
-    if serie == "infiniment":
+    if serie in REPORTAGES:
         e.update(dict(titre=spec.get("titre", slug), dossier=os.path.relpath(os.path.abspath(ep_dir), ROOT),
                       sources=[x.get("url") for x in spec.get("sources", [])], prochain=spec.get("prochain")))
     else:
@@ -252,7 +264,7 @@ def journal(ep_dir, kv):
     e.update(kv)
     eps.sort(key=lambda x: x["numero"])
     J["dernier_numero"] = max(x["numero"] for x in eps)
-    if serie == "infiniment":
+    if serie in REPORTAGES:
         J["prochain_sujet"] = eps[-1].get("prochain")
     else:
         J["prochaine_affirmation"] = eps[-1].get("prochain")
@@ -283,7 +295,7 @@ if __name__ == "__main__":
         serie = args[k + 1]
         del args[k:k + 2]
         if serie not in SERIES:
-            print(f"série inconnue : {serie} (vraioufaux, infiniment)")
+            print(f"série inconnue : {serie} ({', '.join(SERIES)})")
             sys.exit(1)
     if not args:
         print(__doc__)

@@ -554,3 +554,8 @@ def dessiner(cv, gl, spec, cx, cy, R, a, t):
 
 
 R_SCALE = [1.0]               # les décalages dx/dy sont en pixels de référence
+
+# objets de cuisine (série « LA SCIENCE DANS L'ASSIETTE ») : moteur/rp/objets_cuisine.py
+from . import objets_cuisine as _OC  # noqa: E402
+FONCTIONS.update(_OC.FONCTIONS)
+TYPES = TYPES + tuple(_OC.FONCTIONS)

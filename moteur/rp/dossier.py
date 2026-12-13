@@ -60,6 +60,36 @@ def lignes_scene(s):
     if s.get("compteur"):
         c = s["compteur"]
         out.append(f"compteur : {c.get('de', 0)} → {c['a']} {c.get('unite', '')}")
+    for cle in ("gauche", "droite"):                       # duel, réaction (thème cuisine)
+        c = s.get(cle) or {}
+        if c:
+            parts = [f"{cle} : objet {json.dumps(c.get('objet'), ensure_ascii=False)}"]
+            if c.get("texte"):
+                parts.append(f"étiquette « {c['texte']} »")
+            if c.get("valeur"):
+                parts.append(f"valeur « {c['valeur']} » (sur « {c.get('valeur_quand', 'debut')} »)")
+            if c.get("verdict"):
+                parts.append(f"verdict {'✓' if c['verdict'] == 'oui' else '✗'} (sur « {c.get('verdict_quand')} »)")
+            out.append(", ".join(parts))
+    if s.get("vs"):
+        out.append("pastille « VS » entre les deux")
+    if s.get("type") == "jauge":
+        out.append(f"thermomètre de {s.get('min', 0)} à {s.get('max', 200)} {s.get('unite', '°C')} ; graduations "
+                   f"étiquetées : {', '.join(str(g) for g in s.get('graduations', []))}")
+        for n in s.get("niveaux", []):
+            out.append(f"niveau du liquide → {n['valeur']} {s.get('unite', '°C')} (sur « {n.get('quand')} »)")
+        for r in s.get("reperes", []):
+            out.append(f"repère à {r['valeur']} : « {r.get('texte', '')} » (sur « {r.get('quand')} »)")
+        for b in s.get("bandes", []):
+            out.append(f"bande de {b['de']} à {b['a']} : « {b.get('texte', '')} » (sur « {b.get('quand')} »)")
+    if s.get("type") == "reaction":
+        out.append(f"choc des deux réactifs sur « {s.get('choc')} » ; nuage de produits (points de couleur, illustratif)"
+                   + (f" ; puis objet {json.dumps((s.get('apres') or {}).get('objet'), ensure_ascii=False)}"
+                      f" sur « {(s.get('apres') or {}).get('quand')} »" if s.get("apres") else ""))
+    for k, e in enumerate(s.get("etapes", []), 1):
+        out.append(f"étape {k} (sur « {e.get('quand')} ») : {e['texte']} (avec une coche verte)")
+    if s.get("chapitre"):
+        out.append(f"chapitre affiché dans l'en-tête : n° {s['chapitre']}")
     if s.get("prochain"):
         out.append("prochain épisode : " + " / ".join(s["prochain"]))
     if s.get("type") == "fin":
@@ -79,6 +109,8 @@ def dossier(d):
          open(os.path.join(d, c["narration"]), encoding="utf-8").read().strip(), "",
          "=== TEXTES AFFICHÉS À L'ÉCRAN (par bloc ; *…* = mot en couleur) ===",
          f"En-tête permanent : {c.get('serie', 'INFINIMENT')} · ÉP. {c.get('numero')}"]
+    if c.get("chapitres"):
+        o.append("Barre des chapitres (en-tête) : " + " ; ".join(f"{k} · {x}" for k, x in enumerate(c["chapitres"], 1)))
     for bl in c["blocs"]:
         s = c["scenes"].get(bl, {})
         plans = s if isinstance(s, list) else [s]

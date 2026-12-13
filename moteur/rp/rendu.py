@@ -88,6 +88,9 @@ def setup(chrono_path, episode_path=None):
     CH = json.load(open(chrono_path, encoding="utf-8"))
     episode_path = episode_path or os.path.join(os.path.dirname(os.path.abspath(chrono_path)), "episode.json")
     EP = json.load(open(episode_path, encoding="utf-8"))
+    B.THEME[0] = EP.get("theme", "espace")
+    global XF
+    XF = 0.18 if B.est_cuisine() else 0.28          # coupes plus franches pour le rythme « reportage TV »
     ids = EP["blocs"]
     ERREURS = []
     manquants = [b for b in ids if b not in (EP.get("scenes") or {})]
@@ -165,10 +168,27 @@ def _melange(fn, t):
     return v
 
 
+def chap_info(t):
+    """(index du chapitre de la scène en cours ou None, instant où ce chapitre a commencé)."""
+    i = scene_index(t)
+    c = SCENES[i][1].spec.get("chapitre")
+    if c is None:
+        return None, 0.0
+    j = i
+    while j > 0 and SCENES[j - 1][1].spec.get("chapitre") == c:
+        j -= 1
+    return int(c) - 1, (BOUNDS[j] if j > 0 else 0.0)
+
+
 def ui_layer(img, t):
     """Calque d'interface commun (en-tête, règle, sous-titres) ; sert aussi à l'audit des zones sûres."""
     a_rule = _melange(lambda s, tt: s.regle(tt), t)
-    B.entete(img, t, EP.get("serie", "INFINIMENT"), EP.get("numero", 1), 1.0, expo_at(t), a_rule)
+    if B.est_cuisine():
+        chap, t_chap = chap_info(t)
+        B.entete_cuisine(img, t, EP.get("serie", ""), EP.get("numero", 1), 1.0, chap, EP.get("chapitres", []),
+                         t_chap, a_rule)
+    else:
+        B.entete(img, t, EP.get("serie", "INFINIMENT"), EP.get("numero", 1), 1.0, expo_at(t), a_rule)
     a_cap = _melange(lambda s, tt: s.sous_titres(tt), t)
     CAP.dessiner(img, t, a_cap)
 
@@ -270,13 +290,27 @@ def valider():
     err = list(ERREURS)
     warn = []
     communs = {"type", "titre", "titres", "titre_quand", "couverture", "infos", "chiffre", "chiffres", "expo",
-               "ambiance", "impacts", "a_partir_de", "note"}
+               "ambiance", "impacts", "a_partir_de", "note", "chapitre", "bruitages"}
     propres = {"heros": {"objet", "objet_quand", "objet_jusqua", "objets", "echelle", "zoom_lent"},
                "zoom": {"sens", "objet", "expo_depart", "paliers"},
                "anneaux": {"centre", "anneaux", "remplissage", "remplissage_quand", "au_dela"},
                "trajet": {"depart", "arrivee", "mobile", "debut", "fin", "etirement", "support", "couleur_support",
                           "mesures", "compteur"},
-               "fin": {"prochain", "quand", "sources_quand", "objet", "sens"}}
+               "fin": {"prochain", "quand", "sources_quand", "objet", "sens"},
+               "duel": {"gauche", "droite", "vs", "vs_quand"},
+               "jauge": {"min", "max", "pas", "niveaux", "bandes", "reperes", "graduations", "objet", "objets", "unite"},
+               "reaction": {"gauche", "droite", "choc", "produits", "apres"},
+               "etapes": {"etapes"}}
+    if B.est_cuisine():
+        nch = len(EP.get("chapitres", []))
+        if not nch:
+            err.append("thème cuisine : « chapitres » manquant dans episode.json")
+        for bl, sc in SCENES:
+            c = sc.spec.get("chapitre")
+            if c is not None and not (isinstance(c, int) and 1 <= c <= nch):
+                err.append(f"bloc {bl} : chapitre {c!r} hors de 1..{nch}")
+            if c is None and sc.spec.get("type") != "fin":
+                warn.append(f"bloc {bl} : pas de « chapitre » (barre des chapitres masquée)")
     for bl, sc in SCENES:
         sp = sc.spec
         k = {"objet": "heros", "titre": "heros", "chiffre": "heros"}.get(sp.get("type", "heros"), sp.get("type", "heros"))
@@ -300,8 +334,10 @@ def valider():
                 [p.get("titre") for p in sp.get("paliers", [])]:
             if lignes and len(lignes) > (3 if k == "fin" else 2):
                 err.append(f"bloc {bl} : titre de {len(lignes)} lignes (2 au plus)")
-        objs = [sp.get("objet"), sp.get("remplissage"), sp.get("mobile")]
+        objs = [sp.get("objet"), sp.get("remplissage"), sp.get("mobile"), (sp.get("apres") or {}).get("objet")]
         objs += [o.get("objet") for o in sp.get("objets", [])] + [p.get("objet") for p in sp.get("paliers", [])]
+        objs += [(sp.get(k) or {}).get("objet") for k in ("gauche", "droite")]
+        objs += [e.get("objet") for e in sp.get("etapes", [])]
         objs += [(sp.get(k) or {}).get("objet") for k in ("centre", "depart", "arrivee")]
         for o in objs:
             if o is None:

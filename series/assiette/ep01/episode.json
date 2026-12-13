@@ -1,0 +1,782 @@
+{
+ "serie": "LA SCIENCE DANS L'ASSIETTE",
+ "numero": 1,
+ "slug": "viande-grise",
+ "theme": "cuisine",
+ "titre": "Pourquoi la viande bouillie reste grise ?",
+ "chapitres": [
+  "LE MYSTÈRE",
+  "L'ENQUÊTE",
+  "LA RÉVÉLATION",
+  "L'ASTUCE"
+ ],
+ "narration": "narration.txt",
+ "blocs": [
+  "hook",
+  "indice1",
+  "indice2",
+  "maillard",
+  "seuil",
+  "astuce",
+  "bonus",
+  "outro"
+ ],
+ "scenes": {
+  "hook": [
+   {
+    "type": "duel",
+    "chapitre": 1,
+    "ambiance": "mystere",
+    "couverture": [
+     "POURQUOI LA VIANDE",
+     "BOUILLIE RESTE *GRISE* ?"
+    ],
+    "gauche": {
+     "objet": {
+      "type": "steak",
+      "cuisson": "bouilli",
+      "vapeur": 0.6
+     },
+     "quand": "debut",
+     "texte": "DANS L'EAU",
+     "texte_quand": "debut",
+     "valeur": "GRISE",
+     "valeur_quand": "gris",
+     "couleur": "clair",
+     "couleur_valeur": "gris"
+    },
+    "droite": {
+     "objet": {
+      "type": "steak",
+      "cuisson": "saisi",
+      "vapeur": 0.6
+     },
+     "quand": "debut",
+     "texte": "À LA POÊLE",
+     "texte_quand": "debut",
+     "valeur": "BRUNE",
+     "valeur_quand": "brun",
+     "couleur": "clair",
+     "couleur_valeur": "ambre"
+    },
+    "vs": true,
+    "vs_quand": "debut",
+    "bruitages": [
+     "bouillon:plonge",
+     "gresillement:pose"
+    ]
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "meme#2",
+    "chapitre": 1,
+    "ambiance": "mystere",
+    "titres": [
+     {
+      "quand": "meme#2",
+      "lignes": [
+       "MÊME *VIANDE*"
+      ]
+     },
+     {
+      "quand": "alors",
+      "lignes": [
+       "ALORS, QU'EST-CE",
+       "QUI *CHANGE* ?"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "steak",
+     "cuisson": "cru"
+    },
+    "objet_quand": "meme#2",
+    "impacts": [
+     "change"
+    ]
+   }
+  ],
+  "indice1": {
+   "type": "jauge",
+   "chapitre": 2,
+   "ambiance": "tension",
+   "min": 0,
+   "max": 200,
+   "pas": 20,
+   "graduations": [
+    0,
+    100,
+    200
+   ],
+   "titres": [
+    {
+     "quand": "debut",
+     "lignes": [
+      "INDICE 1 :",
+      "LE *THERMOMÈTRE*"
+     ]
+    },
+    {
+     "quand": "surface",
+     "lignes": [
+      "LA SURFACE NE PEUT",
+      "PAS *MONTER PLUS*"
+     ]
+    }
+   ],
+   "niveaux": [
+    {
+     "quand": "debut",
+     "de": 20,
+     "valeur": 20
+    },
+    {
+     "quand": "bout",
+     "valeur": 100,
+     "duree": 1.4
+    }
+   ],
+   "reperes": [
+    {
+     "valeur": 100,
+     "texte": "L'EAU BOUT : 100 °C",
+     "quand": "plafonne",
+     "couleur": "cyan",
+     "style": "plafond"
+    }
+   ],
+   "objet": {
+    "type": "casserole",
+    "contenu": {
+     "type": "steak",
+     "cuisson": "bouilli"
+    },
+    "bouillons": 1.0,
+    "vapeur": 1.0
+   },
+   "chiffres": [
+    {
+     "quand": "100",
+     "valeur": 100,
+     "affichage": "100 °C",
+     "unite": "AU NIVEAU DE LA *MER*",
+     "source": "RICARDO, THE CONVERSATION",
+     "jusqua": "surface"
+    }
+   ]
+  },
+  "indice2": [
+   {
+    "type": "heros",
+    "chapitre": 2,
+    "ambiance": "tension",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "INDICE 2 :",
+       "LA *POÊLE*"
+      ]
+     },
+     {
+      "quand": "jus",
+      "lignes": [
+       "LE JUS S'ÉVAPORE",
+       "*AU CONTACT*"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "poele",
+     "contenu": {
+      "type": "steak",
+      "cuisson": "saisi"
+     },
+     "gresille": 1.0,
+     "vapeur": 0.7
+    },
+    "objet_quand": "debut",
+    "impacts": [
+     "evapore"
+    ],
+    "bruitages": [
+     "gresillement:touche"
+    ]
+   },
+   {
+    "type": "jauge",
+    "a_partir_de": "surface",
+    "chapitre": 2,
+    "ambiance": "tension",
+    "min": 0,
+    "max": 200,
+    "pas": 20,
+    "graduations": [
+     0,
+     100,
+     200
+    ],
+    "titres": [
+     {
+      "quand": "surface",
+      "lignes": [
+       "LA SURFACE *SÈCHE*"
+      ]
+     },
+     {
+      "quand": "grimpe",
+      "lignes": [
+       "BIEN AU-DELÀ",
+       "DE *100 °C*"
+      ]
+     }
+    ],
+    "niveaux": [
+     {
+      "quand": "surface",
+      "de": 100,
+      "valeur": 100
+     },
+     {
+      "quand": "grimpe",
+      "valeur": 175,
+      "duree": 1.3
+     }
+    ],
+    "reperes": [
+     {
+      "valeur": 100,
+      "texte": "L'EAU : 100 °C",
+      "quand": "surface",
+      "couleur": "cyan"
+     }
+    ],
+    "objet": {
+     "type": "poele",
+     "contenu": {
+      "type": "steak",
+      "cuisson": "saisi"
+     },
+     "gresille": 1.0,
+     "vapeur": 0.3
+    }
+   }
+  ],
+  "maillard": [
+   {
+    "type": "heros",
+    "chapitre": 3,
+    "ambiance": "emerveillement",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "LA RÉACTION",
+       "DE *MAILLARD*"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "poele",
+     "contenu": {
+      "type": "steak",
+      "cuisson": "saisi"
+     },
+     "gresille": 1.0,
+     "vapeur": 0.9
+    },
+    "objet_quand": "debut",
+    "impacts": [
+     "maillard"
+    ],
+    "chiffres": [
+     {
+      "quand": "1912",
+      "valeur": 1912,
+      "affichage": "1912",
+      "unite": "DÉCRITE PAR LE CHIMISTE *L.-C. MAILLARD*",
+      "source": "THE CONVERSATION, NC STATE"
+     }
+    ]
+   },
+   {
+    "type": "reaction",
+    "a_partir_de": "sucres",
+    "chapitre": 3,
+    "ambiance": "triomphe",
+    "titres": [
+     {
+      "quand": "sucres",
+      "lignes": [
+       "SUCRES",
+       "+ *ACIDES AMINÉS*"
+      ]
+     },
+     {
+      "quand": "centaines",
+      "lignes": [
+       "DES *CENTAINES*",
+       "DE NOUVELLES MOLÉCULES"
+      ]
+     },
+     {
+      "quand": "couleur",
+      "lignes": [
+       "COULEUR *BRUNE*",
+       "ET ARÔMES DE *GRILLÉ*"
+      ]
+     }
+    ],
+    "infos": [
+     {
+      "quand": "sucres",
+      "texte": "SCHÉMAS SIMPLIFIÉS"
+     }
+    ],
+    "gauche": {
+     "objet": {
+      "type": "sucre_mol"
+     },
+     "texte": "SUCRE"
+    },
+    "droite": {
+     "objet": {
+      "type": "acide_amine"
+     },
+     "texte": "ACIDE AMINÉ"
+    },
+    "choc": "reagissent",
+    "produits": {
+     "quand": "forment"
+    },
+    "apres": {
+     "objet": {
+      "type": "steak",
+      "cuisson": "saisi",
+      "vapeur": 0.8
+     },
+     "quand": "couleur"
+    }
+   }
+  ],
+  "seuil": {
+   "type": "jauge",
+   "chapitre": 3,
+   "ambiance": "tension",
+   "min": 0,
+   "max": 200,
+   "pas": 20,
+   "graduations": [
+    0,
+    100,
+    200
+   ],
+   "titres": [
+    {
+     "quand": "debut",
+     "lignes": [
+      "À BASSE TEMPÉRATURE :",
+      "TRÈS *LENTE*"
+     ]
+    },
+    {
+     "quand": "rapide",
+     "lignes": [
+      "RAPIDE ENTRE",
+      "*130 ET 150 °C*"
+     ]
+    },
+    {
+     "quand": "100",
+     "lignes": [
+      "À 100 °C :",
+      "*TROP LENTE*"
+     ]
+    }
+   ],
+   "infos": [
+    {
+     "quand": "selon",
+     "texte": "SELON LES SOURCES"
+    }
+   ],
+   "niveaux": [
+    {
+     "quand": "debut",
+     "de": 100,
+     "valeur": 100
+    }
+   ],
+   "bandes": [
+    {
+     "de": 130,
+     "a": 150,
+     "texte": "MAILLARD RAPIDE",
+     "quand": "130",
+     "couleur": "ambre"
+    }
+   ],
+   "reperes": [
+    {
+     "valeur": 100,
+     "texte": "L'EAU : 100 °C",
+     "quand": "debut",
+     "couleur": "cyan"
+    }
+   ],
+   "objet": {
+    "type": "casserole",
+    "contenu": {
+     "type": "steak",
+     "cuisson": "bouilli"
+    },
+    "bouillons": 1.0,
+    "vapeur": 1.0
+   }
+  },
+  "astuce": [
+   {
+    "type": "etapes",
+    "chapitre": 4,
+    "ambiance": "resolution",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "LA *LEÇON*",
+       "POUR TA CUISINE"
+      ]
+     }
+    ],
+    "etapes": [
+     {
+      "quand": "seche",
+      "texte": "SÈCHE LA VIANDE"
+     },
+     {
+      "quand": "chauffe",
+      "texte": "POÊLE BIEN CHAUDE"
+     },
+     {
+      "quand": "surcharge",
+      "texte": "PAS TROP DE MORCEAUX"
+     }
+    ]
+   },
+   {
+    "type": "duel",
+    "a_partir_de": "chuter",
+    "chapitre": 4,
+    "ambiance": "resolution",
+    "titres": [
+     {
+      "quand": "chuter",
+      "lignes": [
+       "TROP DE MORCEAUX :",
+       "LA TEMPÉRATURE *CHUTE*"
+      ]
+     }
+    ],
+    "gauche": {
+     "objet": {
+      "type": "poele",
+      "gresille": 0.0,
+      "vapeur": 1.0,
+      "contenus": [
+       {
+        "objet": {
+         "type": "steak",
+         "cuisson": "bouilli"
+        },
+        "dx": -0.42,
+        "dy": -0.28
+       },
+       {
+        "objet": {
+         "type": "steak",
+         "cuisson": "bouilli"
+        },
+        "dx": 0.38,
+        "dy": -0.3
+       },
+       {
+        "objet": {
+         "type": "steak",
+         "cuisson": "bouilli"
+        },
+        "dx": 0.0,
+        "dy": 0.05
+       },
+       {
+        "objet": {
+         "type": "steak",
+         "cuisson": "bouilli"
+        },
+        "dx": -0.4,
+        "dy": 0.32
+       },
+       {
+        "objet": {
+         "type": "steak",
+         "cuisson": "bouilli"
+        },
+        "dx": 0.4,
+        "dy": 0.3
+       }
+      ]
+     },
+     "quand": "chuter",
+     "texte": "TROP CHARGÉE",
+     "verdict": "non",
+     "verdict_quand": "vapeur"
+    },
+    "droite": {
+     "objet": {
+      "type": "poele",
+      "manche": "droite",
+      "gresille": 1.0,
+      "contenu": {
+       "type": "steak",
+       "cuisson": "saisi"
+      }
+     },
+     "quand": "chuter",
+     "texte": "AVEC DE LA PLACE",
+     "verdict": "oui",
+     "verdict_quand": "vapeur+0.5"
+    }
+   }
+  ],
+  "bonus": {
+   "type": "heros",
+   "chapitre": 4,
+   "ambiance": "triomphe",
+   "titres": [
+    {
+     "quand": "debut",
+     "lignes": [
+      "LA MÊME *RÉACTION*"
+     ]
+    },
+    {
+     "quand": "pain",
+     "lignes": [
+      "PAIN, FRITES,",
+      "*CAFÉ TORRÉFIÉ*"
+     ]
+    }
+   ],
+   "objets": [
+    {
+     "objet": {
+      "type": "steak",
+      "cuisson": "saisi",
+      "vapeur": 0.7
+     },
+     "quand": "debut",
+     "jusqua": "pain",
+     "taille": 0.85
+    },
+    {
+     "objet": {
+      "type": "pain",
+      "grille": 1.0
+     },
+     "quand": "pain",
+     "dx": -265,
+     "taille": 0.55
+    },
+    {
+     "objet": {
+      "type": "frites"
+     },
+     "quand": "frites",
+     "dx": 0,
+     "taille": 0.55
+    },
+    {
+     "objet": {
+      "type": "cafe"
+     },
+     "quand": "cafe",
+     "dx": 265,
+     "taille": 0.5
+    }
+   ]
+  },
+  "outro": {
+   "type": "fin",
+   "prochain": [
+    "POURQUOI L'*OIGNON*",
+    "TE FAIT PLEURER ?"
+   ],
+   "quand": "oignon",
+   "sources_quand": "sources",
+   "objet": {
+    "type": "oignon"
+   }
+  }
+ },
+ "voix_libre": {
+  "moteur": "kyutai-1.6b"
+ },
+ "voix": {
+  "respirations": {
+   "hook": 0.9,
+   "indice1": 0.8,
+   "indice2": 0.8,
+   "maillard": 1.0,
+   "seuil": 0.9,
+   "astuce": 0.8,
+   "bonus": 0.8
+  }
+ },
+ "sources": [
+  {
+   "editeur": "Ricardo Cuisine (Christina Blais, chimie des aliments)",
+   "titre": "How to Brown Meat",
+   "url": "https://www.ricardocuisine.com/en/articles/food-chemistry/326-how-to-brown-meat",
+   "extraits": [
+    "In fact, it happens starting around 150 °C (300 °F), well beyond the boiling point of water (which is 100 °C/215 °F).",
+    "This is why boiled meat does not brown.",
+    "The meat has a gray colour and it tastes like boiled meat!",
+    "If the pan is hot enough and there is space between pieces of meat, the juice will evaporate almost instantly on contact",
+    "The surface of the meat will not reach the temperature required to trigger the Maillard reaction if the pan is not hot enough and is overcrowded with meat.",
+    "This browning, called the Maillard reaction, happens when meat proteins join with sugar to form new molecules responsible for roasted aromas and flavours."
+   ],
+   "sert_a": "viande bouillie grise ; eau à 100 °C ; Maillard vers 150 °C ; le jus s'évapore au contact d'une poêle chaude ; poêle surchargée"
+  },
+  {
+   "editeur": "The Conversation (Les Copeland, Université de Sydney)",
+   "titre": "Kitchen science: from sizzling brisket to fresh baked bread, the chemical reaction that makes our favourite foods taste so good",
+   "url": "https://theconversation.edu.au/kitchen-science-from-sizzling-brisket-to-fresh-baked-bread-the-chemical-reaction-that-makes-our-favourite-foods-taste-so-good-58577",
+   "extraits": [
+    "first described by a French physician and biochemist, Louis-Camille Maillard, in 1912",
+    "These reactions produce hundreds of chemical compounds",
+    "These reactions occur most rapidly under conditions of low moisture and at temperatures above about 130°C.",
+    "Foods cooked by boiling or steaming do not turn brown",
+    "the temperature only reaches about 100°C",
+    "roast meat, potato chips, bread and other bakery products, coffee, chocolate and confectionery"
+   ],
+   "sert_a": "1912 ; des centaines de composés (couleur, arômes) ; rapide au-dessus d'environ 130 °C ; la cuisson à l'eau ne brunit pas, ≈ 100 °C ; pain, chips, café"
+  },
+  {
+   "editeur": "Live Science (Margaret Osborne)",
+   "titre": "What happens to meat as it's cooked?",
+   "url": "https://www.livescience.com/chemistry/what-happens-to-meat-as-it-s-cooked",
+   "extraits": [
+    "But what helps give cooked meat its signature savory, caramelized flavor is a series of chemical reactions collectively known as the Maillard reaction, which occurs when amino acids interact with sugars at temperatures above about 285 F (141 C)."
+   ],
+   "sert_a": "acides aminés + sucres ; seuil ≈ 141 °C"
+  },
+  {
+   "editeur": "Alimentarium (musée de l'alimentation, Vevey)",
+   "titre": "La réaction de Maillard",
+   "url": "https://www.alimentarium.org/fr/savoir/la-reaction-de-maillard",
+   "extraits": [
+    "À 90°C, la réaction de Maillard se produit lentement.",
+    "Ainsi, dès 115°C, la réaction augmente et, dès 130°C, elle se déroule très rapidement.",
+    "Pour augmenter sa vitesse, il faut que la surface de l'aliment dépasse le point d'ébullition de l'eau (100°C).",
+    "De nouvelles molécules sont formées à partir des acides aminés et certains sucres simples.",
+    "Louis Camille Maillard (1878-1936)"
+   ],
+   "sert_a": "lente à basse température ; très rapide dès 130 °C ; dépasser 100 °C ; acides aminés et sucres ; chimiste français"
+  },
+  {
+   "editeur": "NC State University, CALS (D'Lyn Ford ; expert : Gabriel Keith Harris, science des aliments)",
+   "titre": "The Science of Steak on the Grill",
+   "url": "https://cals.ncsu.edu/news/the-science-of-steak-on-the-grill/",
+   "extraits": [
+    "A steak also contains moisture that needs to evaporate before Maillard can begin.",
+    "Water holds down the temperature of the meat, so as it leaves, surface temperatures rise to around 350 degrees",
+    "One of the first important steps to getting a Maillard reaction going is this surface dehydration.",
+    "a French physician and chemist who first described the reaction in 1912"
+   ],
+   "sert_a": "l'eau doit s'évaporer ; la surface sèche et monte vers 350 °F (≈ 177 °C) ; 1912"
+  },
+  {
+   "editeur": "Université du Wisconsin-Madison, CALS (Grow)",
+   "titre": "Five things everyone should know about the Maillard reaction",
+   "url": "https://grow.cals.wisc.edu/deprecated/food-systems/five-things-everyone-should-know-about-the-maillard-reaction",
+   "extraits": [
+    "Water tends to slow or stop the reaction, which is why boiling doesn't cause foods to brown."
+   ],
+   "sert_a": "la cuisson à l'eau ne brunit pas"
+  },
+  {
+   "editeur": "Jessica Gavin (scientifique culinaire)",
+   "titre": "Maillard Reaction: The Key to Flavor Development",
+   "url": "https://www.jessicagavin.com/maillard-reaction/",
+   "extraits": [
+    "As long as the surface is wet, it can't get much hotter than water's boiling point, 212°F (100°C).",
+    "A dry surface, a hot pan, and a slightly alkaline environment, like a pinch of baking soda, all speed up browning."
+   ],
+   "sert_a": "surface mouillée ≈ 100 °C au plus ; surface sèche et poêle chaude"
+  },
+  {
+   "editeur": "Williams Sonoma",
+   "titre": "Searing Basics",
+   "url": "https://www.williams-sonoma.com/recipe/tip/searing-basics.html",
+   "extraits": [
+    "Be sure to pat the meat or seafood dry with paper towels before searing, or the moisture will hinder proper browning.",
+    "Allow space between pieces of meat or one piece of meat and the sides of the pan.",
+    "Too much food crowding the pan will lower the temperature, trap moisture and create steam"
+   ],
+   "sert_a": "sécher avec du papier absorbant ; ne pas surcharger : la température chute, vapeur"
+  },
+  {
+   "editeur": "Scientific American (Karen Hopkin, 60-Second Science)",
+   "titre": "Food Chemists Celebrate Tasty Centennial",
+   "url": "https://www.scientificamerican.com/podcast/episode/food-chemists-celebrate-tasty-cente-12-10-10/",
+   "extraits": [
+    "in 1912 Louis-Camille Maillard first described what happens when you cook sugars along with protein.",
+    "the good stuff in everything from grilled steak and French fries to dark roast coffee, maple syrup, and crusty bread."
+   ],
+   "sert_a": "1912 ; frites, café torréfié, croûte du pain"
+  },
+  {
+   "editeur": "American Chemical Society",
+   "titre": "Why Does Your Coffee Taste and Smell Delicious?",
+   "url": "https://search.acs.org/content/dam/acsorg/pressroom/reactions/infographics/why-does-your-coffee-taste-and-smell-delicious.pdf",
+   "extraits": [
+    "Hundreds of coffee flavor compounds are formed from Maillard chemistry"
+   ],
+   "sert_a": "des centaines de composés d'arôme ; café torréfié"
+  },
+  {
+   "editeur": "Library of Congress (Everyday Mysteries)",
+   "titre": "Why does chopping an onion make you cry?",
+   "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+   "extraits": [
+    "Onions produce the chemical irritant known as syn-Propanethial-S-oxide."
+   ],
+   "sert_a": "épisode suivant (oignon)"
+  },
+  {
+   "editeur": "Live Science (Donavyn Coffey)",
+   "titre": "Why does slicing onions make you cry?",
+   "url": "https://www.livescience.com/32299-why-does-slicing-onions-make-me-cry.html",
+   "extraits": [
+    "Keep knives sharp, and cut gently to spray less."
+   ],
+   "sert_a": "épisode suivant (comment éviter les larmes)"
+  }
+ ],
+ "calcul": "Aucun calcul. 350 °F (NC State) = (350 − 32) × 5/9 ≈ 177 °C : le niveau du thermomètre de la poêle (175 °C) est un ordre de grandeur illustratif cohérent avec cette source, sans chiffre affiché. 100 °C : ébullition de l'eau au niveau de la mer (Ricardo, The Conversation, Jessica Gavin). Seuil « entre 130 et 150 °C environ, selon les sources » : 130 °C (The Conversation, Alimentarium), 141 °C (Live Science), 150 °C (Ricardo).",
+ "images": "Steaks dessinés (couleurs fidèles : cru rouge, bouilli gris, saisi brun). Thermomètre : graduations de 0 à 200 °C ; niveaux : 20 °C au départ (illustratif), 100 °C (eau qui bout), ≈ 175 °C pour la poêle (illustratif, cohérent avec ≈ 350 °F de NC State) ; bande 130-150 °C = plage où les sources placent la réaction rapide. Molécules : schémas simplifiés (affiché « SCHÉMAS SIMPLIFIÉS ») d'un sucre (cycle de 6 atomes) et d'un acide aminé ; le nuage de points de couleur illustre de nouvelles molécules, ce n'est pas un décompte. Poêle « trop chargée » : illustration. Pain, frites, grain de café, oignon : illustrations.",
+ "publication": {
+  "titre": "Pourquoi la viande bouillie reste grise ?",
+  "legende": "Un steak bouilli reste gris, le même à la poêle devient brun : tout se joue à la température. LA SCIENCE DANS L'ASSIETTE, épisode 1.\nSources : Ricardo Cuisine (C. Blais), The Conversation (L. Copeland, Univ. de Sydney), Live Science, Alimentarium, NC State University, Univ. du Wisconsin-Madison, Jessica Gavin, Williams Sonoma, Scientific American, American Chemical Society ; oignon : Library of Congress, Live Science.\n#sciencedanslassiette #cuisine #science #chimie #astucecuisine #culturegenerale #apprendresurtiktok",
+  "hashtags": [
+   "#sciencedanslassiette",
+   "#cuisine",
+   "#science",
+   "#chimie",
+   "#astucecuisine",
+   "#culturegenerale",
+   "#apprendresurtiktok"
+  ],
+  "contenu_ia": true
+ },
+ "prochain": "Pourquoi l'oignon te fait pleurer, et comment l'éviter (épisode 2 ; sources repérées : Library of Congress, Everyday Mysteries, « Onions produce the chemical irritant known as syn-Propanethial-S-oxide. » ; Live Science, étude PNAS de 2025 sur la découpe filmée à grande vitesse, « Keep knives sharp, and cut gently to spray less. » ; à compléter : enzyme LFS (études japonaises de 2002), astuces (oignon froid) à sourcer)"
+}

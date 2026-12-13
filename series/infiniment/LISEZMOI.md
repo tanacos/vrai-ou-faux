@@ -1,5 +1,10 @@
 # INFINIMENT — de l'infiniment petit à l'infiniment grand
 
+> **Série arrêtée le 13/12/2026** (décision de Nathan), remplacée par « LA SCIENCE DANS L'ASSIETTE »
+> (`series/assiette/`, `ROUTINE_ASSIETTE.md`). Les épisodes 7 (14/12) et 8 (21/12), déjà programmés, sortent ;
+> l'épisode 9 annoncé à la fin de l'épisode 8 ne sera pas fait. Ce dossier reste comme archive et comme exemple
+> du moteur.
+
 Série TikTok narrée (voix de synthèse « Estelle »), format mini-reportage, **un épisode par semaine** (routine
 automatique : `ROUTINE_REPORTAGE.md` à la racine du dépôt). Une question qui intrigue, un voyage dans les échelles,
 une révélation chiffrée et sourcée, une chute, l'annonce du prochain épisode. 80 à 90 s.
