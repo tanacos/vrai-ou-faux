@@ -622,28 +622,43 @@
   }
  },
  "voix_libre": {
-  "moteur": "kyutai-1.6b"
+  "moteur": "kyutai-1.6b",
+  "voix_16b": "cml-tts/fr/12977_10625_000037-0001_enhanced.wav",
+  "temperature_16b": 0.6,
+  "cfg": 3.0,
+  "prises": 2,
+  "nom_voix": "lectrice CML-TTS 12977 (livres audio LibriVox)",
+  "licence_voix": "CML-TTS (CC BY 4.0) : crédit « Voix : CML-TTS (CC BY 4.0) » en légende (accord de Nathan du 13/12/2026) ; modèle Kyutai TTS 1.6B (poids CC BY 4.0)",
+  "mots_exacts": [
+   "steak"
+  ]
  },
  "voix": {
   "fournisseur": "Kyutai",
   "modele": "kyutai/tts-1.6b-en_fr",
-  "nom": "Estelle",
-  "voix_16b": "unmute-prod-website/developpeuse-3.wav",
+  "nom": "lectrice CML-TTS 12977 (livres audio LibriVox)",
+  "voix_16b": "cml-tts/fr/12977_10625_000037-0001_enhanced.wav",
   "tempo": 1.0,
-  "eclaircir": true,
+  "eclaircir": false,
   "prise": "voix/prise.mp3",
   "mots": "voix/prise_mots.json",
   "horodatage": "faster-whisper medium (transcription indépendante)",
-  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0",
+  "licence": "CML-TTS (CC BY 4.0) : crédit « Voix : CML-TTS (CC BY 4.0) » en légende (accord de Nathan du 13/12/2026) ; modèle Kyutai TTS 1.6B (poids CC BY 4.0)",
+  "temperature": 0.6,
+  "cfg": 3.0,
+  "prises": 2,
   "respirations": {
-   "hook": 0.9,
-   "indice1": 0.8,
-   "indice2": 0.8,
-   "maillard": 1.0,
-   "seuil": 0.9,
-   "astuce": 0.8,
-   "bonus": 0.8
-  }
+   "hook": 0.7,
+   "indice1": 0.6,
+   "indice2": 0.6,
+   "maillard": 0.8,
+   "seuil": 0.7,
+   "astuce": 0.6,
+   "bonus": 0.6
+  },
+  "pauses": 0.75,
+  "traitement": "naturel",
+  "pause_max_s": 0.32
  },
  "sources": [
   {

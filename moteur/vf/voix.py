@@ -267,7 +267,7 @@ class Montage:
     """Prise resserrée : silences trop longs raccourcis, voix traitée, mots replacés sur la nouvelle chronologie."""
 
     def __init__(self, narr, prise_mp3, mots_json, debut=0.12, fin=0.35, garder_pauses=1.0, tempo=1.0,
-                 respirations=None, eclaircir=False):
+                 respirations=None, eclaircir=False, traitement="radio", pause_max=None):
         """tempo > 1 accélère légèrement la voix sans changer sa hauteur (ffmpeg atempo, 1,03 à 1,08 conseillé).
         respirations = {id de bloc: secondes} : silence minimal APRÈS ce bloc (laisser « atterrir » une révélation,
         le temps d'une image forte et de la musique), obtenu en insérant du silence."""
@@ -319,6 +319,49 @@ class Montage:
                 excess = L - P
                 c0 = s0 + (L - excess) / 2           # on garde la moitié de la pause de chaque côté
                 cuts.append((c0, c0 + excess))
+        # filet de sécurité (`pause_max`, secondes) : une pause DANS un bloc encore plus longue que pause_max après
+        # les coupes ci-dessus est ramenée à pause_max. L'horodatage de Whisper déborde souvent sur le silence (fin
+        # de mot tardive, début du mot suivant précoce) : la pause vue entre les deux mots est alors trop courte et
+        # n'est pas coupée (13/12/2026, ASSIETTE 01 : 0,53 s gardées après « il ressort gris. » pour 0,26 s visées).
+        # Les passages d'un bloc à l'autre (respirations), le début et la fin de la prise ne sont pas touchés ; une
+        # pause demandée dans la narration (balise de pause) garde sa durée.
+        if pause_max:
+            # silence vu comme à l'écoute : 35 dB sous la trame la plus forte (le seuil du montage, plus bas, compte
+            # comme de la parole la traîne des mots et les respirations, qui s'entendent pourtant comme un blanc)
+            sil_p = env < float(env.max()) - 35.0
+            # une respiration ou un claquement de lèvres (au plus 0,15 s, 25 dB sous la trame la plus forte : rien
+            # de la parole) au milieu d'un blanc ne le coupe pas en deux
+            bords = np.flatnonzero(np.diff(sil_p.astype(np.int8))) + 1
+            morceaux = np.split(np.arange(len(sil_p)), bords)
+            for j in range(1, len(morceaux) - 1):
+                m = morceaux[j]
+                if (not sil_p[m[0]] and len(m) <= 15 and float(env[m].max()) < float(env.max()) - 25.0
+                        and sil_p[morceaux[j - 1][0]] and sil_p[morceaux[j + 1][0]]):
+                    sil_p[m] = True
+            debuts = [t0 for t0, _ in times]
+            k, n = 0, len(sil_p)
+            while k < n:
+                if not sil_p[k]:
+                    k += 1
+                    continue
+                k0 = k
+                while k < n and sil_p[k]:
+                    k += 1
+                r0, r1 = k0 * hop, k * hop
+                avant = [i for i, t0 in enumerate(debuts) if t0 < r0]
+                apres = [i for i, t0 in enumerate(debuts) if t0 >= r0]
+                if not avant or not apres or W[avant[-1]]["bloc"] != W[apres[0]]["bloc"]:
+                    continue
+                i = apres[0] - 1
+                permis = pause_max
+                if W[i + 1]["pause_avant"]:
+                    permis = max(permis, pause_cible(W[i]["texte"], False, W[i + 1]["pause_avant"]) * garder_pauses)
+                dedans = [c for c in cuts if c[0] >= r0 - 1e-6 and c[1] <= r1 + 1e-6]
+                garde_ici = (r1 - r0) - sum(c1 - c0 for c0, c1 in dedans)
+                if garde_ici > permis + 0.02:
+                    cuts = [c for c in cuts if c not in dedans] + [(r0 + permis / 2, r1 - permis / 2)]
+                    self.pauses_plafonnees = getattr(self, "pauses_plafonnees", 0) + 1
+            cuts.sort()
         # silence de tête et de queue
         first = times[0][0]
         lead = max(first - 0.05 - debut, 0.0)
@@ -395,7 +438,7 @@ class Montage:
         # bornes des mots : jamais au-delà du début du mot suivant
         for i in range(len(self.mots) - 1):
             self.mots[i]["e"] = min(self.mots[i]["e"], self.mots[i + 1]["s"])
-        self.voix = traiter(self.brut, eclaircir_voix=eclaircir)
+        self.voix = traiter_naturel(self.brut) if traitement == "naturel" else traiter(self.brut, eclaircir_voix=eclaircir)
 
     def vers_monte(self, t):
         pts = self.map_pts
@@ -597,6 +640,23 @@ def traiter(x, cible_lufs=-16.5, plafond_db=-1.5, eclaircir_voix=False):
         y = signal.lfilter(b, a, y)
     y *= 10 ** ((-20.0 - _lufs_mono(y)) / 20)
     y = compresseur(y, seuil_db=-26.0, ratio=3.5, att=0.004, rel=0.14)
+    y *= 10 ** ((cible_lufs - _lufs_mono(y)) / 20)
+    y, _ = LN.limiter(y[:, None], plafond_db, look_ms=2.0, rel_ms=80.0)
+    return y[:, 0]
+
+
+def traiter_naturel(x, cible_lufs=-16.5, plafond_db=-1.5, aigus_db=2.5):
+    """Voix « naturelle » (mesures du 13/12/2026, voix comparée à l'enregistrement réel de la même lectrice) : ni
+    aigus artificiels (l'exciteur d'eclaircir ajoutait du souffle : netteté -2,9 dB), ni compresseur (il remontait
+    le souffle entre les syllabes) ; passe-haut 70 Hz, égalisation douce, dé-esseur, coupure propre au-delà de
+    11,5 kHz (rien d'utile dans une prise à 24 kHz), niveau puis limiteur de crête."""
+    y = signal.sosfilt(signal.butter(2, 70, "highpass", fs=SR, output="sos"), x)
+    for kind, f, q, g in (("lowshelf", 180, 0.7, 1.5), ("peak", 320, 1.0, -1.5), ("peak", 3000, 0.8, 0.8),
+                          ("highshelf", 6000, 0.6, aigus_db)):
+        b, a = _biquad(kind, f, q, g)
+        y = signal.lfilter(b, a, y)
+    y = _deesseur(y, seuil_db=-30.0, ratio=3.0)
+    y = signal.sosfiltfilt(signal.butter(8, 11500, "lowpass", fs=SR, output="sos"), y)
     y *= 10 ** ((cible_lufs - _lufs_mono(y)) / 20)
     y, _ = LN.limiter(y[:, None], plafond_db, look_ms=2.0, rel_ms=80.0)
     return y[:, 0]

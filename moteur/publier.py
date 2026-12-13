@@ -272,16 +272,26 @@ def journal(ep_dir, kv):
     print(json.dumps(e, ensure_ascii=False, indent=1))
 
 
+CREDIT_CML = "Voix : CML-TTS (CC BY 4.0)"
+
+
 def legende(ep_dir, rapport=None):
     """Légende publiée = légende du script. Décision de Nathan du 28/10/2026 : légende simple, sans mention de la
-    voix de synthèse ni ligne de crédit (et sans étiquette IA TikTok, `isAigc: false`). Le crédit qu'exige la
+    voix de synthèse ni ligne de crédit (et sans étiquette IA TikTok, `isAigc: false`) ; exception : une voix tirée de
+    CML-TTS (LA SCIENCE DANS L'ASSIETTE depuis le 13/12/2026) porte son crédit de licence, « Voix : CML-TTS (CC BY 4.0) ». Le crédit qu'exige la
     licence des pictogrammes game-icons est affiché dans la vidéo (fin du quiz, `vf/episode.py`) ; INFINIMENT
     refuse ces pictogrammes (`rp/rendu.py valider`). Une ancienne ligne « Voix de synthèse » ou « Pictogrammes »
     restée dans un script est retirée ici. `rapport` n'est plus utilisé (gardé pour les appels existants)."""
     spec, num, slug = episode_info(ep_dir)
     lignes = spec["publication"]["legende"].strip().split("\n")
     lignes = [l_ for l_ in lignes if not l_.strip().lower().startswith(("voix de synthèse", "pictogrammes :",
-                                                                        "pictogramme :"))]
+                                                                        "pictogramme :", "voix : cml-tts"))]
+    # voix tirée de CML-TTS (licence CC BY 4.0) : crédit obligatoire, accepté par Nathan le 13/12/2026 ; placé
+    # avant la ligne des mots-dièse
+    v16 = str((spec.get("voix_libre") or {}).get("voix_16b") or (spec.get("voix") or {}).get("voix_16b") or "")
+    if v16.startswith("cml-tts/"):
+        k = len(lignes) - 1 if lignes and lignes[-1].strip().startswith("#") else len(lignes)
+        lignes.insert(k, CREDIT_CML)
     txt = "\n".join(lignes).strip()
     print(txt)
     return txt

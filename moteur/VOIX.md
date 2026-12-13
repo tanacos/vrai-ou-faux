@@ -110,3 +110,29 @@ Procédure conservée pour mémoire (épisodes de démonstration `demos/004-somm
 d'ElevenLabs ; le relais passe par une branche jetable du dépôt public, donc les prises relayées sont publiques),
 horodatage par `creative_transcribe_audio`, champ `voix` du script. Offre gratuite : aucun usage commercial, même
 après un abonnement (« before or after », https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform).
+
+
+## Réglages par épisode (13/12/2026)
+
+Dans `episode.json` → `voix_libre` : `voix_16b` (voix du dépôt `kyutai/tts-voices`, ex.
+`cml-tts/fr/12977_10625_000037-0001_enhanced.wav`), `temperature_16b` (0,6), `cfg` (guidage, valeurs permises 1 à 4
+par pas de 0,5 ; 2 par défaut, 3 = voix plus expressive), `prises` (nombre de prises vérifiées par bloc ; la plus
+mélodieuse est gardée, mesure Praat via `praat-parselmouth`), `mots_exacts` (mots clés que la transcription doit
+entendre tels quels), `nom_voix`, `licence_voix`.
+Vérification durcie le 13/12/2026 : un passage remplacé par autre chose (ressemblance écrite et phonétique sous 0,5
+pour 2 mots ou plus, sous 0,4 pour un mot de 4 lettres ou plus) fait refaire la prise ; avant, un passage inventé
+de même longueur passait (« elle est très lente » prononcé « pas d'emprendre connaissance »). Rejouée sur les 310
+blocs archivés, la règle ne refuse que les deux vraies erreurs d'ASSIETTE 01 (les homophones comme « peaux » /
+« pots » passent grâce à la clé phonétique).
+Dans `episode.json` → `voix` : `traitement` (`"radio"` par défaut : chaîne d'origine ; `"naturel"` : sans
+exciteur ni compresseur, mesuré plus net), `pauses` (multiplie les pauses gardées au montage), `pause_max_s`
+(plafond des pauses à l'intérieur d'un bloc, mesuré sur l'onde : l'horodatage de Whisper déborde sur les silences
+et laissait passer des pauses de 0,5 s ; une respiration au milieu d'un blanc ne le coupe pas en deux),
+`respirations`.
+
+Mesures du 13/12/2026 (Praat, voix générée comparée à l'enregistrement réel de la même lectrice et à 14 voix
+humaines) : le « haché » venait des pauses longues à chaque ponctuation (5 pauses de 0,3 à 0,6 s en 12,7 s, contre
+aucune au-delà de 0,11 s chez la vraie lectrice) ; le « bruit » du timbre de la lectrice (rapport harmoniques/bruit
+12,2 dB dans son vrai enregistrement, 19,9 dB pour Estelle), aggravé par l'exciteur d'`eclaircir` (−2,9 dB). Pas
+d'anomalie de rythme, de micro-coupures ni de battement à 12,5 Hz (trames du codec Mimi) par rapport aux voix humaines.
+Crédit obligatoire pour une voix CML-TTS (CC BY 4.0) : ajouté par `publier.py legende`.

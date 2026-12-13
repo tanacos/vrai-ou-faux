@@ -74,10 +74,16 @@ Crée `series/assiette/epNN/` (NN sur 2 chiffres) en suivant `moteur/rp/FORMAT_R
   « Prochain épisode : … Les sources sont en description. »). Nombres en chiffres, « degrés » en toutes lettres,
   sans points de suspension ni balises.
 - `episode.json` : `"theme": "cuisine"`, `"serie": "LA SCIENCE DANS L'ASSIETTE"`, `chapitres`, `blocs`, `scenes`
-  (chaque scène avec son `chapitre`, des plans de 2 à 4 s), `voix_libre`, `sources`, `calcul`, `images`,
+  (chaque scène avec son `chapitre`, des plans de 2 à 4 s), `voix_libre` et `voix` **recopiés de `ep01`** (voix de la
+  série : lectrice CML-TTS 12977, `cfg` 3, `prises` 2, traitement « naturel », pauses ×0,75, `pause_max_s` 0,32 ;
+  voir la bible, section « Voix » ; dans `voix_libre.mots_exacts`, les mots anglais ou noms propres de l'épisode
+  que la voix risque d'écorcher, comme « steak »), `sources`, `calcul`, `images`,
   `publication` (légende **simple**, décision de Nathan du 28/10/2026 ; modèle : `ep01` : accroche + « LA SCIENCE
   DANS L'ASSIETTE, épisode N. », puis « Sources : … », puis les mots-dièse dont `#sciencedanslassiette`,
-  indispensable au comptage de la file ; ni explication en plus, ni mention de la voix, ni crédit), `prochain`.
+  indispensable au comptage de la file ; ni explication en plus ni mention de l'IA ; le crédit de licence de la voix,
+  « Voix : CML-TTS (CC BY 4.0) », est ajouté automatiquement par `publier.py legende` : ne pas le retirer), `prochain`.
+- Écriture pour la voix : chaque ponctuation devient une pause ; lier les idées plutôt qu'aligner des fragments de
+  deux ou trois mots (mesuré le 13/12/2026 : c'est ce qui rendait la voix « hachée »).
 - Pictogrammes : pas de `gi:` (game-icons), leur licence exige un crédit que le reportage n'affiche pas ; `valider`
   les refuse. Préfère les objets dessinés du moteur (`moteur/rp/objets_cuisine.py`) ; un objet qui manque se
   dessine dans ce fichier (formes simples, couleurs fidèles), jamais d'image téléchargée.
@@ -119,6 +125,7 @@ setsid nohup python3 moteur/voix_libre.py generer series/assiette/epNN --declare
   > /tmp/voix_epNN.log 2>&1 < /dev/null & disown
 sleep 480; tail -3 /tmp/voix_epNN.log
 ```
+Avec `prises: 2`, compte environ 25 à 35 minutes (deux prises vérifiées par bloc, la plus mélodieuse est gardée).
 Exigé : une dernière ligne avec `"tout_verifie": true` et `"declare": true`. Voix impossible (réseau) : statut
 `en attente de voix` (`python3 moteur/publier.py journal series/assiette/epNN --statut "en attente de voix"`), push,
 rapport. Ajoute dans `episode.json` → `voix` des `respirations` (0,8 à 1,3 s après les révélations). Point de

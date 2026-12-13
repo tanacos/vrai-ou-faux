@@ -87,15 +87,43 @@ def mots(texte):
     return [norm(w) for w in texte.replace("'", " ").replace("’", " ").replace("-", " ").split() if norm(w)]
 
 
-def verifier(transcrire, audio16, attendu):
+def cle_phon(w):
+    """Clé phonétique grossière d'un mot déjà normalisé : les homophones (« peaux » et « pots », « bout » et
+    « boue ») donnent la même clé, pour ne pas compter comme mal dit un mot simplement transcrit autrement."""
+    w = re.sub(r"e$", "", w) if len(w) > 2 else w
+    w = re.sub(r"[sxtdzp]+$", "", w) if len(w) > 2 else w
+    for a, b in (("eau", "o"), ("au", "o"), ("ph", "f"), ("qu", "k"), ("ck", "k"), ("c", "k"), ("ai", "e"),
+                 ("ei", "e"), ("er", "e"), ("ez", "e"), ("y", "i"), ("h", "")):
+        w = w.replace(a, b)
+    return re.sub(r"(.)\1+", r"\1", w)
+
+
+def ressemblance(attendus, entendus):
+    """Ressemblance (0 à 1) de deux suites de mots normalisés, sur l'écrit et sur la clé phonétique (la meilleure)."""
+    r1 = difflib.SequenceMatcher(None, "".join(attendus), "".join(entendus), autojunk=False).ratio()
+    r2 = difflib.SequenceMatcher(None, "".join(map(cle_phon, attendus)), "".join(map(cle_phon, entendus)),
+                                 autojunk=False).ratio()
+    return max(r1, r2)
+
+
+def verifier(transcrire, audio16, attendu, exacts=()):
     """Transcription indépendante d'un paragraphe. Échec si un passage de 3 mots ou plus manque, si 3 mots ou plus
     s'ajoutent (hors nombres transcrits en chiffres), ou si quelque chose est ajouté avant le premier mot.
+    Échec aussi si un passage est remplacé par autre chose (13/12/2026, ASSIETTE 01 : « elle est très lente »
+    prononcé « pas d'emprendre connaissance » était passé, la règle « mots déformés mais présents » ne regardant que
+    le nombre de mots) ou si un mot de `exacts` (mots clés de l'épisode, voix_libre.mots_exacts) n'est pas entendu
+    autant de fois qu'il est écrit (« steak » prononcé « stack »).
     La même transcription fournit les mots horodatés du paragraphe (« mots », en secondes depuis son début)."""
     entendu, mots_h = transcrire(audio16)
     e, h = mots(attendu), mots(entendu)
     ops = difflib.SequenceMatcher(None, e, h, autojunk=False).get_opcodes()
     trous, ajouts = [], []
     for tag, i1, i2, j1, j2 in ops:
+        if tag == "replace" and not any(ch.isdigit() for w in h[j1:j2] for ch in w):
+            r = ressemblance(e[i1:i2], h[j1:j2])
+            if (i2 - i1 >= 2 and r < 0.5) or (i2 - i1 == 1 and len(e[i1]) >= 4 and r < 0.4):
+                trous.append(f"mal dit : {' '.join(e[i1:i2])} → {' '.join(h[j1:j2])}")
+                continue
         chiffres = any(ch.isdigit() for w in h[j1:j2] for ch in w)
         if tag in ("delete", "replace") and i2 - i1 >= 3:
             if tag == "replace" and chiffres:
@@ -120,6 +148,10 @@ def verifier(transcrire, audio16, attendu):
         p = duree_parole(audio16)
         if p > 0.3 * syllabes(attendu) + 0.35:
             etire = round(p, 2)
+    for x in exacts:
+        for w in set(mots(x)):
+            if h.count(w) < e.count(w):
+                deforme.append(f"mot clé mal dit : {w}")
     ok = not trous and not ajouts and not ajout_debut and not court and not deforme and etire is None
     return ok, {"entendu": entendu, "trous": trous + deforme, "ajouts": ajouts, "ajout_debut": ajout_debut,
                 "parole_etiree_s": etire, "mots": mots_h}
@@ -265,6 +297,23 @@ def assurer_memoire(cible_gio=14.0):
         return dict(erreur=f"{type(e).__name__}: {e}"[:200])
 
 
+def melodie(a, sr):
+    """Étendue mélodique d'une prise (demi-tons entre les 5e et 95e centiles de la hauteur) : plus c'est grand, moins
+    la voix est plate. Sans parselmouth (Praat), renvoie 0 : la première prise vérifiée est alors gardée."""
+    try:
+        import parselmouth
+    except ImportError:
+        return 0.0
+    p = parselmouth.Sound(np.asarray(a, np.float64), sampling_frequency=sr).to_pitch_ac(
+        time_step=0.01, pitch_floor=75, pitch_ceiling=600)
+    f = p.selected_array["frequency"]
+    f = f[f > 0]
+    if len(f) < 20:
+        return 0.0
+    st = 12 * np.log2(f / np.median(f))
+    return float(np.percentile(st, 95) - np.percentile(st, 5))
+
+
 def generer(ep_dir, declarer=False, refaire=None):
     import resource
 
@@ -277,7 +326,7 @@ def generer(ep_dir, declarer=False, refaire=None):
     path_ep = os.path.join(ep_dir, "episode.json")
     c = json.load(open(path_ep, encoding="utf-8"))
     r = dict(moteur="kyutai-1.6b", voix="estelle", langue="french_24l", temperature=0.4, max_tokens=80, tentatives=4,
-             silence_entre_blocs=0.5, temperature_16b=0.6, voix_16b=VOIX_16B, asr="medium")
+             silence_entre_blocs=0.5, temperature_16b=0.6, voix_16b=VOIX_16B, asr="medium", cfg=2.0, prises=1)
     r.update(c.get("voix_libre") or {})
     blocs = blocs_a_lire(ep_dir, c)
     t0 = time.time()
@@ -292,7 +341,7 @@ def generer(ep_dir, declarer=False, refaire=None):
 
         dsm = DSM.from_checkpoint_info(CheckpointInfo.from_hf_repo(DEFAULT_DSM_TTS_REPO), n_q=32,
                                        temp=r["temperature_16b"], device="cpu")
-        cond = dsm.make_condition_attributes([dsm.get_voice_path(r["voix_16b"])], cfg_coef=2.0)
+        cond = dsm.make_condition_attributes([dsm.get_voice_path(r["voix_16b"])], cfg_coef=float(r["cfg"]))
         sr = dsm.mimi.sample_rate
         dtype = str(next(dsm.lm.parameters()).dtype)
 
@@ -356,13 +405,22 @@ def generer(ep_dir, declarer=False, refaire=None):
             # bloc très court (« C'est faux ! ») : 2 fois plus d'essais, chacun ne coûte que 20 à 30 s (21/10/2026 :
             # 2 rejets sur 3 pour « C'est faux ! », la vérification stricte des blocs courts fait son travail)
             n_max = r["tentatives"] * (2 if len(mots(lu)) <= 3 else 1)
-            for _ in range(n_max):
+            prises_voulues = max(1, int(r.get("prises", 1)))
+            for _ in range(n_max + prises_voulues - 1):
                 a = produire(lu)
-                ok, det = verifier(transcrire, resample_poly(a, 2, 3).astype(np.float32), lu)
+                ok, det = verifier(transcrire, resample_poly(a, 2, 3).astype(np.float32), lu,
+                                   exacts=r.get("mots_exacts") or ())
                 essais.append((ok, det, a))
-                if ok:
+                if sum(1 for x in essais if x[0]) >= prises_voulues:
                     break
-            ok, det, a = next((x for x in essais if x[0]), essais[-1])
+            bonnes = [x for x in essais if x[0]]
+            if len(bonnes) > 1:                    # plusieurs prises vérifiées : la plus mélodieuse (voix moins plate)
+                notes = [melodie(x[2], sr) for x in bonnes]
+                print(f"  {bid} : {len(bonnes)} prises vérifiées, étendue mélodique "
+                      + ", ".join(f"{n:.1f}" for n in notes) + " demi-tons", flush=True)
+                ok, det, a = bonnes[int(np.argmax(notes))]
+            else:
+                ok, det, a = next((x for x in essais if x[0]), essais[-1])
             n_essais = len(essais)
             deja[lu] = (ok, det, a, n_essais)
         rapport.append(dict(bloc=bid, texte_lu=lu, essais=n_essais, verifie=ok, trous=det["trous"],
@@ -402,8 +460,13 @@ def generer(ep_dir, declarer=False, refaire=None):
         v = dict(DECLARATION)
         if r["moteur"] != "kyutai-1.6b":
             v.update(modele="kyutai/pocket-tts", voix_16b=None)
+        elif r["voix_16b"] != VOIX_16B:
+            v.update(voix_16b=r["voix_16b"], nom=r.get("nom_voix", r["voix_16b"].split("/")[-1]), eclaircir=False,
+                     licence=r.get("licence_voix", "voix du dépôt kyutai/tts-voices : vérifier sa licence"))
+        v.update(temperature=r["temperature_16b"], cfg=r["cfg"], prises=r.get("prises", 1))
         ancienne = c.get("voix") or {}
-        for cle in ("tempo", "respirations", "pauses", "avance_image_s", "retraits", "narration_prise"):
+        for cle in ("tempo", "respirations", "pauses", "avance_image_s", "retraits", "narration_prise", "traitement",
+                    "eclaircir", "pause_max_s"):
             if cle in ancienne:
                 v[cle] = ancienne[cle]
         c["voix"] = v
@@ -497,7 +560,7 @@ def installer():
               ("torch (PyPI)", pip + [torch_req]),
               ("dépendances", pip + ["numpy>=1.26,<2.3", "safetensors>=0.4.0,<0.6", "huggingface-hub>=0.24,<0.34",
                                      "einops>=0.7,<0.9", "sphn>=0.1.4,<0.2", "aiohttp>=3.10.5,<3.12",
-                                     "sentencepiece>=0.2.1", "faster-whisper", "scipy"]),
+                                     "sentencepiece>=0.2.1", "faster-whisper", "scipy", "praat-parselmouth"]),
               ("moshi", pip + ["--no-deps", "moshi==0.2.11"])]
     torch_ok = False
     for nom, cmd in etapes:

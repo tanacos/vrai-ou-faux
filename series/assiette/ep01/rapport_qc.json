@@ -1,7 +1,7 @@
 {
  "serie": "LA SCIENCE DANS L'ASSIETTE",
  "numero": 1,
- "debut": "2026-12-13 14:39:43",
+ "debut": "2026-12-13 19:47:11",
  "statut": "conforme",
  "controles": [
   {
@@ -17,12 +17,12 @@
   {
    "controle": "durée",
    "ok": true,
-   "detail": "85.57 s (prévu 85.57 s, minimum 61 s)"
+   "detail": "88.17 s (prévu 88.17 s, minimum 61 s)"
   },
   {
    "controle": "poids",
    "ok": true,
-   "detail": "35.9 Mio"
+   "detail": "36.9 Mio"
   },
   {
    "controle": "lecture immédiate (faststart)",
@@ -42,7 +42,7 @@
   {
    "controle": "nombre d'images",
    "ok": true,
-   "detail": "2567 images (prévu 2567)"
+   "detail": "2645 images (prévu 2645)"
   },
   {
    "controle": "miniature (1re image)",
@@ -80,22 +80,22 @@
    "detail": "aucun texte superposé à un autre"
   }
  ],
- "duree_video": 85.56666666666666,
+ "duree_video": 88.16666666666667,
  "bande_son": {
-  "lufs": -14.571142556189503,
-  "true_peak": -3.0499999999999297,
-  "gain_db": 1.9689241633761938,
-  "max_gr_db": 3.4234284981483887,
+  "lufs": -14.58292770642712,
+  "true_peak": -3.0499999999999305,
+  "gain_db": 2.147963388409666,
+  "max_gr_db": 3.1678133927025964,
   "ducking_db": -8.0,
   "lufs_voix_seule": -16.5,
-  "duree": 85.567
+  "duree": 88.167
  },
  "voix": {
-  "duree_prise": 88.32,
-  "duree_montee": 85.03,
-  "alignement": 0.966,
+  "duree_prise": 93.12,
+  "duree_montee": 87.615,
+  "alignement": 0.996,
   "tempo": 1.0
  },
- "fin": "2026-12-13 14:58:49",
- "duree_fabrication_s": 1146
+ "fin": "2026-12-13 20:03:43",
+ "duree_fabrication_s": 992
 }
