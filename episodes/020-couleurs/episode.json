@@ -1,0 +1,231 @@
+{
+ "numero": 20,
+ "slug": "couleurs",
+ "theme": "les couleurs",
+ "titre": [
+  "4 IDÉES REÇUES",
+  "SUR LES COULEURS"
+ ],
+ "fond": "nuit",
+ "ambiance": "labo",
+ "voix_intro": "Vrai ou faux ? 4 idées reçues sur les couleurs.",
+ "idees": [
+  {
+   "affirmation": "« Le sang est bleu dans les veines. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:drop",
+    "satellites": [
+     "pi:hand"
+    ],
+    "marque": "barre",
+    "fond": "nuit",
+    "couleur": "corail"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "Le sang est toujours rouge. Quand il a perdu son oxygène, il est rouge foncé.",
+     "voix": "Le sang est toujours rouge. Quand il a perdu son oxygène, il est rouge foncé."
+    },
+    {
+     "type": "texte",
+     "titre": "Pourquoi les veines semblent bleues ?",
+     "texte": "La peau disperse une grande partie du rouge.",
+     "voix": "Pourquoi les veines semblent bleues ? La peau disperse une grande partie du rouge : c'est surtout le bleu qui revient à nos yeux.",
+     "sous_texte": "C'est surtout le bleu qui revient à nos yeux."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "West Texas A&M University (C. Baird)",
+     "titre": "Why are veins blue?",
+     "url": "https://www.wtamu.edu/~cbaird/sq/2012/12/18/why-are-veins-blue/",
+     "extrait": "Blood is always red. […] Venous blood is dark red and not blue. […] Skin scatters a lot of the red portion of white light before it can reflect off the blood, leaving the blue light to reflect off the blood and back to our eyes."
+    },
+    {
+     "editeur": "Live Science",
+     "titre": "If blood is red, why do veins look bluish?",
+     "url": "https://www.livescience.com/32212-if-blood-is-red-why-are-veins-blue.html",
+     "extrait": "Blood is always red, actually. […] Your blood, now exhausted of its oxygen, is dark red as it now returns to your heart through your veins. […] What makes it back to your eye is the blue light."
+    },
+    {
+     "editeur": "Cleveland Clinic",
+     "titre": "What Color Is Blood Inside of Your Body?",
+     "url": "https://health.clevelandclinic.org/what-color-is-blood/amp",
+     "extrait": "Blood is not blue. […] That’s an optical illusion created by how light goes through your skin and the vein wall"
+    }
+   ]
+  },
+  {
+   "affirmation": "« Sous sa fourrure, l'ours polaire a la peau noire. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:polar-bear",
+    "satellites": [
+     "pi:sun"
+    ],
+    "marque": "coche",
+    "fond": "ocean"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Sous les poils",
+     "texte": "Sa peau est noire : on la voit sur son nez, ses lèvres et ses coussinets.",
+     "voix": "Sa peau est noire : on la voit sur son nez, ses lèvres et ses coussinets."
+    },
+    {
+     "type": "texte",
+     "titre": "Et sa fourrure ?",
+     "texte": "Ses poils sont transparents. Ils diffusent la lumière, c'est pour ça qu'on les voit blancs.",
+     "voix": "Et sa fourrure ? Ses poils sont transparents. Ils diffusent la lumière, c'est pour ça qu'on les voit blancs."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Polar Bears International",
+     "titre": "Why Do Polar Bears Have Black Skin?",
+     "url": "https://polarbearsinternational.org/news-media/articles/why-polar-bears-have-black-skin",
+     "extrait": "Polar bears have black skin underneath their white fur. […] the now black skin is most easily seen on their nose, lips, and foot pads."
+    },
+    {
+     "editeur": "National Geographic Education",
+     "titre": "Animals 101: Polar Bears",
+     "url": "https://education.nationalgeographic.org/resource/animals-101-polar-bears/",
+     "extrait": "Polar bears' fur is not white. The fur is actually transparent. […] The layers only appear white because the air spaces in each hair scatter all visible wavelengths of light. […] Underneath this fur, polar bears have black skin."
+    },
+    {
+     "editeur": "BBC Science Focus",
+     "titre": "Polar bears aren't actually white. Here's why",
+     "url": "https://www.sciencefocus.com/polar-bears-arent-actually-white-heres-why",
+     "extrait": "Surprisingly, underneath all that white fur, polar bears actually have jet-black skin."
+    }
+   ]
+  },
+  {
+   "affirmation": "« La lumière blanche contient toutes les couleurs de l'arc-en-ciel. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:prism",
+    "satellites": [
+     "pi:sun",
+     "pi:rainbow"
+    ],
+    "marque": "coche",
+    "fond": "labo"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "La preuve",
+     "texte": "Newton a placé un prisme dans un rayon de soleil : il en est sorti des couleurs.",
+     "voix": "Isaac Newton a placé un prisme dans un rayon de soleil : il en est sorti une bande de couleurs."
+    },
+    {
+     "type": "texte",
+     "titre": "Et dans l'autre sens ?",
+     "texte": "Avec un second prisme, il a réuni les couleurs : la lumière est redevenue blanche.",
+     "voix": "Et dans l'autre sens ? Avec un second prisme, il a réuni les couleurs : la lumière est redevenue blanche."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Florida State University (Molecular Expressions)",
+     "titre": "Newton's Prism Experiment",
+     "url": "https://micro.magnet.fsu.edu/primer/java/scienceopticsu/newton",
+     "extrait": "Newton was the first to prove that white light is made up of all the colors that we can see. […] He then took a glass prism and placed it in the sunbeam. […] The band of colors combined again into white sunlight."
+    },
+    {
+     "editeur": "NSTA (The Science Teacher)",
+     "titre": "Newton's Prisms",
+     "url": "https://www.nsta.org/science-teacher/science-teacher-novemberdecember-2020/newtons-prisms",
+     "extrait": "He placed a triangular solid glass prism in the beam of sunlight […] the dispersed colors recombined to make white light again […] This was confirmation that white light indeed is the combination of all the rainbow colors."
+    },
+    {
+     "editeur": "UNSW Sydney (Physclips)",
+     "titre": "Newton's prisms",
+     "url": "https://animations.physics.unsw.edu.au/jw/light/Newtons-prisms.htm",
+     "extrait": "Reproducing Newton's famous experiment, we use a second prism to recombine the colours of the spectrum."
+    }
+   ]
+  },
+  {
+   "affirmation": "« Les chiens voient en noir et blanc. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:sitting-dog",
+    "satellites": [
+     "pi:eye"
+    ],
+    "marque": "barre",
+    "fond": "nature"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "Les chiens voient des couleurs, surtout le bleu et le jaune.",
+     "sous_texte": "Le rouge et le vert, eux, leur échappent.",
+     "voix": "Les chiens voient des couleurs, surtout le bleu et le jaune. Le rouge et le vert, eux, leur échappent."
+    },
+    {
+     "type": "duo",
+     "titre": "Types de cônes dans l'œil",
+     "gauche": {
+      "valeur": "2",
+      "legende": "Chien",
+      "couleur": "or"
+     },
+     "droite": {
+      "valeur": "3",
+      "legende": "Humain",
+      "couleur": "cyan"
+     },
+     "voix": "Leur œil a deux types de cônes, les capteurs de couleur. Le nôtre en a trois."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Scientific American",
+     "titre": "What Colors Do Dogs See?",
+     "url": "https://www.scientificamerican.com/article/what-colors-do-dogs-see/",
+     "extrait": "Scientists once thought dogs saw only in black and white. […] Dogs can see blues and yellows, but not reds and greens. […] It turns out that dogs possess two types of color-sensing receptors, called cones, in their retinas. […] unlike humans, who have three cones."
+    },
+    {
+     "editeur": "American Kennel Club",
+     "titre": "Can Dogs See Color?",
+     "url": "https://www.akc.org/expert-advice/health/are-dogs-color-blind/",
+     "extrait": "The popular notion that dogs only see in black and white is false […] Dogs can make out yellow and blue, and combinations of those colors. […] Dogs are dichromatic, and have only two types. […] Humans and a few other primate species are trichromatic, which means they have three kinds of cones."
+    },
+    {
+     "editeur": "Snopes",
+     "titre": "Do Dogs See Only in Shades of Blue and Yellow?",
+     "url": "https://www.snopes.com/fact-check/dog-eyesight-shades-blue-yellow/",
+     "extrait": "Dogs, on the other hand, only have two types of cones that see blue and yellow hues."
+    }
+   ]
+  }
+ ],
+ "sources_ecran": "West Texas A&M · Live Science · Polar Bears Int. · National Geographic · Florida State Univ. · NSTA · Scientific American · AKC",
+ "prochain": {
+  "affirmation": "« Le cœur s'arrête quand on éternue. »"
+ },
+ "voix_score": "Alors, ton score ?",
+ "voix_prochain": "Prochain épisode : le cœur s'arrête quand on éternue.",
+ "publication": {
+  "legende": "Vrai ou faux ? 🎨 4 idées reçues sur les couleurs. Dis ton score en commentaire 👇\n#vraioufaux #couleurs #science #culturegenerale #apprendresurtiktok",
+  "hashtags": [
+   "#vraioufaux",
+   "#couleurs",
+   "#science",
+   "#culturegenerale",
+   "#apprendresurtiktok"
+  ]
+ }
+}
