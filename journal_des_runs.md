@@ -5,6 +5,7 @@ démarrage, puis complétée à la fin.
 
 | Date (Paris) | Mode | Résultat |
 |---|---|---|
+| 2026-12-14 06:13 | normal | démarré |
 | 2026-12-10 06:09 | normal | programmé : épisode 19 (la physique du quotidien), mercredi 16/12 à 18:00, Metricool 461918514 (avec voix, 19/19 blocs vérifiés ; 94,9 s après raccourcissement de 6 textes lus) |
 | 2026-12-07 06:08 | normal | programmé : épisode 18 (le corps humain, suite), samedi 12/12 à 18:00, Metricool 457248705 (avec voix, 19/19 blocs vérifiés ; 91,5 s) |
 | 2026-12-03 06:09 | normal | programmé : épisode 17 (le Moyen Âge), mercredi 09/12 à 18:00, Metricool 452061607 (avec voix, alignement 91,1 % après 2 reprises de blocs ; 90,9 s) |
