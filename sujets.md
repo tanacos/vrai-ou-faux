@@ -6,10 +6,18 @@ seulement présumés. Barre une piste (~~ainsi~~) quand elle a servi, et ajoute 
 
 ## Prochain épisode (déjà annoncé)
 
-- **Épisode 20** : idée 1 imposée « Le sang est bleu dans les veines. » (FAUX présumé ; repérés le 10/12 : Live
-  Science « If blood is red, why do veins look bluish? » (lu : « there is never a time when human blood is blue »),
-  Cleveland Clinic « What Color Is Blood? » (lu : « Blood is not blue »), Ask A Biologist (Arizona State University),
-  West Texas A&M (C. Baird) ; à relire au moment de la fabrication). Thème possible : le corps humain (3) ou les couleurs.
+- **Épisode 21** : idée 1 imposée « Le cœur s'arrête quand on éternue. » (FAUX présumé ; lus le 14/12 : Cleveland
+  Clinic « Does Your Heart Stop When You Sneeze? » (« Though it may feel like it, your heart doesn't stop. »), Live
+  Science « Does Your Heart Really Stop When You Sneeze? » (« It keeps beating no matter how hard you sneeze. ») ;
+  à relire au moment de la fabrication). Sujet santé : rester sur le mythe, aucun conseil.
+
+## Déjà traité (épisode 20, les couleurs)
+
+- ~~le sang est bleu dans les veines~~ (FAUX), ~~l'ours polaire a la peau noire~~ (VRAI, poils transparents :
+  National Geographic), ~~la lumière blanche contient toutes les couleurs~~ (VRAI, prismes de Newton ; date de
+  l'expérience variable selon les sources : ne pas l'afficher), ~~les chiens voient en noir et blanc~~ (FAUX, 2 cônes
+  contre 3). Restent possibles : le ciel est bleu parce qu'il reflète la mer (faux présumé), le Soleil est jaune
+  (faux présumé, à sourcer).
 
 ## Déjà traité (épisode 19, la physique du quotidien)
 
