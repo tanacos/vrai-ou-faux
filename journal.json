@@ -936,7 +936,8 @@
     }
    ],
    "prochain": "« Le cœur s'arrête quand on éternue. »",
-   "statut": "fabriqué"
+   "statut": "hébergé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/7cb73de8f03e567d002bc9558436b3d296db885b/vrai_ou_faux_20_couleurs.mp4"
   }
  ]
 }
