@@ -6,10 +6,17 @@ seulement présumés. Barre une piste (~~ainsi~~) quand elle a servi, et ajoute 
 
 ## Prochain épisode (déjà annoncé)
 
-- **Épisode 21** : idée 1 imposée « Le cœur s'arrête quand on éternue. » (FAUX présumé ; lus le 14/12 : Cleveland
-  Clinic « Does Your Heart Stop When You Sneeze? » (« Though it may feel like it, your heart doesn't stop. »), Live
-  Science « Does Your Heart Really Stop When You Sneeze? » (« It keeps beating no matter how hard you sneeze. ») ;
-  à relire au moment de la fabrication). Sujet santé : rester sur le mythe, aucun conseil.
+- **Épisode 22** : idée 1 imposée « La face cachée de la Lune est toujours dans le noir. » (FAUX présumé ; lus le 17/12 :
+  NASA StarChild « The Dark Side of the Moon » (« The side of the Moon we do not see from Earth gets just as much
+  sunlight on it as the side we do see. »), BBC Sky at Night « Dark side of the Moon? There's no such thing »,
+  PBS NewsHour ; à relire au moment de la fabrication). Thème suggéré : la Lune (ne pas refaire l'épisode 3, l'espace).
+
+## Déjà traité (épisode 21, nos réflexes)
+
+- ~~le cœur s'arrête quand on éternue~~ (FAUX), ~~bâiller est contagieux~~ (VRAI, chimpanzés aussi), ~~doigts fripés
+  parce que la peau gonfle d'eau~~ (FAUX, système nerveux), ~~chair de poule héritée d'ancêtres poilus~~ (VRAI).
+  Écarté : « 40 à 60 % des gens » sensibles au bâillement (une seule source lue, page de 2003). Restent possibles :
+  impossible d'éternuer les yeux ouverts (faux présumé), les bébés ont le hoquet avant la naissance (vrai présumé).
 
 ## Déjà traité (épisode 20, les couleurs)
 

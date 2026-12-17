@@ -985,8 +985,11 @@
     }
    ],
    "prochain": "« La face cachée de la Lune est toujours dans le noir. »",
-   "statut": "hébergé",
-   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/b59a7dc84f3a7d33ea07b14452332cc753092226/vrai_ou_faux_21_reflexes.mp4"
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/b59a7dc84f3a7d33ea07b14452332cc753092226/vrai_ou_faux_21_reflexes.mp4",
+   "publication": "2026-12-23T18:00:00+01:00",
+   "metricool_id": "472306166",
+   "metricool_uuid": "793932412935293286"
   }
  ]
 }
