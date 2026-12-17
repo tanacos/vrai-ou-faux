@@ -1,7 +1,7 @@
 {
  "description": "Journal de la série : un épisode par entrée. Tenu à jour par la routine après chaque programmation.",
- "dernier_numero": 20,
- "prochaine_affirmation": "« Le cœur s'arrête quand on éternue. »",
+ "dernier_numero": 21,
+ "prochaine_affirmation": "« La face cachée de la Lune est toujours dans le noir. »",
  "episodes": [
   {
    "numero": 1,
@@ -941,6 +941,51 @@
    "publication": "2026-12-19T18:00:00+01:00",
    "metricool_id": "467137157",
    "metricool_uuid": "-5848090561379808393"
+  },
+  {
+   "numero": 21,
+   "slug": "reflexes",
+   "titre": "4 IDÉES REÇUES SUR NOS RÉFLEXES",
+   "theme": "nos réflexes",
+   "idees": [
+    {
+     "affirmation": "« Le cœur s'arrête quand on éternue. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://health.clevelandclinic.org/does-your-heart-stop-when-you-sneeze/",
+      "https://www.livescience.com/32306-does-your-heart-really-stop-when-you-sneeze.html",
+      "https://www.medicalnewstoday.com/articles/does-your-heart-stop-when-you-sneeze"
+     ]
+    },
+    {
+     "affirmation": "« Bâiller, c'est contagieux. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.nottingham.ac.uk/news/pressreleases/2017/august/yawning-why-is-it-so-contagious-and-why-should-it-matter.aspx",
+      "https://www.nationalgeographic.com/science/article/111213-contagious-yawning-health-science-empathy-evolution",
+      "https://www.pbs.org/newshour/amp/science/why-are-yawns-contagious-we-asked-a-scientist"
+     ]
+    },
+    {
+     "affirmation": "« Dans le bain, les doigts se fripent parce que la peau gonfle d'eau. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/",
+      "https://www.the-scientist.com/the-science-behind-pruney-fingers-71410",
+      "https://www.popsci.com/science/why-do-fingers-wrinkle-in-water/"
+     ]
+    },
+    {
+     "affirmation": "« La chair de poule nous vient de nos ancêtres poilus. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://scientificamerican.com/article/why-do-humans-get-goosebu/",
+      "https://www.livescience.com/32349-what-causes-goose-bumps.html"
+     ]
+    }
+   ],
+   "prochain": "« La face cachée de la Lune est toujours dans le noir. »",
+   "statut": "fabriqué"
   }
  ]
 }

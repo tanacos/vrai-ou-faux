@@ -1,0 +1,235 @@
+{
+ "numero": 21,
+ "slug": "reflexes",
+ "theme": "nos réflexes",
+ "titre": [
+  "4 IDÉES REÇUES",
+  "SUR NOS RÉFLEXES"
+ ],
+ "fond": "nuit",
+ "ambiance": "labo",
+ "voix_intro": "Vrai ou faux ? 4 idées reçues sur nos réflexes.",
+ "idees": [
+  {
+   "affirmation": "« Le cœur s'arrête quand on éternue. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:heartbeat",
+    "satellites": [
+     "pi:wind"
+    ],
+    "marque": "barre",
+    "fond": "nuit",
+    "couleur": "corail"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "Le cœur continue de battre, même pendant un gros éternuement.",
+     "voix": "Le cœur continue de battre, même pendant un gros éternuement."
+    },
+    {
+     "type": "texte",
+     "titre": "Ce qui change vraiment",
+     "texte": "La pression dans la poitrine. Le rythme du cœur peut varier un court instant.",
+     "voix": "Ce qui change, c'est la pression dans la poitrine. Le rythme du cœur peut varier un court instant."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Cleveland Clinic",
+     "titre": "Does Your Heart Really Stop When You Sneeze?",
+     "url": "https://health.clevelandclinic.org/does-your-heart-stop-when-you-sneeze/",
+     "extrait": "Though it may feel like it, your heart doesn’t stop. […] This change in your chest pressure briefly compresses your heart, which affects blood flow."
+    },
+    {
+     "editeur": "Live Science",
+     "titre": "Does Your Heart Really Stop When You Sneeze?",
+     "url": "https://www.livescience.com/32306-does-your-heart-really-stop-when-you-sneeze.html",
+     "extrait": "It keeps beating no matter how hard you sneeze."
+    },
+    {
+     "editeur": "Medical News Today",
+     "titre": "Does a person's heart stop during a sneeze?",
+     "url": "https://www.medicalnewstoday.com/articles/does-your-heart-stop-when-you-sneeze",
+     "extrait": "It is a myth that a person’s heart stops when they sneeze. […] The heart does not stop, but it may briefly change its rhythm. […] When a person sneezes, there is a large change of pressure in the chest."
+    }
+   ]
+  },
+  {
+   "affirmation": "« Bâiller, c'est contagieux. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:sleepy",
+    "satellites": [
+     "gi:sleepy",
+     "gi:monkey"
+    ],
+    "marque": "coche",
+    "fond": "nuit",
+    "couleur": "or"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Le déclic",
+     "texte": "Voir ou entendre quelqu'un bâiller peut suffire. Ou même lire à ce sujet !",
+     "voix": "Voir ou entendre quelqu'un bâiller peut suffire. Ou même lire un texte à ce sujet !"
+    },
+    {
+     "type": "texte",
+     "titre": "Et pas que chez nous",
+     "texte": "Les chimpanzés aussi se transmettent leurs bâillements.",
+     "sous_texte": "La raison exacte reste mal comprise.",
+     "voix": "Les chimpanzés aussi se transmettent leurs bâillements. La raison exacte reste mal comprise."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Université de Nottingham",
+     "titre": "Yawning — why is it so contagious and why should it matter?",
+     "url": "https://www.nottingham.ac.uk/news/pressreleases/2017/august/yawning-why-is-it-so-contagious-and-why-should-it-matter.aspx",
+     "extrait": "Contagious yawning is triggered involuntarily when we observe another person yawn […] And it’s not just humans who have a propensity for contagious yawning — chimpanzees and dogs do it too."
+    },
+    {
+     "editeur": "National Geographic",
+     "titre": "\"Contagious\" Yawning Occurs More Among Loved Ones",
+     "url": "https://www.nationalgeographic.com/science/article/111213-contagious-yawning-health-science-empathy-evolution",
+     "extrait": "So-called contagious yawning is a type of psychological effect that happens only in response to seeing, hearing, or reading about yawning. […] If people do yawn as a form of empathy, the reasons for the response are still unclear."
+    },
+    {
+     "editeur": "PBS NewsHour",
+     "titre": "Why are yawns contagious? We asked a scientist",
+     "url": "https://www.pbs.org/newshour/amp/science/why-are-yawns-contagious-we-asked-a-scientist",
+     "extrait": "What is known is that the behavior is contagious."
+    }
+   ]
+  },
+  {
+   "affirmation": "« Dans le bain, les doigts se fripent parce que la peau gonfle d'eau. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:hand-palm",
+    "satellites": [
+     "gi:bathtub",
+     "pi:drop"
+    ],
+    "marque": "barre",
+    "fond": "ocean",
+    "couleur": "cyan"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "C'est le système nerveux : il resserre les vaisseaux sanguins sous la peau.",
+     "voix": "C'est le système nerveux qui agit : il resserre les vaisseaux sanguins sous la peau."
+    },
+    {
+     "type": "texte",
+     "titre": "L'indice clé",
+     "texte": "Quand les nerfs d'un doigt sont abîmés, il ne se fripe plus dans l'eau.",
+     "voix": "L'indice clé : quand les nerfs d'un doigt sont abîmés, il ne se fripe plus dans l'eau."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Scientific American (Nature)",
+     "titre": "Why Do Our Fingers and Toes Wrinkle During a Bath?",
+     "url": "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/",
+     "extrait": "People often assume that wrinkling is the result of water passing into the outer layer of the skin and making it swell up. […] researchers have known since the 1930s that the effect does not occur when there is nerve damage in the fingers. This points to the change being an involuntary reaction by the body's autonomic nervous system […] In fact, the distinctive wrinkling is caused by blood vessels constricting below the skin."
+    },
+    {
+     "editeur": "The Scientist",
+     "titre": "The Science Behind Pruney Fingers",
+     "url": "https://www.the-scientist.com/the-science-behind-pruney-fingers-71410",
+     "extrait": "Patients with nerve damage in their hands did not exhibit wrinkling in the affected fingers. […] Blood vessels below the skin constrict in response to soaking in water."
+    },
+    {
+     "editeur": "Popular Science",
+     "titre": "Why do our fingers wrinkle in water? It's much deeper than skin.",
+     "url": "https://www.popsci.com/science/why-do-fingers-wrinkle-in-water/",
+     "extrait": "Scientists once thought that these wrinkles were due to fingers swelling up like a sponge after being soaked with water."
+    }
+   ]
+  },
+  {
+   "affirmation": "« La chair de poule nous vient de nos ancêtres poilus. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:paw-print",
+    "satellites": [
+     "pi:snowflake",
+     "gi:bear-head"
+    ],
+    "marque": "coche",
+    "fond": "nature",
+    "couleur": "vert"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "À quoi ça sert ?",
+     "texte": "Chez un animal à fourrure, les poils se dressent et gardent mieux la chaleur.",
+     "voix": "Chez un animal à fourrure, les poils se dressent et gardent mieux la chaleur."
+    },
+    {
+     "type": "texte",
+     "titre": "Et chez nous ?",
+     "texte": "Le réflexe est resté. Mais sans fourrure, il ne réchauffe presque pas.",
+     "voix": "Chez nous, le réflexe est resté. Mais sans fourrure, il ne réchauffe presque pas."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Scientific American (G. Bubenik, Univ. de Guelph)",
+     "titre": "Why do humans get \"goosebumps\" when they are cold, or under other circumstances?",
+     "url": "https://scientificamerican.com/article/why-do-humans-get-goosebu/",
+     "extrait": "Goosebumps are a physiological phenomenon inherited from our animal ancestors […] In animals with a thick hair coat this rising of hair expands the layer of air that serves as insulation. […] In people this reaction is useless because we do not have a hair coat, but goosebumps persist nevertheless."
+    },
+    {
+     "editeur": "Live Science",
+     "titre": "Why do we get goosebumps?",
+     "url": "https://www.livescience.com/32349-what-causes-goose-bumps.html",
+     "extrait": "It's an example of a vestigial trait, a characteristic that was useful in our long-haired ancestors and never disappeared. […] In the end, those goosebumps that appear on a chilly walk home don't do much to keep you warm."
+    }
+   ]
+  }
+ ],
+ "sources_ecran": "Cleveland Clinic · Live Science · Medical News Today · Univ. de Nottingham · National Geographic · PBS · Scientific American · The Scientist",
+ "prochain": {
+  "affirmation": "« La face cachée de la Lune est toujours dans le noir. »"
+ },
+ "voix_score": "Alors, ton score ?",
+ "voix_prochain": "Prochain épisode : la face cachée de la Lune est toujours dans le noir.",
+ "publication": {
+  "legende": "Vrai ou faux ? 🤧 4 idées reçues sur nos réflexes. Dis ton score en commentaire 👇\n#vraioufaux #corpshumain #science #culturegenerale #apprendresurtiktok",
+  "hashtags": [
+   "#vraioufaux",
+   "#corpshumain",
+   "#science",
+   "#culturegenerale",
+   "#apprendresurtiktok"
+  ]
+ },
+ "voix": {
+  "fournisseur": "Kyutai",
+  "modele": "kyutai/tts-1.6b-en_fr",
+  "nom": "Estelle",
+  "voix_16b": "unmute-prod-website/developpeuse-3.wav",
+  "tempo": 1.0,
+  "eclaircir": true,
+  "prise": "voix/prise.mp3",
+  "mots": "voix/prise_mots.json",
+  "horodatage": "faster-whisper medium (transcription indépendante)",
+  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0",
+  "temperature": 0.6,
+  "cfg": 2.0,
+  "prises": 1
+ }
+}
