@@ -1,0 +1,813 @@
+{
+ "serie": "LA SCIENCE DANS L'ASSIETTE",
+ "numero": 2,
+ "slug": "oignon-larmes",
+ "theme": "cuisine",
+ "titre": "Pourquoi l'oignon te fait pleurer ?",
+ "chapitres": [
+  "LE MYSTÈRE",
+  "L'ENQUÊTE",
+  "LA RÉVÉLATION",
+  "L'ASTUCE"
+ ],
+ "narration": "narration.txt",
+ "blocs": [
+  "hook",
+  "indice1",
+  "indice2",
+  "revelation",
+  "oeil",
+  "astuce",
+  "frigo",
+  "outro"
+ ],
+ "scenes": {
+  "hook": [
+   {
+    "type": "duel",
+    "chapitre": 1,
+    "ambiance": "mystere",
+    "couverture": [
+     "POURQUOI L'OIGNON",
+     "TE FAIT *PLEURER* ?"
+    ],
+    "gauche": {
+     "objet": {
+      "type": "oignon"
+     },
+     "quand": "debut",
+     "texte": "ENTIER",
+     "texte_quand": "debut",
+     "valeur": "PAS DE LARMES",
+     "valeur_quand": "bien",
+     "couleur": "clair",
+     "couleur_valeur": "vert"
+    },
+    "droite": {
+     "objet": {
+      "type": "demi_oignon",
+      "gouttes": 0.7
+     },
+     "quand": "debut",
+     "texte": "COUPÉ",
+     "texte_quand": "debut",
+     "valeur": "LARMES",
+     "valeur_quand": "larmes",
+     "couleur": "clair",
+     "couleur_valeur": "corail"
+    },
+    "vs": true,
+    "vs_quand": "debut"
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "cest",
+    "chapitre": 1,
+    "ambiance": "mystere",
+    "titres": [
+     {
+      "quand": "cest",
+      "lignes": [
+       "LE MÊME *OIGNON*"
+      ]
+     },
+     {
+      "quand": "alors",
+      "lignes": [
+       "QUI ATTAQUE",
+       "TES *YEUX* ?"
+      ]
+     }
+    ],
+    "objets": [
+     {
+      "objet": {
+       "type": "oignon"
+      },
+      "quand": "cest",
+      "jusqua": "alors",
+      "taille": 0.9
+     },
+     {
+      "objet": {
+       "type": "oeil",
+       "rouge": 0.4,
+       "larmes": 0.8
+      },
+      "quand": "alors",
+      "taille": 1.0
+     }
+    ],
+    "impacts": [
+     "yeux"
+    ]
+   }
+  ],
+  "indice1": [
+   {
+    "type": "heros",
+    "chapitre": 2,
+    "ambiance": "tension",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "INDICE 1 :",
+       "DANS L'OIGNON *INTACT*"
+      ]
+     },
+     {
+      "quand": "composes",
+      "lignes": [
+       "DES COMPOSÉS",
+       "*SOUFRÉS*"
+      ]
+     },
+     {
+      "quand": "enzyme",
+      "lignes": [
+       "ET UNE ENZYME :",
+       "L'*ALLIINASE*"
+      ]
+     },
+     {
+      "quand": "separes",
+      "lignes": [
+       "TENUS *SÉPARÉS*"
+      ]
+     }
+    ],
+    "infos": [
+     {
+      "quand": "composes",
+      "texte": "SCHÉMAS SIMPLIFIÉS"
+     }
+    ],
+    "objets": [
+     {
+      "objet": {
+       "type": "oignon"
+      },
+      "quand": "debut",
+      "jusqua": "composes",
+      "taille": 0.9
+     },
+     {
+      "objet": {
+       "type": "soufre_mol"
+      },
+      "quand": "composes",
+      "dx": -200,
+      "taille": 0.62
+     },
+     {
+      "objet": {
+       "type": "enzyme"
+      },
+      "quand": "enzyme",
+      "dx": 200,
+      "taille": 0.62
+     }
+    ]
+   },
+   {
+    "type": "reaction",
+    "a_partir_de": "quand",
+    "chapitre": 2,
+    "ambiance": "tension",
+    "titres": [
+     {
+      "quand": "quand",
+      "lignes": [
+       "LA LAME CASSE",
+       "LES *CELLULES*"
+      ]
+     },
+     {
+      "quand": "rencontrent",
+      "lignes": [
+       "ILS SE",
+       "*RENCONTRENT*"
+      ]
+     }
+    ],
+    "gauche": {
+     "objet": {
+      "type": "soufre_mol"
+     },
+     "texte": "COMPOSÉ SOUFRÉ"
+    },
+    "droite": {
+     "objet": {
+      "type": "enzyme"
+     },
+     "texte": "ALLIINASE"
+    },
+    "choc": "rencontrent",
+    "produits": {
+     "quand": "rencontrent",
+     "objet": {
+      "type": "soufre_mol",
+      "taille": 0.01
+     }
+    },
+    "apres": {
+     "objet": {
+      "type": "demi_oignon"
+     },
+     "quand": "rencontrent+0.5"
+    }
+   }
+  ],
+  "indice2": [
+   {
+    "type": "heros",
+    "chapitre": 2,
+    "ambiance": "tension",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "INDICE 2 :",
+       "LE *COUTEAU*"
+      ]
+     },
+     {
+      "quand": "appuyant",
+      "lignes": [
+       "LES CELLULES",
+       "SOUS *PRESSION*"
+      ]
+     }
+    ],
+    "objets": [
+     {
+      "objet": {
+       "type": "oignon"
+      },
+      "quand": "debut",
+      "dy": 60,
+      "taille": 0.85
+     },
+     {
+      "objet": {
+       "type": "couteau",
+       "angle": -0.15
+      },
+      "quand": "debut",
+      "dy": -150,
+      "taille": 0.9
+     }
+    ]
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "perce",
+    "chapitre": 2,
+    "ambiance": "tension",
+    "titres": [
+     {
+      "quand": "perce",
+      "lignes": [
+       "LA LAME PERCE",
+       "LA *PEAU*"
+      ]
+     },
+     {
+      "quand": "brouillard",
+      "lignes": [
+       "UN BROUILLARD",
+       "DE *GOUTTELETTES*"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "demi_oignon",
+     "gouttes": 1.0
+    },
+    "objet_quand": "perce",
+    "impacts": [
+     "jaillit"
+    ],
+    "chiffres": [
+     {
+      "quand": "40",
+      "valeur": 40,
+      "affichage": "40 m/s",
+      "unite": "JUSQU'À · *ÉTUDE CORNELL*",
+      "source": "CORNELL, ARXIV"
+     }
+    ]
+   }
+  ],
+  "revelation": [
+   {
+    "type": "reaction",
+    "chapitre": 3,
+    "ambiance": "emerveillement",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "LA *RÉVÉLATION*"
+      ]
+     },
+     {
+      "quand": "sulfenique",
+      "lignes": [
+       "ACIDE *SULFÉNIQUE*"
+      ]
+     }
+    ],
+    "infos": [
+     {
+      "quand": "alliinase",
+      "texte": "SCHÉMAS SIMPLIFIÉS"
+     }
+    ],
+    "gauche": {
+     "objet": {
+      "type": "soufre_mol"
+     },
+     "texte": "COMPOSÉ SOUFRÉ"
+    },
+    "droite": {
+     "objet": {
+      "type": "enzyme"
+     },
+     "texte": "ALLIINASE"
+    },
+    "choc": "transforme",
+    "produits": {
+     "objet": {
+      "type": "sulfenique_mol"
+     }
+    }
+   },
+   {
+    "type": "reaction",
+    "a_partir_de": "puis",
+    "chapitre": 3,
+    "ambiance": "triomphe",
+    "titres": [
+     {
+      "quand": "puis",
+      "lignes": [
+       "UNE *2E ENZYME*"
+      ]
+     },
+     {
+      "quand": "facteur",
+      "lignes": [
+       "LE FACTEUR",
+       "*LACRYMAL*"
+      ]
+     }
+    ],
+    "infos": [
+     {
+      "quand": "puis",
+      "texte": "SCHÉMAS SIMPLIFIÉS"
+     },
+     {
+      "quand": "facteur",
+      "texte": "PROPANETHIAL-S-OXYDE"
+     }
+    ],
+    "gauche": {
+     "objet": {
+      "type": "sulfenique_mol"
+     },
+     "texte": "ACIDE SULFÉNIQUE"
+    },
+    "droite": {
+     "objet": {
+      "type": "enzyme",
+      "couleur": "cyan",
+      "seed": 3
+     },
+     "texte": "2E ENZYME (LFS)"
+    },
+    "choc": "change",
+    "produits": {
+     "quand": "irritant",
+     "objet": {
+      "type": "irritant_mol"
+     }
+    },
+    "impacts": [
+     "lacrymal"
+    ],
+    "chiffres": [
+     {
+      "quand": "2002",
+      "valeur": 2002,
+      "affichage": "2002",
+      "unite": "IDENTIFIÉE AU *JAPON*",
+      "source": "LIBRARY OF CONGRESS, RSC",
+      "jusqua": "change"
+     }
+    ]
+   }
+  ],
+  "oeil": {
+   "type": "heros",
+   "chapitre": 3,
+   "ambiance": "tension",
+   "titres": [
+    {
+     "quand": "debut",
+     "lignes": [
+      "IL S'ÉVAPORE",
+      "TRÈS *VITE*"
+     ]
+    },
+    {
+     "quand": "irrite",
+     "lignes": [
+      "IL IRRITE LES NERFS",
+      "DE LA *CORNÉE*"
+     ]
+    },
+    {
+     "quand": "pleurer",
+     "lignes": [
+      "DES LARMES POUR",
+      "*CHASSER* L'IRRITANT"
+     ]
+    }
+   ],
+   "objets": [
+    {
+     "objet": {
+      "type": "irritant_mol"
+     },
+     "quand": "debut",
+     "jusqua": "yeux",
+     "dy": 40,
+     "taille": 0.7
+    },
+    {
+     "objet": {
+      "type": "oeil",
+      "rouge": 0.5,
+      "plisse": 0.3
+     },
+     "quand": "yeux",
+     "jusqua": "pleurer"
+    },
+    {
+     "objet": {
+      "type": "oeil",
+      "rouge": 0.6,
+      "plisse": 0.4,
+      "larmes": 1.0
+     },
+     "quand": "pleurer"
+    }
+   ],
+   "impacts": [
+    "pleurer"
+   ]
+  },
+  "astuce": [
+   {
+    "type": "etapes",
+    "chapitre": 4,
+    "ambiance": "resolution",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "LA *LEÇON*",
+       "POUR TA CUISINE"
+      ]
+     }
+    ],
+    "etapes": [
+     {
+      "quand": "aiguise",
+      "texte": "COUTEAU AIGUISÉ"
+     },
+     {
+      "quand": "lentement",
+      "texte": "COUPE LENTE"
+     }
+    ]
+   },
+   {
+    "type": "duel",
+    "a_partir_de": "une",
+    "chapitre": 4,
+    "ambiance": "resolution",
+    "titres": [
+     {
+      "quand": "une",
+      "lignes": [
+       "ÉMOUSSÉE ET RAPIDE :",
+       "*PLUS* DE GOUTTELETTES"
+      ]
+     }
+    ],
+    "gauche": {
+     "objet": {
+      "type": "couteau",
+      "emousse": true,
+      "angle": -0.2
+     },
+     "quand": "une",
+     "texte": "LAME ÉMOUSSÉE",
+     "verdict": "non",
+     "verdict_quand": "projettent",
+     "taille": 0.8
+    },
+    "droite": {
+     "objet": {
+      "type": "couteau",
+      "angle": -0.2
+     },
+     "quand": "une",
+     "texte": "LAME AIGUISÉE",
+     "verdict": "oui",
+     "verdict_quand": "projettent+0.5",
+     "taille": 0.8
+    }
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "proteger",
+    "chapitre": 4,
+    "ambiance": "resolution",
+    "titres": [
+     {
+      "quand": "proteger",
+      "lignes": [
+       "DES LUNETTES",
+       "DE *NATATION*"
+      ]
+     }
+    ],
+    "objet": {
+     "type": "lunettes"
+    },
+    "objet_quand": "proteger"
+   }
+  ],
+  "frigo": [
+   {
+    "type": "heros",
+    "chapitre": 4,
+    "ambiance": "mystere",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "ET L'OIGNON",
+       "PASSÉ AU *FRIGO* ?"
+      ]
+     },
+     {
+      "quand": "dit",
+      "lignes": [
+       "LE FROID FREINERAIT",
+       "L'*IRRITANT*"
+      ]
+     }
+    ],
+    "objets": [
+     {
+      "objet": {
+       "type": "oignon"
+      },
+      "quand": "debut",
+      "taille": 0.85
+     },
+     {
+      "objet": {
+       "type": "icone",
+       "nom": "PiSnowflakeFill",
+       "couleur": "cyan"
+      },
+      "quand": "frigo",
+      "dx": 210,
+      "dy": -140,
+      "taille": 0.35
+     }
+    ]
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "pourtant",
+    "chapitre": 4,
+    "ambiance": "tension",
+    "titres": [
+     {
+      "quand": "pourtant",
+      "lignes": [
+       "*POURTANT*"
+      ]
+     },
+     {
+      "quand": "refrigeres",
+      "lignes": [
+       "RÉFRIGÉRÉS :",
+       "*PLUS* DE GOUTTELETTES"
+      ]
+     }
+    ],
+    "infos": [
+     {
+      "quand": "cornell",
+      "texte": "ÉTUDE CORNELL (PNAS, 2025)"
+     }
+    ],
+    "objets": [
+     {
+      "objet": {
+       "type": "demi_oignon",
+       "gouttes": 1.0
+      },
+      "quand": "pourtant",
+      "taille": 0.9
+     },
+     {
+      "objet": {
+       "type": "icone",
+       "nom": "PiSnowflakeFill",
+       "couleur": "cyan"
+      },
+      "quand": "pourtant",
+      "dx": 235,
+      "dy": -40,
+      "taille": 0.3
+     }
+    ],
+    "impacts": [
+     "plus"
+    ]
+   }
+  ],
+  "outro": {
+   "type": "fin",
+   "prochain": [
+    "POURQUOI LA *MENTHE*",
+    "SEMBLE FROIDE ?"
+   ],
+   "quand": "menthe",
+   "sources_quand": "sources",
+   "objet": {
+    "type": "feuille_menthe"
+   }
+  }
+ },
+ "voix_libre": {
+  "moteur": "kyutai-1.6b",
+  "voix_16b": "cml-tts/fr/12977_10625_000037-0001_enhanced.wav",
+  "temperature_16b": 0.6,
+  "cfg": 3.0,
+  "prises": 2,
+  "nom_voix": "lectrice CML-TTS 12977 (livres audio LibriVox)",
+  "licence_voix": "CML-TTS (CC BY 4.0) : crédit « Voix : CML-TTS (CC BY 4.0) » en légende (accord de Nathan du 13/12/2026) ; modèle Kyutai TTS 1.6B (poids CC BY 4.0)",
+  "mots_exacts": [
+   "Cornell"
+  ]
+ },
+ "voix": {
+  "traitement": "naturel",
+  "eclaircir": false,
+  "pauses": 0.75,
+  "pause_max_s": 0.32
+ },
+ "sources": [
+  {
+   "editeur": "Live Science (Donavyn Coffey ; mis à jour le 17/10/2025)",
+   "titre": "Why does slicing onions make you cry?",
+   "url": "https://www.livescience.com/32299-why-does-slicing-onions-make-me-cry.html",
+   "extraits": [
+    "When the onion is intact, a group of compounds called cysteine sulfoxides are kept separate from an enzyme called alliinase.",
+    "when you slice, dice or crush the onion, the barrier separating the compounds and enzyme is broken.",
+    "The alliinase causes the cysteine sulfoxides to become sulfenic acid.",
+    "Another enzyme, called lachrymatory factor synthase, that's been hiding in the cell comes into play",
+    "rearranges sulfenic acid into the lachrymatory factor, known to chemists as propanethial S-oxide.",
+    "Organosulfur compounds are what give onions their strong smell and flavor.",
+    "The lachrymatory factor is a volatile liquid, meaning it turns to vapor very quickly, Silvaroli said.",
+    "The culprit is called the lachrymatory factor, a chemical that irritates the nerves in the cornea.",
+    "That's how it reaches your eyes and irritates sensory nerves.",
+    "Your eyes start tearing up to get rid of the irritant,",
+    "First, you can wear goggles or a face shield to protect your eyes.",
+    "Keep knives sharp, and cut gently to spray less.",
+    "Chopping quickly with blunt knives released more droplets with a high launch energy — a recipe for more tears.",
+    "The team also found that chilled onions increased the tears; refrigerated onions produced more droplets",
+    "of lachrymatory factor when cut than room-temperature onions did."
+   ],
+   "sert_a": "fait central : composés soufrés (sulfoxydes de cystéine) et alliinase séparés, barrière cassée à la coupe ; acide sulfénique ; 2e enzyme (LFS) → facteur lacrymal ; évaporation très rapide ; irrite les nerfs de la cornée ; larmes pour chasser l'irritant ; lunettes ; couteau aiguisé, coupe douce ; oignons réfrigérés : plus de gouttelettes"
+  },
+  {
+   "editeur": "Royal Society of Chemistry (Education in Chemistry, d'après Chemistry World)",
+   "titre": "Why chopping onions can turn on the waterworks (propanethial-S-oxide)",
+   "url": "https://edu.rsc.org/magnificent-molecules/propanethial-s-oxide/3010038.article",
+   "extraits": [
+    "onions only produce propanethial-S-oxide when their cells are damaged",
+    "When an onion cell is damaged, little biological bags filled with alliinase open.",
+    "But in 2002, Japanese scientists discovered that it’s actually a two-step process, publishing their findings in Nature.",
+    "This alliinase enables water and S-1-propenyl-L-cysteine sulfoxide to react together",
+    "to produce a variety of sulfurous compounds.",
+    "One of them – 1-propenyl sulfenic acid – is then converted into nasty, stingy propanethial-S-oxide",
+    "by another enzyme, lachrymatory-factor synthase.",
+    "that stimulates a nervous response, triggering tears to wash the irritant away.",
+    "a very sharp knife will minimise cellular damage and reduce the amount of propanethial-S-oxide reactions going on.",
+    "Another idea is to try cooling your onions prior to chopping, which might help to reduce the volatility",
+    "Swimming goggles are another option."
+   ],
+   "sert_a": "fait central (2e éditeur) : cellules abîmées, alliinase, composés soufrés, acide sulfénique, 2e enzyme ; chercheurs japonais en 2002 ; réponse nerveuse et larmes qui chassent l'irritant ; couteau très aiguisé ; « on dit que le froid freine l'irritant » (idée présentée comme une piste par la RSC) ; lunettes de natation"
+  },
+  {
+   "editeur": "Library of Congress (Everyday Mysteries, Science Reference Section ; mis à jour le 27/05/2025)",
+   "titre": "Why does chopping an onion make you cry?",
+   "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/",
+   "extraits": [
+    "Onions produce the chemical irritant known as syn-Propanethial-S-oxide.",
+    "It stimulates the eyes’ lachrymal glands so they release tears.",
+    "Scientists used to blame the enzyme alliinase for the instability of substances in a cut onion.",
+    "The unstable sulfenic acid rearranges itself into syn-Propanethial-S-oxide.",
+    "Syn-Propanethial-S-oxide gets into the air and comes in contact with our eyes."
+   ],
+   "sert_a": "nom de l'irritant (syn-propanéthial-S-oxyde) ; acide sulfénique ; il passe dans l'air jusqu'aux yeux ; études japonaises (Imai et al., Nature 419, 17/10/2002, p. 685, citée en lecture complémentaire) ; NB : cette page attribue à la LFS la formation de l'acide sulfénique, Live Science et la RSC l'attribuent à l'alliinase (version retenue, majoritaire)"
+  },
+  {
+   "editeur": "Cornell University, Cornell Chronicle (Krishna Ramanujan, 07/10/2025)",
+   "titre": "‘Mist opportunity’ reveals how onions make cooks cry",
+   "url": "https://www.news.cornell.edu/stories/2025/10/mist-opportunity-reveals-how-onions-make-cooks-cry",
+   "extraits": [
+    "pressing a knife against an onion pressurizes the cells within its layers",
+    "when the knife penetrates the top skin, the pent-up pressure within the layer forces out a mist of tiny droplets",
+    "Onion mists can eject from the skin at speeds of up to 40 meters per second",
+    "Cut onions slowly with a sharpened blade.",
+    "published Oct. 7 in the Proceedings of the National Academies of Science"
+   ],
+   "sert_a": "la lame met les cellules sous pression ; en perçant la peau d'une couche, brouillard de gouttelettes ; jusqu'à 40 m/s ; couper lentement avec une lame aiguisée ; étude PNAS 2025 (Z. Wu, S. Jung)"
+  },
+  {
+   "editeur": "Physics World (Michael Banks, 10/10/2025)",
+   "titre": "The physics behind why cutting onions makes us cry",
+   "url": "https://physicsworld.com/a/the-physics-behind-why-cutting-onions-makes-us-cry/",
+   "extraits": [
+    "Blunter blades and faster cuts – up to 40 m/s – produced significantly more droplets with higher kinetic energy.",
+    "a greater number of droplets were released by blunter blades and faster cutting speeds.",
+    "refrigerating the onions prior to cutting also produced an increased number of droplets of similar velocity",
+    "sharpen your knives, cut slowly and perhaps don’t keep the bulbs in the fridge"
+   ],
+   "sert_a": "lame émoussée et coupe rapide : bien plus de gouttelettes ; oignons réfrigérés : plus de gouttelettes (NB : chez Physics World, « up to 40 m/s » qualifie la vitesse de coupe, pas celle des gouttelettes : non utilisé pour le chiffre 40 m/s)"
+  },
+  {
+   "editeur": "arXiv (Z. Wu, A. Hooshanginejad, W. Wang, C.-Y. Hui, S. Jung, Cornell ; prépublication du 09/05/2025)",
+   "titre": "Droplet Outbursts from Onion Cutting",
+   "url": "https://arxiv.org/html/2505.06016v1",
+   "extraits": [
+    "an initial high-speed ejection driven by internal pressurization of the onion first-layer",
+    "faster or blunter blades significantly increase both the number and energy of ejected droplets.",
+    "with an initial velocity of 1.0 – 40 m/s",
+    "A common perception is that chilling onions prior to cutting reduces enzymatic activity and associated irritation.",
+    "sharper blades reduce not only the number of droplets but also their speed and kinetic energy"
+   ],
+   "sert_a": "source primaire (version prépubliée) : éjection due à la mise sous pression de la couche ; vitesse initiale de 1 à 40 m/s ; lames rapides ou émoussées ; « on dit souvent que le froid freine l'irritant » (idée répandue) ; lame aiguisée : moins de gouttelettes"
+  },
+  {
+   "editeur": "Nobel Assembly at Karolinska Institutet (communiqué du 04/10/2021)",
+   "titre": "Press release: The Nobel Prize in Physiology or Medicine 2021",
+   "url": "https://www.nobelprize.org/prizes/medicine/2021/press-release/",
+   "extraits": [
+    "used the chemical substance menthol to identify TRPM8, a receptor that was shown to be activated by cold."
+   ],
+   "sert_a": "épisode suivant (menthe : récepteur du froid TRPM8)"
+  },
+  {
+   "editeur": "The Conversation (Anwesha Ghosh, Université de Rochester, 22/01/2015)",
+   "titre": "Why menthol chills your mouth when it’s not actually cold",
+   "url": "https://theconversation.com/why-menthol-chills-your-mouth-when-its-not-actually-cold-33115",
+   "extraits": [
+    "The mint itself is at room temperature, but your mouth instantly feels cold and numb.",
+    "Menthol gives a sensation of cooling by activating TRPM8 without any actual fall in temperature in that area."
+   ],
+   "sert_a": "épisode suivant (menthe : froide sans baisse de température)"
+  }
+ ],
+ "calcul": "Aucun calcul. 40 m/s : vitesse maximale des gouttelettes (Cornell Chronicle « up to 40 meters per second » ; arXiv « with an initial velocity of 1.0 – 40 m/s »). 2002 : identification de la 2e enzyme (RSC ; Library of Congress, Imai et al., Nature, 2002). Aucun autre nombre.",
+ "images": "Oignon entier et demi-oignon dessinés (peau dorée, chair blanc crème, anneaux des couches). Gouttelettes : brouillard illustratif (ni décompte ni vitesse à l'échelle). Molécules : schémas simplifiés (affiché « SCHÉMAS SIMPLIFIÉS ») : un composé soufré (soufre jaune, carbones gris, oxygène rouge, azote bleu), l'acide 1-propénylsulfénique (CH3-CH=CH-S-OH : 3 carbones, soufre, oxygène et son hydrogène, sans azote, autres hydrogènes omis), le facteur lacrymal (3 carbones, soufre, oxygène, hydrogènes omis : propanethial-S-oxyde, C3H6OS) ; enzymes : pelotes schématiques (violette : alliinase ; cyan : 2e enzyme, LFS). Œil stylisé : blanc rosi et larmes, illustratif. Couteaux : lame émoussée (fil terne et épais) ou aiguisée (fil brillant), illustration. Flocon : pictogramme Phosphor (licence MIT) pour « réfrigéré ». Lunettes de natation, feuille de menthe : illustrations. Dans le plan « ILS SE RENCONTRENT », le choc est un éclair lumineux sans produit visible (le produit est montré au chapitre suivant), puis un demi-oignon.",
+ "publication": {
+  "titre": "Pourquoi l'oignon te fait pleurer ?",
+  "legende": "Couper un oignon libère un irritant soufré qui file jusqu'à tes yeux, et projette des gouttelettes : une lame aiguisée et une coupe lente en projettent moins. LA SCIENCE DANS L'ASSIETTE, épisode 2.\nSources : Live Science, Royal Society of Chemistry, Library of Congress, Cornell University (étude PNAS 2025, Z. Wu et S. Jung), Physics World, arXiv ; menthe : Nobel Prize (communiqué 2021), The Conversation (A. Ghosh, Univ. de Rochester).\n#sciencedanslassiette #cuisine #science #chimie #astucecuisine #oignon #culturegenerale #apprendresurtiktok",
+  "hashtags": [
+   "#sciencedanslassiette",
+   "#cuisine",
+   "#science",
+   "#chimie",
+   "#astucecuisine",
+   "#oignon",
+   "#culturegenerale",
+   "#apprendresurtiktok"
+  ],
+  "contenu_ia": true
+ },
+ "prochain": "Pourquoi la menthe semble froide, alors qu'elle ne l'est pas (épisode 3, science du goût ; sources lues : communiqué Nobel 2021 (« used the chemical substance menthol to identify TRPM8, a receptor that was shown to be activated by cold. » ; D. Julius et A. Patapoutian) ; The Conversation, A. Ghosh, 22/01/2015 (« Menthol gives a sensation of cooling by activating TRPM8 without any actual fall in temperature in that area. »))"
+}

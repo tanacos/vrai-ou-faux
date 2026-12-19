@@ -398,3 +398,208 @@ def oignon(cv, gl, s, cx, cy, R, a, t):
 
 FONCTIONS = dict(steak=steak, vapeur=vapeur, poele=poele, casserole=casserole, sucre_mol=sucre_mol,
                  acide_amine=acide_amine, aromes=aromes, pain=pain, frites=frites, cafe=cafe, oignon=oignon)
+
+
+# ---------------------------------------------------------------- épisode 2 (oignon)
+def demi_oignon(cv, gl, s, cx, cy, R, a, t):
+    """Oignon coupé en deux, vu de face : peau dorée, chair blanc crème, anneaux concentriques des couches.
+    « gouttes » 0..1 : fines gouttelettes qui jaillissent de la tranche (illustration)."""
+    th = np.linspace(0, 2 * np.pi, 120, endpoint=False)
+    k = 1 + 0.05 * np.sin(th * 2 + 0.7)
+    x, y = np.cos(th) * R * 0.92 * k, np.sin(th) * R * 0.80 * k
+    crisp_fill(cv, [np.stack([cx + x, cy + y], 1)], (0.78, 0.50, 0.22), a)
+    crisp_fill(cv, [np.stack([cx + x * 0.93, cy + y * 0.93], 1)], (0.96, 0.93, 0.82), a)
+    for f in (0.78, 0.62, 0.47, 0.33, 0.20):
+        crisp_lines(cv, [np.stack([cx + x * f * 0.98, cy + y * f + R * 0.06 * (1 - f)], 1)], (0.80, 0.80, 0.62),
+                    0.85 * a, max(int(R * 0.025), 2), closed=True)
+    crisp_dot(cv, cx, cy + R * 0.08, R * 0.07, (0.86, 0.88, 0.66), a)
+    g = clamp(float(s.get("gouttes", 0.0)))
+    if g > 0:
+        gouttelettes(cv, gl, dict(intensite=g, seed=5), cx, cy - R * 0.85, R * 0.9, a, t)
+    _halo(gl, cx, cy, R * 1.1, (1.0, 0.85, 0.5), 0.04 * a)
+
+
+def gouttelettes(cv, gl, s, cx, cy, R, a, t):
+    """Brouillard de fines gouttelettes qui jaillissent vers le haut en éventail puis retombent (illustration,
+    pas un décompte ni une vitesse à l'échelle). « intensite » 0..1."""
+    g = clamp(float(s.get("intensite", 1.0)))
+    r = np.random.default_rng(int(s.get("seed", 3)))
+    n = int(70 * g) + 6
+    ang = r.uniform(-1.15, 1.15, n) - np.pi / 2
+    v = r.uniform(0.35, 1.0, n)
+    ph = r.uniform(0, 1, n)
+    u = (t * 0.9 + ph) % 1.0
+    d = u * R * 1.25 * v
+    xs = cx + np.cos(ang) * d
+    ys = cy + np.sin(ang) * d + (u ** 2) * R * 0.35
+    al = (1 - u) ** 0.8 * a
+    col = np.array([0.80, 0.95, 1.0], np.float32)
+    add_pts_col(gl, xs, ys, (1.4 * al).astype(np.float32), np.broadcast_to(col, (n, 3)).copy())
+    for k in range(n):
+        crisp_dot(cv, xs[k], ys[k], max(R * 0.022 * (0.6 + v[k] * 0.5), 2.0), col, 0.85 * al[k])
+
+
+def couteau(cv, gl, s, cx, cy, R, a, t):
+    """Couteau de cuisine, lame à gauche, manche à droite. « emousse » : tranchant arrondi et terne (sinon un
+    liseré brillant sur le fil) ; « angle » en radians."""
+    rot = float(s.get("angle", -0.25))
+    cr, sr = math.cos(rot), math.sin(rot)
+
+    def P(pts):
+        pts = np.asarray(pts, np.float64)
+        return np.stack([cx + (pts[:, 0] * cr - pts[:, 1] * sr) * R, cy + (pts[:, 0] * sr + pts[:, 1] * cr) * R], 1)
+    lame = P([[-1.25, 0.12], [-1.05, -0.02], [-0.55, -0.16], [0.25, -0.20], [0.25, 0.16], [-0.6, 0.16]])
+    crisp_fill(cv, [lame], (0.78, 0.81, 0.86), a)
+    crisp_fill(cv, [P([[-1.1, 0.02], [-0.55, -0.10], [0.2, -0.13], [0.2, -0.03], [-0.6, 0.02]])],
+               (0.90, 0.92, 0.96), 0.6 * a)
+    fil = P([[-1.22, 0.12], [-0.6, 0.16], [0.25, 0.16]])
+    if s.get("emousse"):
+        crisp_lines(cv, [fil], (0.55, 0.57, 0.62), a, max(int(R * 0.05), 3))
+    else:
+        crisp_lines(cv, [fil], (1.0, 1.0, 1.0), a, max(int(R * 0.018), 2))
+        gline(gl, tuple(fil[0]), tuple(fil[-1]), (0.9, 0.95, 1.0), 2, 0.25 * a)
+    crisp_fill(cv, [P([[0.25, -0.22], [0.32, -0.22], [0.32, 0.18], [0.25, 0.18]])], (0.62, 0.64, 0.68), a)
+    crisp_fill(cv, [P([[0.32, -0.17], [1.15, -0.15], [1.22, -0.08], [1.22, 0.10], [1.15, 0.15], [0.32, 0.14]])],
+               (0.20, 0.13, 0.09), a)
+    for u in (0.5, 0.8, 1.05):
+        crisp_dot(cv, *P([[u, -0.01]])[0], R * 0.035, (0.75, 0.75, 0.78), a)
+
+
+def oeil(cv, gl, s, cx, cy, R, a, t):
+    """Œil stylisé (amande, iris brun, pupille). « larmes » 0..1 : gouttes qui coulent sous l'œil ; « rouge »
+    0..1 : blanc de l'œil rosi (irritation, illustratif) ; « plisse » 0..1 : paupières plus fermées."""
+    pl = clamp(float(s.get("plisse", 0.0)))
+    h = R * (0.42 - 0.18 * pl)
+    u = np.linspace(-1, 1, 80)
+    haut = np.stack([cx + u * R * 0.95, cy - h * (1 - u ** 2) ** 0.9], 1)
+    bas = np.stack([cx + u[::-1] * R * 0.95, cy + h * 0.85 * (1 - u[::-1] ** 2) ** 0.9], 1)
+    amande = np.concatenate([haut, bas])
+    rg = clamp(float(s.get("rouge", 0.0)))
+    blanc = np.array([0.97, 0.96, 0.95]) * (1 - rg) + np.array([0.98, 0.72, 0.72]) * rg
+    crisp_fill(cv, [amande], blanc, a)
+    ri = R * 0.36
+    x0, y0 = int(cx - ri - 2), int(cy - ri - 2)
+    n = int(2 * ri + 4)
+    msk = np.zeros((n, n), np.uint8)
+    cv2.fillPoly(msk, [(amande - [x0, y0]).astype(np.int32)], 1)
+    m = np.zeros_like(msk)
+    cv2.circle(m, (int(cx - x0), int(cy - y0)), int(ri), 1, -1, cv2.LINE_AA)
+    m = (m & msk).astype(np.float32)
+    if m.any():
+        from .base import coller
+        coller(cv, np.broadcast_to(np.array([0.45, 0.28, 0.12], np.float32), (n, n, 3)).copy(), m * a, x0, y0)
+        crisp_dot(cv, cx, cy, ri * 0.45, (0.05, 0.04, 0.04), a)
+        crisp_dot(cv, cx - ri * 0.35, cy - ri * 0.35, ri * 0.16, (1, 1, 1), 0.9 * a)
+    crisp_lines(cv, [haut], (0.30, 0.18, 0.12), a, max(int(R * 0.05), 3))
+    crisp_lines(cv, [bas], (0.45, 0.30, 0.24), 0.8 * a, max(int(R * 0.025), 2))
+    for k in range(7):
+        x = cx + (k - 3) * R * 0.22
+        y = cy - h * (1 - ((k - 3) * 0.22 / 0.95) ** 2) ** 0.9
+        crisp_lines(cv, [[(x, y), (x + (k - 3) * R * 0.03, y - R * 0.14)]], (0.30, 0.18, 0.12), a, 3)
+    lr = clamp(float(s.get("larmes", 0.0)))
+    if lr > 0:
+        for j, dxk in enumerate((-0.55, 0.45)):
+            u2 = (t * 0.55 + j * 0.5) % 1.0
+            x = cx + dxk * R
+            y = cy + h * 0.7 + u2 * R * 0.9
+            goutte(cv, gl, x, y, R * 0.09, lr * a * (1 - u2 ** 3))
+
+
+def goutte(cv, gl, x, y, r, a):
+    th = np.linspace(0, 2 * np.pi, 40)
+    px = x + np.sin(th) * r * (1 - np.cos(th)) * 0.5
+    py = y - np.cos(th) * r * 1.3
+    crisp_fill(cv, [np.stack([px, py], 1)], (0.55, 0.85, 1.0), a)
+    gcircle(gl, (x, y), r * 1.3, np.array([0.3, 0.6, 1.0]) * 0.3 * a, -1)
+
+
+def lunettes(cv, gl, s, cx, cy, R, a, t):
+    """Lunettes de natation : deux verres bleutés reliés par un pont, élastique."""
+    for sg in (-1, 1):
+        x = cx + sg * R * 0.48
+        th = np.linspace(0, 2 * np.pi, 60)
+        ell = np.stack([x + np.cos(th) * R * 0.40, cy + np.sin(th) * R * 0.27], 1)
+        crisp_fill(cv, [ell], (0.12, 0.30, 0.55), a)
+        crisp_fill(cv, [np.stack([x + np.cos(th) * R * 0.32, cy + np.sin(th) * R * 0.20], 1)], (0.40, 0.70, 0.95),
+                   0.75 * a)
+        crisp_dot(cv, x - R * 0.14, cy - R * 0.07, R * 0.05, (1, 1, 1), 0.7 * a)
+    crisp_lines(cv, [[(cx - R * 0.10, cy - R * 0.02), (cx, cy - R * 0.08), (cx + R * 0.10, cy - R * 0.02)]],
+                (0.12, 0.30, 0.55), a, max(int(R * 0.05), 3))
+    crisp_lines(cv, [[(cx - R * 0.88, cy), (cx - R * 1.15, cy + R * 0.05)], [(cx + R * 0.88, cy),
+                (cx + R * 1.15, cy + R * 0.05)]], (0.12, 0.30, 0.55), a, max(int(R * 0.06), 3))
+
+
+def _mol(cv, gl, s, cx, cy, R, a, t, atomes, liens):
+    rot = 0.15 * math.sin(t * 1.0) + float(s.get("angle", 0.0))
+    cr, sr = math.cos(rot), math.sin(rot)
+    P = [(cx + (dx * cr - dy * sr) * R, cy + (dx * sr + dy * cr) * R) for dx, dy, _, _ in atomes]
+    crisp_lines(cv, [[P[i], P[j]] for i, j in liens], LIGHT, 0.75 * a, max(int(R * 0.06), 3))
+    for (dx, dy, r, col), p in zip(atomes, P):
+        _boule(cv, gl, p[0], p[1], R * r, col, a)
+
+
+C_S = (1.0, 0.86, 0.25)
+
+
+def soufre_mol(cv, gl, s, cx, cy, R, a, t):
+    """Schéma d'un composé soufré de l'oignon (un atome de soufre jaune au centre, carbones gris, oxygène
+    rouge) : schéma simplifié, pas une formule exacte."""
+    at = [(0, 0, 0.20, C_S), (0.0, -0.55, 0.14, C_O), (-0.58, 0.18, 0.15, C_C), (-1.0, -0.15, 0.15, C_C),
+          (0.58, 0.20, 0.15, C_C), (0.95, -0.12, 0.15, C_C), (0.95, 0.62, 0.13, C_N)]
+    _mol(cv, gl, s, cx, cy, R, a, t, at, [(0, 1), (0, 2), (2, 3), (0, 4), (4, 5), (4, 6)])
+
+
+def irritant_mol(cv, gl, s, cx, cy, R, a, t):
+    """Schéma du facteur lacrymal (propanethial-S-oxyde, C3H6OS) : chaîne de 3 carbones, soufre jaune, oxygène
+    rouge (hydrogènes omis) : schéma simplifié."""
+    at = [(-0.9, 0.25, 0.15, C_C), (-0.35, -0.05, 0.15, C_C), (0.15, 0.25, 0.15, C_C), (0.65, -0.05, 0.20, C_S),
+          (0.95, -0.55, 0.14, C_O)]
+    _mol(cv, gl, s, cx, cy, R, a, t, at, [(0, 1), (1, 2), (2, 3), (3, 4)])
+    _halo(gl, cx, cy, R * 1.2, (1.0, 0.85, 0.3), 0.08 * a)
+
+
+def sulfenique_mol(cv, gl, s, cx, cy, R, a, t):
+    """Schéma de l'acide 1-propénylsulfénique (CH3-CH=CH-S-OH, C3H6OS) : 3 carbones gris, soufre jaune, oxygène
+    rouge et son hydrogène blanc (autres hydrogènes omis) : schéma simplifié, sans azote."""
+    at = [(-1.0, 0.22, 0.15, C_C), (-0.5, -0.08, 0.15, C_C), (0.0, 0.22, 0.15, C_C), (0.5, -0.08, 0.20, C_S),
+          (0.95, 0.22, 0.14, C_O), (1.25, -0.05, 0.10, C_H)]
+    _mol(cv, gl, s, cx, cy, R, a, t, at, [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5)])
+
+
+def enzyme(cv, gl, s, cx, cy, R, a, t):
+    """Enzyme schématisée : une protéine repliée (pelote arrondie) avec sa poche active (schéma)."""
+    col = couleur(s.get("couleur"), "violet")
+    pts = _forme(cx, cy, R * 0.75, R * 0.62, int(s.get("seed", 9)), irr=0.12)
+    th = np.linspace(-0.5, 0.5, 20)
+    crisp_fill(cv, [pts], col * 0.55, a)
+    crisp_fill(cv, [_forme(cx - R * 0.05, cy - R * 0.05, R * 0.6, R * 0.48, int(s.get("seed", 9)), irr=0.12)],
+               col * 0.8, a)
+    crisp_dot(cv, cx + R * 0.62, cy, R * 0.18, (0.16, 0.10, 0.08), a)
+    r = np.random.default_rng(4)
+    for _ in range(9):
+        crisp_dot(cv, cx + r.uniform(-0.45, 0.35) * R, cy + r.uniform(-0.35, 0.35) * R, R * 0.05,
+                  np.minimum(col * 1.15, 1), 0.7 * a)
+    _halo(gl, cx, cy, R * 1.1, col, 0.06 * a)
+
+
+def feuille_menthe(cv, gl, s, cx, cy, R, a, t):
+    """Feuille de menthe verte, nervures, bords légèrement dentelés (illustration)."""
+    rot = float(s.get("angle", -0.4)) + 0.05 * math.sin(t)
+    v = np.linspace(-1, 1, 90)
+    w = R * 0.48 * np.sqrt(np.clip(1 - v ** 2, 0, 1)) * (1 + 0.05 * np.sin(v * 40))
+    cr, sr = math.cos(rot), math.sin(rot)
+
+    def T(x, y):
+        return np.stack([cx + x * cr - y * sr, cy + x * sr + y * cr], 1)
+    pts = np.concatenate([T(-w, v * R), T(w[::-1], v[::-1] * R)])
+    crisp_fill(cv, [pts], (0.18, 0.62, 0.30), a)
+    crisp_lines(cv, [T(np.zeros(2), np.array([-R, R * 1.2]))], (0.55, 0.88, 0.55), 0.9 * a, max(int(R * 0.03), 2))
+    for k in np.linspace(-0.6, 0.6, 5):
+        for sg in (-1, 1):
+            crisp_lines(cv, [T(np.array([0, sg * R * 0.32]), np.array([k * R, k * R - R * 0.25]))],
+                        (0.45, 0.80, 0.48), 0.7 * a, 2)
+    _halo(gl, cx, cy, R * 1.1, (0.4, 1.0, 0.8), 0.06 * a)
+
+
+FONCTIONS.update(demi_oignon=demi_oignon, gouttelettes=gouttelettes, couteau=couteau, oeil=oeil, lunettes=lunettes,
+                 soufre_mol=soufre_mol, sulfenique_mol=sulfenique_mol, irritant_mol=irritant_mol, enzyme=enzyme, feuille_menthe=feuille_menthe)
