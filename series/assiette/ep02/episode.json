@@ -673,10 +673,31 @@
   ]
  },
  "voix": {
-  "traitement": "naturel",
+  "fournisseur": "Kyutai",
+  "modele": "kyutai/tts-1.6b-en_fr",
+  "nom": "lectrice CML-TTS 12977 (livres audio LibriVox)",
+  "voix_16b": "cml-tts/fr/12977_10625_000037-0001_enhanced.wav",
+  "tempo": 1.0,
   "eclaircir": false,
+  "prise": "voix/prise.mp3",
+  "mots": "voix/prise_mots.json",
+  "horodatage": "faster-whisper medium (transcription indépendante)",
+  "licence": "CML-TTS (CC BY 4.0) : crédit « Voix : CML-TTS (CC BY 4.0) » en légende (accord de Nathan du 13/12/2026) ; modèle Kyutai TTS 1.6B (poids CC BY 4.0)",
+  "temperature": 0.6,
+  "cfg": 3.0,
+  "prises": 2,
   "pauses": 0.75,
-  "pause_max_s": 0.32
+  "traitement": "naturel",
+  "pause_max_s": 0.32,
+  "respirations": {
+   "hook": 0.7,
+   "indice1": 0.6,
+   "indice2": 0.9,
+   "revelation": 1.0,
+   "oeil": 0.8,
+   "astuce": 0.6,
+   "frigo": 0.8
+  }
  },
  "sources": [
   {
