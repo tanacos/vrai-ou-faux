@@ -45,6 +45,10 @@ puissances de dix d'INFINIMENT) : `"chapitres": ["LE MYSTÈRE", "L'ENQUÊTE", "L
   réducteurs) ; Maillard « participe » à la couleur du pain ou du café (la caramélisation aussi) ; une astuce
   annoncée pour l'épisode suivant a elle aussi besoin de 2 sources (l'« oignon froid » est contredit par Live
   Science : à démonter, pas à conseiller).
+- 19/12/2026 (ép. 2) : un chiffre de presse se vérifie sur ce qu'il mesure (le « up to 40 m/s » de Physics World
+  est la vitesse de coupe, celui de Cornell et d'arXiv la vitesse des gouttelettes) ; un schéma de molécule ne
+  réutilise pas celui d'une autre (l'acide sulfénique n'a pas d'azote) : « schéma simplifié » ne couvre pas une
+  composition fausse.
 
 ## Ton
 
@@ -109,7 +113,8 @@ chaque `episode.json` (modèle : `ep01`) :
 | N° | Dossier | Sujet | Statut |
 |---|---|---|---|
 | 1 | `ep01` | Pourquoi la viande bouillie reste grise ? (réaction de Maillard ; tient la promesse du pilote) | fabriqué le 13/12/2026 (conforme, 85,6 s), programmé pour le lundi 28/12/2026 18:00 |
-| 2 | à écrire | Pourquoi l'oignon te fait pleurer, et comment l'éviter (sources repérées : Library of Congress, Live Science / étude PNAS 2025 sur la découpe) | — |
+| 2 | `ep02` | Pourquoi l'oignon te fait pleurer ? (alliinase, facteur lacrymal, gouttelettes de l'étude Cornell 2025) | fabriqué le 19/12/2026 (conforme, 83,3 s), programmé pour le lundi 04/01/2027 18:00 |
+| 3 | à écrire | Pourquoi la menthe semble froide (TRPM8 ; sources lues : communiqué Nobel 2021, The Conversation) | — |
 
 ## Pistes (à vérifier avant écriture)
 
