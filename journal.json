@@ -1,7 +1,7 @@
 {
  "description": "Journal de la série : un épisode par entrée. Tenu à jour par la routine après chaque programmation.",
- "dernier_numero": 21,
- "prochaine_affirmation": "« La face cachée de la Lune est toujours dans le noir. »",
+ "dernier_numero": 22,
+ "prochaine_affirmation": "« Le ciel est bleu parce qu'il reflète la mer. »",
  "episodes": [
   {
    "numero": 1,
@@ -990,6 +990,53 @@
    "publication": "2026-12-23T18:00:00+01:00",
    "metricool_id": "472306166",
    "metricool_uuid": "793932412935293286"
+  },
+  {
+   "numero": 22,
+   "slug": "lune",
+   "titre": "4 IDÉES REÇUES SUR LA LUNE",
+   "theme": "la Lune",
+   "idees": [
+    {
+     "affirmation": "« La face cachée de la Lune est toujours dans le noir. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/dark_side.html",
+      "https://svs.gsfc.nasa.gov/14992",
+      "https://www.skyatnightmagazine.com/space-science/dark-side-of-the-moon",
+      "https://www.pbs.org/newshour/science/never-see-far-side-moon"
+     ]
+    },
+    {
+     "affirmation": "« La Lune s'éloigne de la Terre un peu plus chaque année. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/",
+      "https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html",
+      "https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why"
+     ]
+    },
+    {
+     "affirmation": "« La Lune tourne sur elle-même. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.space.com/24871-does-the-moon-rotate.html",
+      "https://www.livescience.com/does-moon-rotate.html"
+     ]
+    },
+    {
+     "affirmation": "« La Lune est plus grosse quand elle est près de l'horizon. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://science.nasa.gov/earth/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/",
+      "https://www.scientificamerican.com/article/why-does-the-moon-look-bigger-near-the-horizon/",
+      "https://astronomy.com/news/observing/2022/05/no-the-moon-is-not-really-bigger-when-near-the-horizon",
+      "https://www.nationalgeographic.com/science/article/moon-illusion-explained-horizon-size-supermoon-space-science"
+     ]
+    }
+   ],
+   "prochain": "« Le ciel est bleu parce qu'il reflète la mer. »",
+   "statut": "fabriqué"
   }
  ]
 }

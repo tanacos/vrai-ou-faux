@@ -1,0 +1,249 @@
+{
+ "numero": 22,
+ "slug": "lune",
+ "theme": "la Lune",
+ "titre": [
+  "4 IDÉES REÇUES",
+  "SUR LA LUNE"
+ ],
+ "fond": "espace",
+ "ambiance": "espace",
+ "voix_intro": "Vrai ou faux ? 4 idées reçues sur la Lune.",
+ "idees": [
+  {
+   "affirmation": "« La face cachée de la Lune est toujours dans le noir. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:moon",
+    "satellites": [
+     "pi:sun"
+    ],
+    "marque": "barre",
+    "fond": "espace",
+    "couleur": "or"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "Elle reçoit autant de soleil que la face qu'on voit.",
+     "voix": "En réalité, elle reçoit autant de soleil que la face qu'on voit."
+    },
+    {
+     "type": "texte",
+     "titre": "Le piège",
+     "texte": "« Cachée » ne veut pas dire « sombre » : c'est juste la face qu'on ne voit pas depuis la Terre.",
+     "voix": "Cachée ne veut pas dire sombre : c'est juste la face qu'on ne voit pas depuis la Terre."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "NASA (StarChild)",
+     "titre": "The Dark Side of the Moon",
+     "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/dark_side.html",
+     "extrait": "The side of the Moon we do not see from Earth gets just as much sunlight on it as the side we do see."
+    },
+    {
+     "editeur": "NASA Scientific Visualization Studio",
+     "titre": "Lunar Near and Far Side Phases",
+     "url": "https://svs.gsfc.nasa.gov/14992",
+     "extrait": "During a full Moon, the near side is in full sunlight while the far side is in full shadow – and vice versa during a new Moon."
+    },
+    {
+     "editeur": "BBC Sky at Night Magazine",
+     "titre": "Dark side of the Moon? There's no such thing. Here's why",
+     "url": "https://www.skyatnightmagazine.com/space-science/dark-side-of-the-moon",
+     "extrait": "There is no dark side of the Moon because there is no side of the Moon permanently shielded from sunlight."
+    },
+    {
+     "editeur": "PBS NewsHour",
+     "titre": "Why don't we ever see the far side of the moon?",
+     "url": "https://www.pbs.org/newshour/science/never-see-far-side-moon",
+     "extrait": "First, the dark side isn't really any darker than the near side. Like Earth, it gets plenty of sunlight."
+    }
+   ]
+  },
+  {
+   "affirmation": "« La Lune s'éloigne de la Terre un peu plus chaque année. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:moon-orbit",
+    "satellites": [
+     "pi:arrows-horizontal"
+    ],
+    "marque": "coche",
+    "fond": "espace",
+    "couleur": "cyan"
+   },
+   "panneaux": [
+    {
+     "type": "chiffre",
+     "titre": "Chaque année, elle s'éloigne d'environ",
+     "valeur": 3.8,
+     "decimales": 1,
+     "suffixe": " cm",
+     "legende": "mesuré au laser depuis la Terre",
+     "voix": "Chaque année, elle s'éloigne d'environ 3,8 centimètres."
+    },
+    {
+     "type": "texte",
+     "titre": "Comment on le sait ?",
+     "texte": "Grâce à des lasers qui rebondissent sur des miroirs posés sur la Lune.",
+     "sous_texte": "Les premiers : par les astronautes d'Apollo 11, en 1969.",
+     "voix": "Des lasers rebondissent sur des miroirs posés sur la Lune. Les premiers, par les astronautes d'Apollo 11, en 1969."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "NASA (JPL)",
+     "titre": "Apollo 11 Experiment Continues to Return Valuable Data",
+     "url": "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/",
+     "extrait": "Laser ranging has shown that the Moon is receding from the Earth at about 3.8 centimeters (1.5 inches) every year."
+    },
+    {
+     "editeur": "NASA (Goddard, Eclipse)",
+     "titre": "Measuring the Moon's Distance",
+     "url": "https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html",
+     "extrait": "Measurements show that the Moon is receding from Earth at a rate of about 3.8 centimeters per year. […] The first laser ranging retroreflector was positioned on the Moon in 1969 by the Apollo 11 astronauts."
+    },
+    {
+     "editeur": "Space.com (The Conversation)",
+     "titre": "The moon is getting slightly farther away from the Earth each year — a physicist explains why",
+     "url": "https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why",
+     "extrait": "Scientists measure the distance to the moon by bouncing lasers off mirrors placed there by space probes and astronauts."
+    }
+   ]
+  },
+  {
+   "affirmation": "« La Lune tourne sur elle-même. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "ri:moon-clear",
+    "satellites": [
+     "pi:arrows-clockwise"
+    ],
+    "marque": "coche",
+    "fond": "espace",
+    "couleur": "violet"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Eh oui !",
+     "texte": "Elle fait un tour sur elle-même en environ 27 jours.",
+     "voix": "Eh oui ! Elle fait un tour sur elle-même en environ 27 jours."
+    },
+    {
+     "type": "texte",
+     "titre": "Le secret",
+     "texte": "Elle tourne sur elle-même au même rythme qu'autour de la Terre.",
+     "sous_texte": "Résultat : on voit toujours la même face.",
+     "voix": "Le secret : elle tourne sur elle-même au même rythme qu'autour de la Terre. Résultat : on voit toujours la même face."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Space.com",
+     "titre": "Does the moon rotate?",
+     "url": "https://www.space.com/24871-does-the-moon-rotate.html",
+     "extrait": "The answer is yes, though it may seem contrary to what our eyes observe. […] It also takes approximately 27 days for the moon to rotate once on its axis."
+    },
+    {
+     "editeur": "Live Science",
+     "titre": "Does the moon rotate?",
+     "url": "https://www.livescience.com/does-moon-rotate.html",
+     "extrait": "The answer is yes, the moon rotates, but it does so much more slowly than Earth does. […] One rotation takes the same amount of time as one orbit, in other words, about a month. […] As a result, people on Earth only ever see one side of the moon."
+    }
+   ]
+  },
+  {
+   "affirmation": "« La Lune est plus grosse quand elle est près de l'horizon. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:sun-horizon",
+    "satellites": [
+     "pi:moon",
+     "pi:ruler"
+    ],
+    "marque": "barre",
+    "fond": "aurore",
+    "couleur": "corail"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "Sur les photos, elle a la même largeur près de l'horizon que haut dans le ciel.",
+     "voix": "En réalité, sur les photos, elle a la même largeur près de l'horizon que haut dans le ciel."
+    },
+    {
+     "type": "texte",
+     "titre": "Alors pourquoi ?",
+     "texte": "C'est une illusion d'optique : tout se passe dans notre tête.",
+     "voix": "C'est une illusion d'optique : tout se passe dans notre tête."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "NASA Science",
+     "titre": "The Moon Illusion: Why Does the Moon Look So Big Sometimes?",
+     "url": "https://science.nasa.gov/earth/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/",
+     "extrait": "Photographs prove that the Moon is the same width near the horizon as when it's high in the sky, […] it's all in your head"
+    },
+    {
+     "editeur": "Scientific American",
+     "titre": "Why Does the Moon Look Bigger Near the Horizon?",
+     "url": "https://www.scientificamerican.com/article/why-does-the-moon-look-bigger-near-the-horizon/",
+     "extrait": "Simple measurements of the moon show it's essentially the same size on the horizon as when it's overhead. […] Looking at it through a paper towel tube, for example, makes it look the same size no matter where in the sky it is."
+    },
+    {
+     "editeur": "Astronomy",
+     "titre": "Moon illusion: No, our satellite is not really bigger when on the horizon",
+     "url": "https://astronomy.com/news/observing/2022/05/no-the-moon-is-not-really-bigger-when-near-the-horizon",
+     "extrait": "The size will remain consistent, even if your eyes deceive in the moment."
+    },
+    {
+     "editeur": "National Geographic",
+     "titre": "Why the Moon Looks Bigger Near the Horizon",
+     "url": "https://www.nationalgeographic.com/science/article/moon-illusion-explained-horizon-size-supermoon-space-science",
+     "extrait": "Obviously the moon isn’t actually changing size"
+    }
+   ]
+  }
+ ],
+ "sources_ecran": "NASA · JPL · BBC Sky at Night · PBS · Space.com · Live Science · Scientific American · Astronomy · National Geographic",
+ "prochain": {
+  "affirmation": "« Le ciel est bleu parce qu'il reflète la mer. »"
+ },
+ "voix_score": "Alors, ton score ?",
+ "voix_prochain": "Prochain épisode : le ciel est bleu parce qu'il reflète la mer.",
+ "publication": {
+  "legende": "Vrai ou faux ? 🌕 4 idées reçues sur la Lune. Dis ton score en commentaire 👇\n#vraioufaux #lune #espace #science #culturegenerale",
+  "hashtags": [
+   "#vraioufaux",
+   "#lune",
+   "#espace",
+   "#science",
+   "#culturegenerale"
+  ]
+ },
+ "voix": {
+  "fournisseur": "Kyutai",
+  "modele": "kyutai/tts-1.6b-en_fr",
+  "nom": "Estelle",
+  "voix_16b": "unmute-prod-website/developpeuse-3.wav",
+  "tempo": 1.0,
+  "eclaircir": true,
+  "prise": "voix/prise.mp3",
+  "mots": "voix/prise_mots.json",
+  "horodatage": "faster-whisper medium (transcription indépendante)",
+  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0",
+  "temperature": 0.6,
+  "cfg": 2.0,
+  "prises": 1
+ }
+}

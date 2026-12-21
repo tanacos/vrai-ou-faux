@@ -6,10 +6,20 @@ seulement présumés. Barre une piste (~~ainsi~~) quand elle a servi, et ajoute 
 
 ## Prochain épisode (déjà annoncé)
 
-- **Épisode 22** : idée 1 imposée « La face cachée de la Lune est toujours dans le noir. » (FAUX présumé ; lus le 17/12 :
-  NASA StarChild « The Dark Side of the Moon » (« The side of the Moon we do not see from Earth gets just as much
-  sunlight on it as the side we do see. »), BBC Sky at Night « Dark side of the Moon? There's no such thing »,
-  PBS NewsHour ; à relire au moment de la fabrication). Thème suggéré : la Lune (ne pas refaire l'épisode 3, l'espace).
+- **Épisode 23** : idée 1 imposée « Le ciel est bleu parce qu'il reflète la mer. » (FAUX présumé ; lus le 21/12 :
+  Royal Museums Greenwich « It's a common misconception that the sky is blue because it reflects the blue of the seas
+  and oceans. », Live Science « The sky's blueness isn't from reflecting the water. », McGill OSS, Big Think ; à
+  relire au moment de la fabrication). Thème suggéré : le ciel (diffusion de Rayleigh ; ne pas refaire l'épisode 20,
+  les couleurs, ni l'épisode 10, la météo).
+
+## Déjà traité (épisode 22, la Lune)
+
+- ~~la face cachée est toujours dans le noir~~ (FAUX, NASA StarChild/SVS), ~~la Lune s'éloigne chaque année~~ (VRAI,
+  3,8 cm/an : JPL), ~~la Lune tourne sur elle-même~~ (VRAI, ≈ 27 jours : Space.com), ~~plus grosse à l'horizon~~
+  (FAUX, illusion : NASA, Scientific American). Prudence : la libration laisse voir un peu plus de la moitié de la surface (chiffre exact non sourcé ; ne
+  pas écrire « on ne voit jamais la face cachée ») ; écart de chiffres sur la super-Lune (7 % ou 14 % selon les
+  sources) : à éviter. Restent possibles : il y a de la glace d'eau sur la Lune (vrai présumé), les traces de pas
+  d'Apollo sont toujours là (à formuler avec soin).
 
 ## Déjà traité (épisode 21, nos réflexes)
 
