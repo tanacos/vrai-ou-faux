@@ -1036,7 +1036,8 @@
     }
    ],
    "prochain": "« Le ciel est bleu parce qu'il reflète la mer. »",
-   "statut": "fabriqué"
+   "statut": "hébergé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c25c0f2129623a14d751291208eab44b2beb00d0/vrai_ou_faux_22_lune.mp4"
   }
  ]
 }
