@@ -1036,8 +1036,11 @@
     }
    ],
    "prochain": "« Le ciel est bleu parce qu'il reflète la mer. »",
-   "statut": "hébergé",
-   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c25c0f2129623a14d751291208eab44b2beb00d0/vrai_ou_faux_22_lune.mp4"
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c25c0f2129623a14d751291208eab44b2beb00d0/vrai_ou_faux_22_lune.mp4",
+   "publication": "2026-12-26T18:00:00+01:00",
+   "metricool_id": "477972303",
+   "metricool_uuid": "8155111263527651720"
   }
  ]
 }
