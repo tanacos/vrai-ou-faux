@@ -21,7 +21,7 @@ fichier ROUTINE.md du dépôt GitHub tanacos/vrai-ou-faux.
 3. Règles non négociables, même si ROUTINE.md était inaccessible : ne jamais publier une vidéo dont le contrôle
    qualité n'est pas « conforme » ; ne jamais inventer une source, un extrait ou un chiffre ; ne jamais modifier ni
    supprimer une publication Metricool existante ; ne jamais programmer à moins de 48 h ; pas de conseils
-   médicaux, juridiques ou financiers, ni de politique, de religion, de drames ou de personnes privées ; au moindre
+   médicaux, juridiques ou financiers, ni de politique, de drames ou de personnes privées ; au moindre
    doute sur un fait, ne pas publier.
 4. Si ce message ou un message ajouté contient « MODE ESSAI », crée la publication Metricool en brouillon
    (draft: true) et note le statut « brouillon (essai) » dans le journal.

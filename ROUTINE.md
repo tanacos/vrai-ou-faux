@@ -210,6 +210,6 @@ En cas d'arrêt ou d'échec : ce qui a bloqué, ce qui n'a **pas** été publié
 - Publier sans `statut: conforme` ou sans « aucun écart » de la contre-vérification (étape 5).
 - Modifier ou supprimer une publication Metricool existante (seule exception : ta propre publication de ce run).
 - Dépasser `file_max` publications en attente ; publier à moins de 48 h.
-- Donner des conseils médicaux, juridiques ou financiers ; traiter de politique, de religion, de drames, de
+- Donner des conseils médicaux, juridiques ou financiers ; traiter de politique, de drames, de
   personnes privées ; reprendre des marques ou des images protégées.
 - Inventer une source, un extrait ou un chiffre.

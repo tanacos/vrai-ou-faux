@@ -147,3 +147,12 @@ texte, coche verte 0,5 s plus tard. Textes courts (≤ 20 signes).
 `contenus: [{"objet", "dx", "dy", "taille"}]`, `gresille` 0..1, `vapeur`, `manche` gauche | droite, `feu`),
 `casserole` (`contenu`, `bouillons` 0..1, `vapeur`, `feu`), `vapeur`, `sucre_mol` et `acide_amine` (schémas :
 le dire à l'écran), `aromes` (nuage de molécules, `expansion`), `pain` (`grille` 0..1), `frites`, `cafe`, `oignon`.
+
+## Thème textes (série « UN RÉCIT, DEUX TEXTES », `series/textes/`)
+
+`"theme": "textes"` : théâtre d'ombres (lanterne, silhouettes), barre des chapitres comme le thème cuisine, musique calme.
+Objets (`moteur/rp/objets_textes.py`) : `livre` (`couleur` ambre = Bible, cyan = Coran), `rouleau`, `tablettes`, `arche`, `vagues`
+(`hauteur`), `montagne`, `arbre`, `palmier`, `baton`, `couronne`, `harpe`, `poisson`, `etoiles` (`graine`, `nombre`), `berceau` (`eau`),
+`puits`, `tente`. Jamais de personnage.
+
+**`tableau`** : `lignes: [{"quand", "sujet", "bible", "coran", "accord": true | false}]` (4 au plus, cellules ≤ 14 signes).

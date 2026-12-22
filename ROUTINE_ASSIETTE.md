@@ -49,7 +49,7 @@ garde-fou « file pleine » ne s'applique pas ; les fichiers `PAUSE` et `PAUSE_A
   applicable : voir « La promesse » et « Pistes » dans `series/assiette/LISEZMOI.md`.
 - Jamais un sujet déjà traité (journal des séries, y compris le pilote sur le piment). Alterne « technique de
   cuisine » et « science du goût » d'un épisode à l'autre.
-- Interdits : ceux de `sujets.md` (santé, politique, religion, drames, personnes privées, marques…) et ceux de la
+- Interdits : ceux de `sujets.md` (santé, politique, drames, personnes privées, marques…) et ceux de la
   bible : aucune allégation santé ni conseil nutritionnel ; aucune consigne de sécurité alimentaire sans source
   officielle (ANSES, ministère de l'Agriculture, USDA FSIS).
 
@@ -197,7 +197,7 @@ cette heure. » En cas d'arrêt : ce qui a bloqué, ce qui n'a **pas** été pub
 - Modifier ou supprimer une publication Metricool existante (seule exception : ta propre publication de ce run).
 - Dépasser `assiette.file_max` publications en attente ; publier à moins de 48 h.
 - Donner des conseils médicaux, nutritionnels, juridiques ou financiers ; une consigne de sécurité alimentaire sans
-  source officielle ; traiter de politique, de religion, de drames, de personnes privées ; montrer des marques ou
+  source officielle ; traiter de politique, de drames, de personnes privées ; montrer des marques ou
   des images protégées (tout est dessiné par le moteur).
 - Inventer une source, un extrait ou un chiffre.
 - Utiliser GitHub Actions pour fabriquer l'épisode (réservé aux essais du logiciel).

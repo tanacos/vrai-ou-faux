@@ -36,6 +36,7 @@ TZ = ZoneInfo(CONFIG.get("fuseau", "Europe/Paris"))
 JOURS = {"lundi": 0, "mardi": 1, "mercredi": 2, "jeudi": 3, "vendredi": 4, "samedi": 5, "dimanche": 6}
 _REP = CONFIG.get("reportage", {})
 _ASS = CONFIG.get("assiette", {})
+_TXT = CONFIG.get("textes", {})
 SERIES = {
     "vraioufaux": dict(journal="journal.json", hashtag="#vraioufaux", prefixe="vrai_ou_faux", pauses=("PAUSE",),
                        jours=CONFIG["jours_publication"], heure=CONFIG.get("heure_defaut", "18:00"),
@@ -48,8 +49,11 @@ SERIES = {
                      hashtag=_ASS.get("hashtag", "#sciencedanslassiette"), prefixe="assiette",
                      pauses=("PAUSE", "PAUSE_ASSIETTE"), jours=_ASS.get("jours_publication", ["lundi"]),
                      heure=_ASS.get("heure_defaut", "18:00"), file_max=_ASS.get("file_max", 2)),
+    "textes": dict(journal=_TXT.get("journal", "journal_textes.json"), hashtag=_TXT.get("hashtag", "#unrecitdeuxtextes"),
+                   prefixe="textes", pauses=("PAUSE", "PAUSE_TEXTES"), jours=_TXT.get("jours_publication", list(JOURS)),
+                   heure=_TXT.get("heure_defaut", "12:00"), file_max=_TXT.get("file_max", 3)),
 }
-REPORTAGES = ("infiniment", "assiette")         # séries narrées (moteur rp) : même journal, même reprise
+REPORTAGES = ("infiniment", "assiette", "textes")         # séries narrées (moteur rp) : même journal, même reprise
 
 
 def serie_de(spec):
@@ -58,6 +62,8 @@ def serie_de(spec):
         return "infiniment"
     if s == "LA SCIENCE DANS L'ASSIETTE":          # (pas d'après « theme » : les quiz ont aussi un champ theme)
         return "assiette"
+    if s == "UN RÉCIT, DEUX TEXTES":
+        return "textes"
     return "vraioufaux"
 
 
@@ -177,7 +183,8 @@ def etat(posts_json=None, serie="vraioufaux"):
     J = lire_journal(serie)
     eps = sorted(J.get("episodes", []), key=lambda e: e["numero"])
     out = dict(serie=serie, pause=any(os.path.exists(os.path.join(ROOT, f)) for f in cfg["pauses"]))
-    reprises = ("fabriqué", "hébergé") + (("en attente de voix", "voix faite") if serie in REPORTAGES else ())
+    reprises = ("fabriqué", "hébergé") + (("en attente de voix", "voix faite") if serie in REPORTAGES else ()) \
+        + (("écrit",) if serie == "textes" else ())
     en_cours = [e for e in eps if e.get("statut") in reprises]
     if en_cours:
         e = en_cours[0]
@@ -194,7 +201,9 @@ def etat(posts_json=None, serie="vraioufaux"):
         posts = data.get("data", data) if isinstance(data, dict) else data
         tk = [p for p in posts if any((pr or {}).get("network") == "tiktok" for pr in p.get("providers") or [])]
         mien = [p for p in tk if cfg["hashtag"] in (p.get("text") or "")]
-        a_venir = [p for p in mien if not p.get("draft")]
+        maintenant = dt.datetime.now(TZ).strftime("%Y-%m-%dT%H:%M")      # la liste peut remonter au 1er du mois
+        a_venir = [p for p in mien if not p.get("draft")
+                   and (p.get("publicationDate") or {}).get("dateTime", "")[:16] > maintenant]
         out["file_attente"] = len(a_venir)
         out["file_max"] = cfg["file_max"]
         out["file_pleine"] = len(a_venir) >= out["file_max"]
@@ -210,9 +219,62 @@ def etat(posts_json=None, serie="vraioufaux"):
     return out
 
 
+def reste_quota(mois, posts, now):
+    """Publications que la série « textes » peut encore placer dans le mois (« 2027-01 ») sans priver les autres :
+    quota mensuel de Metricool, moins ce qui est publié ou programmé ce mois-là (tous réseaux, brouillons exclus), moins
+    les créneaux que « Vrai ou faux ? » et L'ASSIETTE doivent encore remplir. quota_mensuel null = illimité."""
+    quota = CONFIG.get("quota_mensuel")
+    if quota is None:
+        return 10 ** 6
+    du_mois = [p for p in posts if not p.get("draft")
+               and (p.get("publicationDate") or {}).get("dateTime", "")[:7] == mois]
+    reserve = 0
+    for sr in ("vraioufaux", "assiette"):
+        deja = {p["publicationDate"]["dateTime"][:10] for p in du_mois if SERIES[sr]["hashtag"] in (p.get("text") or "")}
+        d = max(now.date(), dt.date.fromisoformat(mois + "-01"))
+        while d.isoformat()[:7] == mois:
+            if d.weekday() in [JOURS[j] for j in SERIES[sr]["jours"]] and d.isoformat() not in deja:
+                reserve += 1
+            d += dt.timedelta(days=1)
+    return quota - len(du_mois) - reserve
+
+
+def creneau_textes(posts_json, now=None):
+    """Créneau de la série quotidienne : un jour sans autre épisode de la série, à au moins 48 h, dans la limite du
+    quota. Quand le quota ne permet pas un épisode par jour, les épisodes sont espacés sur le mois."""
+    if not posts_json:
+        raise RuntimeError("la série « textes » exige la liste des publications (depuis le 1er du mois) : quota mensuel")
+    cfg = SERIES["textes"]
+    now = now or dt.datetime.now(TZ)
+    data = json.load(open(posts_json, encoding="utf-8"))
+    posts = data.get("data", []) if isinstance(data, dict) else data
+    miens = {p["publicationDate"]["dateTime"][:10] for p in posts
+             if cfg["hashtag"] in (p.get("text") or "") and not p.get("draft")}
+    miens |= {e["publication"][:10] for e in lire_journal("textes").get("episodes", []) if e.get("publication")}
+    hh, mm = map(int, cfg["heure"].split(":"))
+    for k in range(60):
+        d = now.date() + dt.timedelta(days=k)
+        cand = dt.datetime(d.year, d.month, d.day, hh, mm, tzinfo=TZ)
+        if cand - now < dt.timedelta(hours=CONFIG.get("delai_veto_h", 48)) or d.isoformat() in miens \
+                or d.weekday() not in [JOURS[j] for j in cfg["jours"]]:
+            continue
+        reste = reste_quota(d.isoformat()[:7], posts, now)
+        if reste <= 0:
+            continue
+        fin = (d.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+        pas = max(1, (fin - d).days // reste)
+        avant = [dt.date.fromisoformat(x) for x in miens if x < d.isoformat()]
+        if avant and (d - max(avant)).days < pas:
+            continue
+        return cand.isoformat()
+    raise RuntimeError("aucun créneau libre dans les 60 prochains jours")
+
+
 def creneau(posts_json=None, now=None, serie="vraioufaux"):
     """Premier créneau libre parmi les jours de publication de la série, au moins delai_veto_h heures plus tard ;
     un jour qui a déjà une publication (n'importe quelle série) est pris."""
+    if serie == "textes":
+        return creneau_textes(posts_json, now)
     cfg = SERIES[serie]
     now = now or dt.datetime.now(TZ)
     jours = [JOURS[j] for j in cfg["jours"]]
@@ -222,10 +284,14 @@ def creneau(posts_json=None, now=None, serie="vraioufaux"):
     if posts_json:
         data = json.load(open(posts_json, encoding="utf-8"))
         for p in data.get("data", data if isinstance(data, list) else []):
+            if SERIES["textes"]["hashtag"] in (p.get("text") or ""):
+                continue
             d = (p.get("publicationDate") or {}).get("dateTime", "")[:10]
             if d:
                 pris.add(d)
     for sr in SERIES:
+        if sr == "textes":                       # série quotidienne, à une autre heure : elle ne prend pas le jour
+            continue
         for e in lire_journal(sr).get("episodes", []):
             if e.get("publication"):
                 pris.add(e["publication"][:10])

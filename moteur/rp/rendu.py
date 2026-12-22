@@ -300,11 +300,11 @@ def valider():
                "duel": {"gauche", "droite", "vs", "vs_quand"},
                "jauge": {"min", "max", "pas", "niveaux", "bandes", "reperes", "graduations", "objet", "objets", "unite"},
                "reaction": {"gauche", "droite", "choc", "produits", "apres"},
-               "etapes": {"etapes"}}
+               "etapes": {"etapes"}, "tableau": {"lignes"}}
     if B.est_cuisine():
         nch = len(EP.get("chapitres", []))
         if not nch:
-            err.append("thème cuisine : « chapitres » manquant dans episode.json")
+            err.append("« chapitres » manquant dans episode.json")
         for bl, sc in SCENES:
             c = sc.spec.get("chapitre")
             if c is not None and not (isinstance(c, int) and 1 <= c <= nch):
@@ -329,6 +329,8 @@ def valider():
         for a in sp.get("anneaux", []):
             if "rayon" not in a:
                 err.append(f"bloc {bl} : anneau sans « rayon »")
+        if k == "tableau" and not 1 <= len(sp.get("lignes", [])) <= 4:
+            err.append(f"bloc {bl} : un tableau a de 1 à 4 lignes")
         for lignes in [sp.get("titre"), sp.get("couverture"), sp.get("prochain")] + \
                 [t.get("lignes") for t in sp.get("titres", []) if isinstance(t, dict)] + \
                 [p.get("titre") for p in sp.get("paliers", [])]:

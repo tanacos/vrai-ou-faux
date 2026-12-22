@@ -89,6 +89,9 @@ def lignes_scene(s):
                       f" sur « {(s.get('apres') or {}).get('quand')} »" if s.get("apres") else ""))
     for k, e in enumerate(s.get("etapes", []), 1):
         out.append(f"étape {k} (sur « {e.get('quand')} ») : {e['texte']} (avec une coche verte)")
+    for x in s.get("lignes", []):
+        out.append(f"ligne du tableau (sur « {x.get('quand')} ») : {x.get('sujet')} | BIBLE : {x.get('bible')} | "
+                   f"CORAN : {x.get('coran')} ({'accord' if x.get('accord') else 'différence'})")
     if s.get("chapitre"):
         out.append(f"chapitre affiché dans l'en-tête : n° {s['chapitre']}")
     if s.get("prochain"):

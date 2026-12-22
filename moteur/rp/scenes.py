@@ -659,6 +659,10 @@ TYPES = {"heros": Heros, "objet": Heros, "titre": Heros, "chiffre": Heros, "zoom
 from . import scenes_cuisine as _SC  # noqa: E402
 TYPES.update(_SC.TYPES)
 
+# scène « tableau » du thème textes (Bible et Coran face à face) : moteur/rp/scenes_textes.py
+from . import scenes_textes as _ST  # noqa: E402
+TYPES.update(_ST.TYPES)
+
 
 def creer(ctx, bloc, spec):
     k = spec.get("type", "heros")

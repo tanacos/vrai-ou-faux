@@ -1,0 +1,23 @@
+{
+ "serie": "UN RÉCIT, DEUX TEXTES",
+ "dernier_numero": 1,
+ "episodes": [
+  {
+   "numero": 1,
+   "slug": "creation",
+   "titre": "La création en 6 jours : la Genèse et le Coran",
+   "dossier": "series/textes/ep01",
+   "sources": [
+    "https://www.bibleserver.com/LSG/Gen%C3%A8se1",
+    "https://www.blueletterbible.org/sample/ls/gen/2/1",
+    "https://quran.com/fr/7/54",
+    "https://quran.com/fr/50/38",
+    "https://biblia.com/bible/gs-netbible/Gen%202.2",
+    "https://tips.translation.bible/story/translation-commentary-on-genesis-22/"
+   ],
+   "prochain": "Adam et l'arbre interdit (Genèse 2,4 à 3,24 ; Coran 2:30-39, 7:11-27, 20:115-123)",
+   "statut": "écrit"
+  }
+ ],
+ "prochain_sujet": "Adam et l'arbre interdit (Genèse 2,4 à 3,24 ; Coran 2:30-39, 7:11-27, 20:115-123)"
+}

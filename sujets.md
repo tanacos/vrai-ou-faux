@@ -168,6 +168,6 @@ seulement présumés. Barre une piste (~~ainsi~~) quand elle a servi, et ajoute 
 
 - Pas de conseils médicaux, juridiques ou financiers ; un sujet « santé » ne passe que s'il est solidement sourcé
   (Inserm, Santé publique France, ameli.fr, OMS, NHS) et sans recommandation de traitement.
-- Pas de politique, de religion, de drames récents, de personnes privées, de faits divers.
+- Pas de politique, de drames récents, de personnes privées, de faits divers.
 - Pas de marques ni de personnes réelles présentées de façon négative.
 - Pas de sujet où les spécialistes ne sont pas d'accord entre eux : le format exige un verdict net.

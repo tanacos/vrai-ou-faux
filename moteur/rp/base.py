@@ -320,14 +320,26 @@ MOTE_V = (14 + 26 * rng.uniform(0, 1, STAR_N)).astype(np.float32)               
 MOTE_COL = np.array([1.0, 0.80, 0.55], np.float32)
 
 
+# thème « textes » (UN RÉCIT, DEUX TEXTES) : théâtre d'ombres, lumière de lanterne derrière des silhouettes
+_ty, _tx = np.mgrid[0:H, 0:W].astype(np.float32)
+_lant = np.exp(-(((_tx - CX) / 430.0) ** 2 + ((_ty - 960) / 330.0) ** 2) ** 1.4)[..., None]
+BG_TEXTES = (np.array([0.020, 0.013, 0.024], np.float32) + _lant * np.array([0.62, 0.33, 0.12], np.float32)).astype(np.float32)
+del _ty, _tx, _lant
+
+
 def est_cuisine():
-    return THEME[0] == "cuisine"
+    """Habillage « reportage » (barre des chapitres, coupes franches) : thèmes cuisine et textes."""
+    return THEME[0] in ("cuisine", "textes")
 
 
 def _frame_cuisine(t, stars=1.0, flux=0.0, flux_sens=1.0):
     """Fond brun chaud, halo de lumière sur le plan de travail, poussières dorées qui montent (vapeur, farine)."""
-    cv = BG_CUISINE.copy()
-    gl = POOL * (0.9 + 0.1 * math.sin(t * 0.7))
+    if THEME[0] == "textes":
+        cv = BG_TEXTES * (0.95 + 0.05 * math.sin(t * 0.9))
+        gl = np.zeros((HH, HW, 3), np.float32)
+    else:
+        cv = BG_CUISINE.copy()
+        gl = POOL * (0.9 + 0.1 * math.sin(t * 0.7))
     if stars > 0:
         ys = (STAR_Y - t * MOTE_V) % H
         xs = STAR_X + 10 * np.sin(STAR_P + t * 0.6)
@@ -345,7 +357,7 @@ def _frame_cuisine(t, stars=1.0, flux=0.0, flux_sens=1.0):
 
 def new_frame(t, stars=1.0, neb=1.0, flux=0.0, flux_sens=1.0):
     """Canevas et calque de lueur ; flux > 0 étire les étoiles depuis le centre (sensation de voyage)."""
-    if THEME[0] == "cuisine":
+    if est_cuisine():
         return _frame_cuisine(t, stars, flux, flux_sens)
     cv = BG.copy()
     gl = np.zeros((HH, HW, 3), np.float32)

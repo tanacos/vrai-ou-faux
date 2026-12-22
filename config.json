@@ -57,5 +57,29 @@
     "file_max": 2,
     "duree_min_s": 61,
     "duree_max_s": 95
+  },
+  "quota_mensuel": 20,
+  "textes": {
+    "serie": "UN RÉCIT, DEUX TEXTES",
+    "hashtag": "#unrecitdeuxtextes",
+    "journal": "journal_textes.json",
+    "dossier": "series/textes",
+    "jours_publication": [
+      "lundi",
+      "mardi",
+      "mercredi",
+      "jeudi",
+      "vendredi",
+      "samedi",
+      "dimanche"
+    ],
+    "heure_defaut": "12:00",
+    "fenetre_horaire": [
+      "12:00",
+      "12:00"
+    ],
+    "file_max": 3,
+    "duree_min_s": 61,
+    "duree_max_s": 95
   }
 }

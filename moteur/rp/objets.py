@@ -559,3 +559,8 @@ R_SCALE = [1.0]               # les décalages dx/dy sont en pixels de référen
 from . import objets_cuisine as _OC  # noqa: E402
 FONCTIONS.update(_OC.FONCTIONS)
 TYPES = TYPES + tuple(_OC.FONCTIONS)
+
+# objets de la série « UN RÉCIT, DEUX TEXTES » (théâtre d'ombres) : moteur/rp/objets_textes.py
+from . import objets_textes as _OT  # noqa: E402
+FONCTIONS.update(_OT.FONCTIONS)
+TYPES = TYPES + tuple(_OT.FONCTIONS)

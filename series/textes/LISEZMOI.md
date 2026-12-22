@@ -1,0 +1,102 @@
+# UN RÉCIT, DEUX TEXTES — la Bible et le Coran face à face, livre par livre
+
+Série TikTok narrée demandée par Nathan le 22/12/2026 : « que chaque livre de la Bible soit comparé au Coran, juste en
+disant les choses factuelles […] une sorte de leçon de connaissance ». Routine : `ROUTINE_TEXTES.md`. Un épisode = un
+récit ou un thème : ce que dit la Bible, ce que dit le Coran, ce qui se ressemble, ce qui diffère. 80 à 90 s.
+
+## Trois faits à ne jamais trahir
+
+1. **Le Coran n'a pas de livres équivalents aux livres bibliques** (pas de « Genèse des musulmans ») : ses récits sont
+   répartis dans plusieurs sourates. On compare des **passages**, en suivant l'ordre des livres de la Bible.
+2. **Beaucoup de livres bibliques n'ont aucun parallèle net** (Ruth, les lettres de Paul…). On le dit, c'est une
+   information ; on n'en fabrique jamais un. Regrouper ces livres dans un même épisode.
+3. **Une ressemblance ne prouve ni un emprunt ni une origine commune.** Ne rien affirmer sur ce point sans spécialiste
+   cité, et présenter les avis comme des avis.
+
+## Neutralité
+
+- On rapporte ce que disent les textes : « la Genèse raconte », « selon le Coran ». Jamais « en réalité », « corrige »,
+  « déforme », « contredit la vérité », jamais de gagnant, jamais de jugement sur une foi ou des croyants.
+- Même place, même ton, même nombre de références pour les deux textes. Les tableaux disent « accord » ou
+  « différence », jamais vrai ou faux.
+- Séparer trois niveaux : **le texte** (le verset), **la tradition** (Talmud, Pères, tafsir, hadith), **les historiens**.
+  Un détail connu par la tradition seule (le fils du sacrifice nommé Ismaël, le nom d'Ève) n'est pas « dans le Coran ».
+- « Absent » se dit du passage cité, sauf si l'absence dans tout le livre est vérifiée par une source.
+- La Bible n'est pas la même pour tous : 39 livres dans l'Ancien Testament protestant, 46 dans le catholique. Le dire
+  pour Tobie, Judith, Maccabées, Sagesse, Siracide et Baruch.
+- Sujets inflammables (violence, statut des femmes, conflits actuels, politique) : hors de la série. Crucifixion et
+  nature de Jésus : oui, en citant chaque texte, sans commentaire.
+
+## Traductions
+
+Bible : Louis Segond 1910. Coran : Muhammad Hamidullah (quran.com/fr). Les nommer dans la légende. Reformuler ;
+une citation exacte fait au plus 12 mots et porte sa référence. Un mot hébreu, grec ou arabe commenté exige deux sources.
+
+## Images : théâtre d'ombres (`"theme": "textes"`)
+
+**Jamais Dieu, un prophète, un ange, ni aucune silhouette humaine.** Lieux, objets et animaux seulement
+(`moteur/rp/objets_textes.py`), plus `soleil`, `lune`, `lumiere`. Ne pas dessiner le Trône. Bible = ambre, Coran = cyan.
+Références affichées en `infos` pendant tout le passage. Scène `tableau` : 4 lignes au plus, cellules courtes.
+
+Chapitres fixes : `["LA QUESTION", "LA BIBLE", "LE CORAN", "FACE À FACE"]`. Modèle complet : `ep01/`.
+Finir par un point de méthode ou une nuance (sens critique) quand une source solide le permet.
+
+## Voix et étiquette
+
+Voix Estelle (choix de Nathan de novembre 2026 pour les religions). `isAigc: true` : règle de TikTok sur les sons
+réalistes générés par IA.
+
+## Programme (à suivre dans l'ordre ; références à relire dans le texte avant d'écrire)
+
+| N° | Livre | Sujet | Bible | Coran |
+|---|---|---|---|---|
+| 1 | Genèse | La création en 6 jours | Gn 1-2,3 | 7:54 ; 50:38 |
+| 2 | Genèse | Adam et l'arbre interdit | Gn 2,4-3 | 2:30-39 ; 7:11-27 ; 20:115-123 |
+| 3 | Genèse | Caïn et Abel | Gn 4 | 5:27-32 |
+| 4 | Genèse | Noé et le déluge | Gn 6-9 | 11:25-49 ; 71 |
+| 5 | Genèse | Abraham et les visiteurs | Gn 18 | 11:69-76 ; 51:24-37 |
+| 6 | Genèse | Lot et la ville détruite | Gn 19 | 11:77-83 ; 15:57-77 |
+| 7 | Genèse | Le sacrifice du fils | Gn 22 | 37:99-113 |
+| 8 | Genèse | Joseph vendu par ses frères | Gn 37 | 12:4-20 |
+| 9 | Genèse | Joseph en Égypte, les retrouvailles | Gn 39-45 | 12:21-101 |
+| 10 | Exode | Moïse sauvé des eaux | Ex 2 | 20:38-40 ; 28:7-13 |
+| 11 | Exode | Le buisson et le feu | Ex 3-4 | 20:9-36 ; 28:29-35 |
+| 12 | Exode | Les plaies d'Égypte | Ex 7-12 | 7:130-136 ; 17:101 |
+| 13 | Exode | La mer s'ouvre, la fin de Pharaon | Ex 14 | 10:90-92 ; 26:52-68 |
+| 14 | Exode | Le veau d'or | Ex 32 | 20:83-98 |
+| 15 | Exode | Les dix commandements | Ex 20 | 17:22-39 (parallèle proposé, pas une liste identique) |
+| 16 | Lévitique | Les aliments interdits | Lv 11 | 2:173 ; 5:3 ; 6:145-146 |
+| 17 | Nombres | Les explorateurs et les 40 ans | Nb 13-14 | 5:20-26 |
+| 18 | Deutéronome | Un seul Dieu : deux professions | Dt 6,4 | 112 |
+| 19 | Josué, Ruth | Des livres sans parallèle net : pourquoi ? | — | à vérifier |
+| 20 | Juges | L'épreuve de l'eau : Gédéon et Talout | Jg 7,4-7 | 2:249 |
+| 21 | 1 Samuel | Saül et Talout, David et Goliath | 1 S 9-10 ; 17 | 2:246-251 |
+| 22 | 2 Samuel | David et la parabole des brebis | 2 S 11-12 | 38:21-26 |
+| 23 | 1 Rois | Salomon et la reine de Saba | 1 R 10 | 27:15-44 |
+| 24 | 1 Rois | Élie face au culte de Baal | 1 R 18 | 37:123-132 |
+| 25 | 2 Rois | Élisée | 2 R 2-5 | 6:86 ; 38:48 |
+| 26 | Chroniques, Esdras, Néhémie | Esdras et le nom « Ouzayr » | Esd 7 | 9:30 (identification discutée) |
+| 27 | Esther | Haman : deux récits, un nom | Est 3 | 28:6, 38 ; 40:36 |
+| 28 | Job | Job et l'épreuve | Jb 1-2 ; 42 | 21:83-84 ; 38:41-44 |
+| 29 | Psaumes | « Les justes hériteront de la terre » | Ps 37,29 | 21:105 |
+| 30 | Proverbes, Ecclésiaste | Sagesse de Salomon, sagesse de Luqman | Pr 1-3 | 31:12-19 |
+| 31 | Cantique, Lamentations | Livres sans parallèle net | — | à vérifier |
+| 32 | Isaïe, Jérémie | Des prophètes que le Coran ne nomme pas | Es 6 ; Jr 1 | 40:78 |
+| 33 | Ézéchiel | Gog et Magog | Ez 38-39 | 18:94-99 ; 21:96 |
+| 34 | Daniel | Daniel, absent du Coran, présent dans la tradition | Dn 6 | à vérifier |
+| 35 | Jonas | Jonas et le grand poisson | Jon 1-4 | 37:139-148 ; 21:87-88 |
+| 36 | Petits prophètes | Osée à Malachie | — | à vérifier |
+| 37 | Livres deutérocanoniques | Pourquoi deux Bibles ? | Tb, Jdt, 1-2 M, Sg, Si, Ba | sans parallèle net |
+| 38 | Luc | Zacharie et la naissance de Jean | Lc 1 | 19:2-15 ; 3:38-41 |
+| 39 | Luc | L'annonce à Marie | Lc 1,26-38 | 19:16-21 ; 3:42-47 |
+| 40 | Matthieu, Luc | La naissance de Jésus | Mt 1-2 ; Lc 2 | 19:22-33 |
+| 41 | Marc | Les miracles de Jésus | Mc 1-8 | 3:49 ; 5:110 |
+| 42 | Jean | « La Parole » : un mot, deux sens | Jn 1,1-14 | 3:45 ; 4:171 |
+| 43 | Matthieu, Jean | La crucifixion | Mt 27 ; Jn 19 | 4:157-158 |
+| 44 | Actes | La table et la Pentecôte | Ac 2 ; 10 | 5:112-115 (parallèle discuté) |
+| 45 | Lettres de Paul | La foi d'Abraham | Rm 4 ; Ga 3 | 3:65-68 |
+| 46 | Hébreux, autres lettres | Jacques, Pierre, Jean, Jude | — | à vérifier |
+| 47 | Apocalypse | La fin des temps | Ap 20-21 | 81 ; 99 |
+
+La routine peut découper un sujet trop dense ou écarter un parallèle que les sources ne confirment pas ; elle note le
+changement ici. Après le n° 47 : signaler à Nathan que le programme est terminé, ne rien inventer.
