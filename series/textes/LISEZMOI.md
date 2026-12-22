@@ -46,7 +46,7 @@ Finir par un point de méthode ou une nuance (sens critique) quand une source so
 Voix Estelle (choix de Nathan de novembre 2026 pour les religions). `isAigc: true` : règle de TikTok sur les sons
 réalistes générés par IA.
 
-## Programme (à suivre dans l'ordre ; références à relire dans le texte avant d'écrire)
+## Programme : toute la Bible (à suivre dans l'ordre ; références à relire dans le texte avant d'écrire)
 
 | N° | Livre | Sujet | Bible | Coran |
 |---|---|---|---|---|
@@ -68,35 +68,44 @@ réalistes générés par IA.
 | 16 | Lévitique | Les aliments interdits | Lv 11 | 2:173 ; 5:3 ; 6:145-146 |
 | 17 | Nombres | Les explorateurs et les 40 ans | Nb 13-14 | 5:20-26 |
 | 18 | Deutéronome | Un seul Dieu : deux professions | Dt 6,4 | 112 |
-| 19 | Josué, Ruth | Des livres sans parallèle net : pourquoi ? | — | à vérifier |
-| 20 | Juges | L'épreuve de l'eau : Gédéon et Talout | Jg 7,4-7 | 2:249 |
-| 21 | 1 Samuel | Saül et Talout, David et Goliath | 1 S 9-10 ; 17 | 2:246-251 |
-| 22 | 2 Samuel | David et la parabole des brebis | 2 S 11-12 | 38:21-26 |
-| 23 | 1 Rois | Salomon et la reine de Saba | 1 R 10 | 27:15-44 |
-| 24 | 1 Rois | Élie face au culte de Baal | 1 R 18 | 37:123-132 |
-| 25 | 2 Rois | Élisée | 2 R 2-5 | 6:86 ; 38:48 |
-| 26 | Chroniques, Esdras, Néhémie | Esdras et le nom « Ouzayr » | Esd 7 | 9:30 (identification discutée) |
-| 27 | Esther | Haman : deux récits, un nom | Est 3 | 28:6, 38 ; 40:36 |
-| 28 | Job | Job et l'épreuve | Jb 1-2 ; 42 | 21:83-84 ; 38:41-44 |
-| 29 | Psaumes | « Les justes hériteront de la terre » | Ps 37,29 | 21:105 |
-| 30 | Proverbes, Ecclésiaste | Sagesse de Salomon, sagesse de Luqman | Pr 1-3 | 31:12-19 |
-| 31 | Cantique, Lamentations | Livres sans parallèle net | — | à vérifier |
-| 32 | Isaïe, Jérémie | Des prophètes que le Coran ne nomme pas | Es 6 ; Jr 1 | 40:78 |
-| 33 | Ézéchiel | Gog et Magog | Ez 38-39 | 18:94-99 ; 21:96 |
-| 34 | Daniel | Daniel, absent du Coran, présent dans la tradition | Dn 6 | à vérifier |
-| 35 | Jonas | Jonas et le grand poisson | Jon 1-4 | 37:139-148 ; 21:87-88 |
-| 36 | Petits prophètes | Osée à Malachie | — | à vérifier |
-| 37 | Livres deutérocanoniques | Pourquoi deux Bibles ? | Tb, Jdt, 1-2 M, Sg, Si, Ba | sans parallèle net |
-| 38 | Luc | Zacharie et la naissance de Jean | Lc 1 | 19:2-15 ; 3:38-41 |
-| 39 | Luc | L'annonce à Marie | Lc 1,26-38 | 19:16-21 ; 3:42-47 |
-| 40 | Matthieu, Luc | La naissance de Jésus | Mt 1-2 ; Lc 2 | 19:22-33 |
-| 41 | Marc | Les miracles de Jésus | Mc 1-8 | 3:49 ; 5:110 |
-| 42 | Jean | « La Parole » : un mot, deux sens | Jn 1,1-14 | 3:45 ; 4:171 |
-| 43 | Matthieu, Jean | La crucifixion | Mt 27 ; Jn 19 | 4:157-158 |
-| 44 | Actes | La table et la Pentecôte | Ac 2 ; 10 | 5:112-115 (parallèle discuté) |
-| 45 | Lettres de Paul | La foi d'Abraham | Rm 4 ; Ga 3 | 3:65-68 |
-| 46 | Hébreux, autres lettres | Jacques, Pierre, Jean, Jude | — | à vérifier |
-| 47 | Apocalypse | La fin des temps | Ap 20-21 | 81 ; 99 |
+| 19 | Josué | L'entrée dans la terre promise | Jos 1-6 (et Nb 14,6-9) | 5:20-23 (deux hommes non nommés dans le verset) |
+| 20 | Ruth | Un livre sans parallèle net : pourquoi ? | Rt 1-4 | rechercher d'abord |
+| 21 | Juges | L'épreuve de l'eau : Gédéon et Talout | Jg 7,4-7 | 2:249 |
+| 22 | 1 Samuel | Saül et Talout, David et Goliath | 1 S 9-10 ; 17 | 2:246-251 |
+| 23 | 2 Samuel | David et la parabole des brebis | 2 S 11-12 | 38:21-26 |
+| 24 | 1 Rois | Salomon et la reine de Saba | 1 R 10 | 27:15-44 |
+| 25 | 1 Rois | Élie face au culte de Baal | 1 R 18 | 37:123-132 |
+| 26 | 2 Rois | Élisée | 2 R 2-5 | 6:86 ; 38:48 |
+| 27 | 1 et 2 Chroniques, Esdras, Néhémie | Esdras et le nom « Ouzayr » | Esd 7 ; Ne 8 | 9:30 (identification discutée) |
+| 28 | Esther | Haman : deux récits, un nom | Est 3 | 28:6, 38 ; 40:36 |
+| 29 | Job | Job et l'épreuve | Jb 1-2 ; 42 | 21:83-84 ; 38:41-44 |
+| 30 | Psaumes | « Les justes hériteront de la terre » | Ps 37,29 | 21:105 |
+| 31 | Proverbes, Ecclésiaste | Sagesse de Salomon, sagesse de Luqman | Pr 1-3 | 31:12-19 |
+| 32 | Cantique des cantiques | Un poème d'amour sans parallèle net | Ct | rechercher d'abord |
+| 33 | Lamentations | Jérusalem détruite | Lm 1-2 ; 2 R 25 | 17:4-7 (événements non nommés dans le texte) |
+| 34 | Isaïe | « Dieu ne se fatigue pas » : les deux textes d'accord | Es 40,28 | 50:38 ; 46:33 |
+| 35 | Jérémie | Des prophètes que le Coran ne nomme pas | Jr 1 | 40:78 |
+| 36 | Ézéchiel | Gog et Magog | Ez 38-39 | 18:94-99 ; 21:96 |
+| 37 | Daniel | Daniel, absent du Coran, présent dans la tradition | Dn 6 | à vérifier |
+| 38 | Jonas | Jonas et le grand poisson | Jon 1-4 | 37:139-148 ; 21:87-88 |
+| 39 | Osée, Joël, Amos, Abdias, Michée, Nahum, Habacuc, Sophonie, Aggée, Zacharie, Malachie | Les petits prophètes : justice et pauvres | Am 5 ; Mi 6,8 | rechercher d'abord (thème, pas récit) |
+| 40 | Livres deutérocanoniques | Pourquoi deux Bibles ? | Tb, Jdt, 1-2 M, Sg, Si, Ba | sans parallèle net |
+| 41 | Luc | Zacharie et la naissance de Jean | Lc 1 | 19:2-15 ; 3:38-41 |
+| 42 | Luc | L'annonce à Marie | Lc 1,26-38 | 19:16-21 ; 3:42-47 |
+| 43 | Matthieu, Luc | La naissance de Jésus | Mt 1-2 ; Lc 2 | 19:22-33 |
+| 44 | Matthieu | Le chameau et l'aiguille : même image, autre cible | Mt 19,24 (un riche) | 7:40 (ceux qui rejettent les signes par orgueil) |
+| 45 | Marc | Les miracles de Jésus | Mc 1-8 | 3:49 ; 5:110 |
+| 46 | Marc | La semence qui pousse | Mc 4,26-29 | 48:29 (le Coran y cite l'Évangile) |
+| 47 | Jean | « La Parole » : un mot, deux sens | Jn 1,1-14 | 3:45 ; 4:171 |
+| 48 | Matthieu, Jean | La crucifixion | Mt 27 ; Jn 19 | 4:157-158 |
+| 49 | Actes | La table et la Pentecôte | Ac 2 ; 10 | 5:112-115 (parallèle discuté) |
+| 50 | Lettres de Paul | La foi d'Abraham | Rm 4 ; Ga 3 | 3:65-68 |
+| 51 | Hébreux, Jacques | La foi et les actes | Jc 2,14-17 ; He 11 | 2:177 |
+| 52 | 1 et 2 Pierre, lettres de Jean, Jude | Un jour comme mille ans | 2 P 3,8 | 22:47 |
+| 53 | Apocalypse | La fin des temps | Ap 20-21 | 81 ; 99 |
 
 La routine peut découper un sujet trop dense ou écarter un parallèle que les sources ne confirment pas ; elle note le
-changement ici. Après le n° 47 : signaler à Nathan que le programme est terminé, ne rien inventer.
+changement ici. **Objectif de Nathan (22/12/2026) : aller jusqu'à la fin de la Bible, en trouvant les parallèles avec le Coran.** Ne saute aucune ligne.
+« Rechercher d'abord » : cherche un récit, un personnage, une image ou une loi commune, avec au moins 2 sources de référence ;
+n'annonce « pas de parallèle net » qu'après cette recherche. Si un livre offre plusieurs parallèles solides, ajoute des lignes.
+Après l'Apocalypse : signaler à Nathan que le programme est terminé, ne rien inventer.
