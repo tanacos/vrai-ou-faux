@@ -240,7 +240,7 @@ def reste_quota(mois, posts, now):
 
 
 def creneau_textes(posts_json, now=None):
-    """Créneau de la série quotidienne : un jour sans autre épisode de la série, à au moins 48 h, dans la limite du
+    """Créneau de la série hebdomadaire : un jour sans autre épisode de la série, à au moins 48 h, dans la limite du
     quota. Quand le quota ne permet pas un épisode par jour, les épisodes sont espacés sur le mois."""
     if not posts_json:
         raise RuntimeError("la série « textes » exige la liste des publications (depuis le 1er du mois) : quota mensuel")
@@ -290,7 +290,7 @@ def creneau(posts_json=None, now=None, serie="vraioufaux"):
             if d:
                 pris.add(d)
     for sr in SERIES:
-        if sr == "textes":                       # série quotidienne, à une autre heure : elle ne prend pas le jour
+        if sr == "textes":                       # ses jours sont réservés à part (creneau_textes)
             continue
         for e in lire_journal(sr).get("episodes", []):
             if e.get("publication"):

@@ -30,7 +30,7 @@ procédure dans [`ROUTINE_ASSIETTE.md`](ROUTINE_ASSIETTE.md), bible de la série
 [`TACHE_PLANIFIEE_ASSIETTE.md`](TACHE_PLANIFIEE_ASSIETTE.md). Même moteur que l'ancien reportage (`moteur/rp`, thème
 « cuisine »), même voix, mêmes contrôles (sources, contre-vérification indépendante, qualité).
 
-## UN RÉCIT, DEUX TEXTES (tâche quotidienne, depuis le 22/12/2026)
+## UN RÉCIT, DEUX TEXTES (tâche hebdomadaire, depuis le 22/12/2026)
 
 La Bible et le Coran comparés livre par livre. Procédure : [`ROUTINE_TEXTES.md`](ROUTINE_TEXTES.md) ; règles et programme :
 [`series/textes/LISEZMOI.md`](series/textes/LISEZMOI.md). Pause de cette seule série : fichier `PAUSE_TEXTES` à la racine.

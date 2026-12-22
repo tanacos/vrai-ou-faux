@@ -1,10 +1,8 @@
 # Tâche planifiée Claude « UN RÉCIT, DEUX TEXTES » (texte exact envoyé à chaque déclenchement)
 
-Créée le 22/12/2026 à la demande de Nathan. Tous les jours à 2 h 38, heure de Paris (`CRON_TZ=Europe/Paris 38 2 * * *`) ;
-publication à 12 h, au moins 48 h plus tard. Tout l'état est dans ce dépôt (`journal_textes.json`) et dans Metricool.
-
-**Rythme** : Metricool gratuit publie 20 vidéos par mois et les autres séries en prennent environ 13. `config.json` →
-`quota_mensuel: 20` espace donc les épisodes. Avec une offre payante, mettre `null` : un épisode par jour.
+Créée le 22/12/2026 à la demande de Nathan, d'abord quotidienne puis **hebdomadaire** (sa décision du même jour). Le mercredi à
+2 h 38, heure de Paris (`CRON_TZ=Europe/Paris 38 2 * * 3`) ; publication le vendredi à 18 h. Tout l'état est dans ce dépôt
+(`journal_textes.json`) et dans Metricool. `quota_mensuel` (`config.json`) : limite de Metricool gratuit, 20 publications par mois.
 
 ---
 
