@@ -11,7 +11,8 @@
   ],
   "coran": [
    "7:54",
-   "50:38"
+   "50:38",
+   "41:9-12"
   ]
  },
  "chapitres": [
@@ -105,7 +106,7 @@
      {
       "quand": "debut",
       "lignes": [
-       "POINT DE *MÉTHODE*"
+       "LA *MÉTHODE*"
       ]
      },
      {
@@ -120,11 +121,22 @@
      {
       "objet": {
        "type": "livre",
+       "couleur": "ambre"
+      },
+      "quand": "debut",
+      "jusqua": "bible",
+      "dx": -190,
+      "taille": 0.6
+     },
+     {
+      "objet": {
+       "type": "livre",
        "couleur": "cyan"
       },
       "quand": "debut",
       "jusqua": "bible",
-      "taille": 0.9
+      "dx": 190,
+      "taille": 0.6
      },
      {
       "objet": {
@@ -138,12 +150,12 @@
    },
    {
     "type": "heros",
-    "a_partir_de": "coran#2",
+    "a_partir_de": "coran",
     "chapitre": 1,
     "ambiance": "calme",
     "titres": [
      {
-      "quand": "coran#2",
+      "quand": "coran",
       "lignes": [
        "LE CORAN :",
        "PAR *PASSAGES*"
@@ -156,7 +168,7 @@
        "type": "livre",
        "couleur": "cyan"
       },
-      "quand": "coran#2",
+      "quand": "coran",
       "dx": -230,
       "dy": -20,
       "taille": 0.5
@@ -224,7 +236,9 @@
       "objet": {
        "type": "lumiere"
       },
-      "quand": "premier"
+      "quand": "premier",
+      "taille": 0.7,
+      "dy": 30
      }
     ]
    },
@@ -471,35 +485,94 @@
     ]
    }
   ],
-  "coran50": {
-   "type": "heros",
-   "chapitre": 3,
-   "ambiance": "calme",
-   "titres": [
-    {
-     "quand": "debut",
-     "lignes": [
-      "ENCORE *6 JOURS*"
-     ]
-    },
-    {
-     "quand": "lassitude",
-     "lignes": [
-      "AUCUNE *LASSITUDE*"
-     ]
+  "coran50": [
+   {
+    "type": "heros",
+    "chapitre": 3,
+    "ambiance": "calme",
+    "titres": [
+     {
+      "quand": "debut",
+      "lignes": [
+       "AUSSI *6 JOURS*"
+      ]
+     },
+     {
+      "quand": "lassitude",
+      "lignes": [
+       "AUCUNE *LASSITUDE*"
+      ]
+     }
+    ],
+    "infos": [
+     {
+      "quand": "debut",
+      "texte": "SOURATE 50, VERSET 38"
+     }
+    ],
+    "objet": {
+     "type": "livre",
+     "couleur": "cyan"
     }
-   ],
-   "infos": [
-    {
-     "quand": "debut",
-     "texte": "SOURATE 50, VERSET 38"
-    }
-   ],
-   "objet": {
-    "type": "livre",
-    "couleur": "cyan"
+   },
+   {
+    "type": "heros",
+    "a_partir_de": "sourate#2",
+    "chapitre": 3,
+    "ambiance": "emerveillement",
+    "titres": [
+     {
+      "quand": "sourate#2",
+      "lignes": [
+       "DES ÉTAPES",
+       "EN *JOURS*"
+      ]
+     }
+    ],
+    "infos": [
+     {
+      "quand": "sourate#2",
+      "texte": "SOURATE 41, VERSETS 9-12"
+     }
+    ],
+    "objets": [
+     {
+      "objet": {
+       "type": "livre",
+       "couleur": "cyan"
+      },
+      "quand": "sourate#2",
+      "jusqua": "terre",
+      "taille": 0.9
+     },
+     {
+      "objet": {
+       "type": "montagne"
+      },
+      "quand": "terre",
+      "dy": 40,
+      "taille": 0.8
+     },
+     {
+      "objet": {
+       "type": "arbre"
+      },
+      "quand": "ressources",
+      "dx": -230,
+      "dy": 60,
+      "taille": 0.4
+     },
+     {
+      "objet": {
+       "type": "etoiles",
+       "graine": 4
+      },
+      "quand": "cieux",
+      "dy": -40
+     }
+    ]
    }
-  },
+  ],
   "compare": {
    "type": "tableau",
    "chapitre": 4,
@@ -528,9 +601,9 @@
      "accord": true
     },
     {
-     "quand": "detaille",
+     "quand": "suit",
      "sujet": "RÉCIT",
-     "bible": "JOUR PAR JOUR",
+     "bible": "JOUR À JOUR",
      "coran": "PAR PASSAGES",
      "accord": false
     },
@@ -538,7 +611,7 @@
      "quand": "repos",
      "sujet": "7E JOUR",
      "bible": "REPOS",
-     "coran": "NON MENTIONNÉ",
+     "coran": "PAS CITÉ ICI",
      "accord": false
     }
    ]
@@ -551,8 +624,7 @@
     {
      "quand": "debut",
      "lignes": [
-      "ATTENTION",
-      "AU *PIÈGE*"
+      "UNE *NUANCE*"
      ]
     },
     {
@@ -569,8 +641,9 @@
      ]
     },
     {
-     "quand": "fatigue",
+     "quand": "commentaires",
      "lignes": [
+      "SELON 2 COMMENTAIRES :",
       "PAS UNE *FATIGUE*"
      ]
     }
@@ -620,7 +693,7 @@
   {
    "editeur": "Bible Louis Segond 1910 (BibleServer)",
    "titre": "Genèse 1",
-   "url": "https://www.bibleserver.com/LSG/Gen%C3%A8se1",
+   "url": "https://www.bibleserver.com/BDS.LSG/Gen%C3%A8se1",
    "extraits": [
     "Au commencement, Dieu créa les cieux et la terre.",
     "Que la lumière soit!",
@@ -631,29 +704,75 @@
   {
    "editeur": "Bible Louis Segond 1910 (Blue Letter Bible)",
    "titre": "Genèse 2",
-   "url": "https://www.blueletterbible.org/sample/ls/gen/2/1",
+   "url": "https://www.blueletterbible.org/ls/gen/2",
    "extraits": [
     "Dieu acheva au septième jour son oeuvre, qu'il avait faite: et il se reposa au septième jour"
    ],
    "sert_a": "achèvement et repos du septième jour (Gn 2,1-3)"
   },
   {
-   "editeur": "Quran.com, trad. Muhammad Hamidullah",
+   "editeur": "Qurano.com, trad. Muhammad Hamidullah",
    "titre": "Sourate 7 (Al-A'raf), verset 54",
-   "url": "https://quran.com/fr/7/54",
+   "url": "https://qurano.com/fr/7-al-a-raf/verse-54/",
    "extraits": [
-    "S’est établi"
+    "qui a créé les cieux et la terre en six jours, puis S'est établi",
+    "le soleil, la lune et les étoiles, soumis à Son commandement"
    ],
    "sert_a": "6 jours, le Trône, soleil, lune et étoiles soumis au commandement"
   },
   {
-   "editeur": "Quran.com, trad. Muhammad Hamidullah",
+   "editeur": "Qurano.com, trad. Muhammad Hamidullah",
    "titre": "Sourate 50 (Qaf), verset 38",
-   "url": "https://quran.com/fr/50/38",
+   "url": "https://qurano.com/fr/50-qaf/verse-38/",
    "extraits": [
     "en six jours, sans éprouver la moindre lassitude"
    ],
    "sert_a": "6 jours, aucune lassitude"
+  },
+  {
+   "editeur": "Qurano.com, trad. Muhammad Hamidullah",
+   "titre": "Sourate 41 (Fussilat), verset 9",
+   "url": "https://qurano.com/fr/41-fussilat/verse-9/",
+   "extraits": [
+    "celui qui a créé la terre en deux jours"
+   ],
+   "sert_a": "étape : la terre"
+  },
+  {
+   "editeur": "Qurano.com, trad. Muhammad Hamidullah",
+   "titre": "Sourate 41, verset 10",
+   "url": "https://qurano.com/fr/41-fussilat/verse-10/",
+   "extraits": [
+    "et lui assigna ses ressources alimentaires en quatre jours d'égale durée"
+   ],
+   "sert_a": "étape : les ressources"
+  },
+  {
+   "editeur": "Qurano.com, trad. Muhammad Hamidullah",
+   "titre": "Sourate 41, verset 11",
+   "url": "https://qurano.com/fr/41-fussilat/verse-11/",
+   "extraits": [
+    "Il S'est ensuite adressé au ciel qui était alors fumée"
+   ],
+   "sert_a": "ordre : « puis 7 cieux »"
+  },
+  {
+   "editeur": "Qurano.com, trad. Muhammad Hamidullah",
+   "titre": "Sourate 41, verset 12",
+   "url": "https://qurano.com/fr/41-fussilat/verse-12/",
+   "extraits": [
+    "Il décréta d'en faire sept cieux en deux jours"
+   ],
+   "sert_a": "étape : 7 cieux. Nombres 2, 4, 2 volontairement non dits : leur total (6, les 4 jours incluant les 2 premiers) est une explication de commentateurs, pas le texte"
+  },
+  {
+   "editeur": "Dar al-Ifta (Égypte)",
+   "titre": "In how many days the heavens and the earth were created",
+   "url": "https://dar-alifta.org/en/fatwa/details/8031/in-how-many-days-the-heavens-and-the-earth-were-created",
+   "extraits": [
+    "Then Allah created the seven heavens in two days making a total of six days."
+   ],
+   "sert_a": "référence seulement : liste des versets sur les six jours (7:54, 10:3, 11:7, 25:59, 32:4, 50:38, 57:4), donc création évoquée dans plusieurs sourates"
   },
   {
    "editeur": "NET Bible (Biblia, Logos)",
@@ -678,7 +797,7 @@
  "images": "Lieux, astres et livres en ombres, illustratifs, tailles non à l'échelle. Ni Dieu, ni prophète, ni silhouette humaine ; le Trône et l'être humain sont dits mais jamais dessinés. Livre ambre = Bible, livre cyan = Coran (code couleur de la série).",
  "publication": {
   "titre": "La création en 6 jours : la Genèse et le Coran",
-  "legende": "La création en 6 jours : que dit la Genèse, que dit le Coran ? UN RÉCIT, DEUX TEXTES, épisode 1.\nÀ lire : Genèse 1 et 2,1-3 ; Coran 7:54 et 50:38. Traductions : Segond 1910, Hamidullah. Sur le verbe hébreu : NET Bible, United Bible Societies.\n#unrecitdeuxtextes #bible #coran #culturegenerale #apprendresurtiktok",
+  "legende": "La création en 6 jours : que dit la Genèse, que dit le Coran ? UN RÉCIT, DEUX TEXTES, épisode 1.\nÀ lire : Genèse 1 et 2,1-3 ; Coran 7:54, 41:9-12 et 50:38. Traductions : Segond 1910, Hamidullah. Sur le verbe hébreu : NET Bible, United Bible Societies.\n#unrecitdeuxtextes #bible #coran #culturegenerale #apprendresurtiktok",
   "contenu_ia": true
  },
  "prochain": "Adam et l'arbre interdit (Genèse 2,4 à 3,24 ; Coran 2:30-39, 7:11-27, 20:115-123)"

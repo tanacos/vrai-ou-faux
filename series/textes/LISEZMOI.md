@@ -50,7 +50,7 @@ réalistes générés par IA.
 
 | N° | Livre | Sujet | Bible | Coran |
 |---|---|---|---|---|
-| 1 | Genèse | La création en 6 jours | Gn 1-2,3 | 7:54 ; 50:38 |
+| 1 | Genèse | La création en 6 jours | Gn 1-2,3 | 7:54 ; 41:9-12 ; 50:38 |
 | 2 | Genèse | Adam et l'arbre interdit | Gn 2,4-3 | 2:30-39 ; 7:11-27 ; 20:115-123 |
 | 3 | Genèse | Caïn et Abel | Gn 4 | 5:27-32 |
 | 4 | Genèse | Noé et le déluge | Gn 6-9 | 11:25-49 ; 71 |
