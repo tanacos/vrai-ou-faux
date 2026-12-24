@@ -6,11 +6,21 @@ seulement présumés. Barre une piste (~~ainsi~~) quand elle a servi, et ajoute 
 
 ## Prochain épisode (déjà annoncé)
 
-- **Épisode 23** : idée 1 imposée « Le ciel est bleu parce qu'il reflète la mer. » (FAUX présumé ; lus le 21/12 :
-  Royal Museums Greenwich « It's a common misconception that the sky is blue because it reflects the blue of the seas
-  and oceans. », Live Science « The sky's blueness isn't from reflecting the water. », McGill OSS, Big Think ; à
-  relire au moment de la fabrication). Thème suggéré : le ciel (diffusion de Rayleigh ; ne pas refaire l'épisode 20,
-  les couleurs, ni l'épisode 10, la météo).
+- **Épisode 24** : idée 1 imposée « À la même température, le métal est plus froid que le bois. » (FAUX présumé :
+  c'est une sensation, le métal conduit mieux la chaleur ; repérés le 24/12, non lus en détail : Université de
+  l'Illinois « Cold Metal » (van.physics.illinois.edu/ask/listing/1829), HyperPhysics (GSU) « Steel and Wood at
+  Zero Celsius » ; à lire au moment de la fabrication). Thème suggéré : la chaleur et le froid (ne pas refaire
+  l'épisode 19, la physique du quotidien).
+
+## Déjà traité (épisode 23, le ciel)
+
+- ~~le ciel est bleu parce qu'il reflète la mer~~ (FAUX, diffusion Rayleigh : RMG, McGill), ~~coucher de soleil bleu
+  sur Mars~~ (VRAI, Curiosity le 15/04/2015 : NASA SVS, CS Monitor), ~~l'étoile du Berger est une étoile~~ (FAUX,
+  Vénus : Futura, Cité des sciences, CNES), ~~scintillement dû à l'atmosphère~~ (VRAI : Scientific American,
+  EarthSky). Prudence : les sources se contredisent sur le mécanisme du bleu martien (poussière qui laisse passer le
+  bleu, selon la NASA, ou qui absorbe le bleu, selon NPR) : rester sur « à cause des poussières ». Couleur du ciel
+  martien de jour : « jaune » (RMG) ou « rouille » (CS Monitor) : éviter. Restent possibles : les planètes scintillent
+  moins que les étoiles (vrai présumé, EarthSky et UW-Madison lus).
 
 ## Déjà traité (épisode 22, la Lune)
 

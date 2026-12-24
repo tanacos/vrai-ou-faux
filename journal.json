@@ -1087,8 +1087,11 @@
     }
    ],
    "prochain": "« À la même température, le métal est plus froid que le bois. »",
-   "statut": "hébergé",
-   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/9ca434aea5f971aa7ca11ca8ae1db2caa6ee2411/vrai_ou_faux_23_ciel.mp4"
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/9ca434aea5f971aa7ca11ca8ae1db2caa6ee2411/vrai_ou_faux_23_ciel.mp4",
+   "publication": "2026-12-30T18:00:00+01:00",
+   "metricool_id": "483717153",
+   "metricool_uuid=-4529625464700386975": "--video"
   }
  ]
 }

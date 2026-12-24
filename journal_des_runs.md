@@ -5,7 +5,7 @@ démarrage, puis complétée à la fin.
 
 | Date (Paris) | Mode | Résultat |
 |---|---|---|
-| 2026-12-24 06:13 | normal | démarré |
+| 2026-12-24 06:13 | normal | programmé : épisode 23 (le ciel), mercredi 30/12 à 18:00, Metricool 483717153 (avec voix, 19/19 blocs vérifiés, alignement 95 % ; 88,3 s ; contre-vérification : aucun écart au 2e tour) |
 | 2026-12-21 06:14 | normal | programmé : épisode 22 (la Lune), samedi 26/12 à 18:00, Metricool 477972303 (avec voix, 19/19 blocs vérifiés, alignement 95,4 % ; 89,8 s après retrait de 2 panneaux ; contre-vérification : aucun écart au 1er tour) |
 | 2026-12-17 06:13 | normal | programmé : épisode 21 (nos réflexes), mercredi 23/12 à 18:00, Metricool 472306166 (avec voix, 19/19 blocs vérifiés ; 87,7 s ; contre-vérification en 2 tours) |
 | 2026-12-14 06:13 | normal | programmé : épisode 20 (les couleurs), samedi 19/12 à 18:00, Metricool 467137157 (avec voix, 19/19 blocs vérifiés ; 95,5 s ; contre-vérification en 2 tours) |
