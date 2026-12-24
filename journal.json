@@ -1,7 +1,7 @@
 {
  "description": "Journal de la série : un épisode par entrée. Tenu à jour par la routine après chaque programmation.",
- "dernier_numero": 22,
- "prochaine_affirmation": "« Le ciel est bleu parce qu'il reflète la mer. »",
+ "dernier_numero": 23,
+ "prochaine_affirmation": "« À la même température, le métal est plus froid que le bois. »",
  "episodes": [
   {
    "numero": 1,
@@ -1041,6 +1041,53 @@
    "publication": "2026-12-26T18:00:00+01:00",
    "metricool_id": "477972303",
    "metricool_uuid": "8155111263527651720"
+  },
+  {
+   "numero": 23,
+   "slug": "ciel",
+   "titre": "4 IDÉES REÇUES SUR LE CIEL",
+   "theme": "le ciel",
+   "idees": [
+    {
+     "affirmation": "« Le ciel est bleu parce qu'il reflète la mer. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue",
+      "https://www.mcgill.ca/oss/node/8097",
+      "https://bigthink.com/starts-with-a-bang/why-sky-ocean-blue/"
+     ]
+    },
+    {
+     "affirmation": "« Sur Mars, le coucher de soleil est bleu. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://svs.gsfc.nasa.gov/11875",
+      "https://www.csmonitor.com/Science/2015/0511/A-blue-sunset-on-the-Red-Planet-animation",
+      "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue"
+     ]
+    },
+    {
+     "affirmation": "« L'étoile du Berger est une étoile. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.futura-sciences.com/sciences/definitions/venus-etoile-berger-4354/",
+      "https://www.cite-sciences.fr/fileadmin/fileadmin_CSI/fichiers/vous-etes/enseignant/Documents-pedagogiques/_documents/Ressources-en-ligne/5.Venus.pdf",
+      "https://cnes.fr/node/252"
+     ]
+    },
+    {
+     "affirmation": "« Si les étoiles scintillent, c'est à cause de notre atmosphère. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.scientificamerican.com/article/why-do-stars-twinkle/",
+      "https://earthsky.org/astronomy-essentials/why-dont-planets-twinkle-as-stars-do/",
+      "https://news.wisc.edu/curiosities-why-do-stars-appear-to-twinkle-in-the-night-sky",
+      "https://www.skyatnightmagazine.com/space-science/why-do-stars-twinkle"
+     ]
+    }
+   ],
+   "prochain": "« À la même température, le métal est plus froid que le bois. »",
+   "statut": "fabriqué"
   }
  ]
 }
