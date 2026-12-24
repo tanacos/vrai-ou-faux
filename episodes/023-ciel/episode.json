@@ -1,0 +1,246 @@
+{
+ "numero": 23,
+ "slug": "ciel",
+ "theme": "le ciel",
+ "titre": [
+  "4 IDÉES REÇUES",
+  "SUR LE CIEL"
+ ],
+ "fond": "nuit",
+ "ambiance": "espace",
+ "voix_intro": "Vrai ou faux ? 4 idées reçues sur le ciel.",
+ "idees": [
+  {
+   "affirmation": "« Le ciel est bleu parce qu'il reflète la mer. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:cloud",
+    "satellites": [
+     "pi:sun",
+     "pi:waves"
+    ],
+    "marque": "barre",
+    "fond": "aurore",
+    "couleur": "cyan"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "C'est l'air qui rend le ciel bleu, pas la mer.",
+     "voix": "En réalité, c'est l'air qui rend le ciel bleu, pas la mer."
+    },
+    {
+     "type": "texte",
+     "titre": "Le secret",
+     "texte": "Les molécules de l'air éparpillent la lumière bleue du Soleil plus que la rouge.",
+     "voix": "Le secret : les molécules de l'air éparpillent la lumière bleue du Soleil plus que la rouge."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Royal Museums Greenwich",
+     "titre": "Why is the sky blue?",
+     "url": "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue",
+     "extrait": "It's a common misconception that the sky is blue because it reflects the blue of the seas and oceans. […] In fact, it's the Earth's atmosphere, and a process known as 'scattering', that causes our skies to be blue. […] The scattering caused by these tiny air molecules (known as Rayleigh scattering) increases as the wavelength of light decreases. […] Therefore, blue light is scattered more than red light and the sky appears blue during the day."
+    },
+    {
+     "editeur": "McGill University (Office for Science and Society)",
+     "titre": "Why is the Sky Blue? Or Better Yet, Why is the Ocean Blue?",
+     "url": "https://www.mcgill.ca/oss/node/8097",
+     "extrait": "The sky is blue due to a phenomenon called Raleigh scattering. […] the smallest wavelengths of light tend to scatter easier."
+    },
+    {
+     "editeur": "Big Think (Starts With A Bang)",
+     "titre": "The skies and oceans are both blue, but for different reasons",
+     "url": "https://bigthink.com/starts-with-a-bang/why-sky-ocean-blue/",
+     "extrait": "The key is that the atmosphere scatters blue light away preferentially, while leaving the red light relatively unaffected. […] The ocean plays no role in the color of the skies"
+    }
+   ]
+  },
+  {
+   "affirmation": "« Sur Mars, le coucher de soleil est bleu. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:sun-horizon",
+    "satellites": [
+     "ri:planet"
+    ],
+    "marque": "coche",
+    "fond": "chaud",
+    "couleur": "corail"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Eh oui !",
+     "texte": "Le robot Curiosity de la NASA en a photographié un le 15 avril 2015.",
+     "voix": "Eh oui ! Le robot Curiosity de la NASA en a photographié un le 15 avril 2015."
+    },
+    {
+     "type": "texte",
+     "titre": "Pourquoi ?",
+     "texte": "À cause des poussières de l'atmosphère martienne.",
+     "sous_texte": "Le bleu apparaît autour du Soleil couchant.",
+     "voix": "Pourquoi ? À cause des poussières de l'atmosphère martienne. Le bleu apparaît autour du Soleil couchant."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "NASA Scientific Visualization Studio",
+     "titre": "NASA On Air: NASA's Curiosity Sees Blue Sunset On Mars (5/21/2015)",
+     "url": "https://svs.gsfc.nasa.gov/11875",
+     "extrait": "NASA's Curiosity rover captured its first Mars sunset in color and indicates the sky is blue. […] This Martian sunset sequence was captured over seven minutes on April 15, 2015. […] On Mars the Martian dust particles permit blue light to penetrate the atmosphere more efficiently than light that is red in color."
+    },
+    {
+     "editeur": "The Christian Science Monitor",
+     "titre": "A blue sunset on the Red Planet (+animation)",
+     "url": "https://www.csmonitor.com/Science/2015/0511/A-blue-sunset-on-the-Red-Planet-animation",
+     "extrait": "NASA's Curiosity rover captured this view of the Martian sunset on April 15, 2015 from the rover's location in Gale Crater. […] The blue-ish tint is due to dust particles which allow blue light to penetrate the atmosphere more efficiently than other colours of the spectrum."
+    },
+    {
+     "editeur": "Royal Museums Greenwich",
+     "titre": "Why is the sky blue?",
+     "url": "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue",
+     "extrait": "The Martian sky typically appears a butterscotch yellow colour during the day and turns bluer near the Sun during sunrise and sunset"
+    }
+   ]
+  },
+  {
+   "affirmation": "« L'étoile du Berger est une étoile. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:star-four",
+    "satellites": [
+     "ri:planet"
+    ],
+    "marque": "barre",
+    "fond": "aurore",
+    "couleur": "violet"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "C'est la planète Vénus ! Elle brille tellement qu'on l'appelle « étoile » à tort.",
+     "voix": "En réalité, c'est la planète Vénus ! Elle brille tellement qu'on l'appelle étoile, à tort."
+    },
+    {
+     "type": "texte",
+     "titre": "Quand la voir ?",
+     "texte": "À l'aube ou au crépuscule, jamais en pleine nuit.",
+     "voix": "On la voit à l'aube ou au crépuscule, jamais en pleine nuit."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Futura Sciences",
+     "titre": "Étoile du Berger : qu'est-ce que c'est ?",
+     "url": "https://www.futura-sciences.com/sciences/definitions/venus-etoile-berger-4354/",
+     "extrait": "En réalité, celle que l'on désigne « étoile du Berger » n'est pas une étoile mais une planète. […] Il s'agit de Vénus. […] C'est pour cela qu'on ne peut l'admirer que dans les lueurs de l'aube ou du crépuscule, et jamais au milieu de la nuit."
+    },
+    {
+     "editeur": "Cité des sciences et de l'industrie (Universcience)",
+     "titre": "Vénus, la star de nos soirées",
+     "url": "https://www.cite-sciences.fr/fileadmin/fileadmin_CSI/fichiers/vous-etes/enseignant/Documents-pedagogiques/_documents/Ressources-en-ligne/5.Venus.pdf",
+     "extrait": "Vénus est parfois surnommée l'étoile du Berger… bien que ce ne soit pas du tout une étoile mais une planète ! […] Vénus n'est observable qu'en soirée ou le matin, jamais en plein cœur de la nuit."
+    },
+    {
+     "editeur": "CNES",
+     "titre": "La planète Vénus",
+     "url": "https://cnes.fr/node/252",
+     "extrait": "Elle brille tellement, que nous l'appelons, à tort, « L'étoile du berger »."
+    }
+   ]
+  },
+  {
+   "affirmation": "« Si les étoiles scintillent, c'est à cause de notre atmosphère. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "io:sparkles",
+    "satellites": [
+     "pi:wind",
+     "pi:globe-hemisphere-west"
+    ],
+    "marque": "coche",
+    "fond": "nuit",
+    "couleur": "or"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Eh oui !",
+     "texte": "En traversant notre atmosphère, leur lumière est sans cesse déviée.",
+     "voix": "Eh oui ! En traversant notre atmosphère, leur lumière est sans cesse déviée."
+    },
+    {
+     "type": "texte",
+     "titre": "La preuve",
+     "texte": "Vues de l'espace, sans atmosphère, les étoiles ne scintillent pas.",
+     "voix": "La preuve : vues de l'espace, sans atmosphère, les étoiles ne scintillent pas."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Scientific American",
+     "titre": "Why do stars twinkle?",
+     "url": "https://www.scientificamerican.com/article/why-do-stars-twinkle/",
+     "extrait": "In outer space, where there is no atmosphere, stars do not twinkle."
+    },
+    {
+     "editeur": "EarthSky",
+     "titre": "Why do stars twinkle, but planets don't?",
+     "url": "https://earthsky.org/astronomy-essentials/why-dont-planets-twinkle-as-stars-do/",
+     "extrait": "As a star's light pierces our atmosphere, it's refracted – causing it to change direction slightly – by the various temperature and density layers in Earth's atmosphere. […] If you could see stars and planets from outer space, both would shine steadily."
+    },
+    {
+     "editeur": "University of Wisconsin–Madison",
+     "titre": "Curiosities: Why do stars appear to twinkle in the night sky?",
+     "url": "https://news.wisc.edu/curiosities-why-do-stars-appear-to-twinkle-in-the-night-sky",
+     "extrait": "We see that unsteady shifting as twinkling. […] Seen from the moon, where there is no atmosphere, stars do not twinkle at all"
+    },
+    {
+     "editeur": "BBC Sky at Night Magazine",
+     "titre": "Why do stars twinkle?",
+     "url": "https://www.skyatnightmagazine.com/space-science/why-do-stars-twinkle",
+     "extrait": "Stars appear to twinkle because their light passes through our atmosphere and is bent and distorted"
+    }
+   ]
+  }
+ ],
+ "sources_ecran": "Royal Museums Greenwich · McGill · NASA · CS Monitor · Futura · Cité des sciences · CNES · Scientific American · EarthSky",
+ "prochain": {
+  "affirmation": "« À la même température, le métal est plus froid que le bois. »"
+ },
+ "voix_score": "Alors, ton score ?",
+ "voix_prochain": "Prochain épisode : à la même température, le métal est plus froid que le bois.",
+ "publication": {
+  "legende": "Vrai ou faux ? ☁️ 4 idées reçues sur le ciel. Dis ton score en commentaire 👇\n#vraioufaux #ciel #espace #science #culturegenerale",
+  "hashtags": [
+   "#vraioufaux",
+   "#ciel",
+   "#espace",
+   "#science",
+   "#culturegenerale"
+  ]
+ },
+ "voix": {
+  "fournisseur": "Kyutai",
+  "modele": "kyutai/tts-1.6b-en_fr",
+  "nom": "Estelle",
+  "voix_16b": "unmute-prod-website/developpeuse-3.wav",
+  "tempo": 1.0,
+  "eclaircir": true,
+  "prise": "voix/prise.mp3",
+  "mots": "voix/prise_mots.json",
+  "horodatage": "faster-whisper medium (transcription indépendante)",
+  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0",
+  "temperature": 0.6,
+  "cfg": 2.0,
+  "prises": 1
+ }
+}
