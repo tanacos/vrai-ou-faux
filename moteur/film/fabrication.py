@@ -48,6 +48,7 @@ def signatures(film):
     commun = src
     for c in P:
         commun = commun.replace(c, "")
+    P = [c + "".join(inspect.getsource(q) for q in type(p).dependances()) for c, p in zip(P, film.plans)]
     commun = commun.split("\nMUSIQUE")[0]
     base = " ".join(X264) + _sig_moteur(src) + commun + json.dumps(film.chrono, sort_keys=True) + json.dumps(film.ep.get("numero"))
     n = len(P)
@@ -195,6 +196,12 @@ def valider(ep):
                 err.append(f"{ici} : image invalide {im.shape}")
         except Exception as e:
             err.append(f"{ici} : {type(e).__name__} : {e}")
+        g, o = p.transition[0], (p.transition[2] if len(p.transition) > 2 else {})
+        if g not in MO.TRANSITIONS:
+            err.append(f"{ici} : transition inconnue {g!r}")
+        elif g == "encre" and "c" in o and o["c"] is not None and not o.get("braise") and MO.col(o["c"])[0] > MO.col(o["c"])[2] + .10:
+            err.append(f"{ici} : transition « encre » à bord chaud : elle ressemble à du papier qui brûle. Prends « fondu » ; braise=True seulement pour un vrai feu, "
+                       "jamais près d'un livre, d'une page ou d'un médaillon")
         if p.t1 - p.t0 > PLAN_LONG:
             err.append(f"{ici} : {p.t1 - p.t0:.1f} s, maximum {PLAN_LONG:.0f} s : coupe-le en deux")
         if p.t1 - p.t0 < 1.2:

@@ -112,24 +112,51 @@ def sable(w=1400, h=2000, c0="E8B878", c1="A8683A", graine=4):
     return vers8(rgb, np.ones((h, w), np.float32))
 
 
+def dallage(w=1000, h=1400, c0="A8764A", c1="6E4628", nx=2, ny=3, graine=11):
+    """Sol de dalles de pierre, vu de dessus : joints creux, arêtes éclairées, chaque dalle a sa nuance."""
+    N.graine(graine)
+    a = N.bruit(w, h, 2, 5, .0045, .0045, .3, 5, .55, 0, 1.0)
+    b = N.bruit(w, h, 8, 1, .035, .035, .9, 4, .5)
+    N.graine(7)
+    r = np.random.default_rng(graine)
+    n = r.uniform(.86, 1.10, (ny, nx)).astype(np.float32)
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    lx, ly = w / nx, h / ny
+    i, j = np.minimum((y // ly).astype(int), ny - 1), np.minimum((x // lx).astype(int), nx - 1)
+    dx, dy = np.minimum(x % lx, lx - x % lx), np.minimum(y % ly, ly - y % ly)
+    bord = np.minimum(dx, dy) + 2.5 * b
+    g = np.clip(.5 + .5 * a, 0, 1)[..., None]
+    rgb = (col(c0) * g + col(c1) * (1 - g)) * (n[i, j] * (1 + .10 * b))[..., None] * (1 + .06 * papier(h, w, 5))[..., None]
+    rgb = rgb * (1 - .78 * np.exp(-(np.maximum(bord, 0) / 5.0) ** 2))[..., None]
+    clair = np.exp(-((np.minimum(x % lx, y % ly) - 13) / 4.0) ** 2) * .22
+    return vers8(np.clip(rgb * (1 + clair)[..., None], 0, 1), np.ones((h, w), np.float32))
+
+
 def empreinte(L=120, gauche=True):
-    """Trace de pied nu dans le sable (creux ombré, bourrelet éclairé). Pointe vers le haut."""
+    """Trace de pied nu dans le sable : talon, bord extérieur, avant-pied et cinq orteils séparés par un bourrelet. Pointe vers le haut."""
     w, h = int(L * .8), int(L * 1.45)
-    d = Dessin(w, h)
     s = -1 if gauche else 1
     x = w / 2
-    P = [(0, .47), (.13, .42), (.165, .28), (.12, .10), (.135, -.08), (.21, -.24), (.17, -.34), (.02, -.355), (-.13, -.31), (-.19, -.20), (-.155, -.02),
-         (-.10, .12), (-.135, .28), (-.12, .42)]
-    d.courbe([(x + s * px * L, h / 2 + py * L) for px, py in P], True).plein()
-    for k, (px, py, r) in enumerate(((-.135, -.415, .062), (-.035, -.455, .046), (.050, -.445, .041), (.122, -.415, .036), (.182, -.365, .031))):
-        d.rond(x + s * px * L, h / 2 + py * L, r * L).plein()
-    m = d.alpha()
-    f = flou(m, L * .028)
-    ref = np.clip(flou(np.roll(m, int(L * .05), 0), L * .02) - f, 0, 1)
-    omb = np.clip(f - flou(np.roll(m, int(L * .06), 0), L * .03), 0, 1)
-    a = np.clip(f * .62 + omb * .7 + ref * .55, 0, 1)
+    pied, doigts = Dessin(w, h), Dessin(w, h)
+    P = [(.015, .47), (.115, .43), (.150, .33), (.130, .19), (.120, .05), (.150, -.08), (.192, -.18), (.165, -.255), (.060, -.285), (-.060, -.300), (-.165, -.270),
+         (-.200, -.185), (-.160, -.085), (-.050, .02), (-.030, .13), (-.085, .24), (-.125, .34), (-.090, .44)]
+    pied.courbe([(x + s * px * L, h / 2 + py * L) for px, py in P], True).plein()
+    for px, py, rx, ry, a in ((-.142, -.415, .058, .078, -.10), (-.030, -.450, .037, .050, -.02), (.050, -.432, .034, .044, .10), (.118, -.392, .031, .040, .22), (.178, -.335, .028, .035, .38)):
+        c = doigts.c
+        c.save()
+        c.translate(x + s * px * L, h / 2 + py * L)
+        c.rotate(s * a)
+        c.scale(rx * L, ry * L)
+        doigts.rond(0, 0, 1).plein()
+        c.restore()
+    m = np.maximum(pied.alpha(), doigts.alpha())
+    f = flou(m, L * .010)
+    creux = flou(m, L * .030) * f                                                   # plus profond au centre de chaque appui
+    ref = np.clip(flou(np.roll(m, int(L * .035), 0), L * .012) - f, 0, 1)            # bourrelet éclairé, du côté opposé à la lumière
+    omb = np.clip(f - flou(np.roll(m, int(L * .045), 0), L * .016), 0, 1)
+    a = np.clip(f * .50 + creux * .22 + omb * .60 + ref * .60, 0, 1)
     rgb = np.zeros((h, w, 3), np.float32) + col("5A2E18")
-    rgb = rgb * (1 - omb[..., None] * .6) + ref[..., None] * col("FFE0A8") * 1.4
+    rgb = rgb * (1 - omb[..., None] * .6) + ref[..., None] * col("FFE0A8") * 1.5
     return vers8(np.clip(rgb, 0, 1), a)
 
 
@@ -167,7 +194,7 @@ def vignette(jour, w=360, h=560):
             d = Dessin(w + 80, 90)
             x = np.arange(w + 80)
             V.sol(d, 26 + 9 * np.sin(x / (17 + 7 * k) + k * 2))
-            pose(decoupe(d.alpha(), melange("E9A95C", "1B2A4C", k / 4 * .8 + .2), melange("7A5A58", "0A1430", k / 4), bord=("FFE3A0", .7 - .1 * k, 2), ombre=(0, -3, 6, .3)),
+            pose(decoupe(d.alpha(), melange("6E8CC4", "1B2C5C", k / 4), melange("2C4078", "0A1430", k / 4), bord=("FFE3A0", .7 - .1 * k, 2), ombre=(0, -3, 6, .3)),      # des eaux, pas de terre au jour 1
                  w / 2, h * (.60 + .085 * k), .5, 26 / 90)
     elif jour == 2:
         f([(0, "1E4E8C"), (.45, "7FB4D8"), (.62, "F2E2BE"), (.64, "2E6E98"), (1, "0E2C52")])

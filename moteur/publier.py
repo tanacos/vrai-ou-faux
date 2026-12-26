@@ -208,6 +208,7 @@ def etat(posts_json=None, serie="vraioufaux"):
         out["file_max"] = cfg["file_max"]
         out["file_pleine"] = len(a_venir) >= out["file_max"]
         dates = {str(e.get("publication", ""))[:16] for e in eps}
+        dates |= {str((e.get("ancienne_version") or {}).get("publication", ""))[:16] for e in eps}      # épisode refait
         orph = []
         for p in mien:
             d = (p.get("publicationDate") or {}).get("dateTime", "")[:16]
@@ -250,7 +251,9 @@ def creneau_textes(posts_json, now=None):
     posts = data.get("data", []) if isinstance(data, dict) else data
     miens = {p["publicationDate"]["dateTime"][:10] for p in posts
              if cfg["hashtag"] in (p.get("text") or "") and not p.get("draft")}
-    miens |= {e["publication"][:10] for e in lire_journal("textes").get("episodes", []) if e.get("publication")}
+    eps = lire_journal("textes").get("episodes", [])
+    miens |= {e["publication"][:10] for e in eps if e.get("publication")}
+    hors_rythme = {e["publication"][:10] for e in eps if e.get("ancienne_version") and e.get("publication")}
     hh, mm = map(int, cfg["heure"].split(":"))
     for k in range(60):
         d = now.date() + dt.timedelta(days=k)
@@ -263,7 +266,8 @@ def creneau_textes(posts_json, now=None):
             continue
         fin = (d.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
         pas = max(1, (fin - d).days // reste)
-        avant = [dt.date.fromisoformat(x) for x in miens if x < d.isoformat()]
+        # la remise en ligne d'un épisode refait ne décale pas le suivant : elle ne compte pas dans l'espacement
+        avant = [dt.date.fromisoformat(x) for x in miens if x < d.isoformat() and x not in hors_rythme]
         if avant and (d - max(avant)).days < pas:
             continue
         return cand.isoformat()

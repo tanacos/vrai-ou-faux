@@ -9,8 +9,8 @@ n'existe pas encore. Exemple complet de plans entièrement sur mesure : series/t
   PorteEtoilee  réseau d'étoiles, médaillon de la sourate, porte qui s'ouvre sur la lumière
   Medaillons    constellation de sourates reliées par un fil
   Arcades       travelling le long d'arches ; dans chaque arche, une scène (un Paysage)
-  Passages      les passages lus et un cercle vide : ce que ces passages ne mentionnent pas
-  MotAncien     un mot hébreu, arabe ou grec s'écrit au calame, son sens s'affiche
+  Passages      les passages déjà lus reprennent vie dans 2 à 4 arches étoilées ; le titre dit ce qu'ils ne mentionnent pas
+  MotAncien     un mot hébreu, arabe ou grec s'écrit au calame, ses sens s'affichent côte à côte (aucun n'est barré)
   Carte         carte en relief de papier, lieux et trajet qui se tracent
   Prochain      annonce du prochain épisode (un Paysage)
 
@@ -638,56 +638,124 @@ def _medaillon(img, tex, n, x, y, k, r, t, al, i):
         halo(img, x, y, r * k * (1.2 + 2 * max(v, 0)), "FFE9B8", .9 * pas(-.12, .04, v) * (1 - max(v, 0) / .6))
 
 
-class Passages(_FondCoran):
-    """Les passages lus s'allument ; à côté, un cercle reste vide : ce que ces passages ne mentionnent pas."""
-    sourates = ((7, None), (50, None))                  # (numéro, repère d'allumage ou None), 4 au plus
-    question = "… ?"                                    # mot écrit dans le cercle vide
-    quand = None                                        # repère du cercle
-    titres = ()
+def arc_etoile(c, x, y0, y1, w, epais=0.0):
+    """Tracé cairo d'une arche brisée outrepassée (y0 : sommet, y1 : bas, w : largeur du jour), agrandie de epais de chaque côté."""
+    phi, e = .34, w * .16
+    r = w / 2 + e + epais
+    al = math.acos(e / r)
+    yc = y0 - epais + r * math.sin(al)
+    c.new_path()
+    c.move_to(x + e - r * math.cos(phi), y1)
+    c.line_to(x + e - r * math.cos(phi), yc + r * math.sin(phi))
+    c.arc(x + e, yc, r, math.pi - phi, math.pi + al)
+    c.arc(x - e, yc, r, -al, phi)
+    c.line_to(x - e + r * math.cos(phi), y1)
+    c.close_path()
+
+
+class Passages(Plan):
+    """Un mur d'arches étoilées : dans chaque arche, la scène d'un passage déjà lu reprend vie, sous le numéro de sa sourate."""
+    passages = ()                                       # (numéro de sourate, classe du plan déjà vu, repère d'allumage ou None, repère du départ de la scène), 2 à 4
+    ensemble = None                                     # repère où toutes les arches brillent à la fois
+    titres = ()                                         # le titre dit ce que ces passages ne mentionnent pas ; aucune arche ne reste vide
+    etalon, voile_st = "coran", "040A24"
+    IPS = 15                                            # images calculées par seconde dans les arches (fondues entre elles)
 
     def preparer(self):
-        self.fond_coran(3)
-        self.poser_titres(self.titres, etiquette="DIFFÉRENCE", taille=80, voile=.46)
-        n = len(self.sourates)
-        xs = {1: [540], 2: [330, 750], 3: [236, 540, 844], 4: [180, 420, 660, 900]}[n]
-        self.M = [(s, x, 838 - 38 * (n == 3 and i == 1), 1.6, 88 if n < 4 else 76) for i, ((s, _), x) in enumerate(zip(self.sourates, xs))]
-        self.al = [self.v(q) if q is not None else self.t0 + .3 + .3 * i for i, (_, q) in enumerate(self.sourates)]
-        self.tq = self.v(self.quand) if self.quand is not None else self.al[-1] + .5
-        self.ros = [O.rosace(int(q[4] * 1.35)) for q in self.M]
-        self.affiche = ["médaillons : sourates " + ", ".join(str(s) for s, _ in self.sourates), f"cercle vide portant « {self.question} »"]
+        for i, q in enumerate(self.titres):
+            o = dict(etiquette="DIFFÉRENCE", taille=80, voile=.62, accent=TURQUOISE, c_voile="040A24")
+            o.update(q[3] if len(q) > 3 else {})
+            s = self.titres[i + 1][0] if i + 1 < len(self.titres) else None
+            self.carton(q[0], q[1] if q[1] is not None else (self.v(s) - .12 if s is not None else self.t1 + .1), q[2], **o)
+        n = len(self.passages)
+        pas_, self.lj = {2: (430, 330), 3: (328, 262), 4: (250, 200)}[n]
+        self.xs = [540 + pas_ * (i - (n - 1) / 2) for i in range(n)]
+        self.y0, self.y1 = 862, 1720
+        self.al = [self.v(q[2]) if q[2] is not None else self.t0 + .3 + .3 * i for i, q in enumerate(self.passages)]
+        self.te = self.v(self.ensemble) if self.ensemble is not None else None
+        self.sc, self.dep, self.im_ = [], [], {}
+        for _, c, _, dep in self.passages:                                          # les vrais plans de l'épisode, rejoués en petit
+            t0 = self.v(c.debut)
+            p = c(self.v, t0, t0 + 9)
+            p.preparer()
+            self.sc.append(p)
+            self.dep.append(self.v(dep))
+        L, h, m = 1500, 2100, 210                                                    # mur plus large que l'écran, pour le mouvement de caméra
+        d, t = Dessin(L, h), Dessin(L, h)
+        d.c.rectangle(6, 6, L - 12, h - 12)
+        d.plein()
+        for x in self.xs:
+            arc_etoile(t.c, x + m, self.y0 + 90, self.y1 + 90, self.lj)
+            t.plein()
+        jours = t.alpha()
+        g = decoupe(np.clip(d.alpha() - jours, 0, 1), "2A62B4", "0B2358", lum=[(x + m, self.y0 + 300, 420, "35C4C8", .30) for x in self.xs], bord=("CFF6F4", .45, 3), ombre=(0, 14, 24, .7), relief=.14, grain=.06, y0=0, y1=h)
+        d = Dessin(L, h)
+        O.tracer_segments(d, O.etoiles8(150, 6, 8), 1, 3.0, L / 2, h / 2)
+        reseau = d.alpha()
+        q = Dessin(L, h)
+        for x in self.xs:                                                            # le réseau d'étoiles s'arrête au cadre des arches
+            arc_etoile(q.c, x + m, self.y0 + 90, self.y1 + 90, self.lj, 34)
+            q.plein()
+        g = O._sur(g, decoupe(reseau * np.clip(1 - q.alpha(), 0, 1) * .75, "F2CC7C", "A87428", ombre=(0, 3, 5, .5), relief=.2))
+        d = Dessin(L, h)
+        for x in self.xs:
+            for e, l in ((11, 9), (27, 3)):
+                arc_etoile(d.c, x + m, self.y0 + 90, self.y1 + 90, self.lj, e)
+                d.trait(l)
+            d.c.rectangle(x + m - self.lj * .5 - 16, self.y1 + 90, self.lj + 32, 22)
+            d.plein()
+        self.mur = Calque(O._sur(g, decoupe(d.alpha(), "FFE9B0", "C48E34", ombre=(0, 5, 9, .55), relief=.24)), 540, self.y0, 1.0, ax=.5, ay=(self.y0 + 90) / h)
+        self.R = 62
+        self.ros = [O.rosace(int(self.R * 1.35)) for _ in self.xs]
+        self.po = Poussieres(120, 72, (.65, .95, 1), 2.4, 0, H, (4, -8))
+        self.affiche = ["arches : " + ", ".join(f"sourate {q[0]} (scène « {q[1].__name__} »)" for q in self.passages)]
+
+    def scene(self, i, k):
+        """Image k de la scène i, réduite et cadrée sur l'arche."""
+        if (i, k) not in self.im_:
+            p = self.sc[i]
+            im = np.clip(p.image(self.dep[i] + k / self.IPS), 0, 1.15)
+            e = max((self.lj * 1.18 + 24) / 620, .50)
+            im = cv2.resize(im, None, fx=e, fy=e, interpolation=cv2.INTER_AREA)
+            l = int(self.lj * 1.18 + 24)
+            x0 = (im.shape[1] - l) // 2
+            self.im_[(i, k)] = image8(im[:, x0:x0 + l])
+        return self.im_[(i, k)]
 
     def image(self, t):
         v = t - self.t0
-        cam = Camera(z=.07 * v, x=-14 + 10 * v, rot=.008 * math.sin(t))
-        img = self.poser_fond(cam, t)
-        cx, cy = 540, 994
-        pos = [cam.point(x, y + 8 * math.sin(t * .9 + i), z) for i, (_, x, y, z, _) in enumerate(self.M)]
-        ch = pas(self.tq - .3, self.tq + .3, t)
-        for i, (X, Y_, _) in enumerate(pos):
-            D.faisceau(img, X, Y_, mix(X, cx, ch), mix(Y_, cy, ch), 10, 26, "5CE4EA", .5 * ch, t, i)
-        for i, q in enumerate(self.M):
-            _medaillon(img, self.ros[i], q[0], *pos[i], q[4], t, self.al[i], i)
-        a = pas(self.tq - .1, self.tq + .35, t)
-        if a > .01:
-            q = Dessin(W // 2, H // 2)
-            q.c.set_dash([9, 9], -t * 14)
-            q.rond(cx / 2, cy / 2, 74 * rebond(a) * (1 + .02 * math.sin(t * 5)) / 2).trait(2.6)
-            m = q.alpha()
-            N.ajouter(img, cv2.GaussianBlur(m, (0, 0), 4)[..., None] * col("7FE4EA"), 1.0 * a, True)
-            N.ajouter(img, m[..., None] * col("C8E8F0"), .95 * a, True)
-        eclat(img, .72, .45)
+        cam = Camera(x=-16 + 10 * v, y=10 - 6 * v, z=.035 * v)
+        img = np.empty((H, W, 3), np.float32)
+        img[:] = col("050B28")
+        ens = pas(self.te - .15, self.te + .25, t) if self.te is not None else 0
+        f = max((v + .6) * self.IPS, 0)
+        for i, x in enumerate(self.xs):
+            on = pas(self.al[i] - .10, self.al[i] + .25, t)
+            a, b = self.scene(i, int(f)), self.scene(i, int(f) + 1)
+            im = cv2.addWeighted(a, 1 - f % 1, b, f % 1, 0)
+            X, Y_, k = cam.point(x, (self.y0 + self.y1) / 2, 1.06)                     # un peu derrière le mur : la parallaxe creuse l'arche
+            ech = max(k, (self.y1 - self.y0 + 40) * k / im.shape[0])
+            poser_libre(img, im, X, Y_, ech, 0, 1, teinte=tuple(np.float32((1, 1, 1)) * (mix(.16, 1.04, on) + .16 * ens)))
+        self.mur.poser(img, cam, teinte=(.86, .90, 1.0))
+        for i, x in enumerate(self.xs):
+            w = t - self.al[i]
+            on = pas(self.al[i] - .10, self.al[i] + .25, t)
+            X, Y_, k = cam.point(x, self.y0 + 330, 1.0)
+            halo(img, X, Y_, 420, "7FE4EA", .20 * on + .16 * ens)                      # la lumière de la scène déborde sur le mur
+            if -.1 < w < .8:
+                halo(img, X, Y_ - 120, 260 + 260 * max(w, 0), "FFE9B8", .55 * pas(-.1, .05, w) * (1 - max(w, 0) / .8))
+        for i, q in enumerate(self.passages):                                         # médaillon de la sourate, à la clé de l'arche
+            X, Y_, k = cam.point(self.xs[i], self.y0 - 60, 1.0)
+            _medaillon(img, self.ros[i], q[0], X, Y_, k, self.R, t, self.al[i], i)
+        eclat(img, .74, .44)
         self.po.poser(img, cam, t, .7)
         return img
 
-    def textes(self, img, t):
-        a = pas(self.tq, self.tq + .3, t)
-        T_ = 42
-        while T_ > 24 and Y.largeur(self.question, "titre_it", T_) > 124:
-            T_ -= 2
-        Y.ecrire(img, self.question, 540, 994 + T_ * .3, "titre_it", T_, "BFF4F4", a, 0, .7, 0)
+    def moments(self):
+        return [self.al[0] + .3, self.t1 - .35]
 
     def sons(self):
-        return [(a, "medaillon", dict(k=2 * i)) for i, a in enumerate(self.al)] + [(self.tq, "vide", {})]
+        return [(a, "medaillon", dict(k=2 * i)) for i, a in enumerate(self.al)] + ([(self.te, "accord_doux", {})] if self.te is not None else [])
 
 
 class Arcades(Plan):
@@ -807,7 +875,7 @@ class MotAncien(Plan):
     ecriture = "hebreu"                                 # hebreu, grec (police Cardo) ou arabe (police Amiri)
     quand = None                                        # repère du début de l'écriture ; duree : temps d'écriture
     duree = 1.6
-    sens = ()                                           # (texte, repère, garde ?) : garde = False -> barré quand le sens suivant arrive
+    sens = ()                                           # (étiquette, texte, repère, principal ?) : ("traduit par", "se reposer", "piege:reposer", False) ; aucun n'est barré
     titres = ()
     taille = 400
     transition = ("page", .80, {})
@@ -821,7 +889,7 @@ class MotAncien(Plan):
             o.update(q[3] if len(q) > 3 else {})
             s = self.titres[i + 1][0] if i + 1 < len(self.titres) else None
             self.carton(q[0], q[1] if q[1] is not None else (self.v(s) - .12 if s is not None else self.t1 + .1), q[2], **o)
-        self.affiche = [f"mot ancien : {self.mot}"] + [f"sens affiché : {q[0]}" + ("" if q[2] else " (puis barré)") for q in self.sens]
+        self.affiche = [f"mot ancien : {self.mot}"] + [f"sens affiché : {q[0]} « {q[1]} »" + (" (en grand)" if q[3] else "") for q in self.sens]
         h, w = 2200, 1400
         N.graine(19)
         a, b = N.bruit(w, h, 1, 2, .0022, .0022, .5, 5, .55, 0, 1.0), N.bruit(w, h, 4, 7, .014, .014, 1.5, 4, .5)
@@ -836,16 +904,16 @@ class MotAncien(Plan):
         nom = {"hebreu": "hebreu", "grec": "hebreu", "arabe": "arabe"}[self.ecriture]
         S = self.taille
         k = dict(direction="rtl", language="ar") if self.ecriture == "arabe" else dict(direction="rtl") if self.ecriture == "hebreu" else {}
-        while True:                                                                 # entre la référence (y = 650) et le sens affiché (y = 985)
+        while True:                                                                 # entre la référence (y = 610) et les sens affichés (y = 960)
             f = Y.police(nom, S)
             x0, y0, x1, y1 = f.getbbox(self.mot, anchor="ls", **k)
-            if S <= 90 or (x1 - x0 <= 800 and y1 - y0 <= 325):
+            if S <= 90 or (x1 - x0 <= 860 and y1 - y0 <= 275):
                 break
             S -= 10
         im = Image.new("L", (x1 - x0 + 100, y1 - y0 + 100), 0)
         ImageDraw.Draw(im).text((50 - x0, 50 - y0), self.mot, font=f, fill=255, anchor="ls", **k)
         self.g = np.asarray(im, np.float32) / 255
-        self.gy, self.o0 = 978 - y1, y0
+        self.gy, self.o0 = 893 - max(y1, 0), y0
         self.omb = []
         for gr, L, fl in ((3, 1150, 13), (8, 900, 22)):                             # ombres de palmes
             d = Dessin(1300, 1300)
@@ -853,10 +921,10 @@ class MotAncien(Plan):
                 V.fougere(d, 90, 120 + 60 * q, L, an, gr + q, 11)
             self.omb.append(floutex(decoupe(d.alpha(), "6A3E16", ombre=None, relief=0, grain=0, bord=None), fl))
         self.encrier, self.calame = encrier(), calame()
-        self.ex, self.ey = 318, 1440
+        self.ex, self.ey = 790, 1440                                             # à droite : le calame ne passe pas sur les sous-titres
         self.po = Poussieres(150, 81, (1, .88, .62), 2.6, 0, H, (5, -8))
         self.fd = fond([(0, "1A0C06"), (.5, "3A1E0E"), (1, "140804")])
-        self.ts = [self.v(q[1]) for q in self.sens]
+        self.ts = [self.v(q[2]) for q in self.sens]
 
     def image(self, t):
         img = self.fd.copy()
@@ -900,7 +968,7 @@ class MotAncien(Plan):
         elif t < self.tw:
             tp = max(self.tw - .75, self.t0 + .2)
             q = doux((t - tp) / max(self.tw - tp, .1))
-            P, a, r = np.float32((self.ex, self.ey + 6)) * (1 - q) + dep * q + np.float32((90, -150)) * math.sin(math.pi * q), 1, mix(.34, .62, q)
+            P, a, r = np.float32((self.ex, self.ey + 6)) * (1 - q) + dep * q + np.float32((90, -150) if rtl else (300, -300)) * math.sin(math.pi * q), 1, mix(.34, .62, q)
         else:
             q = pas(fin, fin + .3, t)
             P, a, r = np.float32((X0 + (0 if rtl else gw) + 260 * q, Y0 + gh * .5 - 300 * q)), 1 - q, .62
@@ -914,22 +982,10 @@ class MotAncien(Plan):
         return img
 
     def textes(self, img, t):
-        x, y = 120, 1052
-        for i, (txt, _, garde) in enumerate(self.sens):
-            a = pas(self.ts[i] - .25, self.ts[i] + .08, t)
-            c = pas(self.ts[i + 1] - .22, self.ts[i + 1] + .08, t) if not garde and i + 1 < len(self.sens) else 0
-            nom, T_ = ("titre", 72) if garde else ("titre_it", 60)
-            L = Y.largeur(txt, nom, T_)
-            if a > .01:
-                Y.ecrire(img, txt, x, y, nom, T_, "7A3410" if garde else melange("4A2A16", "8A6A4A", c), a * (1 - .5 * c), 0, 0)
-                if c > 0:
-                    m = np.zeros((7, int(L) + 4, 4), np.uint8)
-                    m[1:6, 1:max(int(L * c), 2)] = (120, 40, 26, 255)
-                    N.poser(img, m, [[1, 0, x], [0, 1, y - 23]], .85)
-            x += L + 44
+        Y.sens_du_mot(img, t, [(q[0], q[1], ts, q[3]) for q, ts in zip(self.sens, self.ts)], (540, 912))
 
     def sons(self):
-        return [(self.t0 - .1, "parchemin", {}), (max(self.tw - .8, self.t0), "goutte", {}), (self.tw, "calame", dict(d=self.duree))] + [(q, "accord_doux", {}) for q, s in zip(self.ts, self.sens) if s[2]]
+        return [(self.t0 - .1, "parchemin", {}), (max(self.tw - .8, self.t0), "goutte", {}), (self.tw, "calame", dict(d=self.duree))] + [(q, "accord_doux", {}) for q, s in zip(self.ts, self.sens) if s[3]]
 
 
 def encrier(R=128):

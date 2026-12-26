@@ -130,7 +130,10 @@ class Carton:
     """Titre de plan : filet doré + étiquette, une à trois lignes, référence. Apparition mot à mot, sortie en fondu."""
 
     def __init__(self, t0, t1, lignes, etiquette="", ref="", accent=OR, taille=92, y=402, max_l=800, voile=.42, x=GAUCHE, c_voile=(.015, .012, .025),
-                 encre=None):
+                 encre=None, retard=0.0, bande=False):
+        """retard : secondes entre l'étiquette (avec la référence) et les mots du titre, pour qu'une référence reste lisible assez longtemps.
+        bande : voile sur toute la largeur, pour un ciel clair où le bord droit d'un voile se verrait."""
+        self.retard = retard
         self.t0, self.t1, self.lignes, self.et, self.ref = t0, t1, [_morceaux(l) for l in lignes], etiquette, ref
         self.accent, self.y, self.voile, self.x, self.cv = col(accent), y, voile, x, c_voile
         # encre = (couleur du texte, couleur d'accent) : texte sombre sans ombre, pour un fond clair (parchemin)
@@ -138,6 +141,8 @@ class Carton:
         while taille > 44 and max((self._larg(l, taille) for l in self.lignes), default=0) > max_l:
             taille -= 2
         self.taille = taille
+        L = max([self._larg(l, taille) for l in self.lignes] + [largeur(ref, "moyen", 31) + 1.6 * len(ref) if ref else 0])
+        self.bord = 1700 if bande else max(560, x + L - 90)                       # le voile couvre toute la ligne la plus longue
 
     @staticmethod
     def _larg(l, taille):
@@ -151,7 +156,7 @@ class Carton:
         T, y = self.taille, self.y
         n = len(self.lignes)
         bas = y + (30 if self.et else -T * .4) + n * T * 1.10 + (56 if self.ref else 0)
-        assombrir(img, -300, y - 20, 560, bas - 40, self.voile * pas(-.05, .35, u) * s, self.cv)
+        assombrir(img, -300, y - 20, self.bord, bas - 40, self.voile * pas(-.05, .35, u) * s, self.cv)
         if self.et:
             L = 58 * sortie(u / .5)
             if L > 1:
@@ -164,14 +169,38 @@ class Carton:
         for l in self.lignes:
             x = self.x - T * .02
             for i, (mot, acc, colle) in enumerate(l):
-                v = sortie((u - .12 - .075 * k) / .45)
+                v = sortie((u - self.retard - .12 - .075 * k) / .45)
                 nom = "titre_it" if acc else "titre"
                 x += T * (.03 if colle else .24) if i else 0
                 x += ecrire(img, mot, x, yy + 30 * (1 - v), nom, T, self.c1 if acc else self.c0, min(v * 1.2, 1) * s, 0, self.omb)
                 k += 1
             yy += T * 1.08
         if self.ref:
-            ecrire(img, self.ref, self.x, yy - T * .34, "moyen", 31, (.94, .90, .82) if self.omb else self.c0, sat((u - .45) / .35) * .95 * s, 1.6, .9 if self.omb else 0)
+            ecrire(img, self.ref, self.x, yy - T * .34, "moyen", 31, (.94, .90, .82) if self.omb else self.c0, sat((u - (.12 if self.retard else .45)) / .35) * .95 * s, 1.6, .9 if self.omb else 0)
+
+
+def sens_du_mot(img, t, sens, origine, x=GAUCHE, y=1050, clair="6A4526", fort="8A2F0C", ecart=66):
+    """Sens d'un mot ancien, côte à côte : (étiquette, texte, instant, principal ?). Un trait d'encre part du mot (origine) vers chacun.
+    Le sens principal est plus grand et plus coloré ; aucun n'est barré ni effacé : les deux traductions restent valables."""
+    for et, txt, ts, principal in sens:
+        nom, T, c = ("titre", 82, fort) if principal else ("titre_it", 60, "3A2010")
+        L = max(largeur(txt, nom, T), largeur(et, "moyen", 27) + 1.2 * len(et))
+        if t > ts - .32:
+            u, a = sortie((t - ts + .32) / .42), pas(ts - .20, ts + .12, t)
+            x0, y0 = origine
+            x1, y1 = x + min(L * .30, 90), y - 92
+            d = Dessin(W, 140)
+            P = [(x0 + (x1 - x0) * (q * q * (3 - 2 * q)), y0 + (y1 - y0) * q - (y0 - 20)) for q in np.linspace(0, max(u, .02), 24)]
+            d.ligne(P).trait(5.0 if principal else 2.6)
+            m = d.alpha()
+            tex = np.zeros((*m.shape, 4), np.uint8)
+            cc = np.clip(col(fort if principal else clair), 0, 1)
+            tex[..., :3], tex[..., 3] = (m[..., None] * cc * 255), m * 255
+            N.poser(img, tex, [[1, 0, 0], [0, 1, y0 - 20]], .9)
+            if a > .01:
+                ecrire(img, et, x, y - 63, "moyen", 27, col(clair), a, 1.2, 0)
+                ecrire(img, txt, x, y + (4 if principal else 0) + 14 * (1 - sortie((t - ts + .20) / .35)), nom, T, col(c), a, 0, 0)
+        x += L + ecart
 
 
 class SousTitres:
@@ -231,7 +260,10 @@ class SousTitres:
                 T = self.taille
                 y = self.y - (len(lignes) - 1) * T * 1.20
                 if force > 0:
-                    assombrir(img, -200, y - T * .3, 600, self.y - 6, force * f, voile, doux=230)
+                    i, L = 0, 0
+                    for n in lignes:
+                        L, i = max(L, largeur(" ".join(m["t"] for m in mots[i:i + n]), "corps", T)), i + n
+                    assombrir(img, -200, y - T * .3, max(600, self.x + L + 10), self.y - 6, force * f, voile, doux=230)
                 c0, c1, om = ((.97, .97, .95), self.accent, .95) if encre is None else (col(encre[0]), col(encre[1]), 0.0)
                 i = 0
                 for n in lignes:

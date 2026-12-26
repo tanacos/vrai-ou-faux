@@ -306,8 +306,11 @@ class Livre:
         return np.stack([base[0] + x * c + z * s, base[1] + y, base[2] - x * s + z * c], -1)
 
     def rendre(self, img, cam, base=(0, 0, 0), ech=1.0, ang=0.0, bosse=.11, pages=(), force=1.0, amb=.62, zb=None, incl=0.0, reflet=1.0, ouvert=1.0):
-        """pages : avancements 0..1 des feuilles volantes (0 = à droite, 1 = à gauche). incl : inclinaison du livre
-        vers le spectateur (radians). ouvert 0..1 : ouverture des deux moitiés."""
+        """pages : avancements 0..1 des feuilles volantes (0 = page pas encore tournée, 1 = page lue : de droite à gauche pour la Bible
+        en français, de gauche à droite pour le Coran, qui se lit de droite à gauche). incl : inclinaison du livre vers le
+        spectateur (radians). ouvert 0..1 : ouverture des deux moitiés."""
+        if self.g == "coran":
+            pages = [1 - av for av in pages]
         if zb is None:
             zb = np.full((H, W), 1e9, np.float32)
         nu, nv = 22, 10

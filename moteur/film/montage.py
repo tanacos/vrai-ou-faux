@@ -102,6 +102,15 @@ class Plan:
     def expo(self, t):
         return 1.0
 
+    @classmethod
+    def dependances(cls):
+        """Plans que celui-ci réutilise (attributs de classe) : leur code compte dans l'empreinte du plan."""
+        def fouille(v):
+            if isinstance(v, type) and issubclass(v, Plan):
+                return [v]
+            return [c for x in v for c in fouille(x)] if isinstance(v, (tuple, list)) else []
+        return [c for v in vars(cls).values() for c in fouille(v)]
+
     def u(self, t):
         return sat((t - self.t0) / (self.t1 - self.t0))
 
@@ -171,8 +180,9 @@ def t_etoile(a, b, u, cx=W / 2, cy=H * .47, n=8, c=(1, .82, .42), tour=.5, **k):
 _BR = {}
 
 
-def t_encre(a, b, u, c=(1, .62, .25), bord=.07, graine=3, sens=None, **k):
-    """L'image b gagne comme une encre (ou une braise) ; bord lumineux."""
+def t_encre(a, b, u, c=(.62, .74, .92), bord=.07, graine=3, sens=None, **k):
+    """L'image b gagne comme une encre ; bord lumineux froid. Un bord chaud ressemble à du papier qui brûle : jamais sur un livre,
+    une page ou un médaillon (`valider` le refuse, sauf braise=True pour un vrai feu)."""
     if graine not in _BR:
         n = N.bruit(W // 2, H // 2, graine * 3.1, graine * 1.7, .0062, .0062, graine, 5, .55, 0, .8)
         n = (n - n.min()) / (n.max() - n.min())

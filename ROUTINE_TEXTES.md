@@ -151,6 +151,8 @@ git add -A && git commit -m "TEXTES NN : <titre>" && git push origin HEAD:main
 ```
 Pousse toujours sur `main`, jamais sur une branche `claude/…`. Push refusé : `git pull --rebase origin main` puis
 `git push origin HEAD:main`. Ne force jamais un push. Complète la ligne de `journal_des_runs_textes.md`.
+Épisode refait et remis en ligne (demande de Nathan seulement) : l'entrée garde l'ancienne publication dans `ancienne_version` ; elle n'est
+alors ni orpheline, ni comptée dans l'espacement des épisodes (`publier.py`).
 
 ## 10. Rapport final (court, en français)
 

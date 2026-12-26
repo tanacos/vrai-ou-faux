@@ -120,8 +120,9 @@ def dessiner(d, espece, ech, x0, y0, phase=0.0, marche=1.0, tete=0.0, plan="tout
         px, py = _pas(phase + dph, fo, e["leve"] * marche)
         fx, fy = m["h"][0] + dx + px - (.02 if nom == "ar" else 0), py + .02
         l1, l2 = m["l"]
-        if nom == "ar" and marche < .01:
-            fx -= .03
+        if marche < .01:                                                     # debout : les quatre pattes se voient
+            fx += (0 if nom == "av" else -.03) + (0 if pres else (.13 if nom == "av" else -.15))
+            hx += 0 if pres else (.03 if nom == "av" else -.02)
         gx, gy = _ik(hx, hy, fx, fy, l1, l2, m["sens"])
         ep = m["ep"]
         _membre(d, [(hx, hy + ep[0] * .30), (hx, hy), (mix(hx, gx, .55), mix(hy, gy, .55)), (gx, gy), (mix(gx, fx, .5), mix(gy, fy, .5)), (fx, fy + .02), (fx + .008, -.005 + py)],
