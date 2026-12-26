@@ -10,20 +10,21 @@ séries ont leurs routines : ne touche ni à leurs journaux ni à leurs publicat
 ## 0. Préparer
 
 1. Rattache le dépôt (`add_repo`, owner `tanacos`, repo `vrai-ou-faux`, accès `push`) et clone-le dans
-   `/home/claude/vrai-ou-faux`.
+   `/home/claude/vrai-ou-faux`, puis `pip install cairocffi --break-system-packages`.
 2. `getScheduledPosts` (brand `7381054`, `Europe/Paris`, **du 1er du mois en cours** à J+60), réponse brute enregistrée dans
    `/tmp/posts.json`, puis `python3 moteur/publier.py etat --serie textes /tmp/posts.json`. Dans cet ordre :
    - `pause: true` ou `file_pleine: true` → arrêt immédiat, **sans commit ni autre lecture**, rapport d'une ligne ;
    - `orphelins` à venir non vide → rattache chaque orphelin à son épisode du journal (étape 9), ne fabrique rien. Un
      orphelin déjà publié ou sans épisode correspondant : signale-le et continue ;
-   - `action: "reprendre"` : statut `écrit` → étape 4 (aperçu) puis 5 (contre-vérification) et la suite ;
+   - `action: "reprendre"` : statut `écrit` → étape 4 (écrire ou finir `film.py`) puis 5 (contre-vérification) et la suite ;
      `en attente de voix` → étape 6 ; `voix faite` → étape 7 ; `fabriqué` → étape 7 (commande `tout`) puis 8 ;
      `hébergé` → étape 8 à partir de `legende` ;
    - `action: "nouveau"` → étape 1, avec `sujet_impose` (annoncé à la fin de l'épisode précédent).
 3. Avant de fabriquer, lance `python3 moteur/publier.py creneau --serie textes /tmp/posts.json` : si aucun créneau n'existe,
    arrêt propre (quota atteint).
-4. Lis en entier `series/textes/LISEZMOI.md` (règles, programme), `moteur/rp/FORMAT_REPORTAGE.md` (dont « Thème textes ») et
-   l'exemple `series/textes/ep01/`. Ajoute une ligne en tête de `journal_des_runs_textes.md` (« démarré »), commit, push.
+4. Lis en entier `series/textes/LISEZMOI.md` (règles, programme), **`moteur/film/FILM.md`** (le documentaire animé, demandé par
+   Nathan le 26/12/2026), `moteur/film/plans.py`, et l'exemple `series/textes/ep01/` dont `film.py`. Ajoute une ligne en tête de
+   `journal_des_runs_textes.md` (« démarré »), commit, push.
 
 ## 1. Sujet
 
@@ -42,26 +43,40 @@ corrige le programme. Un livre sans parallèle net se traite comme tel.
 ## 3. Script
 
 `series/textes/epNN/` sur le modèle de `ep01` : `narration.txt` (8 ou 9 paragraphes, 235 à 250 mots, sans point de suspension
-ni balise, « sourate 7, au verset 54 » en toutes lettres) et `episode.json` (`"theme": "textes"`, chapitres fixes, `livre_biblique`,
-`passages`, `voix_libre` recopié de `ep01`, `sources`, `images`, `prochain`). Temps de parole équilibré entre les deux textes.
+ni balise, « sourate 7, au verset 54 » en toutes lettres) et `episode.json` (`"theme": "textes"`, `livre_biblique`, `passages`, `blocs`,
+`voix_libre` recopié de `ep01`, `sources`, `images`, `prochain` ; plus de `scenes` : les images sont dans `film.py`). Temps de parole
+équilibré entre les deux textes. **Écris pour l'image** : des lieux, des gestes, des objets que le passage nomme, une action par phrase ;
+une phrase abstraite de temps en temps seulement. Rien d'ajouté au texte pour faire joli.
 Légende : accroche + « UN RÉCIT, DEUX TEXTES, épisode N. », puis « À lire : » et les références, les traductions, et les
 mots-dièse dont `#unrecitdeuxtextes` (indispensable au comptage). Lance ensuite
 `python3 moteur/publier.py journal series/textes/epNN --statut écrit`, commit, push.
 
-## 4. Aperçu
+## 4. Film : le documentaire animé (le cœur du travail)
 
+1. **Découpage**, avant tout code : un tableau « phrase → ce qu'on voit → modèle ou plan sur mesure → moment fort → son », 14 à 24
+   plans. Relis-le : chaque image se comprend-elle sans le son ? Deux plans voisins se ressemblent-ils ? Une image dit-elle plus que le verset ?
+2. **`series/textes/epNN/film.py`** selon `FILM.md` : modèles de `plans.py` réglés pour l'épisode, et au moins 5 plans écrits pour lui.
+   Un objet qui manque se dessine dans `moteur/film/objets.py` et servira aux épisodes suivants.
+3. Contrôle au fur et à mesure, sans attendre la fin :
 ```bash
-python3 series/textes/fabriquer.py provisoire series/textes/epNN
-python3 series/textes/fabriquer.py valider    series/textes/epNN    # "ok": true exigé
-python3 series/textes/fabriquer.py apercu     series/textes/epNN    # « aucun problème » exigé
+python3 series/textes/fabriquer.py provisoire series/textes/epNN          # chronologie estimée, sans voix
+python3 series/textes/fabriquer.py valider    series/textes/epNN          # "ok": true exigé
+python3 series/textes/fabriquer.py images     series/textes/epNN 0 4.2 9  # images finales en grand : sortie/images.jpg
+python3 series/textes/fabriquer.py apercu     series/textes/epNN          # planche, audit, mesures : tout « OK » exigé
 ```
-Regarde `sortie/planche.png` : rien ne se chevauche, références lisibles, **aucune représentation humaine ou divine**.
+4. Regarde (`Read`) `sortie/planche.jpg` et au moins 8 images en grand. Reprends tout plan vide, immobile, illisible ou qui ressemble à son
+   voisin : **au moins un tour de corrections**, toujours. Vérifie la 1re image : c'est la miniature. **Aucune représentation humaine ou divine.**
+5. Commit et push de `film.py` (statut `écrit`) : une coupure ne fait rien perdre.
+
+Temps ou outils insuffisants pour finir : pousse l'état, garde le statut, rapporte-le. Un épisode en retard vaut mieux qu'un épisode sans animation.
+**L'ancien rendu (pictogrammes sur fond noir) ne sert plus jamais pour cette série.**
 
 ## 5. Contre-vérification indépendante (obligatoire, avant la voix)
 
 `python3 moteur/rp/dossier.py series/textes/epNN > /tmp/dossier_epNN.txt`, puis un agent (`Agent`, `general-purpose`) qui n'a
 pas vu ta recherche : « Lis /tmp/dossier_epNN.txt et series/textes/LISEZMOI.md. Ouvre chaque URL et relis chaque verset cité.
-Vérifie que chaque phrase, texte affiché, ligne de tableau et légende est exact et porte la bonne référence. Signale : tout ce
+Regarde aussi series/textes/epNN/sortie/planche.jpg. Vérifie que chaque phrase, texte affiché et légende est exact et porte la bonne
+référence, et qu'aucune image ne montre ce que le passage ne dit pas (objet, lieu, ordre des faits). Signale : tout ce
 qui vient de la tradition mais est attribué au texte ; toute absence affirmée sans preuve ; toute formulation qu'un croyant
 juif, chrétien ou musulman jugerait partiale ou irrespectueuse ; tout déséquilibre entre les deux textes ; tout verdict caché.
 Rends la liste des écarts avec une correction, ou « aucun écart ». » Zéro écart exigé, 2 tours au maximum. Au moindre doute non
@@ -81,20 +96,22 @@ Compte 20 à 40 minutes. Exigé : une dernière ligne avec `"tout_verifie": true
 rapport. Ajoute dans `episode.json` → `voix` des `respirations` (0,8 à 1,3 s après les révélations). Point de
 sauvegarde : `python3 moteur/publier.py journal series/textes/epNN --statut "voix faite"`, commit, push.
 
-## 7. Fabrication complète (≈ 25 à 40 min)
+## 7. Fabrication complète (≈ 20 à 30 min)
 
 ```bash
 python3 series/textes/fabriquer.py voix    series/textes/epNN      # alignement ≥ 90 % exigé
-python3 series/textes/fabriquer.py valider series/textes/epNN
+python3 series/textes/fabriquer.py valider series/textes/epNN      # les plans se recalent seuls sur la vraie voix
+python3 series/textes/fabriquer.py images  series/textes/epNN 0 …  # 8 moments forts, à regarder avant le rendu
 setsid nohup python3 series/textes/fabriquer.py tout series/textes/epNN > /tmp/fab_epNN.log 2>&1 < /dev/null & disown
 sleep 480; tail -3 /tmp/fab_epNN.log
 ```
-- Si le processus disparaît sans « terminé », relance la même commande : elle reprend aux tronçons déjà faits.
+- Si le processus disparaît sans « terminé », relance la même commande : les plans déjà rendus sont repris. Une correction ne refait
+  que le plan touché et ses voisins.
 - Statut `conforme` exigé (`sortie/rapport.json`). Sinon corrige (3 tentatives maximum), puis abandonne proprement.
-- Regarde `sortie/planche.png` une dernière fois.
+- Regarde quatre images de `sortie/video.mp4` (ffmpeg, `-ss` avant `-i`) et `sortie/planche.jpg` une dernière fois.
 - Point de sauvegarde :
   ```bash
-  cp series/textes/epNN/sortie/planche.png series/textes/epNN/planche.png
+  cp series/textes/epNN/sortie/planche.jpg series/textes/epNN/planche.jpg
   cp series/textes/epNN/sortie/rapport.json series/textes/epNN/rapport_qc.json
   python3 moteur/publier.py journal series/textes/epNN --statut fabriqué
   git add -A && git commit -q -m "TEXTES NN : fabriqué" && git push origin HEAD:main
@@ -143,6 +160,7 @@ Titre, date et heure de publication, lien de la vidéo, passages comparés, une 
 ## Interdits absolus
 
 - Publier sans statut `conforme`, sans voix vérifiée ou sans « aucun écart » à l'étape 5 ; publier à moins de 48 h.
+- Publier un épisode sans `film.py`, abaisser un seuil d'animation (`SEUILS`) ou contourner un contrôle pour passer.
 - Citer un verset non relu pendant ce run ; inventer une source, un extrait, une référence ou un parallèle.
 - Juger une religion, dire laquelle a raison, se moquer, chercher à convertir ; représenter Dieu, un prophète ou un ange.
 - Modifier ou supprimer une publication Metricool existante (sauf la tienne, de ce run) ; changer `quota_mensuel`.

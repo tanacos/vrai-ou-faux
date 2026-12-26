@@ -110,12 +110,18 @@ def lignes_scene(s):
 def dossier(d):
     c = json.load(open(os.path.join(d, "episode.json"), encoding="utf-8"))
     o = ["=== NARRATION (lue par la voix, un paragraphe par bloc ; les sous-titres reprennent ces mots) ===",
-         open(os.path.join(d, c["narration"]), encoding="utf-8").read().strip(), "",
-         "=== TEXTES AFFICHÉS À L'ÉCRAN (par bloc ; *…* = mot en couleur) ===",
-         f"En-tête permanent : {c.get('serie', 'INFINIMENT')} · ÉP. {c.get('numero')}"]
-    if c.get("chapitres"):
-        o.append("Barre des chapitres (en-tête) : " + " ; ".join(f"{k} · {x}" for k, x in enumerate(c["chapitres"], 1)))
-    for bl in c["blocs"]:
+         open(os.path.join(d, c["narration"]), encoding="utf-8").read().strip(), ""]
+    film = os.path.exists(os.path.join(d, "film.py"))
+    if film:                                                  # documentaire animé : les textes et les images sont dans film.py
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from film import fabrication
+        o.append(fabrication.dossier(d))
+    else:
+        o += ["=== TEXTES AFFICHÉS À L'ÉCRAN (par bloc ; *…* = mot en couleur) ===",
+              f"En-tête permanent : {c.get('serie', 'INFINIMENT')} · ÉP. {c.get('numero')}"]
+        if c.get("chapitres"):
+            o.append("Barre des chapitres (en-tête) : " + " ; ".join(f"{k} · {x}" for k, x in enumerate(c["chapitres"], 1)))
+    for bl in [] if film else c["blocs"]:
         s = c["scenes"].get(bl, {})
         plans = s if isinstance(s, list) else [s]
         for k, p in enumerate(plans):

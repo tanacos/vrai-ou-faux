@@ -32,13 +32,16 @@ récit ou un thème : ce que dit la Bible, ce que dit le Coran, ce qui se ressem
 Bible : Louis Segond 1910. Coran : Muhammad Hamidullah (quran.com/fr). Les nommer dans la légende. Reformuler ;
 une citation exacte fait au plus 12 mots et porte sa référence. Un mot hébreu, grec ou arabe commenté exige deux sources.
 
-## Images : théâtre d'ombres (`"theme": "textes"`)
+## Images : un documentaire animé (`moteur/film/FILM.md`)
 
-**Jamais Dieu, un prophète, un ange, ni aucune silhouette humaine.** Lieux, objets et animaux seulement
-(`moteur/rp/objets_textes.py`), plus `soleil`, `lune`, `lumiere`. Ne pas dessiner le Trône. Bible = ambre, Coran = cyan.
-Références affichées en `infos` pendant tout le passage. Scène `tableau` : 4 lignes au plus, cellules courtes.
+Décision de Nathan, 26/12/2026 : « beaucoup plus visuel, de l'animation, du motion design, ressentir un documentaire ». Chaque épisode a son
+`film.py` : 14 à 24 plans plein écran en papier découpé et lumière, une image par phrase, calés sur la voix. Modèle : `ep01/film.py`.
 
-Chapitres fixes : `["LA QUESTION", "LA BIBLE", "LE CORAN", "FACE À FACE"]`. Modèle complet : `ep01/`.
+**Jamais Dieu, un prophète, un ange, ni aucune silhouette humaine**, même de dos : lieux, objets, animaux, traces, lumière. Ne pas dessiner le Trône.
+Bible = or, parchemin, enluminure végétale ; Coran = bleu nuit, turquoise, étoiles à huit branches ; même soin et même durée. Références affichées
+(`ref` des titres). **Une image affirme** : elle ne montre que ce que dit le passage lu.
+
+Chapitres : `LA QUESTION`, `LA MÉTHODE` (si le bloc existe), `LA BIBLE`, `LE CORAN`, `FACE À FACE`.
 Finir par un point de méthode ou une nuance (sens critique) quand une source solide le permet.
 
 ## Voix et étiquette

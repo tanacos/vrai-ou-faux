@@ -76,6 +76,7 @@ Procédure : [`ROUTINE_REPORTAGE.md`](ROUTINE_REPORTAGE.md) ; bible de la série
 | `journal_des_runs.md` | une ligne par déclenchement de la tâche planifiée : résultat, ou raison de l'arrêt |
 | `series/infiniment/`, `journal_reportages.json`, `journal_des_runs_reportage.md` | série INFINIMENT : épisodes, journal, déclenchements |
 | `moteur/rp/` | moteur générique des reportages (scènes, objets dessinés, sous-titres, bande-son) |
+| `moteur/film/` | documentaire animé (papier découpé, caméra, météo, bande-son) : « UN RÉCIT, DEUX TEXTES », voir `FILM.md` |
 | `moteur/voix_libre.py`, `moteur/vf/nombres.py` | voix Estelle (Kyutai TTS), vérifiée par une transcription indépendante |
 
 ## Fabriquer un épisode à la main
