@@ -136,3 +136,35 @@ aucune au-delà de 0,11 s chez la vraie lectrice) ; le « bruit » du timbre de 
 12,2 dB dans son vrai enregistrement, 19,9 dB pour Estelle), aggravé par l'exciteur d'`eclaircir` (−2,9 dB). Pas
 d'anomalie de rythme, de micro-coupures ni de battement à 12,5 Hz (trames du codec Mimi) par rapport aux voix humaines.
 Crédit obligatoire pour une voix CML-TTS (CC BY 4.0) : ajouté par `publier.py legende`.
+
+## Débit et fluidité (28/12/2026)
+
+Demande de Nathan après la sortie du steak : « la voix est lente et pas fluide ». Mesuré, il a raison : 4,2 syllabes par seconde (pauses exclues) et 19 pauses par minute, là où
+le français se lit autour de 5,2 (4,2 = lent : Pasdeloup, JEP 2004) et un journaliste de radio autour de 5,8 ; la vraie lectrice que la voix imite est à 5,2.
+
+Deux causes, deux leviers :
+1. **`voix_libre.ecart_mots`** (`padding_between` de moshi) : la chaîne forçait une trame de silence entre *tous* les mots (valeur 1, toujours le défaut pour les autres séries).
+   À 0, le modèle enchaîne. **`voix_libre.bonus_pause`** (`padding_bonus`) : penchant à marquer des pauses. Essais sur le même texte, même voix, même graine :
+
+   | `ecart_mots` | `bonus_pause` | syllabes/s | mots/min | pauses/min | mots mal dits |
+   |---|---|---|---|---|---|
+   | 1 | 0 (ancien réglage) | 3,6 | 148 | 33 | aucun |
+   | 0 | 0 | 4,1 | 172 | 22 | aucun |
+   | **0** | **−0,5 (retenu)** | **5,2** | **222** | **17** | aucun |
+   | 0 | −1 | 6,1 | 265 | 13 | « steak » dit « stack » : trop rapide |
+2. **Le texte** : des fragments de 5 à 8 mots séparés par des points donnent une voix hachée, quel que soit le réglage. Écrire des phrases de 14 à 20 mots, reliées (« et », « alors », « mais quand »).
+
+`voix_libre.debit` = `[4.9, 6.1]` : une prise hors de cette plage est refaite, et la plus fluide des prises est gardée (`vf/diction.py` : débit, pauses, mélodie). La commande `voix` de
+`series/assiette/fabriquer.py` mesure la voix montée, `valider` et `tout` refusent un épisode dont la voix est trop lente, trop rapide ou coupée par une pause de plus d'une seconde.
+Sans ces clés dans `episode.json`, rien ne change : « Vrai ou faux ? » et « UN RÉCIT, DEUX TEXTES » gardent leur diction.
+
+Autre moteur essayé le même jour, non retenu : VoxCPM2 (Apache 2.0, 48 kHz) : débit comparable (5,0 à 5,2), 29 pauses/min en clonage simple, 12 à 14 fois le temps réel sur 2 cœurs, PyTorch 2.8 exigé.
+
+**Mots écorchés** : `voix_libre.prononciation` = `{"alliinase": "alinase", "projettent": "projette"}` : orthographe envoyée à la voix seulement, l'écran et les sous-titres gardent le mot juste.
+Constaté sur l'oignon : « l'alliinase » dit « la linanase », « projettent » lu « projetant » (terminaison -ent). La transcription de contrôle (Whisper medium) laisse passer ce genre d'écart parce que
+le mot ressemble : avant le rendu, **relire la voix montée avec une deuxième oreille** :
+```bash
+/opt/voix-kyutai/bin/python moteur/vf/seconde_oreille.py series/assiette/epNN          # Whisper large-v3, ≈ 2 min 30 ; [bloc1 bloc2] pour quelques blocs
+```
+Un mot transcrit autrement mais qui se prononce pareil (« qu'ils piquent » / « qu'il pique », « composés soufrés » / « décomposé sous frais ») est bon ; une syllabe en trop, en moins ou un autre
+mot : ajouter la prononciation, puis `generer DOSSIER --declarer --refaire bloc` (2 à 3 min par bloc).

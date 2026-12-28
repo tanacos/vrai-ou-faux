@@ -48,6 +48,7 @@ sys.path.insert(0, ICI)
 
 import numpy as np  # noqa: E402
 
+from vf import diction  # noqa: E402
 from vf.nombres import parlable  # noqa: E402
 
 VOIX_16B = "unmute-prod-website/developpeuse-3.wav"
@@ -182,6 +183,14 @@ def duree_parole(a, sr=16000):
     return float((db > max(-50.0, db.max() - 30.0)).sum() * 0.01)
 
 
+def prononcer(texte, pron):
+    """Orthographe donnée à la voix seulement, pour un mot qu'elle écorche (voix_libre.prononciation) : {"alliinase": "alinase"} ; un verbe
+    en -ent lu « an » se réécrit au singulier (« projettent » -> « projette »). L'écran garde le mot juste."""
+    for a, b in pron.items():
+        texte = re.sub(r"(?<!\w)" + re.escape(a) + r"(?!\w)", b, texte)
+    return texte
+
+
 def blocs_a_lire(ep_dir, c):
     """[(identifiant, texte du script, texte lu)] dans l'ordre de la vidéo."""
     if c.get("narration"):
@@ -190,7 +199,8 @@ def blocs_a_lire(ep_dir, c):
         ids = c.get("blocs") or [f"b{i}" for i in range(len(paras))]
         if len(ids) != len(paras):
             raise SystemExit(f"{len(paras)} paragraphes de narration pour {len(ids)} blocs déclarés")
-        return [(k, p, texte_parle(p)) for k, p in zip(ids, paras)]
+        pron = (c.get("voix_libre") or {}).get("prononciation") or {}
+        return [(k, p, prononcer(texte_parle(p), pron)) for k, p in zip(ids, paras)]
     from vf import voix as VX                   # épisode « Vrai ou faux ? »
     return [(k, t, texte_parle(t)) for k, t in VX.narration_quiz(c)]
 
@@ -326,7 +336,8 @@ def generer(ep_dir, declarer=False, refaire=None):
     path_ep = os.path.join(ep_dir, "episode.json")
     c = json.load(open(path_ep, encoding="utf-8"))
     r = dict(moteur="kyutai-1.6b", voix="estelle", langue="french_24l", temperature=0.4, max_tokens=80, tentatives=4,
-             silence_entre_blocs=0.5, temperature_16b=0.6, voix_16b=VOIX_16B, asr="medium", cfg=2.0, prises=1)
+             silence_entre_blocs=0.5, temperature_16b=0.6, voix_16b=VOIX_16B, asr="medium", cfg=2.0, prises=1,
+             ecart_mots=1, bonus_pause=0.0, debit=None, note_suffisante=None)
     r.update(c.get("voix_libre") or {})
     blocs = blocs_a_lire(ep_dir, c)
     t0 = time.time()
@@ -345,8 +356,12 @@ def generer(ep_dir, declarer=False, refaire=None):
         sr = dsm.mimi.sample_rate
         dtype = str(next(dsm.lm.parameters()).dtype)
 
+        # ecart_mots : trames de silence forcées entre deux mots (1 par défaut : diction posée ; 0 : le modèle enchaîne) ;
+        # bonus_pause : penchant du modèle à marquer une pause (0 par défaut ; -0,5 : débit de documentaire, mesuré le 28/12/2026)
+        dsm.padding_bonus = float(r["bonus_pause"])
+
         def produire(texte):
-            res = dsm.generate([dsm.prepare_script([texte], padding_between=1)], [cond])
+            res = dsm.generate([dsm.prepare_script([texte], padding_between=int(r["ecart_mots"]))], [cond])
             with dsm.mimi.streaming(1), torch.no_grad():
                 return np.concatenate([np.clip(dsm.mimi.decode(f[:, 1:, :]).cpu().numpy()[0, 0], -1, 1)
                                        for f in res.frames[dsm.delay_steps:]]).astype(np.float32)
@@ -410,11 +425,23 @@ def generer(ep_dir, declarer=False, refaire=None):
                 a = produire(lu)
                 ok, det = verifier(transcrire, resample_poly(a, 2, 3).astype(np.float32), lu,
                                    exacts=r.get("mots_exacts") or ())
+                if r["debit"]:                     # débit demandé (syllabes par seconde, pauses exclues) : une prise lente ou précipitée ne compte pas
+                    det["diction"] = diction.mesurer(a, sr, lu)
+                    det["au_debit"] = r["debit"][0] <= det["diction"]["syllabes_s"] <= r["debit"][1]
                 essais.append((ok, det, a))
-                if sum(1 for x in essais if x[0]) >= prises_voulues:
+                if sum(1 for x in essais if x[0] and x[1].get("au_debit", True)) >= prises_voulues:
                     break
+                if r["debit"] and r["note_suffisante"] is not None and ok and det["au_debit"] \
+                        and diction.note(det["diction"]) >= r["note_suffisante"]:
+                    break                          # déjà fluide : pas besoin d'une deuxième prise (≈ 2 min gagnées par bloc)
             bonnes = [x for x in essais if x[0]]
-            if len(bonnes) > 1:                    # plusieurs prises vérifiées : la plus mélodieuse (voix moins plate)
+            if r["debit"] and bonnes:              # la plus fluide des prises vérifiées, au débit demandé si possible
+                bonnes = [x for x in bonnes if x[1]["au_debit"]] or bonnes
+                notes = [diction.note(x[1]["diction"]) for x in bonnes]
+                print(f"  {bid} : " + " ; ".join(f"{x[1]['diction']['syllabes_s']} syll/s, {x[1]['diction']['pauses_min']} pauses/min, "
+                                                 f"note {n}" for x, n in zip(bonnes, notes)), flush=True)
+                ok, det, a = bonnes[int(np.argmax(notes))]
+            elif len(bonnes) > 1:                  # plusieurs prises vérifiées : la plus mélodieuse (voix moins plate)
                 notes = [melodie(x[2], sr) for x in bonnes]
                 print(f"  {bid} : {len(bonnes)} prises vérifiées, étendue mélodique "
                       + ", ".join(f"{n:.1f}" for n in notes) + " demi-tons", flush=True)
@@ -424,7 +451,8 @@ def generer(ep_dir, declarer=False, refaire=None):
             n_essais = len(essais)
             deja[lu] = (ok, det, a, n_essais)
         rapport.append(dict(bloc=bid, texte_lu=lu, essais=n_essais, verifie=ok, trous=det["trous"],
-                            ajouts=det.get("ajouts", []), ajout_debut=det["ajout_debut"], entendu=det["entendu"]))
+                            ajouts=det.get("ajouts", []), ajout_debut=det["ajout_debut"], entendu=det["entendu"],
+                            **({"diction": det["diction"]} if det.get("diction") else {})))
         a = (a * (0.1 / max(niveau_parole(a, sr), 1e-4))).astype(np.float32)    # blocs au même niveau
         d = len(a) / sr
         bornes.append(dict(bloc=bid, debut=round(t_cur, 3), fin=round(t_cur + d, 3)))
@@ -464,6 +492,8 @@ def generer(ep_dir, declarer=False, refaire=None):
             v.update(voix_16b=r["voix_16b"], nom=r.get("nom_voix", r["voix_16b"].split("/")[-1]), eclaircir=False,
                      licence=r.get("licence_voix", "voix du dépôt kyutai/tts-voices : vérifier sa licence"))
         v.update(temperature=r["temperature_16b"], cfg=r["cfg"], prises=r.get("prises", 1))
+        if r["ecart_mots"] != 1 or r["bonus_pause"]:
+            v.update(ecart_mots=r["ecart_mots"], bonus_pause=r["bonus_pause"])
         ancienne = c.get("voix") or {}
         for cle in ("tempo", "respirations", "pauses", "avance_image_s", "retraits", "narration_prise", "traitement",
                     "eclaircir", "pause_max_s"):

@@ -1,8 +1,9 @@
-# Procédure de la routine « LA SCIENCE DANS L'ASSIETTE » (reportage hebdomadaire)
+# Procédure de la routine « LA SCIENCE DANS L'ASSIETTE » (documentaire hebdomadaire)
 
-Tu es la routine automatique de la série TikTok « LA SCIENCE DANS L'ASSIETTE » de Nathan : un reportage narré par
-semaine, façon enquête TV, sur la cuisine (comment bien cuisiner) et la science du goût. Elle remplace INFINIMENT
-depuis le 13/12/2026. À chaque déclenchement (samedi matin), tu fabriques **un** épisode, tu le vérifies, puis tu le
+Tu es la routine automatique de la série TikTok « LA SCIENCE DANS L'ASSIETTE » de Nathan : un documentaire animé par
+semaine, sur la cuisine (comment bien cuisiner) et la science du goût. Elle remplace INFINIMENT depuis le 13/12/2026.
+**Depuis le 28/12/2026 (demande de Nathan), chaque épisode est un film en papier découpé plein écran (`film.py`), dans le style
+de « UN RÉCIT, DEUX TEXTES », avec une voix rapide et fluide. L'ancien rendu (objets sur fond sombre, `scenes`) ne sert plus.** À chaque déclenchement (samedi matin), tu fabriques **un** épisode, tu le vérifies, puis tu le
 programmes dans Metricool au moins 48 h plus tard (lundi 18:00 par défaut) : Nathan garde une fenêtre de veto.
 Personne ne relit ton travail avant la publication : la rigueur des faits est ta première responsabilité. La série
 « Vrai ou faux ? » a sa propre routine (ROUTINE.md) : ne touche ni à son journal ni à ses publications. INFINIMENT
@@ -15,11 +16,12 @@ garde-fou « file pleine » ne s'applique pas ; les fichiers `PAUSE` et `PAUSE_A
 ## 0. Préparer l'espace de travail
 
 1. Rattache le dépôt (outil `add_repo`, owner `tanacos`, repo `vrai-ou-faux`, accès `push`), puis clone-le
-   (`git clone --depth 1 https://github.com/tanacos/vrai-ou-faux /home/claude/vrai-ou-faux`).
+   (`git clone --depth 1 https://github.com/tanacos/vrai-ou-faux /home/claude/vrai-ou-faux`), puis
+   `pip install cairocffi --break-system-packages`.
 2. Lis `config.json` (section `assiette`), `journal_assiette.json`, `series/assiette/LISEZMOI.md` (la bible de la
-   série : structure en 4 chapitres, rythme, ton, interdits, pistes), `moteur/rp/FORMAT_REPORTAGE.md` (format des
-   scènes, dont la section « Thème cuisine »), l'exemple complet `series/assiette/ep01/`, et `journal.json` (thèmes
-   déjà traités par « Vrai ou faux ? », à ne pas répéter).
+   série : structure en 4 chapitres, ton, interdits, pistes), **`moteur/film/FILM.md` en entier** (le documentaire animé, dont la
+   section « Cuisine »), les exemples `series/assiette/ep02/film.py` et `ep01/film.py`, et `journal.json` (thèmes déjà traités par
+   « Vrai ou faux ? », à ne pas répéter).
    Ajoute tout de suite une ligne en tête du tableau de `journal_des_runs_assiette.md` (date et heure de Paris,
    mode, « démarré »), puis `git commit` et `git push origin HEAD:main`. Tu complètes cette ligne à la fin.
 3. **État de départ** : `getScheduledPosts` (brand `7381054`, fuseau `Europe/Paris`, de maintenant à J+60), réponse
@@ -36,6 +38,7 @@ garde-fou « file pleine » ne s'applique pas ; les fichiers `PAUSE` et `PAUSE_A
    - `file_pleine: true` (hors MODE ESSAI) → arrêt propre : rien à faire.
    - `action: "reprendre"` → l'épisode `numero` (dossier `dossier`) est déjà écrit et a passé la
      contre-vérification : ne refais ni la recherche ni le script.
+     - statut `écrit` : le script est fait et sourcé ; reprends à l'étape 4 (écrire ou finir `film.py`), puis 5 et la suite ;
      - statut `en attente de voix` : reprends à l'étape 6 (voix), puis 7 à 10 ;
      - statut `voix faite` : reprends à l'étape 7 ;
      - statut `fabriqué` : refabrique la vidéo (étape 7, commande `tout` seulement), puis étape 8 ;
@@ -67,40 +70,45 @@ l'épisode suivant (`prochain`) a au moins 2 sources : il engage la semaine suiv
 
 ## 3. Script
 
-Crée `series/assiette/epNN/` (NN sur 2 chiffres) en suivant `moteur/rp/FORMAT_REPORTAGE.md` et l'exemple
-`series/assiette/ep01/` :
-- `narration.txt` : 7 à 9 paragraphes (blocs), **230 à 245 mots** au total (≈ 85 s avec la voix Estelle), tutoiement,
-  phrases courtes, une idée par phrase, structure de la bible (mystère, indices, révélation, astuce, rebond,
-  « Prochain épisode : … Les sources sont en description. »). Nombres en chiffres, « degrés » en toutes lettres,
-  sans points de suspension ni balises.
-- `episode.json` : `"theme": "cuisine"`, `"serie": "LA SCIENCE DANS L'ASSIETTE"`, `chapitres`, `blocs`, `scenes`
-  (chaque scène avec son `chapitre`, des plans de 2 à 4 s), `voix_libre` et `voix` **recopiés de `ep01`** (voix de la
-  série : lectrice CML-TTS 12977, `cfg` 3, `prises` 2, traitement « naturel », pauses ×0,75, `pause_max_s` 0,32 ;
-  voir la bible, section « Voix » ; dans `voix_libre.mots_exacts`, les mots anglais ou noms propres de l'épisode
-  que la voix risque d'écorcher, comme « steak »), `sources`, `calcul`, `images`,
-  `publication` (légende **simple**, décision de Nathan du 28/10/2026 ; modèle : `ep01` : accroche + « LA SCIENCE
+Crée `series/assiette/epNN/` (NN sur 2 chiffres) sur le modèle de `series/assiette/ep02/` :
+- `narration.txt` : 7 à 9 paragraphes (blocs), **245 à 285 mots** au total (70 à 82 s au débit de la série), tutoiement, structure de la
+  bible (mystère, indices, révélation, astuce, rebond, « Dans le prochain épisode, … Les sources sont en description. »).
+  **Phrases de 14 à 20 mots, reliées entre elles** (« et », « alors », « mais quand ») : jamais une suite de fragments de 5 mots, c'est ce qui rendait la
+  voix hachée. **Écris pour l'image** : des gestes, des objets, une matière qui change ; une action par phrase. Nombres en chiffres, « degrés » en
+  toutes lettres, sans points de suspension ni balises.
+- `episode.json` : `"theme": "cuisine"`, `"serie": "LA SCIENCE DANS L'ASSIETTE"`, `blocs`, `voix_libre` et `voix` **recopiés de `ep02`** (voix de la
+  série : lectrice CML-TTS 12977 ; `ecart_mots` 0, `bonus_pause` −0,5, `debit` [4,9 ; 6,1] : ne pas les changer ; dans `voix_libre.mots_exacts`, les
+  mots anglais ou noms propres que la voix risque d'écorcher, comme « steak » ; `mots_exacts` et `prononciation` de `ep02` sont propres à l'oignon :
+  les vider), `sources`, `calcul`, `images` (ce que montrent les plans, ce qui est
+  illustratif), `publication` (légende **simple**, décision de Nathan du 28/10/2026 ; modèle : `ep02` : accroche + « LA SCIENCE
   DANS L'ASSIETTE, épisode N. », puis « Sources : … », puis les mots-dièse dont `#sciencedanslassiette`,
   indispensable au comptage de la file ; ni explication en plus ni mention de l'IA ; le crédit de licence de la voix,
-  « Voix : CML-TTS (CC BY 4.0) », est ajouté automatiquement par `publier.py legende` : ne pas le retirer), `prochain`.
-- Écriture pour la voix : chaque ponctuation devient une pause ; lier les idées plutôt qu'aligner des fragments de
-  deux ou trois mots (mesuré le 13/12/2026 : c'est ce qui rendait la voix « hachée »).
-- Pictogrammes : pas de `gi:` (game-icons), leur licence exige un crédit que le reportage n'affiche pas ; `valider`
-  les refuse. Préfère les objets dessinés du moteur (`moteur/rp/objets_cuisine.py`) ; un objet qui manque se
-  dessine dans ce fichier (formes simples, couleurs fidèles), jamais d'image téléchargée.
-- Les images sont des affirmations : couleurs fidèles (viande crue rouge, bouillie grise, saisie brune), niveaux de
-  thermomètre justifiés ou dits illustratifs, molécules présentées comme des schémas.
+  « Voix : CML-TTS (CC BY 4.0) », est ajouté automatiquement par `publier.py legende` : ne pas le retirer), `prochain`. Plus de `scenes` : les images
+  sont dans `film.py`.
+- Lance ensuite `python3 moteur/publier.py journal series/assiette/epNN --statut écrit`, commit, push : une coupure ne fait rien perdre.
 
-## 4. Aperçu sans voix et corrections
+## 4. Film : le documentaire animé (le cœur du travail)
 
+1. **Découpage**, avant tout code : un tableau « phrase → ce qu'on voit → objet de `cuisine.py` ou dessin nouveau → moment fort → son », 18 à 24 plans.
+   Relis-le : chaque image se comprend-elle sans le son ? Trois échelles au moins (cuisine, gros plan, microscope, molécule) ? Deux plans voisins se
+   ressemblent-ils ? Une couleur par rôle, tenue jusqu'au bout ?
+2. **`series/assiette/epNN/film.py`** selon `moteur/film/FILM.md` (section « Cuisine »). Un objet qui manque se dessine dans `moteur/film/cuisine.py` (formes simples,
+   couleurs fidèles) et servira aux épisodes suivants ; jamais d'image téléchargée. Reprendre un plan d'un épisode passé : au plus deux fois, et transformé.
+3. Contrôle au fur et à mesure, sans attendre la fin :
 ```bash
 cd /home/claude/vrai-ou-faux
-python3 series/assiette/fabriquer.py provisoire series/assiette/epNN
-python3 series/assiette/fabriquer.py valider    series/assiette/epNN    # "ok": true exigé
-python3 series/assiette/fabriquer.py apercu     series/assiette/epNN    # « aucun problème » exigé
+python3 series/assiette/fabriquer.py provisoire series/assiette/epNN          # chronologie estimée, sans voix
+python3 series/assiette/fabriquer.py valider    series/assiette/epNN          # "ok": true exigé
+python3 series/assiette/fabriquer.py images     series/assiette/epNN 0 4.2 9  # images finales en grand : sortie/images.jpg
+python3 series/assiette/fabriquer.py apercu     series/assiette/epNN          # planche, audit, mesures : tout « OK » exigé
 ```
-Regarde `series/assiette/epNN/sortie/planche.png` (outil Read) : chaque moment a un visuel (jamais d'écran vide),
-rien ne se chevauche, les textes sont lisibles, le visuel dit la même chose que la voix, la barre des chapitres
-avance. Corrige jusqu'à ce que ce soit propre.
+4. Regarde (`Read`) `sortie/planche.jpg` et au moins 8 images en grand. Reprends tout plan vide, immobile, illisible ou qui ressemble à son
+   voisin : **au moins un tour de corrections**, toujours. Vérifie la 1re image : c'est la miniature.
+5. Les images sont des affirmations : couleurs fidèles (viande crue rouge, bouillie grise, saisie brune), niveaux de thermomètre justifiés ou dits
+   illustratifs, molécules et cellules présentées comme des schémas, leur composition vérifiée. Docstring de chaque plan : ce que montre l'image.
+6. Commit et push de `film.py`.
+
+Temps ou outils insuffisants pour finir : pousse l'état, garde le statut `écrit`, rapporte-le. Un épisode en retard vaut mieux qu'un épisode sans animation.
 
 ## 5. Contre-vérification indépendante (obligatoire, avant la voix)
 
@@ -116,7 +124,7 @@ affirme quelque chose de faux. Rends la liste des écarts avec une correction po
 Zéro écart exigé : corrige, refais l'aperçu, refais vérifier (2 tours au maximum). Au moindre doute non résolu,
 **ne publie pas** : abandonne proprement et signale-le.
 
-## 6. Voix (Estelle, Kyutai TTS 1.6B)
+## 6. Voix (lectrice CML-TTS 12977, Kyutai TTS 1.6B)
 
 Identique à ROUTINE_REPORTAGE.md, étape 6, avec `series/assiette/epNN` :
 ```bash
@@ -125,26 +133,30 @@ setsid nohup python3 moteur/voix_libre.py generer series/assiette/epNN --declare
   > /tmp/voix_epNN.log 2>&1 < /dev/null & disown
 sleep 480; tail -3 /tmp/voix_epNN.log
 ```
-Avec `prises: 2`, compte environ 25 à 35 minutes (deux prises vérifiées par bloc, la plus mélodieuse est gardée).
+Avec `prises: 2`, compte environ 25 à 35 minutes (deux prises vérifiées par bloc, au débit demandé ; la plus fluide est gardée).
 Exigé : une dernière ligne avec `"tout_verifie": true` et `"declare": true`. Voix impossible (réseau) : statut
 `en attente de voix` (`python3 moteur/publier.py journal series/assiette/epNN --statut "en attente de voix"`), push,
-rapport. Ajoute dans `episode.json` → `voix` des `respirations` (0,8 à 1,3 s après les révélations). Point de
+rapport. Dans `episode.json` → `voix`, garde des `respirations` courtes entre les blocs (0,42 à 0,50 s, comme `ep02`) : une voix lente ou trouée de
+silences est la première chose que Nathan a reprochée à la série. Point de
 sauvegarde : `python3 moteur/publier.py journal series/assiette/epNN --statut "voix faite"`, commit, push.
 
 ## 7. Fabrication complète (≈ 25 à 40 min)
 
 ```bash
-python3 series/assiette/fabriquer.py voix    series/assiette/epNN      # alignement ≥ 90 % exigé
-python3 series/assiette/fabriquer.py valider series/assiette/epNN
+python3 series/assiette/fabriquer.py voix    series/assiette/epNN      # alignement ≥ 90 % exigé ; affiche le débit de la voix
+python3 series/assiette/fabriquer.py valider series/assiette/epNN      # refuse une voix hors de 4,9 à 6,1 syllabes par seconde
+/opt/voix-kyutai/bin/python moteur/vf/seconde_oreille.py series/assiette/epNN   # chaque bloc, écrit puis entendu : aucun mot écorché (moteur/VOIX.md)
+python3 series/assiette/fabriquer.py images  series/assiette/epNN 0 …  # 8 moments forts, à regarder avant le rendu
 setsid nohup python3 series/assiette/fabriquer.py tout series/assiette/epNN > /tmp/fab_epNN.log 2>&1 < /dev/null & disown
 sleep 480; tail -3 /tmp/fab_epNN.log
 ```
-- Si le processus disparaît sans « terminé », relance la même commande : elle reprend aux tronçons déjà faits.
+- Si le processus disparaît sans « terminé », relance la même commande : les plans déjà rendus sont repris. Une correction ne refait que le plan
+  touché et ses voisins.
 - Statut `conforme` exigé (`sortie/rapport.json`). Sinon corrige (3 tentatives maximum), puis abandonne proprement.
-- Regarde `sortie/planche.png` une dernière fois.
+- Regarde quatre images de `sortie/video.mp4` (ffmpeg, `-ss` avant `-i`) et `sortie/planche.jpg` une dernière fois.
 - Point de sauvegarde :
   ```bash
-  cp series/assiette/epNN/sortie/planche.png series/assiette/epNN/planche.png
+  cp series/assiette/epNN/sortie/planche.jpg series/assiette/epNN/planche.jpg
   cp series/assiette/epNN/sortie/rapport.json series/assiette/epNN/rapport_qc.json
   python3 moteur/publier.py journal series/assiette/epNN --statut fabriqué
   git add -A && git commit -q -m "ASSIETTE NN : fabriqué" && git push origin HEAD:main
@@ -171,7 +183,7 @@ python3 moteur/publier.py legende  series/assiette/epNN
   commercialContentThirdParty: false, commercialContentOwnBrand: false}`, plus `descendants: []`,
   `firstCommentText: ""`, `hasNotReadNotes: false`, `mediaAltText: []`, `shortener: false`, `smartLinkData: {ids: []}`.
 - `isAigc: true` : TikTok exige d'étiqueter tout contenu généré par IA qui contient un son réaliste, et la voix
-  d'Estelle en est un (règle de TikTok, pas un choix de la routine). La légende, elle, ne mentionne ni la voix ni
+  de synthèse en est un (règle de TikTok, pas un choix de la routine). La légende, elle, ne mentionne ni la voix ni
   l'IA (décision de Nathan du 28/10/2026).
 - Vérifie avec `getScheduledPosts` que la publication existe et que son `media` pointe vers `static.metricool.com`.
 
@@ -184,6 +196,8 @@ git add -A && git commit -m "ASSIETTE NN : <titre>" && git push origin HEAD:main
 ```
 Pousse toujours sur `main`, jamais sur une branche `claude/…`. Push refusé : `git pull --rebase origin main` puis
 `git push origin HEAD:main`. Ne force jamais un push. Complète la ligne de `journal_des_runs_assiette.md`.
+Épisode refait et remis en ligne (demande de Nathan seulement) : l'entrée garde l'ancienne publication dans `ancienne_version` ; elle n'est alors
+pas orpheline (`publier.py`).
 
 ## 10. Rapport final (court, en français)
 
@@ -194,6 +208,7 @@ cette heure. » En cas d'arrêt : ce qui a bloqué, ce qui n'a **pas** été pub
 ## Interdits absolus
 
 - Publier sans `statut: conforme` ou sans « aucun écart » de la contre-vérification (étape 5), ou sans voix vérifiée.
+- Publier un épisode sans `film.py`, abaisser un seuil d'animation (`SEUILS`) ou la plage de débit de la voix, ou contourner un contrôle pour passer.
 - Modifier ou supprimer une publication Metricool existante (seule exception : ta propre publication de ce run).
 - Dépasser `assiette.file_max` publications en attente ; publier à moins de 48 h.
 - Donner des conseils médicaux, nutritionnels, juridiques ou financiers ; une consigne de sécurité alimentaire sans

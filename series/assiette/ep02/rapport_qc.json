@@ -1,7 +1,8 @@
 {
  "serie": "LA SCIENCE DANS L'ASSIETTE",
  "numero": 2,
- "debut": "2026-12-19 06:49:25",
+ "debut": "2026-12-28 22:00:37",
+ "rendu": "film",
  "statut": "conforme",
  "controles": [
   {
@@ -17,12 +18,12 @@
   {
    "controle": "durée",
    "ok": true,
-   "detail": "83.27 s (prévu 83.27 s, minimum 61 s)"
+   "detail": "71.03 s (prévu 71.03 s, minimum 61 s)"
   },
   {
    "controle": "poids",
    "ok": true,
-   "detail": "34.9 Mio"
+   "detail": "61.6 Mio"
   },
   {
    "controle": "lecture immédiate (faststart)",
@@ -37,17 +38,17 @@
   {
    "controle": "crête vraie",
    "ok": true,
-   "detail": "-3.0 dBTP (maximum -1)"
+   "detail": "-2.9 dBTP (maximum -1)"
   },
   {
    "controle": "nombre d'images",
    "ok": true,
-   "detail": "2498 images (prévu 2498)"
+   "detail": "2131 images (prévu 2131)"
   },
   {
    "controle": "miniature (1re image)",
    "ok": true,
-   "detail": "luminosité moyenne de la 1re image : 25/255"
+   "detail": "luminosité moyenne de la 1re image : 59/255"
   },
   {
    "controle": "pas d'image noire",
@@ -67,7 +68,7 @@
   {
    "controle": "synchro voix",
    "ok": true,
-   "detail": "décalage +0 ms, corrélation 0.89 (voix montée / vidéo)"
+   "detail": "décalage +0 ms, corrélation 0.85 (voix montée / vidéo)"
   },
   {
    "controle": "zones sûres TikTok",
@@ -78,24 +79,56 @@
    "controle": "textes sans chevauchement",
    "ok": true,
    "detail": "aucun texte superposé à un autre"
+  },
+  {
+   "controle": "écran jamais vide",
+   "ok": true,
+   "detail": "5 % de l'écran quasi noir en moyenne (maximum 25 %)"
+  },
+  {
+   "controle": "image vivante",
+   "ok": true,
+   "detail": "28 % de l'écran bouge en 0,1 s (minimum 18 %)"
+  },
+  {
+   "controle": "rythme des plans",
+   "ok": true,
+   "detail": "24 plans, 3.0 s en moyenne (maximum 6 s)"
+  },
+  {
+   "controle": "aucun passage figé",
+   "ok": true,
+   "detail": "plus long passage presque immobile : 1.1 s (maximum 1.6 s)"
+  },
+  {
+   "controle": "voix claire",
+   "ok": true,
+   "detail": "voix au-dessus de la musique et des bruitages : 19.8 dB en médiane, 12.6 dB au 10e centile (minimum 10 et 3)"
   }
  ],
- "duree_video": 83.26666666666667,
+ "duree_video": 71.03333333333333,
+ "plans": 24,
  "bande_son": {
-  "lufs": -14.599886128557438,
-  "true_peak": -3.0499999999999323,
-  "gain_db": 2.2550321237828594,
-  "max_gr_db": 3.725068397560859,
+  "lufs": -14.57885991107055,
+  "true_peak": -3.049999999999928,
+  "gain_db": 2.095307729096719,
+  "max_gr_db": 3.120858578367472,
   "ducking_db": -8.0,
-  "lufs_voix_seule": -16.5,
-  "duree": 83.267
+  "lufs_voix_seule": -16.49,
+  "duree": 71.033,
+  "clarte": {
+   "mediane_db": 19.8,
+   "centile10_db": 12.6,
+   "pire_db": 2.0,
+   "pire_a": 31.2
+  }
  },
  "voix": {
-  "duree_prise": 90.32,
-  "duree_montee": 82.705,
-  "alignement": 0.928,
+  "duree_prise": 76.48,
+  "duree_montee": 70.485,
+  "alignement": 0.943,
   "tempo": 1.0
  },
- "fin": "2026-12-19 07:04:18",
- "duree_fabrication_s": 894
+ "fin": "2026-12-28 22:16:55",
+ "duree_fabrication_s": 977
 }

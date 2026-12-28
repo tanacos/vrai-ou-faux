@@ -5,6 +5,7 @@ la série sur les livres religieux. Avant : des pictogrammes posés sur du noir 
 plein écran, en papier découpé éclairé de l'intérieur, dont chaque plan raconte la phrase qu'on entend.
 
 **Modèle à lire en entier avant d'écrire : `series/textes/ep01/film.py`** (22 plans sur mesure) puis `moteur/film/plans.py` (modèles).
+Pour la cuisine : `series/assiette/ep02/film.py` et `ep01/film.py` (24 et 22 plans), puis la section « Cuisine » ci-dessous.
 
 ## Dépendances (à chaque nouvelle machine)
 
@@ -107,10 +108,10 @@ proportionnelle à `t` absolu (utiliser `t - self.t0`) ; épis ou troncs isolés
 
 ### Son
 
-Bruitages (`son.py`, `BRUITS`) : ouverture, nuit, vent, mer_nuit, lac, savane, jardin, pluie, tonnerre, feu, fumee, terre, effondrement, vide, montee, lumiere, accord,
+Bruitages (`son.py`, `BRUITS`) : pour la cuisine, bouillon, sous_eau, plouf, gresille, pschit, embrase, tic, couteau, coupe, grains, butee, presse, morceau, chute, vapeur, brume, larme, frigo, nerf ; pour tous, ouverture, nuit, vent, mer_nuit, lac, savane, jardin, pluie, tonnerre, feu, fumee, terre, effondrement, vide, montee, lumiere, accord,
 accord_doux, impact_doux, souffle, souffle_doux, pages, parchemin, calame, goutte, fil, trace, perle, pierre, medaillon, lampes, etoile, etoiles, carillon, cloche, porte, arcs,
 elevation, passage, fracture, roue, mecanique, pousse, pas_lourds, pas_sable, marteau, trompe, serpent. Les modèles posent déjà les leurs.
-`MUSIQUE` : suite de sections sans trou. Accords : Dm D Dsus Bb Bb7 F C Gm G Bm A7 Em Am. Genres : tension, elan, ample, calme, corde. Mêmes harmonies pour les deux textes.
+`MUSIQUE` : suite de sections sans trou. Accords : Dm D Dsus Bb Bb7 F C Gm G Bm A7 Em Am B7. Genres : tension, elan, ample, calme, corde. Mêmes harmonies pour les deux textes.
 
 ## Contrôles (bloquants)
 
@@ -118,3 +119,38 @@ elevation, passage, fracture, roue, mecanique, pousse, pas_lourds, pas_sable, ma
 de l'écran en mouvement, plus de 6 s par plan en moyenne, plus de 1,6 s presque immobile, un texte hors zone ou superposé, une voix couverte. Un seuil atteint de
 justesse n'est pas un but : l'épisode 1 fait 10 % de noir et 31 % de mouvement. Regarde toujours `sortie/planche.jpg` puis 6 à 8 images en grand (`images`), avec ces questions :
 comprend-on la phrase **sans le son** ? le sujet est-il lisible en une demi-seconde ? un bord carré, un objet coupé, une forme qui évoque une personne ? deux plans se ressemblent-ils ?
+
+## Cuisine (série « LA SCIENCE DANS L'ASSIETTE », depuis le 28/12/2026)
+
+Demande de Nathan, le jour où l'épisode du steak est sorti : « refais les animations […] du style que tu as fait sur le dernier documentaire religion,
+je trouve ça pas ouf ». Même moteur, mêmes seuils, même exigence ; la matière change : cuivre, bois, feu, eau, chair, molécules de papier.
+
+`from film.plans_cuisine import *` (reprend `film.plans`, ajoute le plan de travail et les effets) et `from film import cuisine as C` (les objets).
+
+**Volumes** (repère : x à droite, y vers le haut, z vers le spectateur ; une poêle ou un oignon a un rayon de 1) : une caméra `Cam3D(position, cible, focale, cx, cy, roulis)`,
+un tampon `zb = profondeurs()` par image, puis chaque objet `.rendre(img, cam, zb, base, …)`. `cam.proj(points)` donne la place à l'écran, pour y poser un halo, une vapeur, un titre.
+
+| Objet | Ce qu'il sait faire |
+|---|---|
+| `C.Cuisine("chaud", etagere_y=800)` | mur de carreaux, étagère, ustensiles, en profondeur ; nuances chaud, froid, nuit, matin ; `.poser(img, Camera(…), t)` |
+| `C.Poele()`, `C.Casserole()`, `C.fourneau(y)`, `C.Flammes(larg, haut, langues)` | métal qui rougeoie (`chaleur`), eau qui bout (`.eau`), feu de papier animé, plaque de cuisson |
+| `C.Viande(("cru", "saisi"))` | steak en volume dont la couleur passe d'un état à l'autre ; états cru, bouilli, saisi ; `C.Brunissement` : front de réaction |
+| `C.Oignon()`, `C.Rondelle()` | entier, ou en deux moitiés (`moities`, `ecart`, `incl`, `ouvre`) avec ses anneaux |
+| `C.Frigo()` | porte qui pivote (`ouv`), clayettes, lumière froide, `contenu(zb)` |
+| `C.Oeil()` | œil plein cadre : `ouvert`, `regard`, `rouge`, `eau`, `nerfs`, `larmes` |
+| `C.couteau(L)`, `coin_acier(larg, haut)` | couteau de profil ; lame vue en coupe, aiguisée ou émoussée |
+| `C.DansLEau(…)`, `C.Bulles`, `C.couronne`, `C.vapeur`, `C.bouffee`, `C.Eclats`, `Brouillard` | sous l'eau, éclaboussure, vapeur, gouttelettes |
+| `C.Thermometre(h, vmin, vmax)` | `.poser(…)` renvoie la fonction valeur → y : une graduation affichée est une affirmation |
+| `C.molecule(atomes, liens, r)`, `C.sucre`, `C.acide_amine`, `C.compose_soufre`, `C.enzyme`, `C.cellule` | schémas : l'écrire (`ref="schéma simplifié"`), et vérifier chaque composition |
+| `C.miche`, `C.cornet`, `C.tasse`, `C.grain_cafe`, `C.ballon`, `C.Sablier`, `C.essuie_tout`, `C.lunettes`, `C.feuille_menthe`, `C.flocon`, `C.seigaiha` | objets à poser |
+
+`PlanDeTravail` (base de plan) : `self.table(img, cam)` puis `y0 = self.planche(img, cam, zb)` ; `ombre_sol` sous tout objet posé ; `socle` : estrade ; `Couche` : cellules sous la lame.
+`etiquette(img, t, "alliinase", x, y, repère, teinte="violet")`, dans `textes()` : le nom d'un objet du schéma, sombre sur papier clair, lisible sur tout fond.
+
+Règles propres à la cuisine :
+- **une couleur par rôle, tenue tout l'épisode**, annoncée dans la docstring de `film.py` (ép. 1 : bleu = l'eau à 100 °C, braise = la réaction ; ép. 2 : violet = l'enzyme,
+  jaune = les composés soufrés, vert acide = l'irritant, bleu = les larmes). Couleurs fidèles : viande crue rouge, bouillie grise, saisie brune ;
+- **alterner les échelles** : la cuisine, l'objet en gros plan, le microscope, la molécule. Au moins trois échelles par épisode, jamais deux schémas de molécules à la suite sans décor (`Tissu` de l'ép. 2) ;
+- **montrer la cause avant l'effet** : la lame enfonce la peau, *puis* le brouillard jaillit ;
+- pas de visage ni de main : un œil, une paire de lunettes, un couteau qui descend suffisent ;
+- `encre` et ses bords froids pour l'eau et le froid ; `lumiere` pour une réaction ; `traversee` pour changer d'échelle.

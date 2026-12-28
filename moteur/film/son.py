@@ -376,10 +376,130 @@ BRUITS = {
     "calame": f_calame, "roue": f_roue, "jardin": lambda p, r: b_grillons(p, r) + b_vent(p, r, .05),
 }
 
+
+# ---------------------------------------------------------------- bruits de cuisine (série « LA SCIENCE DANS L'ASSIETTE »)
+def _semis(r, d, dens, f):
+    """f(r) -> (signal, gain) : grains sonores semés au hasard pendant d secondes, dens par seconde."""
+    out = []
+    for _ in range(int(d * dens)):
+        s, g = f(r)
+        out.append((s, float(r.uniform(0, max(d - .12, .02))), g, float(r.uniform(-.7, .7)), .12))
+    return out
+
+
+def _bloup(r, f0=(170, 620), g=.05):
+    d = r.uniform(.03, .09)
+    x = tl(d)
+    f = r.uniform(*f0) * (1 + r.uniform(.5, 1.6) * (x / d) ** 1.6)
+    return np.sin(TAU * np.cumsum(f) / SR) * np.sin(np.pi * x / d) ** 1.2, g * r.uniform(.3, 1)
+
+
+def c_bouillon(p, r):
+    d, g = p.get("d", 3.0), p.get("g", 1.0)
+    n = len(tl(d))
+    m = np.clip(.7 + lp(r.standard_normal(n), 6) * 12, .3, 1.3)
+    o = np.stack([lp(r.standard_normal(n), 260) * 2.4 + bp(r.standard_normal(n), 300, 900) * .35 for _ in range(2)], 1) * m[:, None]
+    return [(o * _env_long(n, .3, .4)[:, None], 0, .085 * g, 0, .1)] + _semis(r, d, 30, lambda q: _bloup(q, g=.060 * g))
+
+
+def c_sous_eau(p, r):
+    d = p.get("d", 3.0)
+    n = len(tl(d))
+    o = np.stack([lp(r.standard_normal(n), 190, 3) * 5.0 for _ in range(2)], 1) * (.8 + .2 * np.sin(TAU * .4 * tl(d)))[:, None]
+    return [(o * _env_long(n, .25, .4)[:, None], 0, .12, 0, .15)] + _semis(r, d, 20, lambda q: _bloup(q, (120, 380), .085))
+
+
+def c_plouf(p, r):
+    x = tl(1.1)
+    e = bp(r.standard_normal((len(x), 2)), 300, 3600) * (np.exp(-x / .16) * np.clip(x / .006, 0, 1))[:, None]
+    q = bp(r.standard_normal((len(x), 2)), 1800, 7000) * (np.exp(-((x - .20) / .12) ** 2) * .5)[:, None]
+    return [(coup(.9, 62, 90, .18), 0, .55, 0, .15), (e, 0, .34, 0, .3), (q, 0, .16, 0, .35)] + [(s, .10 + .5 * r.uniform() ** .7, g, float(r.uniform(-.5, .5)), .3) for s, g in (_bloup(r, (160, 520), .16) for _ in range(12))]
+
+
+def c_gresille(p, r):
+    d, g = p.get("d", 3.0), p.get("g", 1.0)
+    n = len(tl(d))
+    m = np.clip(.75 + lp(r.standard_normal(n), 9) * 11, .25, 1.5)
+    att = 1 + 1.6 * np.exp(-tl(d) / .28)
+    o = np.stack([bp(r.standard_normal(n), 2600, 9500) for _ in range(2)], 1) * (m * att)[:, None]
+
+    def cr(q):
+        x = tl(q.uniform(.004, .016))
+        return hp(q.standard_normal(len(x)), 1800) * np.exp(-x / .003), .11 * g * q.uniform(.3, 1)
+    return [(o * _env_long(n, .02, .35)[:, None], 0, .075 * g, 0, .08)] + _semis(r, d, 34, cr)
+
+
+def c_pschit(p, r):
+    g = p.get("g", 1.0)
+    x = tl(.85)
+    o = bp(r.standard_normal((len(x), 2)), 1700, 9000) * (np.exp(-x / .20) * np.clip(x / .004, 0, 1) * (1 + .5 * np.exp(-x / .03)))[:, None]
+    return [(o, 0, .20 * g, 0, .22), (coup(.25, 95, 50, .035), 0, .13 * g, 0, .05)]
+
+
+def c_embrase(p, r):
+    d, g = max(p.get("d", 2.0), .6), p.get("g", 1.0)
+    x = tl(d)
+    e = np.clip(x / (d * .45), 0, 1) ** 1.6 * np.clip((d - x) / .45, 0, 1)
+    o = np.stack([lp(r.standard_normal(len(x)), 420) * 2.4 + bp(r.standard_normal(len(x)), 500, 2200) * .5 for _ in range(2)], 1) * (e * np.clip(.7 + lp(r.standard_normal(len(x)), 7) * 10, .3, 1.4))[:, None]
+
+    def cr(q):
+        y = tl(.018)
+        return hp(q.standard_normal(len(y)), 1500) * np.exp(-y / .003), .10 * g * q.uniform(.4, 1)
+    return [(o, 0, .17 * g, 0, .12), (glisse(min(d, 1.5), 240, 2600, cloche_env(.65, 1.5), r), 0, .055 * g, 0, .35)] + _semis(r, d, 22, cr)
+
+
+def c_tic(p, r):
+    out, k, t = [], 0, .0
+    while t < p.get("d", 3.0) - .05:
+        x = tl(.09)
+        out.append((np.sin(TAU * (1250 if k % 2 == 0 else 980) * x) * np.exp(-x / .010) + .3 * np.sin(TAU * 2300 * x) * np.exp(-x / .005), t, .085, .2 * (-1) ** k, .45))
+        t, k = t + .87, k + 1
+    return out
+
+
+def c_couteau(p, r):
+    """Lame qui file."""
+    x = tl(.9)
+    s = sum(a * np.sin(TAU * f * (1 + .012 * np.exp(-x / .05)) * x) * np.exp(-x / q) for f, a, q in ((3150, 1, .30), (4720, .6, .22), (6240, .45, .16), (7810, .3, .10)))
+    return [(s * np.clip(x / .02, 0, 1), 0, .030, .1, .5), (glisse(.35, 2400, 8200, cloche_env(.7), r), 0, .060, 0, .25)]
+
+
+def c_coupe(p, r):
+    """Lame qui traverse l'oignon et touche la planche : craquements serrés, choc du bois."""
+    out = []
+    for k in range(9):
+        x = tl(.016)
+        out.append((bp(r.standard_normal(len(x)), 900, 6500) * np.exp(-x / .004), .012 * k + float(r.uniform(0, .006)), .20 * r.uniform(.5, 1), float(r.uniform(-.2, .2)), .10))
+    x = tl(.20)
+    b = (np.sin(TAU * 190 * x) * np.exp(-x / .030) + .5 * np.sin(TAU * 410 * x) * np.exp(-x / .014)) * np.clip(x / .002, 0, 1)
+    return out + [(b, .13, .34, 0, .18), (coup(.3, 80, 40, .05), .13, .16, 0, .08)]
+
+
+def c_grains(p, r):
+    def g(q):
+        x = tl(.05)
+        return np.sin(TAU * q.uniform(700, 1700) * x) * np.exp(-x / .007) + .5 * hp(q.standard_normal(len(x)), 2500) * np.exp(-x / .003), .060 * q.uniform(.4, 1)
+    return _semis(r, p.get("d", 1.4), 38, g)
+
+
+BRUITS.update({
+    "bouillon": c_bouillon, "sous_eau": c_sous_eau, "plouf": c_plouf, "gresille": c_gresille, "pschit": c_pschit, "embrase": c_embrase, "tic": c_tic, "couteau": c_couteau, "coupe": c_coupe, "grains": c_grains,
+    "butee": lambda p, r: [(metal(81, 1.8), 0, .060, 0, .5), (coup(.5, 120, 50, .06), 0, .34, 0, .12), (metal(69, 2.2), .01, .040, 0, .6)],
+    "presse": lambda p, r: [(coup(.45, 58, 30, .09), 0, .30, 0, .1), (b_page(r, .42)[0], 0, .10, 0, .15)],
+    "morceau": lambda p, r: [(coup(.35, 95, 45, .05), 0, .24, 0, .08)] + [(s, a, g * .55, q, v) for s, a, g, q, v in c_pschit(p, r)[:1]],
+    "chute": lambda p, r: [(glisse(1.2, 2600, 260, lambda u: np.exp(-u * 1.8) * np.clip(u / .04, 0, 1), r), 0, .085, 0, .4), (pluck(50, 2.0, .2), 0, .13, 0, .5)],
+    "vapeur": lambda p, r: [(bp(r.standard_normal((len(tl(p.get("d", 2.5))), 2)), 900, 5200) * _env_long(len(tl(p.get("d", 2.5))), .7, .5)[:, None], 0, .070, 0, .25)],
+    "brume": lambda p, r: [(hp(r.standard_normal((len(tl(p.get("d", .9))), 2)), 3200) * (np.exp(-tl(p.get("d", .9)) / (p.get("d", .9) * .32)) * np.clip(tl(p.get("d", .9)) / .012, 0, 1))[:, None], 0, .115, 0, .35), (glisse(.7, 1800, 7000, cloche_env(.2), r), 0, .060, 0, .4)],
+    "larme": lambda p, r: [(np.sin(TAU * np.cumsum(420 + 700 * (tl(.16) / .16) ** 2) / SR) * np.exp(-tl(.16) / .05), 0, .13, .2, .6), (pluck((74, 71, 69, 66)[p.get("k", 0) % 4], 2.2, .5), 0, .09, -.2, .7)],
+    "frigo": lambda p, r: [(coup(.5, 70, 25, .07), 0, .26, 0, .12), (glisse(.6, 900, 300, cloche_env(.2), r), 0, .09, 0, .2), (sum(a * np.sin(TAU * f * tl(p.get("d", 3.0))) for f, a in ((50, .8), (100, 1), (150, .4), (200, .25))) * _env_long(len(tl(p.get("d", 3.0))), .4, .5), .1, .020, 0, .1)]
+    + [(metal(m, 2.6), .15 + .09 * i, .024, .5 * (-1) ** i, .9) for i, m in enumerate((93, 98, 102, 95))],
+    "nerf": lambda p, r: [(metal(m, 1.2), .07 * i, .030, .4 * (-1) ** i, .6) for i, m in enumerate((88, 91, 95, 100))] + [(glisse(.5, 1500, 5200, cloche_env(.3), r), 0, .045, 0, .4)],
+})
+
 # ---------------------------------------------------------------- musique
 # accords (MIDI) : mêmes harmonies pour les deux textes, seules les couleurs d'instruments changent
 A = dict(Dm=(50, 57, 62, 65), Bb=(46, 53, 58, 62), F=(41, 53, 57, 60), C=(48, 55, 60, 64), Gm=(43, 55, 58, 62), D=(50, 57, 62, 66), G=(43, 55, 59, 62), Bm=(47, 54, 59, 62), A7=(45, 52, 57, 61),
-         Em=(40, 52, 59, 64), Dsus=(50, 57, 62, 67), Bb7=(46, 53, 57, 62), Am=(45, 52, 57, 60))
+         Em=(40, 52, 59, 64), Dsus=(50, 57, 62, 67), Bb7=(46, 53, 57, 62), Am=(45, 52, 57, 60), B7=(47, 54, 57, 63))
 
 
 def section(M, t0, t1, suite, genre, tr, r, bpm=92, niv=1.0):

@@ -33,8 +33,8 @@ def _sig_moteur(source):
     """Empreinte des modules du moteur dont dépend un film.py : le cœur, plus ceux qu'il importe."""
     coeur = {"base.py", "noyau.py", "noyau.c", "montage.py", "typo.py"}
     noms = {f for f in os.listdir(ICI) if f.endswith(".py") and re.search(r"\bimport\s+" + f[:-3] + r"\b|film\." + f[:-3] + r"\b", source)}
-    if "plans.py" in noms:
-        noms |= {f for f in os.listdir(ICI) if f.endswith(".py")} - {"son.py", "fabrication.py"}
+    if {"plans.py", "plans_cuisine.py"} & noms:                                     # la cuisine ne compte que pour les films qui l'utilisent
+        noms |= {f for f in os.listdir(ICI) if f.endswith(".py")} - (set() if "plans_cuisine.py" in noms else {"cuisine.py", "plans_cuisine.py"})
     h = hashlib.sha1()
     for f in sorted((coeur | noms) - {"son.py", "fabrication.py"}):
         h.update(open(os.path.join(ICI, f), "rb").read())
@@ -225,6 +225,15 @@ def valider(ep):
         warn.append("chronologie provisoire (sans voix) : durée et repères estimés")
     elif float(f.chrono.get("taux_alignement", 1)) < .9:
         err.append(f"alignement de la voix {f.chrono['taux_alignement']} < 0,90")
+    debit, m = (f.ep.get("voix_libre") or {}).get("debit"), f.chrono.get("diction")    # séries dont le débit de voix est contrôlé
+    if debit and not f.chrono.get("provisoire"):
+        if not m:
+            err.append("diction non mesurée : relancer la commande « voix »")
+        elif not debit[0] <= m["syllabes_s"] <= debit[1]:
+            err.append(f"voix {'trop lente' if m['syllabes_s'] < debit[0] else 'trop rapide'} : {m['syllabes_s']} syllabes par seconde, attendu {debit[0]} à {debit[1]} "
+                       "(voix_libre : ecart_mots, bonus_pause ; moteur/VOIX.md)")
+        elif m["pause_max_s"] > 1.0:
+            err.append(f"voix hachée : pause de {m['pause_max_s']} s (maximum 1,0 s ; voix.respirations)")
     return dict(ok=not err, erreurs=err, avertissements=warn, duree=round(f.DUR, 2), plans=len(f.plans),
                 rythme=[f"{p.t0:6.2f} s  {p.t1 - p.t0:4.1f} s  {p.nom}  ({p.transition[0]})" for p in f.plans])
 

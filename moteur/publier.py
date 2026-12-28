@@ -184,7 +184,7 @@ def etat(posts_json=None, serie="vraioufaux"):
     eps = sorted(J.get("episodes", []), key=lambda e: e["numero"])
     out = dict(serie=serie, pause=any(os.path.exists(os.path.join(ROOT, f)) for f in cfg["pauses"]))
     reprises = ("fabriqué", "hébergé") + (("en attente de voix", "voix faite") if serie in REPORTAGES else ()) \
-        + (("écrit",) if serie == "textes" else ())
+        + (("écrit",) if serie in ("textes", "assiette") else ())
     en_cours = [e for e in eps if e.get("statut") in reprises]
     if en_cours:
         e = en_cours[0]

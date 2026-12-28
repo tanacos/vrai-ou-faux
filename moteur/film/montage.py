@@ -200,7 +200,7 @@ def t_encre(a, b, u, c=(.62, .74, .92), bord=.07, graine=3, sens=None, **k):
     N.fondre(im, b, cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR))
     if c is not None:
         e = np.clip(1 - np.abs(n - s) / (bord * .9), 0, 1) ** 2
-        N.ajouter(im, cv2.GaussianBlur(e, (0, 0), 2)[..., None] * np.float32(c), 1.1 * math.sin(math.pi * u) ** .5, True)
+        N.ajouter(im, cv2.GaussianBlur(e, (0, 0), 2)[..., None] * col(c), 1.1 * math.sin(math.pi * u) ** .5, True)
     return im
 
 
