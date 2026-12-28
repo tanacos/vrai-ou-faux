@@ -1138,7 +1138,8 @@
     }
    ],
    "prochain": "« Nos ancêtres ont croisé des dinosaures. »",
-   "statut": "fabriqué"
+   "statut": "hébergé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c43b76da0d913d8feef7e8620e223779520c5255/vrai_ou_faux_24_chaudfroid.mp4"
   }
  ]
 }
