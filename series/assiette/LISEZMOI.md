@@ -25,6 +25,9 @@ pas ouf celui qui vient d'être posté, et la voix est lente et pas fluide ». C
 
 Moteur : `moteur/film`, guide `moteur/film/FILM.md` (section « Cuisine »). Modèles : `ep02/film.py` et `ep01/film.py`.
 
+Réponse de Nathan devant les deux films, le soir même : « voilà c'est mieux, fait toujours le max de tes capacités ». **Ces deux épisodes sont donc le plancher, pas le plafond** :
+chaque nouvel épisode vise au moins ce niveau (plans écrits pour lui, objets dessinés pour lui, voix relue deux fois), et rien ne sort en dessous.
+
 ## Structure d'un épisode : une enquête en 4 chapitres
 
 La barre des chapitres, en haut de l'écran, est la signature de la série : `CHAPITRES` dans `film.py` (quatre noms courts, chacun avec le bloc où il
@@ -121,8 +124,8 @@ que la chaîne forçait entre les mots (mesures et essais : `moteur/VOIX.md`, «
 
 | N° | Dossier | Sujet | Statut |
 |---|---|---|---|
-| 1 | `ep01` | Pourquoi la viande bouillie reste grise ? (réaction de Maillard ; tient la promesse du pilote) | 1re version publiée le lundi 28/12/2026 18:00 ; **refait en film le 28/12/2026** (22 plans, voix à 5,7 syllabes/s, conforme, 75,3 s) : remise en ligne à la demande de Nathan (voir `journal_assiette.json`) |
-| 2 | `ep02` | Pourquoi l'oignon te fait pleurer ? (alliinase, facteur lacrymal, gouttelettes de l'étude Cornell 2025) | 1re version fabriquée le 19/12/2026, programmée pour le lundi 04/01/2027 18:00 ; **refait en film le 28/12/2026** (24 plans, voix à 5,6 syllabes/s, conforme, 71,0 s) : remplace la 1re version avec l'accord de Nathan (voir `journal_assiette.json`) |
+| 1 | `ep01` | Pourquoi la viande bouillie reste grise ? (réaction de Maillard ; tient la promesse du pilote) | 1re version publiée le lundi 28/12/2026 18:00 ; **refait en film le 28/12/2026** (22 plans, voix à 5,7 syllabes/s, conforme, 75,3 s) , programmé pour le jeudi 31/12/2026 18:00 (l'ancienne vidéo est à supprimer par Nathan dans TikTok) |
+| 2 | `ep02` | Pourquoi l'oignon te fait pleurer ? (alliinase, facteur lacrymal, gouttelettes de l'étude Cornell 2025) | 1re version fabriquée le 19/12/2026, programmée pour le lundi 04/01/2027 18:00 ; **refait en film le 28/12/2026** (24 plans, voix à 5,6 syllabes/s, conforme, 71,0 s), a remplacé la 1re version dans Metricool le 28/12/2026 (même date) |
 | 3 | à écrire | Pourquoi la menthe semble froide (TRPM8 ; sources lues : communiqué Nobel 2021, The Conversation) | — |
 
 ## Pistes (à vérifier avant écriture)

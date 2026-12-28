@@ -27,10 +27,18 @@
    ],
    "prochain": "Pourquoi l'oignon te fait pleurer, et comment l'éviter (épisode 2 ; sources repérées : Library of Congress, Everyday Mysteries (irritant syn-propanéthial-S-oxyde, enzyme LFS, études japonaises de 2002) ; Live Science (D. Coffey, mis à jour le 17/10/2025) « Keep knives sharp, and cut gently to spray less. » ; Cornell Chronicle (étude PNAS d'octobre 2025, Z. Wu et S. Jung) « Cut onions slowly with a sharpened blade. » ; attention : Live Science rapporte que les oignons sortis du frigo projettent davantage de gouttelettes : « oignon froid » est une idée reçue à démonter, pas une astuce)",
    "statut": "programmé",
-   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/fbf960d6a65c310531b6977ec4fd78201dff8b76/assiette_01_viande-grise.mp4",
-   "publication": "2026-12-28T18:00:00+01:00",
-   "metricool_id": "466587259",
-   "metricool_uuid": "4307535039174560159"
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c140e52611896c9839357d0043bd675429516e2d/assiette_01_viande-grise.mp4",
+   "publication": "2026-12-31T18:00:00+01:00",
+   "metricool_id": "490975025",
+   "metricool_uuid": "-6321039356079878840",
+   "ancienne_version": {
+    "publication": "2026-12-28T18:00:00+01:00",
+    "metricool_id": "466587259",
+    "metricool_uuid": "4307535039174560159",
+    "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/fbf960d6a65c310531b6977ec4fd78201dff8b76/assiette_01_viande-grise.mp4",
+    "tiktok": "https://www.tiktok.com/@tanacos34/video/7724403026605198614",
+    "raison": "images refaites en documentaire animé et voix plus rapide à la demande de Nathan (28/12/2026) ; à supprimer par lui dans TikTok"
+   }
   },
   {
    "numero": 2,
@@ -49,9 +57,9 @@
    ],
    "prochain": "Pourquoi la menthe semble froide, alors qu'elle ne l'est pas (épisode 3, science du goût ; sources lues : communiqué Nobel 2021 (« used the chemical substance menthol to identify TRPM8, a receptor that was shown to be activated by cold. » ; D. Julius et A. Patapoutian) ; The Conversation, A. Ghosh, 22/01/2015 (« Menthol gives a sensation of cooling by activating TRPM8 without any actual fall in temperature in that area. »))",
    "statut": "programmé",
-   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/138daebecfcc20852c88376a0b32a1e06605a89c/assiette_02_oignon-larmes.mp4",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/afd585bd51bb7b0c8c6ee351fadc3861f6362f06/assiette_02_oignon-larmes.mp4",
    "publication": "2027-01-04T18:00:00+01:00",
-   "metricool_id": "475529484",
+   "metricool_id": "490975154",
    "metricool_uuid": "7932841683400541522"
   }
  ]
