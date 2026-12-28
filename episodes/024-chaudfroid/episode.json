@@ -1,0 +1,255 @@
+{
+ "numero": 24,
+ "slug": "chaudfroid",
+ "theme": "le froid",
+ "titre": [
+  "4 IDÉES REÇUES",
+  "SUR LE FROID"
+ ],
+ "fond": "nuit",
+ "ambiance": "labo",
+ "voix_intro": "Vrai ou faux ? 4 idées reçues sur le froid.",
+ "idees": [
+  {
+   "affirmation": "« À la même température, le métal est plus froid que le bois. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "duel",
+    "fond": "labo",
+    "couleur": "cyan",
+    "gauche": {
+     "icone": "gi:metal-bar",
+     "libelle": "Métal"
+    },
+    "droite": {
+     "icone": "gi:wood-pile",
+     "libelle": "Bois"
+    },
+    "signe": "=",
+    "gagnant": "aucun"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "Ils sont bien à la même température. Le métal paraît juste plus froid au toucher.",
+     "voix": "Ils sont bien à la même température. Le métal paraît juste plus froid au toucher."
+    },
+    {
+     "type": "texte",
+     "titre": "Pourquoi ?",
+     "texte": "Le métal conduit bien mieux la chaleur : il emporte plus vite celle de ta main.",
+     "voix": "Pourquoi ? Le métal conduit bien mieux la chaleur : il emporte plus vite celle de ta main."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "University of Illinois (Physics Van)",
+     "titre": "Cold Metal",
+     "url": "https://van.physics.illinois.edu/ask/listing/1829",
+     "extrait": "I think what you mean is that metal FEELS colder than wood if they’re both at room temperature. […] That’s because metal conducts heat much better than wood does. […] Since the metal conducts better, that cools your hand faster, and that’s what you feel."
+    },
+    {
+     "editeur": "HyperPhysics (Georgia State University)",
+     "titre": "Steel and Wood at Zero Celsius",
+     "url": "https://hyperphysics.gsu.edu/hbase/thermo/woodmet.html",
+     "extrait": "With both objects at 0 C, steel feels colder than wood because its thermal conductivity is much higher and it conducts energy away from your finger faster."
+    },
+    {
+     "editeur": "IFLScience",
+     "titre": "Why Does Metal Feel Colder Than Wood, Even When It's Actually The Same Temperature?",
+     "url": "https://www.iflscience.com/why-does-metal-feel-colder-than-wood-even-when-its-actually-the-same-temperature-76819",
+     "extrait": "The hard drive felt colder even though it was at the same temperature roughly as the book, […] and that’s because the aluminum conducts heat away from your hand faster than the book conducts heat away from your hand."
+    }
+   ]
+  },
+  {
+   "affirmation": "« La glace flotte parce qu'elle est moins dense que l'eau. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:iceberg",
+    "satellites": [
+     "gi:ice-cube",
+     "md:water-drop"
+    ],
+    "marque": "coche",
+    "fond": "ocean",
+    "couleur": "cyan"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Eh oui !",
+     "texte": "En gelant, l'eau prend environ 9 % de volume en plus : la glace est moins dense.",
+     "voix": "Eh oui ! En gelant, l'eau prend environ 9 % de volume en plus : la glace est moins dense."
+    },
+    {
+     "type": "chiffre",
+     "titre": "La part d'un iceberg cachée sous l'eau",
+     "valeur": 90,
+     "prefixe": "≈ ",
+     "suffixe": " %",
+     "legende": "seule la pointe dépasse",
+     "voix": "Résultat : environ 90 % d'un iceberg est caché sous l'eau."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "USGS (Water Science School)",
+     "titre": "Water Density",
+     "url": "https://www.usgs.gov/water-science-school/science/water-density",
+     "extrait": "Ice is less dense than liquid water which is why your ice cubes float in your glass. […] Upon freezing, the density of ice decreases by about 9 percent. […] That means that about 10 percent of an ice cube (or iceberg) will be above the water line."
+    },
+    {
+     "editeur": "BBC Science Focus",
+     "titre": "Why does ice float on water?",
+     "url": "https://www.sciencefocus.com/science/why-does-ice-float-on-water",
+     "extrait": "once it has completely solidified into ice, it has increased in volume by about 9 per cent. […] an object will float on water if it is less dense."
+    },
+    {
+     "editeur": "Live Science",
+     "titre": "Why does ice float?",
+     "url": "https://www.livescience.com/chemistry/why-does-ice-float",
+     "extrait": "Water ice, the solid state of water, floats because it is less dense than its liquid form."
+    },
+    {
+     "editeur": "USGS",
+     "titre": "Ninety percent of an iceberg is below the waterline.",
+     "url": "https://www.usgs.gov/media/images/ninety-percent-iceberg-below-waterline",
+     "extrait": "Ninety percent of an iceberg is below the waterline."
+    }
+   ]
+  },
+  {
+   "affirmation": "« Il existe une température la plus froide possible. »",
+   "verdict": "VRAI",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "pi:thermometer-cold",
+    "satellites": [
+     "pi:snowflake"
+    ],
+    "marque": "coche",
+    "fond": "espace",
+    "couleur": "violet"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "Le zéro absolu",
+     "texte": "−273,15 °C",
+     "sous_texte": "Rien ne peut être plus froid.",
+     "voix": "Eh oui ! C'est le zéro absolu : moins 273,15 degrés. Rien ne peut être plus froid."
+    },
+    {
+     "type": "texte",
+     "titre": "Pourquoi ?",
+     "texte": "À cette température, les particules ne peuvent plus ralentir davantage.",
+     "voix": "Pourquoi ? À cette température, les particules ne peuvent plus ralentir davantage."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "Science News Explores",
+     "titre": "Scientists Say: Absolute zero",
+     "url": "https://www.snexplores.org/blog/scientists-say/scientists-say-absolute-zero",
+     "extrait": "This is the coldest possible temperature. […] Nothing can be colder than absolute zero. […] It is zero on the kelvin scale, which is also -273.15° Celsius (-459.67° Fahrenheit)."
+    },
+    {
+     "editeur": "NBC News (Mach)",
+     "titre": "What is absolute zero?",
+     "url": "https://www.nbcnews.com/mach/science/what-absolute-zero-ncna936581",
+     "extrait": "Absolute zero represents the coldest possible temperature […] There's no way to slow them down further, so there can be no lower temperature. […] It's minus 273.15 degrees on the Celsius scale, or minus 459.67 degrees Fahrenheit."
+    },
+    {
+     "editeur": "Smithsonian Magazine",
+     "titre": "Absolute Zero",
+     "url": "https://www.smithsonianmag.com/science-nature/absolute-zero-13930448/",
+     "extrait": "the lowest possible temperature for anything in the universe was minus 273.15 Celsius."
+    }
+   ]
+  },
+  {
+   "affirmation": "« Les animaux à sang froid ont le sang froid. »",
+   "verdict": "FAUX",
+   "scene": {
+    "type": "pictogramme",
+    "icone": "gi:snake",
+    "satellites": [
+     "pi:sun"
+    ],
+    "marque": "barre",
+    "fond": "chaud",
+    "couleur": "corail"
+   },
+   "panneaux": [
+    {
+     "type": "texte",
+     "titre": "En réalité",
+     "texte": "Leur sang n'est pas forcément froid : leur température suit celle du milieu.",
+     "sous_texte": "Les reptiles se réchauffent au soleil.",
+     "voix": "En réalité, leur sang n'est pas forcément froid : leur température suit celle du milieu. Les reptiles se réchauffent au soleil."
+    },
+    {
+     "type": "texte",
+     "titre": "Par exemple",
+     "texte": "Le lézard à langue bleue peut osciller entre 30 et 37 °C,",
+     "voix": "Par exemple, le lézard à langue bleue peut osciller entre 30 et 37 degrés.",
+     "sous_texte": "en restant en bonne santé."
+    }
+   ],
+   "sources": [
+    {
+     "editeur": "IFAW",
+     "titre": "Which animals are cold-blooded?",
+     "url": "https://www.ifaw.org/international/journal/cold-blooded-animals",
+     "extrait": "Being cold-blooded does not mean these animals’ blood runs cold to the touch. […] their core temperature is directly linked to the temperature of their environment. […] A blue-tongued lizard’s body temperature, for example, can fluctuate between 30°C and 37°C (86°F to 98.6°F) and still be healthy"
+    },
+    {
+     "editeur": "Texas Parks and Wildlife Department",
+     "titre": "Warm- and Cold-Blooded Animals",
+     "url": "https://tpwd.texas.gov/publications/nonpwdpubs/young_naturalist/animals/warm_and_cold_blooded_animals/",
+     "extrait": "The term cold-blooded is a little misleading because poikilotherms can have very warm body temperatures in the tropics. […] Alligators and other reptiles often lie in the sun to warm themselves."
+    },
+    {
+     "editeur": "Science Learning Hub (University of Waikato)",
+     "titre": "Cold blooded?",
+     "url": "https://www.sciencelearn.org.nz/videos/620-cold-blooded",
+     "extrait": "The term ‘cold blooded’ is a bit of a misnomer. […] it really depends on how much warmth there is in the surrounding environment."
+    }
+   ]
+  }
+ ],
+ "sources_ecran": "Univ. de l'Illinois · HyperPhysics · USGS · BBC Science Focus · Live Science · Smithsonian · NBC News · IFAW · Texas Parks and Wildlife",
+ "prochain": {
+  "affirmation": "« Nos ancêtres ont croisé des dinosaures. »"
+ },
+ "voix_score": "Alors, ton score ?",
+ "voix_prochain": "Prochain épisode : nos ancêtres ont croisé des dinosaures.",
+ "publication": {
+  "legende": "Vrai ou faux ? 🥶 4 idées reçues sur le froid. Dis ton score en commentaire 👇\n#vraioufaux #froid #science #culturegenerale #apprendresurtiktok",
+  "hashtags": [
+   "#vraioufaux",
+   "#froid",
+   "#science",
+   "#culturegenerale",
+   "#apprendresurtiktok"
+  ]
+ },
+ "voix": {
+  "fournisseur": "Kyutai",
+  "modele": "kyutai/tts-1.6b-en_fr",
+  "nom": "Estelle",
+  "voix_16b": "unmute-prod-website/developpeuse-3.wav",
+  "tempo": 1.0,
+  "eclaircir": true,
+  "prise": "voix/prise.mp3",
+  "mots": "voix/prise_mots.json",
+  "horodatage": "faster-whisper medium (transcription indépendante)",
+  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0",
+  "temperature": 0.6,
+  "cfg": 2.0,
+  "prises": 1
+ }
+}

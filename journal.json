@@ -1,7 +1,7 @@
 {
  "description": "Journal de la série : un épisode par entrée. Tenu à jour par la routine après chaque programmation.",
- "dernier_numero": 23,
- "prochaine_affirmation": "« À la même température, le métal est plus froid que le bois. »",
+ "dernier_numero": 24,
+ "prochaine_affirmation": "« Nos ancêtres ont croisé des dinosaures. »",
  "episodes": [
   {
    "numero": 1,
@@ -1092,6 +1092,53 @@
    "publication": "2026-12-30T18:00:00+01:00",
    "metricool_id": "483717153",
    "metricool_uuid": "-4529625464700386975"
+  },
+  {
+   "numero": 24,
+   "slug": "chaudfroid",
+   "titre": "4 IDÉES REÇUES SUR LE FROID",
+   "theme": "le froid",
+   "idees": [
+    {
+     "affirmation": "« À la même température, le métal est plus froid que le bois. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://van.physics.illinois.edu/ask/listing/1829",
+      "https://hyperphysics.gsu.edu/hbase/thermo/woodmet.html",
+      "https://www.iflscience.com/why-does-metal-feel-colder-than-wood-even-when-its-actually-the-same-temperature-76819"
+     ]
+    },
+    {
+     "affirmation": "« La glace flotte parce qu'elle est moins dense que l'eau. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.usgs.gov/water-science-school/science/water-density",
+      "https://www.sciencefocus.com/science/why-does-ice-float-on-water",
+      "https://www.livescience.com/chemistry/why-does-ice-float",
+      "https://www.usgs.gov/media/images/ninety-percent-iceberg-below-waterline"
+     ]
+    },
+    {
+     "affirmation": "« Il existe une température la plus froide possible. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.snexplores.org/blog/scientists-say/scientists-say-absolute-zero",
+      "https://www.nbcnews.com/mach/science/what-absolute-zero-ncna936581",
+      "https://www.smithsonianmag.com/science-nature/absolute-zero-13930448/"
+     ]
+    },
+    {
+     "affirmation": "« Les animaux à sang froid ont le sang froid. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.ifaw.org/international/journal/cold-blooded-animals",
+      "https://tpwd.texas.gov/publications/nonpwdpubs/young_naturalist/animals/warm_and_cold_blooded_animals/",
+      "https://www.sciencelearn.org.nz/videos/620-cold-blooded"
+     ]
+    }
+   ],
+   "prochain": "« Nos ancêtres ont croisé des dinosaures. »",
+   "statut": "fabriqué"
   }
  ]
 }
