@@ -22,7 +22,27 @@ from . import son as SO
 ICI = os.path.dirname(os.path.abspath(__file__))
 # part de l'écran quasi noire (%), part de l'écran qui bouge en 0,1 s (%), durée moyenne d'un plan (s), plus long passage calme (s)
 SEUILS = dict(noir_max=25.0, mouvement_min=18.0, plan_moyen_max=6.0, immobile_max=1.6)
+PLAN_LONG = 9.0                                                     # un plan de plus de 9 s lasse dans une vidéo de 90 s : le couper en deux
 F = None
+
+
+def limites(ep):
+    """Durée et rythme attendus, par série (config.json) : la vidéo de 90 s a ses seuils par défaut ; le documentaire long de la série « textes »
+    (demande de Nathan du 29/12/2026 : « beaucoup trop rapide, pas assez dans le détail ») a les siens."""
+    L = dict(duree=(61.0, 96.0), plan_long=PLAN_LONG, plan_moyen_max=SEUILS["plan_moyen_max"], immobile_max=SEUILS["immobile_max"], noir_max=SEUILS["noir_max"],
+             mouvement_min=SEUILS["mouvement_min"], debit_mots=None, poids_max_mio=95.0)
+    c = json.load(open(os.path.join(os.path.dirname(os.path.dirname(ICI)), "config.json"), encoding="utf-8"))
+    for v in c.values():
+        if isinstance(v, dict) and v.get("serie") == ep.get("serie"):
+            L["duree"] = (float(v.get("duree_min_s", 61)), float(v.get("duree_max_s", 95)) + 1)
+            for a, b in (("plan_long", "plan_long_s"), ("plan_moyen_max", "plan_moyen_max_s"), ("immobile_max", "immobile_max_s"), ("noir_max", "noir_max"), ("mouvement_min", "mouvement_min"), ("debit_mots", "mots_par_minute")):
+                if b in v:
+                    L[a] = v[b]
+    return L
+
+
+def est_long(film):
+    return film.DUR > 120
 
 
 def log(*a):
@@ -50,7 +70,7 @@ def signatures(film):
         commun = commun.replace(c, "")
     P = [c + "".join(inspect.getsource(q) for q in type(p).dependances()) for c, p in zip(P, film.plans)]
     commun = commun.split("\nMUSIQUE")[0]
-    base = " ".join(X264) + _sig_moteur(src) + commun + json.dumps(film.chrono, sort_keys=True) + json.dumps(film.ep.get("numero"))
+    base = " ".join(X264L if est_long(film) else X264) + _sig_moteur(src) + commun + json.dumps(film.chrono, sort_keys=True) + json.dumps(film.ep.get("numero"))
     n = len(P)
     return [hashlib.sha1((base + "".join(P[j] for j in (k - 1, k, k + 1) if 0 <= j < n)).encode()).hexdigest() for k in range(n)]
 
@@ -71,8 +91,7 @@ def _petite(i):
     return i, float((a < 16).mean() * 100), float((cv2.absdiff(a, b) > 6).mean() * 100)
 
 
-def verdict(noir, mouv, n_plans, duree, immobile):
-    S = SEUILS
+def verdict(noir, mouv, n_plans, duree, immobile, S=SEUILS):
     c = [("écran jamais vide", noir <= S["noir_max"], f"{noir:.0f} % de l'écran quasi noir en moyenne (maximum {S['noir_max']:.0f} %)"),
          ("image vivante", mouv >= S["mouvement_min"], f"{mouv:.0f} % de l'écran bouge en 0,1 s (minimum {S['mouvement_min']:.0f} %)"),
          ("rythme des plans", duree / n_plans <= S["plan_moyen_max"], f"{n_plans} plans, {duree / n_plans:.1f} s en moyenne (maximum {S['plan_moyen_max']:.0f} s)"),
@@ -91,7 +110,7 @@ def mesurer_apercu(film, pas=15):
     for v in m < 3.0:
         long_ = long_ + 1 if v else 0
         best = max(best, long_)
-    return verdict(float(np.mean([x[1] for x in R])), float(m.mean()), len(film.plans), film.DUR, best * pas / FPS), R
+    return verdict(float(np.mean([x[1] for x in R])), float(m.mean()), len(film.plans), film.DUR, best * pas / FPS, limites(film.ep)), R
 
 
 def mesurer_video(mp4, film):
@@ -104,7 +123,7 @@ def mesurer_video(mp4, film):
     for x in d < 3.0:
         run = run + 1 if x else 0
         best = max(best, run)
-    return verdict(noir, float(d.mean()), len(film.plans), film.DUR, best / 10)
+    return verdict(noir, float(d.mean()), len(film.plans), film.DUR, best / 10, limites(film.ep))
 
 
 # tous les plans d'un épisode doivent avoir exactement ces réglages : ils sont assemblés sans réencodage (en-têtes communs)
@@ -112,7 +131,11 @@ X264 = ["-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "2
         "-x264-params", "stitchable=1:aq-mode=3:aq-strength=0.8:keyint=60:min-keyint=6:open-gop=0"]
 
 
-def encodeur(sortie):
+# film long : plans intermédiaires presque sans perte, puis un seul encodage final en deux passes, au débit qui tient sous 95 Mio (limite de GitHub)
+X264L = ["-c:v", "libx264", "-profile:v", "high", "-preset", "veryfast", "-crf", "15", "-x264-params", "stitchable=1:keyint=30:min-keyint=30:open-gop=0"]
+
+
+def encodeur(sortie, X264=X264):
     return subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                              "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", *X264, "-colorspace", "bt709", "-color_primaries", "bt709",
                              "-color_trc", "bt709", "-color_range", "tv", "-video_track_timescale", "15360", sortie], stdin=subprocess.PIPE)
@@ -140,7 +163,7 @@ def rendre_plans(film, dossier, seuls=None):
         for k in todo:
             a, b = bo[k]
             tmp = out[k][:-4] + ".tmp.mp4"
-            e = encodeur(tmp)
+            e = encodeur(tmp, X264L if est_long(film) else X264)
             for buf in pool.imap(_image, range(a, b), chunksize=5):
                 e.stdin.write(buf)
             e.stdin.close()
@@ -154,11 +177,26 @@ def rendre_plans(film, dossier, seuls=None):
     return out
 
 
-def assembler(fichiers, wav, mp4):
+def assembler(fichiers, wav, mp4, duree=None, poids_mio=93.0):
+    """Met les plans bout à bout. duree donnée (film long) : encodage final en deux passes, au débit calculé pour le poids voulu."""
     lst = mp4 + ".txt"
     with open(lst, "w") as f:
         f.writelines(f"file '{os.path.abspath(x)}'\n" for x in fichiers)
     tmp = mp4[:-4] + ".tmp.mp4"
+    if duree:
+        vb = int(poids_mio * 8 * 2 ** 20 / duree - 168e3)
+        log(f"encodage final en deux passes : {vb / 1e6:.2f} Mbit/s d'image")
+        com = ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst]
+        v = ["-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-b:v", str(vb), "-maxrate", str(int(vb * 2.4)), "-bufsize", str(int(vb * 4)), "-x264-params",
+             "aq-mode=3:aq-strength=0.8:keyint=90:min-keyint=9", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-passlogfile", mp4 + ".passe"]
+        subprocess.run(com + ["-map", "0:v", *v, "-pass", "1", "-an", "-f", "null", "/dev/null"], check=True)
+        subprocess.run(com + ["-i", wav, "-map", "0:v", "-map", "1:a", *v, "-pass", "2", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", "-shortest", tmp], check=True)
+        for x in (".passe-0.log", ".passe-0.log.mbtree"):
+            if os.path.exists(mp4 + x):
+                os.remove(mp4 + x)
+        os.replace(tmp, mp4)
+        os.remove(lst)
+        return mp4
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-ar", "48000", "-movflags", "+faststart", "-shortest", tmp], check=True)
     os.replace(tmp, mp4)
@@ -174,9 +212,6 @@ def remplacer_son(mp4, wav):
 
 
 # ---------------------------------------------------------------- commandes (appelées par series/textes/fabriquer.py)
-PLAN_LONG = 9.0                                                     # un plan de plus de 9 s lasse : le couper en deux
-
-
 def valider(ep):
     """Charge le film, prépare chaque plan, calcule une image de chacun et vérifie repères, bruitages, musique et rythme."""
     err, warn, f = [], [], None
@@ -184,6 +219,7 @@ def valider(ep):
         f = MO.Film(ep)
     except Exception as e:                                                          # repère introuvable, plans en désordre…
         return dict(ok=False, erreurs=[f"film.py : {type(e).__name__} : {e}"], avertissements=[], duree=None, plans=0)
+    lim = limites(f.ep)
     for k, p in enumerate(f.plans):
         ici = f"plan {k + 1} « {p.nom} » ({p.t0:.1f} à {p.t1:.1f} s)"
         try:
@@ -202,8 +238,8 @@ def valider(ep):
         elif g == "encre" and "c" in o and o["c"] is not None and not o.get("braise") and MO.col(o["c"])[0] > MO.col(o["c"])[2] + .10:
             err.append(f"{ici} : transition « encre » à bord chaud : elle ressemble à du papier qui brûle. Prends « fondu » ; braise=True seulement pour un vrai feu, "
                        "jamais près d'un livre, d'une page ou d'un médaillon")
-        if p.t1 - p.t0 > PLAN_LONG:
-            err.append(f"{ici} : {p.t1 - p.t0:.1f} s, maximum {PLAN_LONG:.0f} s : coupe-le en deux")
+        if p.t1 - p.t0 > lim["plan_long"]:
+            err.append(f"{ici} : {p.t1 - p.t0:.1f} s, maximum {lim['plan_long']:.1f} s : coupe-le en deux")
         if p.t1 - p.t0 < 1.2:
             warn.append(f"{ici} : très court ({p.t1 - p.t0:.1f} s)")
         if not (type(p).__doc__ or "").strip():
@@ -217,10 +253,14 @@ def valider(ep):
             err.append(f"musique : {e}")
     if not getattr(f.m, "MUSIQUE", None):
         warn.append("pas de MUSIQUE dans film.py : une seule couleur pendant toute la vidéo")
-    if f.DUR / len(f.plans) > SEUILS["plan_moyen_max"]:
-        err.append(f"{len(f.plans)} plans pour {f.DUR:.0f} s : {f.DUR / len(f.plans):.1f} s en moyenne, maximum {SEUILS['plan_moyen_max']:.0f} s")
-    if not 61 <= f.DUR <= 96:
-        (warn if f.chrono.get("provisoire") else err).append(f"durée {f.DUR:.1f} s hors de 61 à 96 s")
+    if f.DUR / len(f.plans) > lim["plan_moyen_max"]:
+        err.append(f"{len(f.plans)} plans pour {f.DUR:.0f} s : {f.DUR / len(f.plans):.1f} s en moyenne, maximum {lim['plan_moyen_max']:.0f} s")
+    if not lim["duree"][0] <= f.DUR <= lim["duree"][1]:
+        (warn if f.chrono.get("provisoire") else err).append(f"durée {f.DUR:.1f} s hors de {lim['duree'][0]:.0f} à {lim['duree'][1]:.0f} s")
+    mpm = len(f.chrono["mots"]) / f.DUR * 60
+    if lim["debit_mots"] and not lim["debit_mots"][0] <= mpm <= lim["debit_mots"][1]:
+        (warn if f.chrono.get("provisoire") else err).append(f"récit à {mpm:.0f} mots par minute, silences compris ; attendu {lim['debit_mots'][0]} à {lim['debit_mots'][1]} : "
+                                                             + ("trop rapide, ajoute des respirations (voix.respirations) ou retire des phrases" if mpm > lim["debit_mots"][1] else "trop lent, raccourcis les respirations"))
     if f.chrono.get("provisoire"):
         warn.append("chronologie provisoire (sans voix) : durée et repères estimés")
     elif float(f.chrono.get("taux_alignement", 1)) < .9:
@@ -281,7 +321,7 @@ def tout(ep, out, voix_npy, bad):
     info = SO.rendre(f, voix_npy, wav)
     log(f"bande-son : {info['lufs']:.2f} LUFS, crête vraie {info['true_peak']:.2f} dBTP, voix au-dessus du reste de {info['clarte']['mediane_db']} dB (médiane)")
     fichiers = rendre_plans(f, os.path.join(out, "plans"))
-    assembler(fichiers, wav, mp4)
+    assembler(fichiers, wav, mp4, f.DUR if est_long(f) else None)
     m = mesurer_video(mp4, f)
     c = info["clarte"]
     m.append(dict(controle="voix claire", ok=c["mediane_db"] >= 10 and c["centile10_db"] >= 3, detail=f"voix au-dessus de la musique et des bruitages : {c['mediane_db']} dB en médiane, {c['centile10_db']} dB au 10e centile (minimum 10 et 3)"))

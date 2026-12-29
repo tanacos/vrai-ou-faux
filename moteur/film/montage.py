@@ -261,13 +261,20 @@ class Film:
         self.m = importlib.util.module_from_spec(sp)
         sys.modules["film_ep"] = self.m
         sp.loader.exec_module(self.m)
+        q = float(getattr(self.m, "QUEUE", 0.0))                                     # secondes d'image et de musique après le dernier mot
+        if q:
+            self.v.duree = self.DUR = round((self.DUR + q) * FPS) / FPS
+            self.NF = int(round(self.DUR * FPS))
+        self.grain = float(getattr(self.m, "GRAIN", 1.0))                            # film long : moins de grain, plus de débit pour les détails
         ts = [self.v(p.debut) if k else 0.0 for k, p in enumerate(self.m.PLANS)] + [self.DUR]
         assert all(b > a for a, b in zip(ts, ts[1:])), f"plans dans le désordre : {[round(x, 2) for x in ts]}"
         self.plans = [p(self.v, a, b) for p, a, b in zip(self.m.PLANS, ts, ts[1:])]
         ch = [(n, self.v(f"{b}:debut") - .35 if i else 0.0) for i, (n, b) in enumerate(self.m.CHAPITRES)]
         fin = self.v(getattr(self.m, "FIN_CHAPITRES", "outro:debut-0.2"))
         self.chap = [(n, a, (ch[i + 1][1] if i + 1 < len(ch) else fin)) for i, (n, a) in enumerate(ch)]
-        self.repere = Y.Repere(self.ep["serie"], self.ep["numero"], self.chap)
+        lant = getattr(self.m, "LANTERNE", None)                                     # carnet de voyage : (repère où elle s'éteint, repère où elle se rallume)
+        self.repere = Y.Repere(self.ep["serie"], self.ep["numero"], self.chap) if lant is None else \
+            Y.Carnet(self.ep["serie"], self.ep["numero"], self.chap, self.DUR, self.v(lant[0]), self.v(lant[1]))
         self.fin_rep = fin
         self.st = Y.SousTitres(self.chrono, open(os.path.join(self.d, self.ep["narration"]), encoding="utf-8").read(), T0,
                                **getattr(self.m, "SOUS_TITRES", {}))
@@ -330,8 +337,17 @@ class Film:
             from .base import ETALONNAGES as E
             a, b = E[self.plans[tr[0]].etalon], E[self.plans[tr[1]].etalon]
             e = tuple(mix(x, y, doux(tr[2])) for x, y in zip(a, b))
-            return finir(img, i, e, mix(self.plans[tr[0]].expo(t), self.plans[tr[1]].expo(t), tr[2]))
-        return finir(img, i, p.etalon, p.expo(t))
+            return finir(img, i, self._grain(e), mix(self.plans[tr[0]].expo(t), self.plans[tr[1]].expo(t), tr[2]))
+        return finir(img, i, self._grain(p.etalon), p.expo(t))
+
+    def _grain(self, e):
+        """Étalonnage avec le grain du film (GRAIN dans film.py)."""
+        if self.grain == 1.0:
+            return e
+        from .base import ETALONNAGES as E
+        e = list(E[e] if isinstance(e, str) else e)
+        e[4] *= self.grain
+        return tuple(e)
 
     # -- contrôles
     def audit(self, pas_=3):

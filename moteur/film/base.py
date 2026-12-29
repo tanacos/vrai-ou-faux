@@ -226,6 +226,15 @@ def vers8(rgb, a, graine=0):
     return res
 
 
+def _decale(m, dx, dy):
+    """Masque déplacé de (dx, dy) sans revenir par le bord opposé (sinon le pied d'une montagne ferait une ombre droite au-dessus du sommet)."""
+    h, w = m.shape
+    z = np.zeros_like(m)
+    if abs(dx) < w and abs(dy) < h:
+        z[max(dy, 0):h + min(dy, 0), max(dx, 0):w + min(dx, 0)] = m[max(-dy, 0):h - max(dy, 0), max(-dx, 0):w - max(dx, 0)]
+    return z
+
+
 def decoupe(m, haut, bas=None, lum=None, grain=.045, bord=None, ombre=(0, 9, 14, .55), y0=None, y1=None, relief=.10, graine=3,
             opaque=1.0):
     """Transforme un masque (h, w) en calque de papier découpé.
@@ -259,7 +268,7 @@ def decoupe(m, haut, bas=None, lum=None, grain=.045, bord=None, ombre=(0, 9, 14,
     a = m * opaque
     if ombre and ombre[3] > 0:
         dx, dy, fl, fo = ombre
-        s = flou(np.roll(np.roll(m, int(dy), 0), int(dx), 1), fl) * fo
+        s = flou(_decale(m, int(dx), int(dy)), fl) * fo
         A = a + s * (1 - a)
         rgb = rgb * (a / np.maximum(A, 1e-4))[..., None]
         a = A

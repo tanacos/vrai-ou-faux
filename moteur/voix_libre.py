@@ -17,6 +17,7 @@ refait s'il manque ou s'il s'ajoute un passage.
            2 : au moins un paragraphe non vérifié (ne pas utiliser la prise).
            --refaire : ne régénère que ces blocs (phrase corrigée) et reprend les autres de la prise existante,
            à condition que leur texte n'ait pas changé (≈ 3 min par bloc au lieu de toute la prise).
+           Interrompu en route ? Relancer la même commande : les paragraphes déjà vérifiés sont repris (voix/partiel).
     (ancienne forme, toujours acceptée : python3 moteur/voix_libre.py <dossier>)
 
 Texte lu :
@@ -35,9 +36,11 @@ Moteurs (episode.json → "voix_libre" → "moteur") :
 Constaté lors des essais (19-20/10/2026) : sans vérification, une prise sur trois ajoutait une syllabe parasite au
 début, et des morceaux trop longs faisaient sauter une phrase entière : la vérification fait partie de la chaîne."""
 import difflib
+import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -84,6 +87,17 @@ def norm(w):
     return re.sub(r"[^\w%]+", "", w)
 
 
+def sans_romains(texte):
+    """« Au IVe siècle » → « Au 4e siècle » : la transcription écrit souvent les siècles en chiffres romains, alors que le script dit
+    « quatrième » (29/12/2026 : quatre bonnes prises refusées à tort). Capitales seulement : « vie » et « ive » ne sont pas touchés."""
+    v = dict(I=1, V=5, X=10)
+
+    def nombre(m):
+        n = [v[c] for c in m.group(1)]
+        return str(sum(-a if b > a else a for a, b in zip(n, n[1:] + [0]))) + "e"
+    return re.sub(r"\b([IVX]+)\s?(?:e|è|ème|ième|er|re|ᵉ)\b", nombre, texte)
+
+
 def mots(texte):
     return [norm(w) for w in texte.replace("'", " ").replace("’", " ").replace("-", " ").split() if norm(w)]
 
@@ -116,7 +130,7 @@ def verifier(transcrire, audio16, attendu, exacts=()):
     autant de fois qu'il est écrit (« steak » prononcé « stack »).
     La même transcription fournit les mots horodatés du paragraphe (« mots », en secondes depuis son début)."""
     entendu, mots_h = transcrire(audio16)
-    e, h = mots(attendu), mots(entendu)
+    e, h = mots(attendu), mots(sans_romains(entendu))
     ops = difflib.SequenceMatcher(None, e, h, autojunk=False).get_opcodes()
     trous, ajouts = [], []
     for tag, i1, i2, j1, j2 in ops:
@@ -324,6 +338,20 @@ def melodie(a, sr):
     return float(np.percentile(st, 95) - np.percentile(st, 5))
 
 
+def poser_debit(a, sr, det, lu, plafond):
+    """Paragraphe dit plus vite que le plafond (syllabes par seconde, pauses exclues) : ralenti jusqu'au plafond, sans changer la hauteur (12 % au
+    plus). Un documentaire garde ainsi la même allure d'un bout à l'autre. Les mots horodatés suivent."""
+    d = det.get("diction")
+    if not plafond or not d or d["syllabes_s"] <= plafond + 0.05:
+        return a, det
+    from vf import voix as VX
+    f = max(plafond / d["syllabes_s"], 0.88)
+    a = VX.atempo(np.asarray(a, np.float64), f, sr).astype(np.float32)
+    n = diction.mesurer(a, sr, lu)
+    print(f"  débit posé : {d['syllabes_s']} → {n['syllabes_s']} syll/s", flush=True)
+    return a, dict(det, diction=n, mots=[dict(w, start=round(float(w["start"]) / f, 3), end=round(float(w["end"]) / f, 3)) for w in det.get("mots") or []])
+
+
 def generer(ep_dir, declarer=False, refaire=None):
     import resource
 
@@ -337,7 +365,7 @@ def generer(ep_dir, declarer=False, refaire=None):
     c = json.load(open(path_ep, encoding="utf-8"))
     r = dict(moteur="kyutai-1.6b", voix="estelle", langue="french_24l", temperature=0.4, max_tokens=80, tentatives=4,
              silence_entre_blocs=0.5, temperature_16b=0.6, voix_16b=VOIX_16B, asr="medium", cfg=2.0, prises=1,
-             ecart_mots=1, bonus_pause=0.0, debit=None, note_suffisante=None)
+             ecart_mots=1, bonus_pause=0.0, debit=None, note_suffisante=None, cible_debit=None, debit_plafond=None)
     r.update(c.get("voix_libre") or {})
     blocs = blocs_a_lire(ep_dir, c)
     t0 = time.time()
@@ -404,6 +432,16 @@ def generer(ep_dir, declarer=False, refaire=None):
             if bid not in refaire and (bid not in anciens or anciens[bid][0] != lu):
                 raise SystemExit(f"bloc {bid} : texte changé ou absent de la prise existante, à mettre dans --refaire")
 
+    # reprise après interruption : chaque paragraphe vérifié est gardé dans voix/partiel (hors dépôt) et repris tel quel si son texte et
+    # les réglages n'ont pas changé ; un documentaire de 4 min demande 1 h 30 à 2 h de calcul sur 2 cœurs, on ne repart pas de zéro
+    partiel = os.path.join(ep_dir, "voix", "partiel")
+    reglages = {k: r.get(k) for k in ("moteur", "voix", "voix_16b", "cfg", "temperature_16b", "prises", "tentatives", "debit", "cible_debit", "note_suffisante",
+                                      "ecart_mots", "bonus_pause", "mots_exacts")}
+
+    def fichier_partiel(bid, lu):
+        cle = hashlib.sha1(json.dumps([bid, lu, reglages], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+        return os.path.join(partiel, cle)
+
     parts, rapport, bornes, deja, mots_prise = [], [], [], {}, []
     t_cur = 0.0
     for k, (bid, _ecran, lu) in enumerate(blocs):
@@ -412,9 +450,14 @@ def generer(ep_dir, declarer=False, refaire=None):
             _, v, a, mots_b = anciens[bid]
             ok, n_essais = bool(v.get("verifie")), 0
             det = dict(trous=v.get("trous", []), ajouts=v.get("ajouts", []), ajout_debut=v.get("ajout_debut", False),
-                       entendu=v.get("entendu", ""), mots=mots_b)
+                       entendu=v.get("entendu", ""), mots=mots_b, diction=v.get("diction"))
         elif lu in deja:                                   # même phrase (« Vrai ! ») : même prise vérifiée
             ok, det, a, n_essais = deja[lu]
+        elif refaire is None and os.path.exists(fichier_partiel(bid, lu) + ".json"):
+            q = json.load(open(fichier_partiel(bid, lu) + ".json", encoding="utf-8"))
+            ok, det, n_essais, a = q["ok"], q["det"], q["essais"], np.load(fichier_partiel(bid, lu) + ".npy")
+            deja[lu] = (ok, det, a, n_essais)
+            print(f"  {bid} : repris du calcul interrompu", flush=True)
         else:
             essais = []
             # bloc très court (« C'est faux ! ») : 2 fois plus d'essais, chacun ne coûte que 20 à 30 s (21/10/2026 :
@@ -432,12 +475,12 @@ def generer(ep_dir, declarer=False, refaire=None):
                 if sum(1 for x in essais if x[0] and x[1].get("au_debit", True)) >= prises_voulues:
                     break
                 if r["debit"] and r["note_suffisante"] is not None and ok and det["au_debit"] \
-                        and diction.note(det["diction"]) >= r["note_suffisante"]:
+                        and diction.note(det["diction"], r["cible_debit"]) >= r["note_suffisante"]:
                     break                          # déjà fluide : pas besoin d'une deuxième prise (≈ 2 min gagnées par bloc)
             bonnes = [x for x in essais if x[0]]
             if r["debit"] and bonnes:              # la plus fluide des prises vérifiées, au débit demandé si possible
                 bonnes = [x for x in bonnes if x[1]["au_debit"]] or bonnes
-                notes = [diction.note(x[1]["diction"]) for x in bonnes]
+                notes = [diction.note(x[1]["diction"], r["cible_debit"]) for x in bonnes]
                 print(f"  {bid} : " + " ; ".join(f"{x[1]['diction']['syllabes_s']} syll/s, {x[1]['diction']['pauses_min']} pauses/min, "
                                                  f"note {n}" for x, n in zip(bonnes, notes)), flush=True)
                 ok, det, a = bonnes[int(np.argmax(notes))]
@@ -450,6 +493,12 @@ def generer(ep_dir, declarer=False, refaire=None):
                 ok, det, a = next((x for x in essais if x[0]), essais[-1])
             n_essais = len(essais)
             deja[lu] = (ok, det, a, n_essais)
+            if ok:
+                os.makedirs(partiel, exist_ok=True)
+                np.save(fichier_partiel(bid, lu) + ".npy", a)
+                json.dump(dict(bloc=bid, ok=bool(ok), essais=n_essais, det=det), open(fichier_partiel(bid, lu) + ".json", "w", encoding="utf-8"), ensure_ascii=False,
+                          default=lambda x: x.item() if hasattr(x, "item") else str(x))
+        a, det = poser_debit(a, sr, det, lu, r["debit_plafond"])
         rapport.append(dict(bloc=bid, texte_lu=lu, essais=n_essais, verifie=ok, trous=det["trous"],
                             ajouts=det.get("ajouts", []), ajout_debut=det["ajout_debut"], entendu=det["entendu"],
                             **({"diction": det["diction"]} if det.get("diction") else {})))
@@ -484,6 +533,8 @@ def generer(ep_dir, declarer=False, refaire=None):
     json.dump({"words": ws, "modele": f"faster-whisper {r['asr']} (par bloc)", "voix": r, "blocs": bornes,
                "verification": rapport, "tout_verifie": tout_ok},
               open(os.path.join(ep_dir, "voix", "prise_mots.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    if tout_ok:
+        shutil.rmtree(partiel, ignore_errors=True)
     if declarer and tout_ok:
         v = dict(DECLARATION)
         if r["moteur"] != "kyutai-1.6b":

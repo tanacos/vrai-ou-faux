@@ -44,6 +44,7 @@ def police(nom, taille):
 
 
 def largeur(txt, nom, taille, esp=0.0):
+    txt = txt.replace("'", "’")
     f = police(nom, taille)
     return f.getlength(txt) + esp * max(len(txt) - 1, 0)
 
@@ -51,6 +52,7 @@ def largeur(txt, nom, taille, esp=0.0):
 @functools.lru_cache(maxsize=900)
 def _tex(txt, nom, taille, c, esp, ombre):
     """Texture d'un texte (ombre douce incluse) -> (rgba prémultiplié, décalage x, décalage de la ligne de base)."""
+    txt = txt.replace("'", "’")
     f = police(nom, taille)
     asc, desc = f.getmetrics()
     m = int(26 + taille * .22)
@@ -176,7 +178,7 @@ class Carton:
                 k += 1
             yy += T * 1.08
         if self.ref:
-            ecrire(img, self.ref, self.x, yy - T * .34, "moyen", 31, (.94, .90, .82) if self.omb else self.c0, sat((u - (.12 if self.retard else .45)) / .35) * .95 * s, 1.6, .9 if self.omb else 0)
+            ecrire(img, self.ref, self.x, yy - T * .34, "moyen", 34, IVOIRE if self.omb else self.c0, sat((u - (.12 if self.retard else .45)) / .35) * .95 * s, 1.6, .9 if self.omb else 0)
 
 
 def sens_du_mot(img, t, sens, origine, x=GAUCHE, y=1050, clair="6A4526", fort="8A2F0C", ecart=66):
@@ -316,6 +318,80 @@ def _barre():
         m[3:7, 1:-1] = np.append(np.float32(c) * 255, 255).astype(np.uint8)
         out.append(m)
     return out
+
+
+class Carnet:
+    """Carnet de voyage (format « documentaire », décembre 2026) : la série en petit, et dessous le chemin du voyage. Une petite lanterne avance
+    le long du chemin ; chaque escale est un chapitre. La lanterne s'éteint et se rallume avec celle du récit."""
+    L = 372                                                             # longueur du chemin, en pixels
+
+    def __init__(self, serie, numero, chapitres, duree, eteinte, rallumee):
+        self.serie, self.num, self.ch, self.d, self.t0, self.t1 = serie, numero, chapitres, duree, eteinte, rallumee
+        u = np.linspace(0, 1, 160)
+        self.u = u
+        self.px, self.py = GAUCHE + self.L * u, 303 + 5.5 * np.sin(u * 21) * np.sin(math.pi * u) ** .5
+        d = Dessin(30, 42)
+        c = d.c
+        c.move_to(9, 13); c.line_to(21, 13); c.line_to(24, 33); c.line_to(6, 33); c.close_path()
+        d.plein()
+        c.rectangle(5, 33, 20, 4)
+        c.rectangle(10, 9, 10, 4)
+        d.plein()
+        d.rond(15, 5, 3.6).trait(1.8)
+        self.lant = [decoupe(d.alpha(), a, b, ombre=(0, 2, 3, .6), relief=.1, grain=0) for a, b in (("FFE9A8", "F2A83A"), ("7A86A8", "4A5678"))]
+
+    def place(self, t):
+        u = sat(t / self.d)
+        return float(np.interp(u, self.u, self.px)), float(np.interp(u, self.u, self.py))
+
+    def dessiner(self, img, t, op=1.0, encre=None):
+        if op <= .004:
+            return
+        if encre is None:
+            assombrir(img, -200, 262, 520, 300, .36 * op, doux=220)
+        om = .9 if encre is None else 0
+        L = ecrire(img, self.serie, GAUCHE, 268, "fin", 23, (.95, .93, .88) if encre is None else col(encre[0]), .84 * op, 3.0, om)
+        ecrire(img, f"ÉP. {self.num}", GAUCHE + L + 18, 268, "fin", 23, OR if encre is None else col(encre[1]), .95 * op, 2.8, om)
+        if A_SEC[0]:
+            return
+        u = sat(t / self.d)
+        pts = []
+        for k in range(0, 160, 4):                                      # pointillé : à venir en gris, parcouru en or
+            fait = self.u[k] <= u
+            c = (OR if encre is None else col(encre[1])) if fait else col("B8B8C4") if encre is None else col("8A6A44")
+            pts.append([self.px[k], self.py[k], 2.1 if fait else 1.6, *c, (.95 if fait else .50) * op])
+        for _, a, b in self.ch:                                         # escales
+            v = sat(a / self.d)
+            fait = v <= u + 1e-3
+            c = (OR_CLAIR if encre is None else col(encre[1])) if fait else col("C8C8D2") if encre is None else col("8A6A44")
+            pts.append([float(np.interp(v, self.u, self.px)), float(np.interp(v, self.u, self.py)), 5.2, *c, (1 if fait else .6) * op])
+        N.semer(img, np.float32(pts), 2)
+        x, y = self.place(t)
+        e = pas(self.t0, self.t0 + .3, t) * (1 - pas(self.t1, self.t1 + .4, t))      # 0 allumée, 1 éteinte
+        if e < 1:
+            from .base import halo
+            halo(img, x, y - 8, 34 * (1 + .08 * math.sin(t * 9)), "FFC85A", .95 * (1 - e) * op)
+        for q, a in ((0, 1 - e), (1, e)):
+            if a > .01:
+                poser_libre(img, self.lant[q], x, y - 13, .92, .07 * math.sin(t * 2.2), a * op, ax=.5, ay=.12)
+
+
+def legende(img, t, t0, t1, haut, bas, y=1008, x=GAUCHE, accent=OR):
+    """Légende de documentaire (bandeau de bas d'image) : un filet, un nom, une précision. Entre les titres et les sous-titres (y 960 à 1040)."""
+    a = pas(t0, t0 + .45, t) * (1 - pas(t1 - .35, t1, t))
+    if a <= .01:
+        return
+    u = sortie((t - t0) / .6)
+    L = max(largeur(haut, "corps", 36), largeur(bas, "moyen", 33))
+    assombrir(img, -200, y - 60, x + L - 40, y + 20, .54 * a, doux=230)
+    if not A_SEC[0]:
+        m = np.zeros((84, 7, 4), np.uint8)
+        h = max(int(78 * u), 2)
+        m[3:3 + h, 1:6] = np.append(np.clip(col(accent), 0, 1) * 255, 255).astype(np.uint8)
+        N.poser(img, m, [[1, 0, x], [0, 1, y - 46]], a)
+    dx = 22 + 16 * (1 - u)
+    ecrire(img, haut, x + dx, y - 14, "corps", 36, IVOIRE, a, .2, .9)
+    ecrire(img, bas, x + dx, y + 29, "moyen", 33, IVOIRE, a, .2, .9)
 
 
 class CompteurJours:

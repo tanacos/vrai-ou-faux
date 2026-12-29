@@ -5,3 +5,6 @@ troncons/
 *.mkv
 *.wav
 *.mp4
+series/*/*/voix/partiel/
+series/*/voix/partiel/
+**/voix/partiel/

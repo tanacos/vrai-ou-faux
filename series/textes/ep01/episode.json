@@ -3,681 +3,81 @@
  "numero": 1,
  "slug": "creation",
  "theme": "textes",
- "titre": "La création en 6 jours : la Genèse et le Coran",
+ "titre": "Voyage au début du monde : la création dans la Genèse et dans le Coran",
  "livre_biblique": "Genèse",
  "passages": {
   "bible": [
-   "Genèse 1,1 à 2,3"
+   "Genèse 1,1 à 2,3",
+   "Ésaïe 40,28"
   ],
   "coran": [
    "7:54",
+   "41:9-12",
+   "21:30",
    "50:38",
-   "41:9-12"
+   "2:117"
   ]
  },
- "chapitres": [
-  "LA QUESTION",
-  "LA BIBLE",
-  "LE CORAN",
-  "FACE À FACE"
- ],
  "narration": "narration.txt",
  "blocs": [
   "hook",
-  "methode",
-  "genese",
+  "question",
+  "grotte",
+  "fragment",
+  "souffle",
+  "abime",
+  "parole",
+  "jour1",
+  "jour2",
+  "jour3",
+  "jour4",
+  "enigme1",
+  "lampe",
+  "jour5",
+  "jour6",
+  "humain",
+  "ecoute",
   "repos",
+  "desert",
+  "feuillets",
+  "portes",
   "coran7",
+  "astres",
+  "coran41",
+  "fumee",
+  "appel",
+  "reponse",
+  "cieux",
+  "enigme2",
+  "calcul",
+  "coran21",
   "coran50",
   "compare",
-  "piege",
+  "soit",
+  "chemin",
+  "doute",
+  "hebreu",
   "outro"
  ],
- "scenes": {
-  "hook": [
-   {
-    "type": "duel",
-    "chapitre": 1,
-    "ambiance": "mystere",
-    "couverture": [
-     "LA CRÉATION :",
-     "BIBLE ET *CORAN*"
-    ],
-    "gauche": {
-     "objet": {
-      "type": "livre",
-      "couleur": "ambre"
-     },
-     "quand": "debut",
-     "texte": "BIBLE",
-     "texte_quand": "debut",
-     "couleur": "ambre"
-    },
-    "droite": {
-     "objet": {
-      "type": "livre",
-      "couleur": "cyan"
-     },
-     "quand": "debut",
-     "texte": "CORAN",
-     "texte_quand": "debut",
-     "couleur": "cyan"
-    }
-   },
-   {
-    "type": "heros",
-    "a_partir_de": "alors",
-    "chapitre": 1,
-    "ambiance": "mystere",
-    "titres": [
-     {
-      "quand": "alors",
-      "lignes": [
-       "DISENT-ILS LA",
-       "*MÊME CHOSE* ?"
-      ]
-     }
-    ],
-    "objets": [
-     {
-      "objet": {
-       "type": "etoiles"
-      },
-      "quand": "alors",
-      "dy": -40
-     },
-     {
-      "objet": {
-       "type": "montagne"
-      },
-      "quand": "alors",
-      "dy": 40,
-      "taille": 0.9
-     }
-    ]
-   }
-  ],
-  "methode": [
-   {
-    "type": "heros",
-    "chapitre": 1,
-    "ambiance": "calme",
-    "titres": [
-     {
-      "quand": "debut",
-      "lignes": [
-       "LA *MÉTHODE*"
-      ]
-     },
-     {
-      "quand": "bible",
-      "lignes": [
-       "LA BIBLE :",
-       "UN RÉCIT *SUIVI*"
-      ]
-     }
-    ],
-    "objets": [
-     {
-      "objet": {
-       "type": "livre",
-       "couleur": "ambre"
-      },
-      "quand": "debut",
-      "jusqua": "bible",
-      "dx": -190,
-      "taille": 0.6
-     },
-     {
-      "objet": {
-       "type": "livre",
-       "couleur": "cyan"
-      },
-      "quand": "debut",
-      "jusqua": "bible",
-      "dx": 190,
-      "taille": 0.6
-     },
-     {
-      "objet": {
-       "type": "livre",
-       "couleur": "ambre"
-      },
-      "quand": "bible",
-      "taille": 0.9
-     }
-    ]
-   },
-   {
-    "type": "heros",
-    "a_partir_de": "coran",
-    "chapitre": 1,
-    "ambiance": "calme",
-    "titres": [
-     {
-      "quand": "coran",
-      "lignes": [
-       "LE CORAN :",
-       "PAR *PASSAGES*"
-      ]
-     }
-    ],
-    "objets": [
-     {
-      "objet": {
-       "type": "livre",
-       "couleur": "cyan"
-      },
-      "quand": "coran",
-      "dx": -230,
-      "dy": -20,
-      "taille": 0.5
-     },
-     {
-      "objet": {
-       "type": "livre",
-       "couleur": "cyan"
-      },
-      "quand": "passages",
-      "dx": 0,
-      "dy": 50,
-      "taille": 0.5
-     },
-     {
-      "objet": {
-       "type": "livre",
-       "couleur": "cyan"
-      },
-      "quand": "sourates",
-      "dx": 230,
-      "dy": -20,
-      "taille": 0.5
-     }
-    ]
-   }
-  ],
-  "genese": [
-   {
-    "type": "heros",
-    "chapitre": 2,
-    "ambiance": "emerveillement",
-    "titres": [
-     {
-      "quand": "debut",
-      "lignes": [
-       "GENÈSE, *CHAPITRE 1*"
-      ]
-     },
-     {
-      "quand": "premier",
-      "lignes": [
-       "JOUR 1 :",
-       "LA *LUMIÈRE*"
-      ]
-     }
-    ],
-    "infos": [
-     {
-      "quand": "premier",
-      "texte": "GENÈSE 1, 3-5"
-     }
-    ],
-    "objets": [
-     {
-      "objet": {
-       "type": "livre",
-       "couleur": "ambre"
-      },
-      "quand": "debut",
-      "jusqua": "premier",
-      "taille": 0.9
-     },
-     {
-      "objet": {
-       "type": "lumiere"
-      },
-      "quand": "premier",
-      "taille": 0.7,
-      "dy": 30
-     }
-    ]
-   },
-   {
-    "type": "heros",
-    "a_partir_de": "quatrieme",
-    "chapitre": 2,
-    "ambiance": "emerveillement",
-    "titres": [
-     {
-      "quand": "quatrieme",
-      "lignes": [
-       "JOUR 4 : LES ASTRES"
-      ]
-     }
-    ],
-    "infos": [
-     {
-      "quand": "quatrieme",
-      "texte": "GENÈSE 1, 14-19"
-     }
-    ],
-    "objets": [
-     {
-      "objet": {
-       "type": "etoiles"
-      },
-      "quand": "quatrieme"
-     },
-     {
-      "objet": {
-       "type": "soleil"
-      },
-      "quand": "luminaires",
-      "dx": -190,
-      "taille": 0.6
-     },
-     {
-      "objet": {
-       "type": "lune"
-      },
-      "quand": "luminaires",
-      "dx": 200,
-      "taille": 0.42
-     }
-    ]
-   },
-   {
-    "type": "heros",
-    "a_partir_de": "sixieme",
-    "chapitre": 2,
-    "ambiance": "emerveillement",
-    "titres": [
-     {
-      "quand": "sixieme",
-      "lignes": [
-       "JOUR 6 :",
-       "LES *ANIMAUX*"
-      ]
-     },
-     {
-      "quand": "humain",
-      "lignes": [
-       "PUIS L'ÊTRE",
-       "*HUMAIN*"
-      ]
-     }
-    ],
-    "infos": [
-     {
-      "quand": "sixieme",
-      "texte": "GENÈSE 1, 24-31"
-     }
-    ],
-    "objets": [
-     {
-      "objet": {
-       "type": "montagne"
-      },
-      "quand": "sixieme",
-      "dy": 30,
-      "taille": 0.9
-     },
-     {
-      "objet": {
-       "type": "arbre"
-      },
-      "quand": "sixieme",
-      "dx": -150,
-      "dy": 60,
-      "taille": 0.6
-     }
-    ]
-   }
-  ],
-  "repos": {
-   "type": "heros",
-   "chapitre": 2,
-   "ambiance": "calme",
-   "titres": [
-    {
-     "quand": "debut",
-     "lignes": [
-      "L'ŒUVRE EST *ACHEVÉE*"
-     ]
-    },
-    {
-     "quand": "septieme",
-     "lignes": [
-      "JOUR 7 :",
-      "DIEU SE *REPOSE*"
-     ]
-    }
-   ],
-   "infos": [
-    {
-     "quand": "septieme",
-     "texte": "GENÈSE 2, 1-3"
-    }
-   ],
-   "objets": [
-    {
-     "objet": {
-      "type": "etoiles",
-      "graine": 4
-     },
-     "quand": "debut",
-     "dy": -30
-    },
-    {
-     "objet": {
-      "type": "montagne"
-     },
-     "quand": "debut",
-     "dy": 40
-    },
-    {
-     "objet": {
-      "type": "palmier"
-     },
-     "quand": "septieme",
-     "dx": 190,
-     "dy": 40,
-     "taille": 0.65
-    }
-   ]
-  },
-  "coran7": [
-   {
-    "type": "heros",
-    "chapitre": 3,
-    "ambiance": "emerveillement",
-    "titres": [
-     {
-      "quand": "debut",
-      "lignes": [
-       "CE QUE DIT",
-       "LE *CORAN*"
-      ]
-     },
-     {
-      "quand": "cree",
-      "lignes": [
-       "LES CIEUX ET LA TERRE",
-       "EN *6 JOURS*"
-      ]
-     }
-    ],
-    "infos": [
-     {
-      "quand": "sourate",
-      "texte": "SOURATE 7, VERSET 54"
-     }
-    ],
-    "objets": [
-     {
-      "objet": {
-       "type": "livre",
-       "couleur": "cyan"
-      },
-      "quand": "debut",
-      "jusqua": "cree",
-      "taille": 0.9
-     },
-     {
-      "objet": {
-       "type": "etoiles"
-      },
-      "quand": "cree",
-      "dy": -40
-     },
-     {
-      "objet": {
-       "type": "montagne"
-      },
-      "quand": "cree",
-      "dy": 40
-     }
-    ]
-   },
-   {
-    "type": "heros",
-    "a_partir_de": "soleil",
-    "chapitre": 3,
-    "ambiance": "emerveillement",
-    "titres": [
-     {
-      "quand": "soleil",
-      "lignes": [
-       "LES ASTRES SOUMIS À",
-       "SON *COMMANDEMENT*"
-      ]
-     }
-    ],
-    "infos": [
-     {
-      "quand": "soleil",
-      "texte": "SOURATE 7, VERSET 54"
-     }
-    ],
-    "objets": [
-     {
-      "objet": {
-       "type": "etoiles"
-      },
-      "quand": "soleil"
-     },
-     {
-      "objet": {
-       "type": "soleil"
-      },
-      "quand": "soleil",
-      "dx": -190,
-      "taille": 0.6
-     },
-     {
-      "objet": {
-       "type": "lune"
-      },
-      "quand": "lune",
-      "dx": 200,
-      "taille": 0.42
-     }
-    ]
-   }
-  ],
-  "coran50": [
-   {
-    "type": "heros",
-    "chapitre": 3,
-    "ambiance": "calme",
-    "titres": [
-     {
-      "quand": "debut",
-      "lignes": [
-       "AUSSI *6 JOURS*"
-      ]
-     },
-     {
-      "quand": "lassitude",
-      "lignes": [
-       "AUCUNE *LASSITUDE*"
-      ]
-     }
-    ],
-    "infos": [
-     {
-      "quand": "debut",
-      "texte": "SOURATE 50, VERSET 38"
-     }
-    ],
-    "objet": {
-     "type": "livre",
-     "couleur": "cyan"
-    }
-   },
-   {
-    "type": "heros",
-    "a_partir_de": "sourate#2",
-    "chapitre": 3,
-    "ambiance": "emerveillement",
-    "titres": [
-     {
-      "quand": "sourate#2",
-      "lignes": [
-       "DES ÉTAPES",
-       "EN *JOURS*"
-      ]
-     }
-    ],
-    "infos": [
-     {
-      "quand": "sourate#2",
-      "texte": "SOURATE 41, VERSETS 9-12"
-     }
-    ],
-    "objets": [
-     {
-      "objet": {
-       "type": "livre",
-       "couleur": "cyan"
-      },
-      "quand": "sourate#2",
-      "jusqua": "terre",
-      "taille": 0.9
-     },
-     {
-      "objet": {
-       "type": "montagne"
-      },
-      "quand": "terre",
-      "dy": 40,
-      "taille": 0.8
-     },
-     {
-      "objet": {
-       "type": "arbre"
-      },
-      "quand": "ressources",
-      "dx": -230,
-      "dy": 60,
-      "taille": 0.4
-     },
-     {
-      "objet": {
-       "type": "etoiles",
-       "graine": 4
-      },
-      "quand": "cieux",
-      "dy": -40
-     }
-    ]
-   }
-  ],
-  "compare": {
-   "type": "tableau",
-   "chapitre": 4,
-   "ambiance": "resolution",
-   "titres": [
-    {
-     "quand": "debut",
-     "lignes": [
-      "ON *COMPARE*"
-     ]
-    }
-   ],
-   "lignes": [
-    {
-     "quand": "createur",
-     "sujet": "QUI",
-     "bible": "DIEU CRÉE",
-     "coran": "DIEU CRÉE",
-     "accord": true
-    },
-    {
-     "quand": "6",
-     "sujet": "DURÉE",
-     "bible": "6 JOURS",
-     "coran": "6 JOURS",
-     "accord": true
-    },
-    {
-     "quand": "suit",
-     "sujet": "RÉCIT",
-     "bible": "JOUR À JOUR",
-     "coran": "PAR PASSAGES",
-     "accord": false
-    },
-    {
-     "quand": "repos",
-     "sujet": "7E JOUR",
-     "bible": "REPOS",
-     "coran": "PAS CITÉ ICI",
-     "accord": false
-    }
-   ]
-  },
-  "piege": {
-   "type": "heros",
-   "chapitre": 4,
-   "ambiance": "mystere",
-   "titres": [
-    {
-     "quand": "debut",
-     "lignes": [
-      "UNE *NUANCE*"
-     ]
-    },
-    {
-     "quand": "hebreu",
-     "lignes": [
-      "EN *HÉBREU*"
-     ]
-    },
-    {
-     "quand": "cesser",
-     "lignes": [
-      "D'ABORD :",
-      "*CESSER*"
-     ]
-    },
-    {
-     "quand": "commentaires",
-     "lignes": [
-      "SELON 2 COMMENTAIRES :",
-      "PAS UNE *FATIGUE*"
-     ]
-    }
-   ],
-   "infos": [
-    {
-     "quand": "hebreu",
-     "texte": "GENÈSE 2, 2"
-    }
-   ],
-   "objet": {
-    "type": "rouleau"
-   }
-  },
-  "outro": {
-   "type": "fin",
-   "prochain": [
-    "ADAM ET",
-    "L'ARBRE *INTERDIT*"
-   ],
-   "quand": "adam",
-   "sources_quand": "sources",
-   "objet": {
-    "type": "arbre"
-   }
-  }
- },
  "voix_libre": {
   "moteur": "kyutai-1.6b",
   "mots_exacts": [
    "Genèse",
    "Coran",
    "sourate"
-  ]
+  ],
+  "cfg": 2.0,
+  "prises": 2,
+  "tentatives": 3,
+  "ecart_mots": 0,
+  "bonus_pause": 0.0,
+  "debit": [
+   4.1,
+   5.6
+  ],
+  "cible_debit": 4.9,
+  "note_suffisante": -1.05,
+  "debit_plafond": 5.15
  },
  "voix": {
   "fournisseur": "Kyutai",
@@ -694,34 +94,155 @@
   "cfg": 2.0,
   "prises": 1,
   "respirations": {
-   "hook": 0.7,
-   "genese": 0.7,
-   "repos": 0.8,
-   "coran50": 0.9,
-   "compare": 0.9,
-   "piege": 0.8
+   "hook": 0.55,
+   "question": 1.5,
+   "grotte": 0.9,
+   "fragment": 1.4,
+   "souffle": 1.5,
+   "abime": 2.0,
+   "parole": 2.3,
+   "jour1": 1.5,
+   "jour2": 1.6,
+   "jour3": 1.6,
+   "jour4": 1.4,
+   "enigme1": 1.2,
+   "lampe": 1.5,
+   "jour5": 1.6,
+   "jour6": 0.8,
+   "humain": 1.6,
+   "ecoute": 2.0,
+   "repos": 2.2,
+   "desert": 1.6,
+   "feuillets": 1.4,
+   "portes": 1.3,
+   "coran7": 1.1,
+   "astres": 1.6,
+   "coran41": 0.9,
+   "fumee": 1.2,
+   "appel": 1.3,
+   "reponse": 1.2,
+   "cieux": 1.8,
+   "enigme2": 1.1,
+   "calcul": 1.4,
+   "coran21": 1.5,
+   "coran50": 1.8,
+   "compare": 1.0,
+   "soit": 1.6,
+   "chemin": 1.4,
+   "doute": 1.1,
+   "hebreu": 1.6
   }
  },
  "sources": [
   {
-   "editeur": "Bible Louis Segond 1910 (BibleServer)",
+   "editeur": "Bible Louis Segond 1910 (lueur.org)",
    "titre": "Genèse 1",
-   "url": "https://www.bibleserver.com/BDS.LSG/Gen%C3%A8se1",
+   "url": "https://lueur.org/bible/genese1/segond-1910?p=0",
    "extraits": [
-    "Au commencement, Dieu créa les cieux et la terre.",
-    "Que la lumière soit!",
-    "ce fut le sixième jour."
+    "il y avait des ténèbres à la surface de l'abîme, et l'esprit de Dieu se mouvait au-dessus des eaux.",
+    "le plus grand luminaire pour présider au jour, et le plus petit luminaire pour présider à la nuit",
+    "il le créa à l'image de Dieu, il créa l'homme et la femme."
    ],
-   "sert_a": "jours 1, 4 et 6 de la création (Gn 1,3-5 ; 14-19 ; 24-31)"
+   "sert_a": "jours 1 à 6 (Gn 1,1-31)"
   },
   {
    "editeur": "Bible Louis Segond 1910 (Blue Letter Bible)",
-   "titre": "Genèse 2",
-   "url": "https://www.blueletterbible.org/ls/gen/2",
+   "titre": "Genèse 1",
+   "url": "https://www.blueletterbible.org/ls/gen/1",
    "extraits": [
-    "Dieu acheva au septième jour son oeuvre, qu'il avait faite: et il se reposa au septième jour"
+    "Que la lumière soit! Et la lumière fut.",
+    "Qu'il y ait une étendue entre les eaux, et qu'elle sépare les eaux d'avec les eaux.",
+    "Que les eaux qui sont au-dessous du ciel se rassemblent en un seul lieu, et que le sec paraisse."
    ],
-   "sert_a": "achèvement et repos du septième jour (Gn 2,1-3)"
+   "sert_a": "jours 1, 2 et 3 (Gn 1,3-13)"
+  },
+  {
+   "editeur": "Bible Louis Segond 1910 (Bible Study Tools)",
+   "titre": "Genèse 1,21",
+   "url": "https://www.biblestudytools.com/lsg/genese/1-21.html",
+   "extraits": [
+    "Dieu créa les grands poissons et tous les animaux vivants qui se meuvent",
+    "il créa aussi tout oiseau ailé selon son espèce"
+   ],
+   "sert_a": "jour 5 (Gn 1,20-23)"
+  },
+  {
+   "editeur": "Bible Louis Segond 1910 (Biblia, Logos)",
+   "titre": "Genèse 1,24-25",
+   "url": "https://biblia.com/books/lsg/Ge1",
+   "extraits": [
+    "Que la terre produise des animaux vivants selon leur espèce, du bétail, des reptiles et des animaux terrestres"
+   ],
+   "sert_a": "jour 6 (Gn 1,24-31)"
+  },
+  {
+   "editeur": "Bible Louis Segond 1910 (lueur.org)",
+   "titre": "Genèse 2",
+   "url": "https://www.lueur.org/bible/genese2",
+   "extraits": [
+    "il se reposa au septième jour de toute son oeuvre, qu'il avait faite.",
+    "Dieu bénit le septième jour, et il le sanctifia"
+   ],
+   "sert_a": "jour 7 : repos, bénédiction ; la formule « un soir, un matin » n'y figure pas (Gn 2,1-3)"
+  },
+  {
+   "editeur": "Bibliothek der Kirchenväter (Université de Fribourg)",
+   "titre": "Augustin, Confessions, XIII, 36",
+   "url": "https://bkv.unifr.ch/works/cpl-251/compare/aug-conf-moreau/290/the-confessions-of-st-augustin-in-thirteen-books",
+   "extraits": [
+    "Or, le septième jour est sans soir et sans coucher"
+   ],
+   "sert_a": "le refrain du soir et du matin manque au septième jour : remarqué dès l'Antiquité"
+  },
+  {
+   "editeur": "Israel Antiquities Authority, Leon Levy Dead Sea Scrolls Digital Library",
+   "titre": "Featured scrolls : 4Q Genesis g",
+   "url": "https://www.deadseascrolls.org.il/featured-scrolls",
+   "extraits": [
+    "Among the oldest known copies of Genesis",
+    "the description of the first three days of the creation of the world",
+    "preserved for two thousand years by the hot, dry desert climate and the darkness of the caves",
+    "Date: 100–1 bce, Late Hasmonean Period"
+   ],
+   "sert_a": "le fragment de la Genèse (4Q7), daté de 100 à 1 av. J.-C. ; près de deux mille ans dans les grottes"
+  },
+  {
+   "editeur": "Dead Sea Scrolls Bible Translations",
+   "titre": "4Q7 Genesis g",
+   "url": "https://dssenglishbible.com/scroll4Q7.htm",
+   "extraits": [
+    "Location: Qumran Cave 4",
+    "Contents: Genesis 1:1-2, 4-22; 2:6-7"
+   ],
+   "sert_a": "contenu du fragment ; le verset 3 n'y est pas conservé : la vidéo n'y montre que les versets 1 et 2"
+  },
+  {
+   "editeur": "New Advent (Fathers of the Church)",
+   "titre": "Basile de Césarée, Hexaéméron, homélie VI",
+   "url": "https://www.newadvent.org/fathers/32016.htm",
+   "extraits": [
+    "now the sun's body is constructed to be a vehicle for that original light. A lamp is not fire."
+   ],
+   "sert_a": "réponse de Basile : le soleil porte une lumière créée avant lui, comme la lampe porte le feu"
+  },
+  {
+   "editeur": "Sefaria",
+   "titre": "Talmud de Babylone, Haguiga 12a",
+   "url": "https://www.sefaria.org.il/Chagigah.12a.7",
+   "extraits": [
+    "But was the light created on the first day?"
+   ],
+   "sert_a": "première énigme : la même question est posée aussi dans le Talmud (dit dans la voix, cité dans la légende) ; aucun ordre d'ancienneté n'est affirmé"
+  },
+  {
+   "editeur": "Université de Birmingham",
+   "titre": "Birmingham Qur'an manuscript dated among the oldest in the world",
+   "url": "https://www.birmingham.ac.uk/news-archive/2015/birmingham-quran-manuscript-dated-among-the-oldest-in-the-world",
+   "extraits": [
+    "to the period between AD 568 and 645 with 95.4% accuracy",
+    "Consisting of two parchment leaves, the Qur'an manuscript contains parts of Suras (chapters) 18 to 20"
+   ],
+   "sert_a": "les deux feuillets de parchemin, datés entre 568 et 645 ; écart avec le fragment de la Genèse : 568 ans au moins"
   },
   {
    "editeur": "Qurano.com, trad. Muhammad Hamidullah",
@@ -729,54 +250,77 @@
    "url": "https://qurano.com/fr/7-al-a-raf/verse-54/",
    "extraits": [
     "qui a créé les cieux et la terre en six jours, puis S'est établi",
-    "le soleil, la lune et les étoiles, soumis à Son commandement"
+    "Il couvre le jour de la nuit qui poursuit celui-ci sans arrêt."
    ],
-   "sert_a": "6 jours, le Trône, soleil, lune et étoiles soumis au commandement"
+   "sert_a": "première porte : 6 jours, le Trône, la nuit qui poursuit le jour, les astres soumis"
   },
   {
-   "editeur": "Qurano.com, trad. Muhammad Hamidullah",
-   "titre": "Sourate 50 (Qaf), verset 38",
-   "url": "https://qurano.com/fr/50-qaf/verse-38/",
+   "editeur": "King Saud University, trad. Muhammad Hamidullah",
+   "titre": "Sourate 41, versets 9 à 11",
+   "url": "https://quran.ksu.edu.sa/translations/french/477.html",
    "extraits": [
-    "en six jours, sans éprouver la moindre lassitude"
+    "celui qui a créé la terre en deux jours",
+    "lui assigna ses ressources alimentaires en quatre jours d'égale durée",
+    "Venez tous deux, bon gré, mal gré"
    ],
-   "sert_a": "6 jours, aucune lassitude"
-  },
-  {
-   "editeur": "Qurano.com, trad. Muhammad Hamidullah",
-   "titre": "Sourate 41 (Fussilat), verset 9",
-   "url": "https://qurano.com/fr/41-fussilat/verse-9/",
-   "extraits": [
-    "celui qui a créé la terre en deux jours"
-   ],
-   "sert_a": "étape : la terre"
-  },
-  {
-   "editeur": "Qurano.com, trad. Muhammad Hamidullah",
-   "titre": "Sourate 41, verset 10",
-   "url": "https://qurano.com/fr/41-fussilat/verse-10/",
-   "extraits": [
-    "et lui assigna ses ressources alimentaires en quatre jours d'égale durée"
-   ],
-   "sert_a": "étape : les ressources"
-  },
-  {
-   "editeur": "Qurano.com, trad. Muhammad Hamidullah",
-   "titre": "Sourate 41, verset 11",
-   "url": "https://qurano.com/fr/41-fussilat/verse-11/",
-   "extraits": [
-    "Il S'est ensuite adressé au ciel qui était alors fumée"
-   ],
-   "sert_a": "ordre : « puis 7 cieux »"
+   "sert_a": "deuxième porte : la terre, les montagnes, les ressources, la fumée, l'appel et la réponse ; jours 2 et 4"
   },
   {
    "editeur": "Qurano.com, trad. Muhammad Hamidullah",
    "titre": "Sourate 41, verset 12",
-   "url": "https://qurano.com/fr/41-fussilat/verse-12/",
+   "url": "https://qurano.com/fr/41-fussilat/2/",
    "extraits": [
-    "Il décréta d'en faire sept cieux en deux jours"
+    "Il décréta d'en faire sept cieux en deux jours",
+    "Et Nous avons décoré le ciel le plus proche de lampes"
    ],
-   "sert_a": "étape : 7 cieux. Nombres 2, 4, 2 volontairement non dits : leur total (6, les 4 jours incluant les 2 premiers) est une explication de commentateurs, pas le texte"
+   "sert_a": "deuxième porte : 7 cieux en 2 jours, lampes du ciel le plus proche"
+  },
+  {
+   "editeur": "Quran.com, tafsir d'Ibn Kathir (abrégé)",
+   "titre": "Tafsir de 41:9-12",
+   "url": "https://quran.com/41:11/tafsirs/en-tafisr-ibn-kathir",
+   "extraits": [
+    "This was on Tuesday and Wednesday, which together with the two previous days add up to four days."
+   ],
+   "sert_a": "deuxième énigme : 2 + 4 + 2, et la réponse d'Ibn Kathir (XIVe siècle)"
+  },
+  {
+   "editeur": "Université de Copenhague, base Islam in the Horn of Africa (renvoie à l'Encyclopaedia of Islam, 2e et 3e éd.)",
+   "titre": "Ibn Kathīr, fiche 1650",
+   "url": "https://islhornafr.tors.ku.dk/backend/people/1650",
+   "extraits": [
+    "Syrian scholar of tafsīr, ḥadīṯ and history.",
+    "Place of activity Damascus / Dimašq"
+   ],
+   "sert_a": "deuxième énigme : Ibn Kathir, commentateur, à Damas (étiquette du plan EtudeDamas)"
+  },
+  {
+   "editeur": "Quran.com, trad. Muhammad Hamidullah",
+   "titre": "Sourate 21, verset 30",
+   "url": "https://quran.com/fr/21:30/tafsirs/en-tafsir-maarif-ul-quran",
+   "extraits": [
+    "les cieux et la Terre formaient une masse compacte",
+    "Ensuite Nous les avons séparés et fait de l'eau toute chose vivante."
+   ],
+   "sert_a": "troisième porte"
+  },
+  {
+   "editeur": "Surahquran.com, trad. Muhammad Hamidullah",
+   "titre": "Sourate 50, verset 38",
+   "url": "https://surahquran.com/Surah-50-ayah-38-lang-en.html",
+   "extraits": [
+    "en six jours, sans éprouver la moindre lassitude"
+   ],
+   "sert_a": "dernière porte : aucune lassitude"
+  },
+  {
+   "editeur": "Surahquran.com, trad. Muhammad Hamidullah",
+   "titre": "Sourate 2, verset 117",
+   "url": "https://surahquran.com/french-aya-117-sora-2.html",
+   "extraits": [
+    "Lorsqu'Il décide une chose, Il dit seulement: «Sois», et elle est aussitôt."
+   ],
+   "sert_a": "face à face : une parole suffit"
   },
   {
    "editeur": "Dar al-Ifta (Égypte)",
@@ -804,13 +348,22 @@
     "Here rested means “to cease, stop, bring to an end,”"
    ],
    "sert_a": "deuxième avis sur le sens du verbe ; NB : le même commentaire voit un sens de repos en Exode 31,17"
+  },
+  {
+   "editeur": "Bible Louis Segond 1910 (lueur.org)",
+   "titre": "Ésaïe 40,28",
+   "url": "https://www.lueur.org/bible/esaie40?p=0",
+   "extraits": [
+    "Il ne se fatigue point, il ne se lasse point"
+   ],
+   "sert_a": "dans la Bible aussi, Dieu ne se fatigue pas"
   }
  ],
- "calcul": "aucun calcul",
- "images": "Lieux, astres et livres en ombres, illustratifs, tailles non à l'échelle. Ni Dieu, ni prophète, ni silhouette humaine ; le Trône et l'être humain sont dits mais jamais dessinés. Livre ambre = Bible, livre cyan = Coran (code couleur de la série).",
+ "calcul": "2 + 4 + 2 = 8 (41:9, 41:10, 41:12) ; écart minimal entre les deux manuscrits : 1 av. J.-C. à 568 = 568 ans",
+ "images": "Voyage en papier découpé : le spectateur traverse les deux livres, une lanterne à la main (jamais montrée tenue par quelqu'un). Ni Dieu, ni prophète, ni ange, ni silhouette humaine ; le Trône et l'être humain sont dits, jamais dessinés. Tailles et distances non à l'échelle. Bible = or ; Coran = bleu nuit et turquoise.",
  "publication": {
-  "titre": "La création en 6 jours : la Genèse et le Coran",
-  "legende": "La création en 6 jours : que dit la Genèse, que dit le Coran ? UN RÉCIT, DEUX TEXTES, épisode 1.\nÀ lire : Genèse 1 et 2,1-3 ; Coran 7:54, 41:9-12 et 50:38. Traductions : Segond 1910, Hamidullah. Sur le verbe hébreu : NET Bible, United Bible Societies.\n#unrecitdeuxtextes #bible #coran #culturegenerale #apprendresurtiktok",
+  "titre": "Voyage au début du monde : la Genèse et le Coran",
+  "legende": "Voyage au début du monde : 7 jours dans la Genèse, 4 portes dans le Coran, 2 énigmes. UN RÉCIT, DEUX TEXTES, épisode 1.\nÀ lire : Genèse 1 et 2,1-3, Ésaïe 40,28 ; Coran 7:54, 41:9-12, 21:30, 50:38 et 2:117. Traductions : Segond 1910, Hamidullah.\nPour les énigmes : Talmud, Haguiga 12a ; Basile de Césarée, Hexaéméron 6 ; Ibn Kathir sur 41:9-12.\n#unrecitdeuxtextes #bible #coran #culturegenerale #documentaire",
   "contenu_ia": true
  },
  "prochain": "Adam et l'arbre interdit (Genèse 2,4 à 3,24 ; Coran 2:30-39, 7:11-27, 20:115-123)"

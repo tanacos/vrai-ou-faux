@@ -4,7 +4,7 @@ Demande de Nathan (26/12/2026) : « beaucoup plus visuel, de l'animation, du mot
 la série sur les livres religieux. Avant : des pictogrammes posés sur du noir (69 % de l'écran vide, 1,5 % en mouvement). Depuis : un film
 plein écran, en papier découpé éclairé de l'intérieur, dont chaque plan raconte la phrase qu'on entend.
 
-**Modèle à lire en entier avant d'écrire : `series/textes/ep01/film.py`** (22 plans sur mesure) puis `moteur/film/plans.py` (modèles).
+**Modèle à lire en entier avant d'écrire : `series/textes/ep01/film.py`** (43 plans, documentaire long) puis `moteur/film/voyage.py` et `plans.py`.
 Pour la cuisine : `series/assiette/ep02/film.py` et `ep01/film.py` (24 et 22 plans), puis la section « Cuisine » ci-dessous.
 
 ## Dépendances (à chaque nouvelle machine)
@@ -15,7 +15,8 @@ Pour la cuisine : `series/assiette/ep02/film.py` et `ep01/film.py` (24 et 22 pla
 
 1. **Une phrase = une image qui la montre.** Lis la narration à voix haute, note pour chaque proposition ce qu'on *voit* : un lieu, un geste
    d'objet, une lumière qui change. « Le jour baisse » : l'heure change sur le mot. « Il oublie » : la flamme faiblit.
-2. **14 à 24 plans** pour 80 à 90 s ; 2 à 7 s chacun, jamais plus de 9. Deux plans qui se suivent n'ont ni le même cadre ni la même couleur.
+2. **14 à 24 plans** pour 80 à 90 s ; 2 à 7 s chacun, jamais plus de 9 (documentaire long de la série « textes » : voir plus bas). Deux plans qui se suivent n'ont ni le
+   même cadre ni la même couleur.
 3. **Tout bouge, tout le temps, pour une raison** : caméra (`travelling`), eau, feuillage, bêtes, météo, lumière. Aucun plan figé, même calme.
 4. **Trois profondeurs au moins** : lointain, sujet, premier plan flou. C'est la parallaxe qui donne l'impression de film.
 5. **Un moment fort par texte** (l'orage éclate, la mer s'ouvre, la porte s'ouvre) avec son bruitage et son accord de musique.
@@ -111,7 +112,7 @@ proportionnelle à `t` absolu (utiliser `t - self.t0`) ; épis ou troncs isolés
 Bruitages (`son.py`, `BRUITS`) : pour la cuisine, bouillon, sous_eau, plouf, gresille, pschit, embrase, tic, couteau, coupe, grains, butee, presse, morceau, chute, vapeur, brume, larme, frigo, nerf ; pour tous, ouverture, nuit, vent, mer_nuit, lac, savane, jardin, pluie, tonnerre, feu, fumee, terre, effondrement, vide, montee, lumiere, accord,
 accord_doux, impact_doux, souffle, souffle_doux, pages, parchemin, calame, goutte, fil, trace, perle, pierre, medaillon, lampes, etoile, etoiles, carillon, cloche, porte, arcs,
 elevation, passage, fracture, roue, mecanique, pousse, pas_lourds, pas_sable, marteau, trompe, serpent. Les modèles posent déjà les leurs.
-`MUSIQUE` : suite de sections sans trou. Accords : Dm D Dsus Bb Bb7 F C Gm G Bm A7 Em Am B7. Genres : tension, elan, ample, calme, corde. Mêmes harmonies pour les deux textes.
+`MUSIQUE` : suite de sections sans trou (sauf silence voulu du documentaire long). Accords : Dm D Dsus Bb Bb7 F C Gm G Bm A7 Em Am B7. Genres : tension, elan, ample, calme, corde. Mêmes harmonies pour les deux textes.
 
 ## Contrôles (bloquants)
 
@@ -119,6 +120,48 @@ elevation, passage, fracture, roue, mecanique, pousse, pas_lourds, pas_sable, ma
 de l'écran en mouvement, plus de 6 s par plan en moyenne, plus de 1,6 s presque immobile, un texte hors zone ou superposé, une voix couverte. Un seuil atteint de
 justesse n'est pas un but : l'épisode 1 fait 10 % de noir et 31 % de mouvement. Regarde toujours `sortie/planche.jpg` puis 6 à 8 images en grand (`images`), avec ces questions :
 comprend-on la phrase **sans le son** ? le sujet est-il lisible en une demi-seconde ? un bord carré, un objet coupé, une forme qui évoque une personne ? deux plans se ressemblent-ils ?
+
+## Documentaire long : « un voyage dans les livres » (série « textes », depuis le 29/12/2026)
+
+Nathan, sur la version de 90 s : « beaucoup trop rapide et pas assez dans le détail, je veux […] une vidéo documentaire, comme un voyage à travers les livres, une expérience
+vivante et d'aventure ». Mesuré : la voix n'était pas rapide (4,7 syllabes/s), c'est la **densité** qui l'était (22 plans de 4 s, 13 % de silence, titre + compteur + référence + sous-titre
+en même temps, 3 jours sur 7 sautés). Donc :
+
+- **4 à 5 min, 36 à 46 plans de 5 à 11 s** (12,5 s au plus, 9 s en moyenne au plus), ≈ 25 à 30 % de silence. Seuils propres à la série dans `config.json` → `textes`
+  (`duree_min_s`, `duree_max_s`, `plan_long_s`, `plan_moyen_max_s`, `immobile_max_s`, `mots_par_minute`), appliqués par `valider` et `tout`.
+- **Le spectateur est le voyageur** : la caméra entre (grotte, encre d'un parchemin, porte qui s'ouvre), plonge, lève les yeux, se retourne. On ne montre jamais qui tient la lanterne.
+- **Chaque silence a son événement** : la lumière jaillit après la parole, les montagnes se posent, la fumée s'enroule. Rien d'important ne se passe seulement pendant la voix.
+- **Peu de texte** : titre d'étape 4 s (`Jour.annonce` dans `ep01/film.py`), puis image libre ; `Y.legende(img, t, t0, t1, "Fragment 4Q7 (évocation)", "Copié entre …")` pour un lieu, un objet
+  daté ou un auteur (y 960 à 1040). Un objet réel redessiné s'annonce « (évocation) ».
+- Réglages en tête du `film.py` : `LANTERNE = (repère où elle s'éteint, repère où elle se rallume)` remplace l'en-tête par le **carnet de voyage** (chemin en pointillé, une escale par chapitre) ;
+  `QUEUE = 2.0` secondes d'image après le dernier mot ; `GRAIN = .62` (moins de grain : plus de débit pour les détails) ; `FIN_CHAPITRES` après l'outro. `MUSIQUE` peut laisser des trous : le noir, le septième jour.
+- Encodage : plans intermédiaires presque sans perte, puis **un** encodage final en deux passes au débit calculé pour rester sous 95 Mio (limite de GitHub).
+
+Accessoires de `voyage.py` : `Lanterne` (allumée, soufflée, rallumée), `fumee_filet`, `eclairer` (lumière qui sculpte une image sombre), `relief_monde` + `Relief3D` (petit monde qui se dresse sur un `T.Livre`),
+`anneau_roche` (parois de grotte en strates ; en les empilant à des `z` croissants, on y entre), `jarre`, `rouleau`, `fragment` (parchemin et vrai texte hébreu, relu), `mur_etude`, `tableau(jour)` (scène dans une arche d'or),
+`MerPlafond`, `Gouttes`, `corail`, `GrandPoisson`, `Banc`, `Lezard`, `OiseauHaut` (oiseaux vus d'en bas, à préférer à `F.Vol`), `strates` et `Tourbillon` (matière informe en feuilles de papier),
+`feuille_parchemin` (grande feuille claire), `mur_etude(…, brise=True)` (fenêtre en arc brisé à treillis étoilé : pendant de la fenêtre en plein cintre), `recadrer(img, z, cx, cy)` (approche ou recul de caméra),
+et **`PorteMonde`** : une porte étoilée porte le numéro d'une sourate, s'éclaire quand la voix le dit, s'ouvre, et la caméra entre dans `monde(t)`. Dans `ep01/film.py`, à reprendre : `RoueDesJours` (refrain
+« un soir, un matin »), `MondeFumee` (terre, montagnes qu'on pose, ciel de fumée), `SeptCieux`, `Lampes` (un compte de jours qu'on voit), `feuillet` (page ancienne, traits abstraits), `CheminCoran` (une scène qui gagne un détail par passage),
+**`CarteVoyage`** (la carte de l'épisode à l'encre : chaque étape a son dessin et son nom, une petite lanterne trace le chemin pendant que la voix pose la question ; à refaire à chaque épisode avec ses propres étapes, puis
+on entre dans la première), `LampeBasile` et `EtudeDamas` (la table de travail d'un commentateur : même place, même lumière des deux côtés, aucun personnage).
+
+Pièges constatés : un voile de sous-titres assombrit un seul des deux livres posés côte à côte (`force_st = .40`, ou les livres sous y = 1250) ; un nuage ou une étoile de décor avant son heure ; deux plans
+voisins bleu nuit ; une texture dont l'ombre est coupée (marges de 60 px au moins) ; un attribut `self.ta` écrasé par la classe mère ; un élément qui n'est dessiné qu'à partir d'un certain moment de l'approche
+(regarder aussi les premières images de chaque plan, pas seulement son milieu). Temps de calcul : ≈ 0,45 s par image, soit ≈ 35 min pour 8 000 images sur 2 cœurs.
+
+### Ce que la contre-vérification des images a corrigé (ép. 1, 29/12/2026) : à relire avant de dessiner un épisode
+
+- **Une lumière sans soleil** ne doit pas ressembler à un lever de soleil : ni foyer à l'horizon, ni rayons, ni traînée sur l'eau, ni ciel orange. Elle emplit toute l'ouverture (`JourUn`, `D.vignette(1)`).
+- **Pas d'étoile à six branches** dans un décor : on y lit l'étoile de David. Huit branches pour la géométrie islamique ; et aucune étoile décorative là où le texte place des lampes (`SeptCieux`).
+- **Deux textes côte à côte, jamais l'un au-dessus de l'autre**, et les sous-titres sur un sol commun et neutre : sinon une phrase sur la Bible s'écrit sur la moitié Coran, ou l'inverse (`moitie()` dans `ep01/film.py`).
+- **La parole d'origine des deux côtés** (« יהי אור », « كُن »), à la même taille : montrer l'hébreu et jamais l'arabe est un déséquilibre. Seulement des mots exacts, relus ; jamais de faux texte.
+- **Une réponse porte son auteur à l'écran** pendant toute la démonstration (« LA RÉPONSE DE BASILE », « LA RÉPONSE D'IBN KATHIR »), jamais comme un fait.
+- **Une absence se montre par un effacement**, pas par un arrêt sur le contraire : l'anneau « soir, matin » du septième jour pâlit, il ne s'arrête pas sur « matin ».
+- **« Là-haut »** : ne pas monter vers une lumière quand on parle du Trône ; clarté égale, sans direction.
+- Montagnes : plusieurs sommets et des cols (`pic()`), sinon on lit des pyramides ; pas de pluie ni de gouttes que le texte ne dit pas ; un sable strié et brillant se lit comme une mer.
+- Une information utile au raisonnement reste au moins 2 s : la rosette « 6 » accompagne toute la phrase, la première porte revient dans la seconde énigme avec son « 6 jours ».
+- Même lumière pour les deux textes : `python3 series/textes/fabriquer.py clarte DOSSIER S1 S2` (écart accepté : moins de 1,5 fois).
 
 ## Cuisine (série « LA SCIENCE DANS L'ASSIETTE », depuis le 28/12/2026)
 

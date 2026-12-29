@@ -73,7 +73,14 @@
       "18:00"
     ],
     "file_max": 2,
-    "duree_min_s": 61,
-    "duree_max_s": 95
+    "duree_min_s": 200,
+    "duree_max_s": 300,
+    "plan_long_s": 12.5,
+    "plan_moyen_max_s": 9.0,
+    "immobile_max_s": 3.0,
+    "mots_par_minute": [
+      115,
+      160
+    ]
   }
 }

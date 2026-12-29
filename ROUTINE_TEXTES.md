@@ -22,8 +22,10 @@ séries ont leurs routines : ne touche ni à leurs journaux ni à leurs publicat
    - `action: "nouveau"` → étape 1, avec `sujet_impose` (annoncé à la fin de l'épisode précédent).
 3. Avant de fabriquer, lance `python3 moteur/publier.py creneau --serie textes /tmp/posts.json` : si aucun créneau n'existe,
    arrêt propre (quota atteint).
-4. Lis en entier `series/textes/LISEZMOI.md` (règles, programme), **`moteur/film/FILM.md`** (le documentaire animé, demandé par
-   Nathan le 26/12/2026), `moteur/film/plans.py`, et l'exemple `series/textes/ep01/` dont `film.py`. Ajoute une ligne en tête de
+4. Lis en entier `series/textes/LISEZMOI.md` (règles, programme), **`moteur/film/FILM.md`** dont la section « Documentaire long », `moteur/film/voyage.py`,
+   `moteur/film/plans.py`, et l'exemple `series/textes/ep01/` : `narration.txt`, `episode.json`, `film.py`. **Format demandé par Nathan le 29/12/2026** :
+   « une vidéo documentaire, comme un voyage à travers les livres, une expérience vivante et d'aventure » ; la version de 90 s était « beaucoup trop
+   rapide et pas assez dans le détail ». Ajoute une ligne en tête de
    `journal_des_runs_textes.md` (« démarré »), commit, push.
 
 ## 1. Sujet
@@ -40,23 +42,30 @@ corrige le programme. Un livre sans parallèle net se traite comme tel.
   chrétien ou musulman, ne sert jamais de preuve. Wikipédia sert à trouver des sources, pas à prouver.
 - Extraits exacts et courts dans `sources[].extraits`. Au moindre doute non résolu, retire l'affirmation.
 
-## 3. Script
+## 3. Script : un voyage de 4 à 5 minutes
 
-`series/textes/epNN/` sur le modèle de `ep01` : `narration.txt` (8 ou 9 paragraphes, 235 à 250 mots, sans point de suspension
-ni balise, « sourate 7, au verset 54 » en toutes lettres) et `episode.json` (`"theme": "textes"`, `livre_biblique`, `passages`, `blocs`,
-`voix_libre` recopié de `ep01`, `sources`, `images`, `prochain` ; plus de `scenes` : les images sont dans `film.py`). Temps de parole
-équilibré entre les deux textes. **Écris pour l'image** : des lieux, des gestes, des objets que le passage nomme, une action par phrase ;
-une phrase abstraite de temps en temps seulement. Rien d'ajouté au texte pour faire joli.
-Légende : accroche + « UN RÉCIT, DEUX TEXTES, épisode N. », puis « À lire : » et les références, les traductions, et les
-mots-dièse dont `#unrecitdeuxtextes` (indispensable au comptage). Lance ensuite
-`python3 moteur/publier.py journal series/textes/epNN --statut écrit`, commit, push.
+`series/textes/epNN/` sur le modèle de `ep01` : `narration.txt` (32 à 42 blocs d'une à trois phrases, 620 à 760 mots, sans point de suspension ni balise)
+et `episode.json` (`"theme": "textes"`, `livre_biblique`, `passages`, `blocs`, `voix_libre` et `voix` recopiés de `ep01`, `sources`, `images`, `prochain`).
+
+1. **On avance, on ne résume pas.** Le spectateur est le voyageur : « on lève la lanterne », « on ressort dans le désert », « deuxième porte ». Présent, phrases courtes,
+   des lieux et des gestes. Une étape à la fois, dans l'ordre du texte ; **aucune étape sautée** (la version de 90 s avait sauté 3 jours sur 7).
+2. **Parcours** : départ et question ; un lieu réel et un objet daté (grotte, fragment, codex), avec sa source ; le récit biblique étape par étape ; une traversée ;
+   un second objet daté ; le Coran, une sourate = une **porte** ; les deux livres côte à côte ; une nuance sur un mot ou un verset ; l'étape suivante.
+3. **Deux énigmes**, une par texte, de même ton : la question est posée dans la tradition (Talmud, Père, commentateur), la réponse est **attribuée** (« pour lui »), jamais
+   donnée comme la vérité. Une question fermée suivie d'une seule réponse est un verdict caché.
+4. **De vraies respirations** : `voix.respirations`, un silence après chaque bloc, 0,5 à 1,2 s dans une même scène, 1,4 à 2,2 s après une étape ou un moment fort (≈ 50 s au total). 115 à 160 mots par
+   minute, silences compris (`valider` le contrôle). Dans le silence, l'image et le son continuent.
+5. Temps de parole équilibré entre les deux textes, même verbe pour le même fait (« Dieu crée les cieux et la terre » des deux côtés).
+
+Légende : accroche + « UN RÉCIT, DEUX TEXTES, épisode N. », puis « À lire : » et les références, les traductions, et les mots-dièse dont `#unrecitdeuxtextes`
+(indispensable au comptage). Lance ensuite `python3 moteur/publier.py journal series/textes/epNN --statut écrit`, commit, push.
 
 ## 4. Film : le documentaire animé (le cœur du travail)
 
-1. **Découpage**, avant tout code : un tableau « phrase → ce qu'on voit → modèle ou plan sur mesure → moment fort → son », 14 à 24
-   plans. Relis-le : chaque image se comprend-elle sans le son ? Deux plans voisins se ressemblent-ils ? Une image dit-elle plus que le verset ?
-2. **`series/textes/epNN/film.py`** selon `FILM.md` : modèles de `plans.py` réglés pour l'épisode, et au moins 5 plans écrits pour lui.
-   Un objet qui manque se dessine dans `moteur/film/objets.py` et servira aux épisodes suivants.
+1. **Découpage**, avant tout code : un tableau « bloc → ce qu'on voit → ce qui bouge pendant le silence → son », 36 à 46 plans de 5 à 11 s.
+   Relis-le : chaque image se comprend-elle sans le son ? Deux plans voisins se ressemblent-ils ? Une image dit-elle plus que le verset ?
+2. **`series/textes/epNN/film.py`** selon `FILM.md` (section « Documentaire long ») : accessoires de `voyage.py`, modèles de `plans.py`, et au moins 12 plans
+   écrits pour l'épisode. Écris et regarde par paquets de 5 ou 6 plans. Un objet qui manque se dessine dans le moteur et servira aux épisodes suivants.
 3. Contrôle au fur et à mesure, sans attendre la fin :
 ```bash
 python3 series/textes/fabriquer.py provisoire series/textes/epNN          # chronologie estimée, sans voix
@@ -64,7 +73,8 @@ python3 series/textes/fabriquer.py valider    series/textes/epNN          # "ok"
 python3 series/textes/fabriquer.py images     series/textes/epNN 0 4.2 9  # images finales en grand : sortie/images.jpg
 python3 series/textes/fabriquer.py apercu     series/textes/epNN          # planche, audit, mesures : tout « OK » exigé
 ```
-4. Regarde (`Read`) `sortie/planche.jpg` et au moins 8 images en grand. Reprends tout plan vide, immobile, illisible ou qui ressemble à son
+4. Regarde (`Read`) `sortie/planche.jpg`, **les planches d'une image par seconde** (`fabriquer.py planches` : les premières images d'un plan cachent souvent un défaut que
+   son milieu ne montre pas) et au moins 20 images en grand. Reprends tout plan vide, immobile, illisible ou qui ressemble à son
    voisin : **au moins un tour de corrections**, toujours. Vérifie la 1re image : c'est la miniature. **Aucune représentation humaine ou divine.**
 5. Commit et push de `film.py` (statut `écrit`) : une coupure ne fait rien perdre.
 
@@ -72,6 +82,10 @@ Temps ou outils insuffisants pour finir : pousse l'état, garde le statut, rappo
 **L'ancien rendu (pictogrammes sur fond noir) ne sert plus jamais pour cette série.**
 
 ## 5. Contre-vérification indépendante (obligatoire, avant la voix)
+
+Deux passages du même agent : d'abord le **texte** (ci-dessous), puis les **images**, avec les planches d'une image par seconde. Pour les images, demande-lui de vérifier, instant par instant :
+fidélité (rien avant son heure, rien que le passage ne dise pas), respect, neutralité (même taille, même lumière, même place), textes affichés, défauts visuels. Le 29/12/2026, ce second passage
+a trouvé 4 défauts bloquants que la relecture du script ne pouvait pas voir (liste dans `FILM.md`, « Ce que la contre-vérification des images a corrigé »).
 
 `python3 moteur/rp/dossier.py series/textes/epNN > /tmp/dossier_epNN.txt`, puis un agent (`Agent`, `general-purpose`) qui n'a
 pas vu ta recherche : « Lis /tmp/dossier_epNN.txt et series/textes/LISEZMOI.md. Ouvre chaque URL et relis chaque verset cité.
@@ -91,17 +105,17 @@ setsid nohup python3 moteur/voix_libre.py generer series/textes/epNN --declarer 
   > /tmp/voix_epNN.log 2>&1 < /dev/null & disown
 sleep 480; tail -3 /tmp/voix_epNN.log
 ```
-Compte 20 à 40 minutes. Exigé : une dernière ligne avec `"tout_verifie": true` et `"declare": true`. Voix impossible (réseau) : statut
+Compte 1 h à 1 h 45 (40 blocs, plusieurs prises chacun) : lance-la dès que l'étape 5 est passée et écris les plans pendant ce temps. Exigé : une dernière ligne avec `"tout_verifie": true` et `"declare": true`. Voix impossible (réseau) : statut
 `en attente de voix` (`python3 moteur/publier.py journal series/textes/epNN --statut "en attente de voix"`), push,
-rapport. Ajoute dans `episode.json` → `voix` des `respirations` (0,8 à 1,3 s après les révélations). Point de
+rapport. Point de
 sauvegarde : `python3 moteur/publier.py journal series/textes/epNN --statut "voix faite"`, commit, push.
 
-## 7. Fabrication complète (≈ 20 à 30 min)
+## 7. Fabrication complète (≈ 50 min)
 
 ```bash
 python3 series/textes/fabriquer.py voix    series/textes/epNN      # alignement ≥ 90 % exigé
 python3 series/textes/fabriquer.py valider series/textes/epNN      # les plans se recalent seuls sur la vraie voix
-python3 series/textes/fabriquer.py images  series/textes/epNN 0 …  # 8 moments forts, à regarder avant le rendu
+python3 series/textes/fabriquer.py images  series/textes/epNN 0 …  # 15 moments forts, à regarder avant le rendu
 setsid nohup python3 series/textes/fabriquer.py tout series/textes/epNN > /tmp/fab_epNN.log 2>&1 < /dev/null & disown
 sleep 480; tail -3 /tmp/fab_epNN.log
 ```
@@ -162,7 +176,7 @@ Titre, date et heure de publication, lien de la vidéo, passages comparés, une 
 ## Interdits absolus
 
 - Publier sans statut `conforme`, sans voix vérifiée ou sans « aucun écart » à l'étape 5 ; publier à moins de 48 h.
-- Publier un épisode sans `film.py`, abaisser un seuil d'animation (`SEUILS`) ou contourner un contrôle pour passer.
+- Publier un épisode sans `film.py`, abaisser un seuil (`SEUILS`, `config.json` → `textes`) ou contourner un contrôle pour passer ; revenir au format de 90 s.
 - Citer un verset non relu pendant ce run ; inventer une source, un extrait, une référence ou un parallèle.
 - Juger une religion, dire laquelle a raison, se moquer, chercher à convertir ; représenter Dieu, un prophète ou un ange.
 - Modifier ou supprimer une publication Metricool existante (sauf la tienne, de ce run) ; changer `quota_mensuel`.

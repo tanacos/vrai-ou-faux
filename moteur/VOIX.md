@@ -16,6 +16,7 @@ Deux voix possibles ; tout le reste (montage, sous-titres, mixage, contrôles) s
 python3 moteur/voix_libre.py diagnostic                          # {"ok": true} si tout est prêt, sinon ce qui manque
 python3 moteur/voix_libre.py installer                           # paquets + ffmpeg, puis diagnostic (code 0 = prêt)
 python3 moteur/voix_libre.py generer DOSSIER_DE_L_EPISODE --declarer
+#   interrompu en route : relancer la même commande, les paragraphes déjà vérifiés sont repris (voix/partiel, hors dépôt)
 python3 moteur/voix_libre.py generer DOSSIER --declarer --refaire bloc1,bloc2   # ne refait que ces paragraphes
 python3 moteur/voix_libre.py generer DOSSIER --declarer --refaire auto          # ceux dont le texte a changé
 python3 moteur/voix_libre.py horodater DOSSIER                   # refait les mots horodatés d'une prise, bloc par bloc
@@ -156,7 +157,14 @@ Deux causes, deux leviers :
 
 `voix_libre.debit` = `[4.9, 6.1]` : une prise hors de cette plage est refaite, et la plus fluide des prises est gardée (`vf/diction.py` : débit, pauses, mélodie). La commande `voix` de
 `series/assiette/fabriquer.py` mesure la voix montée, `valider` et `tout` refusent un épisode dont la voix est trop lente, trop rapide ou coupée par une pause de plus d'une seconde.
-Sans ces clés dans `episode.json`, rien ne change : « Vrai ou faux ? » et « UN RÉCIT, DEUX TEXTES » gardent leur diction.
+Sans ces clés dans `episode.json`, rien ne change : « Vrai ou faux ? » garde sa diction.
+
+**Documentaire long (« UN RÉCIT, DEUX TEXTES », 29/12/2026)** : une voix posée, jamais traînante, et de vrais silences *entre* les blocs, pas dans les phrases. Réglages de `ep01` :
+`ecart_mots` 0, `bonus_pause` 0, `cfg` 2.0 (à 3.0 la même voix passe de 4,2 à 5,1 syllabes/s sur « La terre est informe et vide », de 4,9 à 5,4 sur le jour 2), `debit` `[4.1, 5.6]`, `prises` 2,
+`tentatives` 3, et **`cible_debit` 4.9** : le débit autour duquel la meilleure prise est choisie (5,4 sans cette clé). `note_suffisante` −1,05 évite une deuxième prise quand la première est déjà bonne.
+**`debit_plafond` 5.15** : un paragraphe dit plus vite est ralenti jusque-là (12 % au plus, même hauteur, mots horodatés compris) ; toute la narration garde la même allure.
+Un siècle écrit en chiffres romains par la transcription (« IVe » pour « quatrième ») ne fait plus refuser une bonne prise (`sans_romains`).
+La commande `voix` de `series/textes/fabriquer.py` mesure **bloc par bloc** (`diction.mesurer_blocs`) : une respiration voulue (`voix.respirations`) ne compte ni comme une pause ni comme une lenteur.
 
 Autre moteur essayé le même jour, non retenu : VoxCPM2 (Apache 2.0, 48 kHz) : débit comparable (5,0 à 5,2), 29 pauses/min en clonage simple, 12 à 14 fois le temps réel sur 2 cœurs, PyTorch 2.8 exigé.
 

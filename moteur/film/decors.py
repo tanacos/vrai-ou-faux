@@ -181,21 +181,20 @@ def vignette(jour, w=360, h=560):
         t, yy = colline(w + 60, 260, h, amp, g, fr, genre, c0, c1, plantes, herbe, bord=("FFE0A8", .45, 2), ombre=(0, -4, 9, .35))
         pose(t, w / 2, y, .5, 260 / t.shape[0])
         return yy
-    if jour == 1:
-        f([(0, "0B1026"), (.42, "3A3358"), (.56, "F5B65E"), (.60, "FFE9B0"), (.62, "3E4A6A"), (1, "0A1228")])
-        for k in range(26):
-            a = math.pi + math.pi * (k + .5) / 26
-            c = Dessin(w, h)
-            L = h * (.62 if k % 2 else .44)
-            c.ligne([(w / 2, h * .60), (w / 2 + math.cos(a - .035) * L, h * .60 + math.sin(a - .035) * L), (w / 2 + math.cos(a + .035) * L, h * .60 + math.sin(a + .035) * L)], True).plein()
-            N.poser(img, decoupe(c.alpha() * .30, "FFE9B0", "FFD27A", ombre=None, relief=0, grain=0), [[1, 0, 0], [0, 1, 0]], 1, mode=1)
-        hl(w / 2, h * .60, w * .30, "FFE3A0", 1.2)
+    if jour == 1:                                                                  # la lumière séparée des ténèbres (Gn 1, 4) : ni foyer ni rayon, sinon on y lit un lever de soleil
+        f([(0, "0C1230"), (.6, "1B2756"), (1, "0A1026")])
+        y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+        lim = w * .50 + 20 * np.sin(y / 58 + .6) + 7 * np.sin(y / 21)
+        m = np.clip(lim - x + .5, 0, 1)[..., None]
+        jour_ = degrade([(0, "FFF6DE"), (.6, "FFE8B8"), (1, "FFF0CC")], h)[:, None] * (.93 + .07 * np.clip((lim - x) / (w * .5), 0, 1))[..., None]
+        img[:] = img * (1 - .55 * np.exp(-np.maximum(x - lim, 0) / 16))[..., None] * (1 - m) + jour_ * m
+        img[:] += (np.exp(-((x - lim) / 2.4) ** 2) * .8)[..., None] * col("FFF6DC") * (1 - .4 * m)
         for k in range(5):
             d = Dessin(w + 80, 90)
-            x = np.arange(w + 80)
-            V.sol(d, 26 + 9 * np.sin(x / (17 + 7 * k) + k * 2))
-            pose(decoupe(d.alpha(), melange("6E8CC4", "1B2C5C", k / 4), melange("2C4078", "0A1430", k / 4), bord=("FFE3A0", .7 - .1 * k, 2), ombre=(0, -3, 6, .3)),      # des eaux, pas de terre au jour 1
-                 w / 2, h * (.60 + .085 * k), .5, 26 / 90)
+            q = np.arange(w + 80)
+            V.sol(d, 26 + 9 * np.sin(q / (17 + 7 * k) + k * 2))
+            pose(decoupe(d.alpha(), melange("4E68A8", "16244E", k / 4), melange("22366C", "080E24", k / 4), lum=[(w * .16, 50, w * .42, "FFE2A8", .62 - .06 * k)], bord=("FFF0C8", .6 - .08 * k, 2),
+                         ombre=(0, -3, 6, .3)), w / 2, h * (.60 + .085 * k), .5, 26 / 90)      # des eaux, pas de terre au jour 1
     elif jour == 2:
         f([(0, "1E4E8C"), (.45, "7FB4D8"), (.62, "F2E2BE"), (.64, "2E6E98"), (1, "0E2C52")])
         hl(w * .5, h * .60, w * .5, "FFF0CC", .5)

@@ -2,7 +2,12 @@
 
 Série TikTok narrée demandée par Nathan le 22/12/2026 : « que chaque livre de la Bible soit comparé au Coran, juste en
 disant les choses factuelles […] une sorte de leçon de connaissance ». Routine : `ROUTINE_TEXTES.md`. Un épisode = un
-récit ou un thème : ce que dit la Bible, ce que dit le Coran, ce qui se ressemble, ce qui diffère. 80 à 90 s.
+récit ou un thème : ce que dit la Bible, ce que dit le Coran, ce qui se ressemble, ce qui diffère.
+
+**Format depuis le 29/12/2026 : un mini-documentaire de 4 à 5 minutes, raconté comme un voyage.** Nathan, sur la version de 90 s : « beaucoup trop
+rapide et pas assez dans le détail, je veux […] une vidéo documentaire, comme un voyage à travers les livres, une expérience vivante et d'aventure ».
+Modèle : `ep01/` (narration, `episode.json`, `film.py`). Fil rouge : une lanterne ; un lieu réel et un objet daté pour chaque texte ; le récit
+biblique étape par étape ; le Coran, **une sourate = une porte** ; deux énigmes, une par texte ; de vrais silences.
 
 ## Trois faits à ne jamais trahir
 
@@ -34,14 +39,15 @@ une citation exacte fait au plus 12 mots et porte sa référence. Un mot hébreu
 
 ## Images : un documentaire animé (`moteur/film/FILM.md`)
 
-Décision de Nathan, 26/12/2026 : « beaucoup plus visuel, de l'animation, du motion design, ressentir un documentaire ». Chaque épisode a son
-`film.py` : 14 à 24 plans plein écran en papier découpé et lumière, une image par phrase, calés sur la voix. Modèle : `ep01/film.py`.
+Décisions de Nathan : 26/12/2026, « beaucoup plus visuel, de l'animation, du motion design, ressentir un documentaire » ; 29/12/2026, « un voyage à travers
+les livres ». Chaque épisode a son `film.py` : 36 à 46 plans plein écran en papier découpé et lumière, 5 à 11 s chacun, calés sur la voix. Modèle : `ep01/film.py`.
+**Peu de texte à l'écran** : le titre d'une étape reste 4 s, puis l'image est libre ; une légende de bas d'image pour un lieu, un objet daté, un auteur.
 
 **Jamais Dieu, un prophète, un ange, ni aucune silhouette humaine**, même de dos : lieux, objets, animaux, traces, lumière. Ne pas dessiner le Trône.
 Bible = or, parchemin, enluminure végétale ; Coran = bleu nuit, turquoise, étoiles à huit branches ; même soin et même durée. Références affichées
 (`ref` des titres). **Une image affirme** : elle ne montre que ce que dit le passage lu.
 
-Chapitres : `LA QUESTION`, `LA MÉTHODE` (si le bloc existe), `LA BIBLE`, `LE CORAN`, `FACE À FACE`.
+Chapitres : les escales du voyage (elles s'affichent comme des points sur le chemin du carnet, en haut à gauche ; leurs noms ne s'affichent pas).
 Finir par un point de méthode ou une nuance (sens critique) quand une source solide le permet.
 
 ## Voix et étiquette

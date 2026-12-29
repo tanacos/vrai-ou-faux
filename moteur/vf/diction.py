@@ -66,6 +66,24 @@ def mesurer(x, sr, texte):
                 pauses_min=round(len(pauses) / max(dur, .01) * 60, 1), pause_max_s=round(max(pauses or [0]), 2), melodie_dt=round(melodie(x, sr), 1))
 
 
-def note(m):
-    """Fluidité d'une prise : près du débit visé, peu de pauses, aucune longue, mélodie vivante. Plus c'est grand, mieux c'est."""
-    return round(-1.3 * abs(m["syllabes_s"] - CIBLE) - m["pauses_min"] / 40 - 2 * max(m["pause_max_s"] - .55, 0) + .8 * min(m["melodie_dt"], 14) / 14, 3)
+def mesurer_blocs(x, sr, blocs, textes):
+    """Diction d'une voix montée avec de vrais silences entre les blocs (documentaire long) : chaque bloc est mesuré à part, si bien qu'une respiration
+    voulue ne compte ni comme une pause ni comme une lenteur. blocs : {id: (début, fin)} en secondes ; textes : {id: texte tel qu'il est lu}."""
+    D = {b: mesurer(x[int(max(t0 - .04, 0) * sr):int((t1 + .08) * sr)], sr, textes[b]) for b, (t0, t1) in blocs.items()}
+    syl = sum(syllabes(textes[b]) for b in D)
+    parole = sum(syllabes(textes[b]) / max(m["syllabes_s"], .1) for b, m in D.items())
+    dit = sum(m["duree_s"] for m in D.values())
+    mots = sum(len(re.findall(r"[\w'’-]+", textes[b])) for b in D)
+    vite = max(D, key=lambda b: D[b]["syllabes_s"] if syllabes(textes[b]) >= 12 else 0)
+    lent = min(D, key=lambda b: D[b]["syllabes_s"] if syllabes(textes[b]) >= 12 else 99)
+    longue = max(D, key=lambda b: D[b]["pause_max_s"])
+    return dict(syllabes_s=round(syl / max(parole, .01), 2), mots_min=round(mots / max(dit, .01) * 60), mots_min_avec_silences=round(mots / (len(x) / sr) * 60),
+                pauses_min=round(sum(m["pauses_min"] * m["duree_s"] for m in D.values()) / max(dit, .01), 1), pause_max_s=D[longue]["pause_max_s"], pause_max_bloc=longue,
+                melodie_dt=round(sum(m["melodie_dt"] * m["duree_s"] for m in D.values()) / max(dit, .01), 1), part_silence=round(1 - parole / (len(x) / sr), 2),
+                plus_rapide=[vite, D[vite]["syllabes_s"]], plus_lent=[lent, D[lent]["syllabes_s"]], par_bloc={b: m["syllabes_s"] for b, m in D.items()})
+
+
+def note(m, cible=None):
+    """Fluidité d'une prise : près du débit visé (cible, 5,4 par défaut ; voix_libre.cible_debit : 4,9 pour le documentaire long), peu de pauses, aucune
+    longue, mélodie vivante. Plus c'est grand, mieux c'est."""
+    return round(-1.3 * abs(m["syllabes_s"] - (cible or CIBLE)) - m["pauses_min"] / 40 - 2 * max(m["pause_max_s"] - .55, 0) + .8 * min(m["melodie_dt"], 14) / 14, 3)

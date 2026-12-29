@@ -11,6 +11,8 @@ rendu, pictogrammes sur fond noir, est retiré à la demande de Nathan : « beau
   python3 series/textes/fabriquer.py valider    DOSSIER   repères, bruitages, rythme des plans, durée
   python3 series/textes/fabriquer.py voix       DOSSIER   chronologie réelle + piste voix (prise requise)
   python3 series/textes/fabriquer.py images     DOSSIER S1 S2 …   images finales aux secondes données (sortie/images.jpg)
+  python3 series/textes/fabriquer.py planches   DOSSIER [pas]     une image par seconde (sortie/planche_00.jpg…), pour la contre-vérification des images (≈ 2 min)
+  python3 series/textes/fabriquer.py clarte     DOSSIER S1 S2 …   luminance de l'image et de ses deux moitiés : même lumière pour les deux textes
   python3 series/textes/fabriquer.py apercu     DOSSIER   planche (3 images par plan), audit des textes, mesures d'animation (≈ 5 min)
   python3 series/textes/fabriquer.py tout       DOSSIER   vidéo finale + contrôles (≈ 20 min)
 
@@ -90,6 +92,14 @@ def cmd_voix(ep_dir):
                   garder_pauses=v.get("pauses", 1.0), eclaircir=v.get("eclaircir", False),
                   traitement=v.get("traitement", "radio"), pause_max=v.get("pause_max_s"))
     ch = M.chrono()
+    if (c.get("voix_libre") or {}).get("debit"):                    # débit contrôlé par `valider`, bloc par bloc : les silences voulus entre les blocs ne comptent pas
+        from vf import diction
+        from vf.nombres import parlable
+        paras = [p.strip() for p in open(os.path.join(ep_dir, c["narration"]), encoding="utf-8").read().split("\n\n") if p.strip()]
+        m = diction.mesurer_blocs(M.voix, V.SR, ch["blocs"], {b: parlable(V.Narration.sans_balises(p)) for b, p in zip(c["blocs"], paras)})
+        ch["diction"] = m
+        log(f"diction : {m['syllabes_s']} syllabes/s, {m['mots_min_avec_silences']} mots/min silences compris, {round(m['part_silence'] * 100)} % de silence ; plus rapide {m['plus_rapide']}, "
+            f"plus lent {m['plus_lent']}, plus longue pause dans une phrase {m['pause_max_s']} s ({m['pause_max_bloc']})")
     json.dump(ch, open(os.path.join(ep_dir, "chrono.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     np.save(os.path.join(sortie(ep_dir), "voix.npy"), M.voix.astype(np.float32))
     log(f"voix : prise {ch['duree_prise']:.2f} s -> montée {ch['duree']:.2f} s, {len(ch['coupes'])} silences "
@@ -163,6 +173,20 @@ if __name__ == "__main__":
         from film import montage as MO
         ts = [float(x) for x in sys.argv[3:]]
         print(MO.Film(ep).planche(os.path.join(sortie(ep), "images.jpg"), ts, cols=min(len(ts), 4), tw=540 if len(ts) < 5 else 420))
+    elif cmd == "planches":
+        exiger_film(ep)
+        from film import montage as MO
+        f = MO.Film(ep)
+        ts = [float(x) for x in np.arange(0, f.DUR - .02, float(sys.argv[3]) if len(sys.argv) > 3 else 1.0)]
+        for k in range(0, len(ts), 50):
+            print(f.planche(os.path.join(sortie(ep), f"planche_{k // 50:02d}.jpg"), ts[k:k + 50], cols=10, tw=200), flush=True)
+    elif cmd == "clarte":
+        exiger_film(ep)
+        from film import montage as MO
+        f = MO.Film(ep)
+        for t in map(float, sys.argv[3:]):
+            l = (f.frame(int(round(t * 30))).astype(np.float32) / 255) @ np.float32((.2126, .7152, .0722))
+            print(f"{t:6.1f} s  {f.plans[f.index(t)].nom:18s} image {l[:1500].mean():.2f}   moitié gauche {l[:1030, :530].mean():.2f}   moitié droite {l[:1030, 550:].mean():.2f}", flush=True)
     elif cmd == "apercu":
         bad, m = exiger_film(ep).apercu(ep, sortie(ep))
         sys.exit(0 if not bad and all(x["ok"] for x in m) else 1)
