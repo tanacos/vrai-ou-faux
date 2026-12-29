@@ -213,8 +213,9 @@ def blocs_a_lire(ep_dir, c):
         ids = c.get("blocs") or [f"b{i}" for i in range(len(paras))]
         if len(ids) != len(paras):
             raise SystemExit(f"{len(paras)} paragraphes de narration pour {len(ids)} blocs déclarés")
-        pron = (c.get("voix_libre") or {}).get("prononciation") or {}
-        return [(k, p, prononcer(texte_parle(p), pron)) for k, p in zip(ids, paras)]
+        vl = c.get("voix_libre") or {}
+        pron, par_bloc = vl.get("prononciation") or {}, vl.get("prononciation_blocs") or {}          # pour toute la prise ; pour un bloc précis
+        return [(k, p, prononcer(texte_parle(p), {**pron, **par_bloc.get(k, {})})) for k, p in zip(ids, paras)]
     from vf import voix as VX                   # épisode « Vrai ou faux ? »
     return [(k, t, texte_parle(t)) for k, t in VX.narration_quiz(c)]
 
@@ -446,11 +447,16 @@ def generer(ep_dir, declarer=False, refaire=None):
     t_cur = 0.0
     for k, (bid, _ecran, lu) in enumerate(blocs):
         t1 = time.time()
+        attendu = texte_parle(_ecran)                      # ce qu'on doit entendre : les vrais mots, pas l'orthographe donnée à la voix (prononciation)
         if refaire is not None and bid not in refaire:     # repris tel quel (déjà vérifié)
             _, v, a, mots_b = anciens[bid]
             ok, n_essais = bool(v.get("verifie")), 0
             det = dict(trous=v.get("trous", []), ajouts=v.get("ajouts", []), ajout_debut=v.get("ajout_debut", False),
                        entendu=v.get("entendu", ""), mots=mots_b, diction=v.get("diction"))
+            if not ok:                                     # prise refusée par des règles corrigées depuis : relue avec celles d'aujourd'hui, sans la refaire
+                ok, relu = verifier(transcrire, resample_poly(a, 2, 3).astype(np.float32), attendu, exacts=r.get("mots_exacts") or ())
+                det = dict(relu, diction=v.get("diction") or diction.mesurer(a, sr, lu))
+                print(f"  {bid} : prise relue avec les règles actuelles, {'acceptée' if ok else 'toujours refusée'}", flush=True)
         elif lu in deja:                                   # même phrase (« Vrai ! ») : même prise vérifiée
             ok, det, a, n_essais = deja[lu]
         elif refaire is None and os.path.exists(fichier_partiel(bid, lu) + ".json"):
@@ -466,7 +472,7 @@ def generer(ep_dir, declarer=False, refaire=None):
             prises_voulues = max(1, int(r.get("prises", 1)))
             for _ in range(n_max + prises_voulues - 1):
                 a = produire(lu)
-                ok, det = verifier(transcrire, resample_poly(a, 2, 3).astype(np.float32), lu,
+                ok, det = verifier(transcrire, resample_poly(a, 2, 3).astype(np.float32), attendu,
                                    exacts=r.get("mots_exacts") or ())
                 if r["debit"]:                     # débit demandé (syllabes par seconde, pauses exclues) : une prise lente ou précipitée ne compte pas
                     det["diction"] = diction.mesurer(a, sr, lu)

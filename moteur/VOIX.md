@@ -169,6 +169,7 @@ La commande `voix` de `series/textes/fabriquer.py` mesure **bloc par bloc** (`di
 Autre moteur essayé le même jour, non retenu : VoxCPM2 (Apache 2.0, 48 kHz) : débit comparable (5,0 à 5,2), 29 pauses/min en clonage simple, 12 à 14 fois le temps réel sur 2 cœurs, PyTorch 2.8 exigé.
 
 **Mots écorchés** : `voix_libre.prononciation` = `{"alliinase": "alinase", "projettent": "projette"}` : orthographe envoyée à la voix seulement, l'écran et les sous-titres gardent le mot juste.
+Pour un seul paragraphe : `voix_libre.prononciation_blocs` = `{"coran7": {"sourate": "souratte"}}` (dit « sourade » sinon, constaté le 29/12/2026) ; la vérification compare toujours aux vrais mots.
 Constaté sur l'oignon : « l'alliinase » dit « la linanase », « projettent » lu « projetant » (terminaison -ent). La transcription de contrôle (Whisper medium) laisse passer ce genre d'écart parce que
 le mot ressemble : avant le rendu, **relire la voix montée avec une deuxième oreille** :
 ```bash

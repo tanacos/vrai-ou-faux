@@ -576,7 +576,7 @@ class Souffle(Plan):
         ang = .035 * math.sin(t * 1.4) + .13 * g * math.exp(-max(t - self.ts, 0) * 1.3) * math.cos(max(t - self.ts, 0) * 4)
         fx, fy = self.la.flamme(x, y, 1.02, ang)
         f = G.vacille(t) * (1 - .35 * g * a)
-        G.eclairer(img, [(fx, fy, 640, "FFC078", 1.35 * a * f), (fx, fy, 1300, "FF8A40", .30 * a * f)], (.030 * a + .004, .028 * a + .006, .038 * a + .013))
+        G.eclairer(img, [(fx, fy, 640, "FFC078", 1.35 * a * f), (fx, fy, 1300, "FF8A40", .30 * a * f)], (.030 * a + .042 * (1 - a), .028 * a + .056 * (1 - a), .038 * a + .124 * (1 - a)))      # flamme éteinte : l'œil devine encore les lettres
         self.po.poser(img, Camera(z=.05 * v), t, .8 * a)
         self.la.poser(img, x, y, 1.02, ang, t, a, .8, penche=1.5 * g, op=mix(.36, 1, a) * (1 - .75 * pas(x_ + 1.2, self.t1 + .2, t)))
         if t > x_ - .02:
@@ -636,8 +636,8 @@ class Commencement(Plan):
         d = Y_ - ye
         ciel = np.clip(.98 - (-d + 70 * np.sin(X / 300 + Y_ / 420)) / 1230, 0, .999)
         sol = np.clip(.98 - (d + 26 * np.sin(X / 120 + d / 90)) / 900, 0, .999)
-        A = G.strates(ciel, 9, self.pc, "9486E8") * (.10 + .90 * pas(self.tc - .45, self.tc + .9, t))
-        B_ = G.strates(sol, 7, self.pt, "E0A880") * (.05 + .95 * pas(self.tt - .45, self.tt + .9, t))
+        A = G.strates(ciel, 9, self.pc, "9486E8") * (.34 + .66 * pas(self.tc - .45, self.tc + .9, t))
+        B_ = G.strates(sol, 7, self.pt, "E0A880") * (.26 + .74 * pas(self.tt - .45, self.tt + .9, t))
         m = cv2.resize(np.clip(d / (5 + .10 * a) + .5, 0, 1).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
         img = A * (1 - m) + B_ * m
         img *= .92 - .26 * pas(self.ti, self.ti + 1.6, t)

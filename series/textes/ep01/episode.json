@@ -73,11 +73,22 @@
   "bonus_pause": 0.0,
   "debit": [
    4.1,
-   5.6
+   5.9
   ],
   "cible_debit": 4.9,
-  "note_suffisante": -1.05,
-  "debit_plafond": 5.15
+  "note_suffisante": -1.2,
+  "debit_plafond": 5.15,
+  "prononciation_blocs": {
+   "coran7": {
+    "sourate": "souratte"
+   },
+   "coran41": {
+    "sourate": "souratte"
+   },
+   "reponse": {
+    "obéissants": "obéissant"
+   }
+  }
  },
  "voix": {
   "fournisseur": "Kyutai",
@@ -92,46 +103,49 @@
   "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0",
   "temperature": 0.6,
   "cfg": 2.0,
-  "prises": 1,
+  "prises": 2,
+  "ecart_mots": 0,
+  "bonus_pause": 0.0,
   "respirations": {
    "hook": 0.55,
    "question": 1.5,
-   "grotte": 0.9,
+   "grotte": 1.2,
    "fragment": 1.4,
    "souffle": 1.5,
    "abime": 2.0,
    "parole": 2.3,
    "jour1": 1.5,
-   "jour2": 1.6,
-   "jour3": 1.6,
-   "jour4": 1.4,
-   "enigme1": 1.2,
-   "lampe": 1.5,
-   "jour5": 1.6,
+   "jour2": 2.0,
+   "jour3": 2.2,
+   "jour4": 2.0,
+   "enigme1": 1.6,
+   "lampe": 1.9,
+   "jour5": 2.0,
    "jour6": 0.8,
    "humain": 1.6,
    "ecoute": 2.0,
    "repos": 2.2,
    "desert": 1.6,
-   "feuillets": 1.4,
-   "portes": 1.3,
+   "feuillets": 1.8,
+   "portes": 1.5,
    "coran7": 1.1,
-   "astres": 1.6,
-   "coran41": 0.9,
-   "fumee": 1.2,
+   "astres": 2.0,
+   "coran41": 1.3,
+   "fumee": 1.5,
    "appel": 1.3,
-   "reponse": 1.2,
-   "cieux": 1.8,
-   "enigme2": 1.1,
-   "calcul": 1.4,
-   "coran21": 1.5,
+   "reponse": 1.8,
+   "cieux": 2.2,
+   "enigme2": 1.6,
+   "calcul": 1.8,
+   "coran21": 2.0,
    "coran50": 1.8,
    "compare": 1.0,
-   "soit": 1.6,
+   "soit": 1.8,
    "chemin": 1.4,
    "doute": 1.1,
    "hebreu": 1.6
-  }
+  },
+  "pauses": 2.0
  },
  "sources": [
   {
@@ -180,10 +194,11 @@
    "titre": "Genèse 2",
    "url": "https://www.lueur.org/bible/genese2",
    "extraits": [
+    "Ainsi furent achevés les cieux et la terre, et toute leur armée.",
     "il se reposa au septième jour de toute son oeuvre, qu'il avait faite.",
     "Dieu bénit le septième jour, et il le sanctifia"
    ],
-   "sert_a": "jour 7 : repos, bénédiction ; la formule « un soir, un matin » n'y figure pas (Gn 2,1-3)"
+   "sert_a": "jour 7 : achèvement (« tout est achevé »), repos, bénédiction ; la formule « un soir, un matin » n'y figure pas (Gn 2,1-3)"
   },
   {
    "editeur": "Bibliothek der Kirchenväter (Université de Fribourg)",
