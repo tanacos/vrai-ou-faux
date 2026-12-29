@@ -53,8 +53,9 @@ et `episode.json` (`"theme": "textes"`, `livre_biblique`, `passages`, `blocs`, `
    un second objet daté ; le Coran, une sourate = une **porte** ; les deux livres côte à côte ; une nuance sur un mot ou un verset ; l'étape suivante.
 3. **Deux énigmes**, une par texte, de même ton : la question est posée dans la tradition (Talmud, Père, commentateur), la réponse est **attribuée** (« pour lui »), jamais
    donnée comme la vérité. Une question fermée suivie d'une seule réponse est un verdict caché.
-4. **De vraies respirations** : `voix.respirations`, un silence après chaque bloc, 0,5 à 1,2 s dans une même scène, 1,4 à 2,2 s après une étape ou un moment fort (≈ 50 s au total). 115 à 160 mots par
-   minute, silences compris (`valider` le contrôle). Dans le silence, l'image et le son continuent.
+4. **De vraies respirations** : `voix.respirations`, un silence après chaque bloc, 0,5 à 1,2 s dans une même scène, 1,4 à 2,2 s après une étape ou un moment fort (≈ 60 s au total). 115 à 160 mots par
+   minute, silences compris (`valider` le contrôle ; vise 150 : la version jugée « beaucoup trop rapide » était à 171). `voix.pauses` = 2.0 garde les pauses naturelles
+   entre les phrases d'un bloc ; sans cette clé, le montage les resserre. Dans le silence, l'image et le son continuent.
 5. Temps de parole équilibré entre les deux textes, même verbe pour le même fait (« Dieu crée les cieux et la terre » des deux côtés).
 
 Légende : accroche + « UN RÉCIT, DEUX TEXTES, épisode N. », puis « À lire : » et les références, les traductions, et les mots-dièse dont `#unrecitdeuxtextes`

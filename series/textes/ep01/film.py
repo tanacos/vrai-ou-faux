@@ -74,7 +74,9 @@ class Jour(Plan):
     def annonce(self, **k):
         t = self.v(self.quand) if self.quand is not None else self.t0 + .45
         self.t_an = t
-        self.carton(t, t + self.duree_titre, list(self.titre), etiquette=f"JOUR {self.jour}", ref=self.ref, taille=self.taille, voile=self.voile, c_voile=self.c_voile, accent="FFE3A3", **k)
+        o = dict(voile=self.voile, c_voile=self.c_voile, accent="FFE3A3")
+        o.update(k)
+        self.carton(t, t + self.duree_titre, list(self.titre), etiquette=f"JOUR {self.jour}", ref=self.ref, taille=self.taille, **o)
         self.cj = Y.CompteurJours(7)
 
     def compteur(self, img, t):
@@ -615,11 +617,11 @@ class Commencement(Plan):
 
     def preparer(self):
         v = self.v
-        self.tc, self.tt, self.ti = v("abime:cieux"), v("abime:terre"), v("abime:informe")
+        self.tc, self.tt, self.ti = v("abime:cree"), v("abime:terre") - .15, v("abime:informe")
         w, h = W // 4, H // 4
         self.x, self.y = np.meshgrid(np.arange(w, dtype=np.float32) * 4 + 2, np.arange(h, dtype=np.float32) * 4 + 2)
-        self.pc = [(0, "0A0718"), (.30, "191140"), (.60, "33256E"), (.85, "56449E"), (1, "7868C0")]      # les cieux : indigo
-        self.pt = [(0, "140C0A"), (.30, "2C1915"), (.60, "523026"), (.85, "7E5039"), (1, "A47350")]      # la terre : brun
+        self.pc = [(0, "120D30"), (.40, "1F1748"), (.75, "2A1F5E"), (1, "33256E")]      # les cieux : indigo
+        self.pt = [(0, "1E130F"), (.40, "33201A"), (.75, "442820"), (1, "523026")]      # la terre : brun
         self.po = Poussieres(150, 5, (.70, .64, .95), 2.2, 0, H, (10, -5), (.4, 3))
 
     def image(self, t):
@@ -636,11 +638,11 @@ class Commencement(Plan):
         d = Y_ - ye
         ciel = np.clip(.98 - (-d + 70 * np.sin(X / 300 + Y_ / 420)) / 1230, 0, .999)
         sol = np.clip(.98 - (d + 26 * np.sin(X / 120 + d / 90)) / 900, 0, .999)
-        A = G.strates(ciel, 9, self.pc, "9486E8") * (.34 + .66 * pas(self.tc - .45, self.tc + .9, t))
-        B_ = G.strates(sol, 7, self.pt, "E0A880") * (.26 + .74 * pas(self.tt - .45, self.tt + .9, t))
+        A = G.strates(ciel, 9, self.pc, "9486E8", lum=.80) * (.52 + .48 * pas(self.tc - .45, self.tc + .9, t))
+        B_ = G.strates(sol, 7, self.pt, "E0A880", lum=.70) * (.44 + .56 * pas(self.tt - .45, self.tt + .9, t))
         m = cv2.resize(np.clip(d / (5 + .10 * a) + .5, 0, 1).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
         img = A * (1 - m) + B_ * m
-        img *= .92 - .26 * pas(self.ti, self.ti + 1.6, t)
+        img *= 1.16 - .40 * pas(self.ti, self.ti + 1.6, t)
         brume(img, 880, 1290, "2A2060", .26, t, .006, .06, 3)
         eclat(img, .66, .30)
         self.po.poser(img, Camera(z=.10 * v), t, .20)
@@ -717,14 +719,19 @@ class JourUn(Jour):
     ni foyer, ni disque, ni traînée sur l'eau, car il n'y a pas encore de soleil."""
     debut = "parole:debut-0.45"
     transition = ("fondu", .90)
-    jour, titre, ref, taille, voile, c_voile = 1, ("La *lumière*",), "Genèse 1, 3-5", 112, .46, "1C1438"
+    jour, titre, ref, taille = 1, ("La *lumière*",), "Genèse 1, 3-5", 112
+    encre = ("3A1E10", "A8421A")
+
+    def part_encre(self, t):                                                             # à l'encre dès que la lumière est là : aucun voile sombre sur elle
+        e = pas(self.tl + .10, self.tl + .45, t)
+        return e, e
 
     def preparer(self):
         self.tp = self.v("parole:parole")
         self.tl = self.v("parole:soit") + .62                                       # l'éclat vient dans le silence, après le mot
-        self.quand = self.tl + .20
+        self.quand = self.tl + .42
         self.duree_titre = self.t1 - self.quand + .1
-        self.annonce()
+        self.annonce(voile=0, accent="8A4A1A", encre=self.encre)
         self.yh = 1010
         self.cs = degrade([(0, "4A5A96"), (.5, "26326A"), (1, "121A40")], 40)
         self.cj_ = degrade([(0, "FFF8E6"), (.35, "FBE7C0"), (.7, "E6CBA4"), (1, "B09A94")], 40)
@@ -879,6 +886,10 @@ class SoirMatin(Plan):
     etalon = "genese"
     voile_st = "101430"
     LUMIERE = JourUn
+    encre = ("3A1E10", "A8421A")
+
+    def part_encre(self, t):                                                             # carnet à l'encre le jour, en clair la nuit
+        return pas(.55, .95, .5 + .5 * math.cos(self.angle(t))), 0.0
 
     def preparer(self):
         v = self.v
@@ -924,7 +935,8 @@ class SoirMatin(Plan):
 
 # ================================================================ JOUR 2
 class JourDeux(Jour):
-    """Il n'y a que de l'eau. Une fente de clarté s'ouvre au milieu : une mer descend sous nos pieds, une autre monte au-dessus de nos têtes."""
+    """Il n'y a que de l'eau. Une fente de clarté s'ouvre au milieu : une mer descend sous nos pieds, une autre monte au-dessus de nos têtes. La clarté est
+    étale : ni foyer, ni rayon, ni traînée sur l'eau, car il n'y a pas encore de soleil."""
     debut = "jour2:debut-0.50"
     transition = ("fondu", .90)
     jour, titre, ref, taille, quand = 2, ("Le *ciel*",), "Genèse 1, 6-8", 112, "jour2:debut+0.35"
@@ -956,25 +968,20 @@ class JourDeux(Jour):
         if i1 - i0 > 4:
             q = degrade([(0, "5FB4DC"), (.42, "B4E0EE"), (.78, "FFF0D0"), (1, "FFDCA0")], i1 - i0) * mix(.45, .96, e)
             img[i0:i1] = q[:, None, :]
-        halo(img, 540, y1, 200 + 420 * e, "FFE4A8", (.25 + .30 * e) * (1 + .35 * f))
-        for i in range(7):                                                               # rais de clarté dans l'ouverture (ni nuage ni astre : le texte n'en parle pas ici)
-            a = -math.pi / 2 + (i - 3) * .30 + .05 * math.sin(t * .5 + i)
-            D.faisceau(img, 540, y1 + 10, 540 + math.cos(a) * 900, y1 + 10 + math.sin(a) * 900, 14, 90, "FFF6DC", .26 * e, t, i)
         g = mix(.50, 1.0, e)
-        kw = dict(agitation=.95, lumiere=np.float32((1, .95, .78)) * g, fond=(.02 * g, .16 * g, .32 * g), echelle=1.05, largeur=300)
+        kw = dict(agitation=.95, lumiere=np.float32((1, .95, .78)) * g, fond=(.03 * g, .20 * g, .38 * g), echelle=1.05, largeur=1500)
         h0 = yh - g_ * .92                                                               # la mer d'en haut : une vraie étendue d'eau, vue par-dessous
         if h0 > 4:
             hh = int(math.ceil(h0))
             m = np.zeros((hh + 2, W, 3), np.float32)
-            N.eau(m, 0.0, self.ch * g, t * .95 + 7, 540, reflet=.95 * e + .15, **kw)
+            N.eau(m, 0.0, self.ch * g, t * .95 + 7, 540, reflet=.22 * e + .06, **kw)
             img[:hh] = m[:hh][::-1]
-        N.eau(img, yh + g_ * .55, self.cb * g, t * 1.1, 540, reflet=1.05 * e + .15, **kw)
+        N.eau(img, yh + g_ * .55, self.cb * g, t * 1.1, 540, reflet=.22 * e + .06, **kw)
         for y in (yh - g_ * .92, yh + g_ * .55):                                          # lisière lumineuse des deux mers
             img += (np.exp(-((np.arange(H) - y) / 5.0) ** 2) * .55 * pas(.02, .3, e))[:, None, None].astype(np.float32) * np.float32((1, .97, .86))
         brume(img, y0 - 40, y1 - 120, "FFFFFF", .34 * e, t, .005, .05, 8)
         brume(img, y1 - 110, y1 + 90, "FFF6E4", .44 * e, t, .006, .05, 6)
         te = tuple(np.float32((1, 1, 1)) * mix(.55, 1.0, e))
-        rayons_dieu(img, 540, y1 - 60, .16 + .20 * e, (1, .92, .74), .90, .95, 46, .972)
         self.haut.poser(img, cam, t, mix(900, 330, e) - 30 * f, 120, 1.0 + .6 * math.sin(math.pi * e), te)
         self.bas.poser(img, cam, t, mix(960, 1420, e) + 30 * f, 150, 1.0 + .7 * math.sin(math.pi * e), None, te)
         eclat(img, .86, .38)
@@ -994,12 +1001,16 @@ class JourTrois(Jour):
     debut = "jour3:debut-0.50"
     transition = ("fondu", .90)
     jour, titre, ref, taille, quand = 3, ("La terre", "*verte*"), "Genèse 1, 9-13", 104, "jour3:debut+0.30"
+    encre = ("22301C", "2F7A3C")
+
+    def part_encre(self, t):                                                             # carnet et titre à l'encre sur le ciel clair ; sous-titres en blanc sur l'eau et la terre
+        return 1.0, 0.0
     voile_st = "0E2A24"
 
     def preparer(self):
         v = self.v
         self.te, self.tv, self.th, self.tse, self.ta, self.tf = v("jour3:terre"), v("jour3:verdure"), v("jour3:dherbe"), v("jour3:semence"), v("jour3:darbres"), v("jour3:fruits")
-        self.annonce()
+        self.annonce(voile=0, accent="3C6A34", encre=self.encre)
         self.fd = fond([(0, "5AB4D8"), (.24, "A8E0EE"), (.44, "FFF6DE"), (.53, "FFECC0"), (1, "8AB8C8")])
         self.haut = G.MerPlafond(3, "A6E8EE", "5AAED0", 6, 40)
         self.yh = 1015
@@ -1069,7 +1080,7 @@ class JourTrois(Jour):
         v = t - self.t0
         cam = Camera(x=-46 + 92 * u, y=18 - 30 * u, z=.05 + .24 * doux(u))
         img = self.fd.copy()
-        halo(img, 540, self.yh - 30, 720, "FFF6D4", .70)                                # clarté diffuse : aucun astre avant le quatrième jour
+        img *= 1.06                                                                      # clarté étale : aucun astre avant le quatrième jour
         self.haut.poser(img, cam, t, 250, 60, .6, (1.05, 1.05, 1.05), .55)
         brume(img, 150, 640, "FFFFFF", .55, t, .006, .04, 3)
         em = lambda d, f: 1 - rebond(sat((t - self.te + .75 - d) / f), .8)
@@ -1096,7 +1107,7 @@ class JourTrois(Jour):
             c.poser(img, cam, dy=dy)
         terre(0, 330 * em(0, 1.6))
         ciel = degrade([(0, "FFF8E4"), (.3, "BFE8F0"), (.7, "6AB8D4"), (1, "2E7CA4")], 40)
-        N.eau(img, self.yh + 6, ciel, t * 1.15, 540, reflet=.85, agitation=.80, lumiere=(1, .96, .80), fond=(.06, .28, .40), echelle=1.1, largeur=260)
+        N.eau(img, self.yh + 6, ciel, t * 1.15, 540, reflet=.22, agitation=.80, lumiere=(1, .96, .80), fond=(.07, .31, .43), echelle=1.1, largeur=1500)
         brume(img, 900, 1120, "FFFFFF", .38, t, .010, .06, 4)
 
         def arbres(z):
@@ -1118,8 +1129,6 @@ class JourTrois(Jour):
                         poser_libre(img, self.fruit[cf], FX, FY, k * q * (.62 if z > 2 else 1.0), .1 * math.sin(t + i))
         terre(1, 560 * em(.12, 1.6))
         arbres(3.4)
-        rayons_dieu(img, 540, 700, .28, (1, .96, .80), .88, .9)
-
         def herbes(L):
             for a, x, y, z, e, q in L:
                 g = rebond(sat((t - self.th + .50 - .85 * q) / .9), 1.2)
@@ -1357,7 +1366,7 @@ class LampeBasile(Plan):
         v = G.vacille(t)
         G.eclairer(img, [(fx, fy - 40, 560 + 200 * m, "FFD094", 1.05 * f * v), (560, 720, 800, "A4B6F6", 1.15), (540, 1480, 760, "FFA868", .42 + .10 * f * v)], (.42, .42, .56))
         X, Y_, k = cam.point(560, 1412, 1.45)
-        g = mix(np.float32((.42, .42, .60)), np.float32((1.0, .90, .74)), f) * (1 - .38 * m)
+        g = mix(np.float32((.78, .74, .82)), np.float32((1.0, .90, .74)), f) * (1 - .38 * m)
         self.lampe.poser(img, X, Y_, k * 1.0, 0, teinte=tuple(g))
         if f > 0:
             e = 1 + .35 * m
@@ -1390,11 +1399,16 @@ class SoleilPorte(Plan):
     transition = ("fondu", .70)
     etalon = "neutre"
     voile_st = "140E20"
+    encre = ("33200F", "B4521A")
+
+    def part_encre(self, t):                                                             # le jour se lève : tout passe à l'encre
+        e = pas(self.tp + .30, self.tp + .75, t)
+        return e, e
 
     def preparer(self):
         v = self.v
         self.ts, self.tp, self.ta = v("lampe:soleil"), v("lampe:porte#2"), v("lampe:avant")
-        self.carton(self.ta - .55, self.t1 + .1, ["Le soleil la *porte*"], etiquette="LA RÉPONSE DE BASILE", taille=88, voile=.42, c_voile="2A2A50")
+        self.carton(max(self.ta - .55, self.tp + .75), self.t1 + .1, ["Le soleil la *porte*"], etiquette="LA RÉPONSE DE BASILE", taille=88, voile=0, accent="8A4A1A", encre=self.encre)
         self.nuit = fond([(0, "141A48"), (.42, "3A3A80"), (.62, "8A5A80"), (1, "1E1838")])
         self.jour_ = fond([(0, "4C8CD0"), (.34, "9CCCEC"), (.60, "FFE8BC"), (1, "E8A860")])
         self.so = D.soleil(210)
@@ -1414,7 +1428,7 @@ class SoleilPorte(Plan):
         l = pas(.72, 1.0, m)
         img = cv2.addWeighted(self.nuit, 1 - .85 * l, self.jour_, .85 * l, 0)
         cam = Camera(x=14 * math.sin(t * .6), z=.05 * self.u(t))
-        x, y = 540, 850
+        x, y = 540, 815                                                                  # le soleil tient entre le titre et les sous-titres
         for k, c in enumerate(self.nu[:2]):
             c.poser(img, cam, dx=(22, -16)[k] * (t - self.t0), teinte=tuple(mix(np.float32((.52, .48, .74)), np.float32((1, .95, .90)), l)))
         v = 1 + .05 * math.sin(t * 2.4)
@@ -1433,10 +1447,10 @@ class SoleilPorte(Plan):
         if m < 1 or True:
             a = 1 - pas(.80, 1.0, m)
             if a > 0:
-                poser_libre(img, self.eteint, X, Y_, .94, -.5 * (1 - m), a if m > .8 else 1, teinte=tuple(np.float32((1, 1, 1)) * (.9 + .5 * m)))
+                poser_libre(img, self.eteint, X, Y_, .78, -.5 * (1 - m), a if m > .8 else 1, teinte=tuple(np.float32((1, 1, 1)) * (.9 + .5 * m)))
         if l > 0:
             halo(img, x, y, 760, "FFC860", .80 * l)
-            poser_libre(img, self.so, x, y, .92 + .08 * ressort(l), .20 * t, l)
+            poser_libre(img, self.so, x, y, .74 + .06 * ressort(l), .20 * t, l)
             halo(img, x, y, 250, "FFF4D0", .45 * l)
             rayons_dieu(img, x, y, .55 * l, (1, .86, .58), .82, .95, 48, .972)
         self.nu[2].poser(img, cam, dx=-12 * (t - self.t0), teinte=tuple(mix(np.float32((.50, .46, .72)), np.float32((1, .93, .86)), l)))
@@ -1460,8 +1474,12 @@ class SoleilPorte(Plan):
 class Plongee(Jour):
     """On passe sous la surface : bulles, bancs de poissons, jardins de corail ; un très grand poisson passe tout près."""
     debut = "jour5:debut-0.50"
-    transition = ("lumiere", .90, dict(cx=540, cy=850, c=(1, .95, .80)))              # la clarté emplit l'écran : jamais deux soleils superposés
-    jour, titre, ref, taille, quand, voile, c_voile, duree_titre = 5, ("La vie", "dans les *eaux*"), "Genèse 1, 20-23", 100, "jour5:debut+0.25", .46, "0A3A5C", 3.6
+    transition = ("lumiere", .90, dict(cx=540, cy=815, c=(1, .95, .80)))              # la clarté emplit l'écran : jamais deux soleils superposés
+    jour, titre, ref, taille, quand, voile, c_voile, duree_titre = 5, ("La vie", "dans les *eaux*"), "Genèse 1, 20-23", 100, "jour5:plonge+0.30", .46, "0A3A5C", 3.2
+    encre = ("1A2C3C", "A8521A")
+
+    def part_encre(self, t):                                                             # carnet à l'encre dans l'air, en blanc dès que la surface l'a recouvert
+        return 1 - pas(self.tp + .02, self.tp + .30, t), 0.0
     voile_st = "06304E"
 
     def preparer(self):
@@ -1803,7 +1821,7 @@ class JourSept(Jour):
     """Tout ralentit : un lac d'or, un cerf immobile sur la rive, trois grues qui planent au loin. Le silence, d'abord."""
     debut = "ecoute:debut-0.50"
     transition = ("fondu", 1.10)
-    jour, titre, ref, taille, quand, voile, c_voile = 7, ("Dieu se", "*repose*"), "Genèse 2, 2-3", 108, "repos:dieu-0.10", .56, "5A2408"
+    jour, titre, ref, taille, quand, voile, c_voile = 7, ("Dieu se", "*repose*"), "Genèse 2, 1-3", 108, "repos:dieu-0.10", .56, "5A2408"
     voile_st = "4A2008"
 
     def preparer(self):
@@ -2232,7 +2250,7 @@ class PorteSept(G.PorteMonde):
     """La porte 7 s'ouvre sur un monde : une voûte de cieux se déploie, la terre se lève, six lampes s'allument ensemble."""
     debut = "coran7:debut-0.40"
     transition = ("traversee", .90, dict(cx=540, cy=905, fort=.8))
-    numero, quand_numero, quand_ouvre, duree_ouverture = 7, "coran7:7-0.05", "coran7:dieu-0.45", 1.35
+    numero, quand_numero, quand_ouvre, duree_ouverture = 7, "coran7:7-0.05", "coran7:7+0.22", 1.25
 
     def decor(self):
         self.t6 = self.v("coran7:6")
@@ -2246,7 +2264,7 @@ class PorteSept(G.PorteMonde):
         return self.m.image(t, Camera(x=-20 + 40 * u, y=60 - 70 * u, z=.16 * u), (t - self.to + .10) / 1.6, sat((t - self.to - .10) / 1.5), lampes, self.t6)
 
     def textes(self, img, t):
-        Y.legende(img, t, self.tn + .5, self.t1 + .1, "Sourate 7, verset 54", "Première porte", accent=TURQUOISE)
+        Y.legende(img, t, self.to + .55 * self.duree_ouverture, self.t1 + .1, "Sourate 7, verset 54", "Première porte", accent=TURQUOISE)
         self.cj.dessiner(img, t, [(k, self.t6) for k in range(1, 7)], pas(self.t6 - .5, self.t6 - .1, t), texte="6" if t >= self.t6 else "")
 
     def moments(self):
@@ -2258,7 +2276,7 @@ class PorteSept(G.PorteMonde):
 
 class Trone(Plan):
     """Le Trône n'est pas représenté : on traverse des nuées dans une clarté égale, sans foyer ni « là-haut » : l'image ne dit pas où il est."""
-    debut = "coran7:puis-0.30"
+    debut = "coran7:setablit-0.25"
     transition = ("fondu", .70)
     etalon = "coran"
     voile_st = "0A2A5C"
@@ -2453,12 +2471,6 @@ class AstresSoumis(Plan):
                 on = pas(self.tl - .15, self.tl + .2, t)
                 halo(img, X, Y_, 250 * p, "B8D4FF", (.12 + .62 * on) * (1 + .5 * pul))
                 poser_libre(img, self.lu, X, Y_, p * (.95 + .30 * rebond(on)), -.2, 1, teinte=tuple(np.float32((1, 1, 1)) * mix(.45, 1.05, on)))
-        if pul > .02:
-            d = Dessin(W // 4, H // 4)
-            for i in range(16):
-                a = ang[0] + TAU * i / 16
-                d.ligne([(x / 4 + 30 * math.cos(a), y / 4 + 30 * incl * math.sin(a)), (x / 4 + 330 * math.cos(a), y / 4 + 330 * incl * math.sin(a))]).trait(1.6)
-            N.ajouter(img, cv2.GaussianBlur(d.alpha(), (0, 0), 1.6)[..., None] * col("FFE8B0"), 1.4 * pul, True)
         eclat(img, .72, .48)
         self.po.poser(img, cam2, t, .7)
         return img
@@ -2471,13 +2483,9 @@ class AstresSoumis(Plan):
 
 
 # ================================================================ SOURATE 41
-def pic(w=560, h=520, graine=1, c0="E0B878", c1="6A4A44"):
-    """Un massif de papier : plusieurs sommets inégaux, flancs creusés, arêtes brisées, chaque arête a son versant à l'ombre. Rien d'une pyramide.
-    Pied large, noyé dans le sol. Marges de 70 px autour."""
-    from scipy.signal import find_peaks
+def profil_mont(w, graine=1):
+    """Silhouette d'un massif (hauteur 0 à 1 par colonne) : plusieurs sommets inégaux, des cols. Jamais un triangle seul : on lirait une pyramide."""
     r = np.random.default_rng(graine)
-    M = 70
-    W_, H_ = w + 2 * M, h + M
     x = np.linspace(-1, 1, w)
     g = 1 if graine % 2 else -1
     S = [(-.08, 1.0, .70, .56), (.18, .86, .30, .36), (.44, .74, .40, .50), (-.38, .78, .38, .36), (-.64, .58, .34, .36), (.72, .50, .30, .28)]
@@ -2489,7 +2497,17 @@ def pic(w=560, h=520, graine=1, c0="E0B878", c1="6A4A44"):
         prof.append(ht * np.clip(1 - d, 0, 1) ** 1.22)
     y = np.maximum(np.maximum.reduce(prof), .56 * np.clip(1 - np.abs(x) ** 2.6, 0, 1) + .05 * np.sin(5 * x + graine))      # un socle commun : des cols, pas des aiguilles
     n = V.bruit1(w, graine, 9, 6) * .085 + V.bruit1(w, graine + 40, 30, 4) * .030
-    y = np.clip(y + n * np.clip(y * 1.8, 0, 1) * np.clip((1 - np.abs(x)) * 5, 0, 1), 0, 1.02) * h * .95
+    return np.clip(y + n * np.clip(y * 1.8, 0, 1) * np.clip((1 - np.abs(x)) * 5, 0, 1), 0, 1.02)
+
+
+def pic(w=560, h=520, graine=1, c0="E0B878", c1="6A4A44"):
+    """Un massif de papier : plusieurs sommets inégaux, flancs creusés, arêtes brisées, chaque arête a son versant à l'ombre. Pied large, noyé dans le sol.
+    Marges de 70 px autour."""
+    from scipy.signal import find_peaks
+    r = np.random.default_rng(graine + 500)
+    M = 70
+    W_, H_ = w + 2 * M, h + M
+    y = profil_mont(w, graine) * h * .95
     Y_ = H_ - np.maximum(y, 0)
     X = np.arange(w) + M
     d = Dessin(W_, H_)
@@ -2686,7 +2704,7 @@ class PorteQuaranteEtUn(G.PorteMonde):
     """La porte 41 s'ouvre : la terre se fait couche par couche, les montagnes s'ancrent d'un coup sourd, l'eau, le blé et les palmiers prennent place."""
     debut = "coran41:debut-0.45"
     transition = ("etoile", .90, dict(cy=905))
-    numero, quand_numero, quand_ouvre, duree_ouverture = 41, "coran41:41-0.05", "coran41:on-0.55", 1.35
+    numero, quand_numero, quand_ouvre, duree_ouverture = 41, "coran41:41-0.05", "coran41:on-0.90", 1.35
     lueur_porte = "FFD9A0"
 
     def decor(self):
@@ -2709,7 +2727,7 @@ class PorteQuaranteEtUn(G.PorteMonde):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.tn + .6, self.t1 - .2, "Sourate 41, versets 9 et 10", "Deuxième porte", accent=TURQUOISE)
+        Y.legende(img, t, self.to + .62 * self.duree_ouverture, self.t1 - .2, "Sourate 41, versets 9 et 10", "Deuxième porte", accent=TURQUOISE)
 
     def moments(self):
         return [self.t0 + .9, self.to + .9, self.tm + .5, self.tr + .7]
@@ -2818,7 +2836,7 @@ class SeptCieux(Plan):
     def preparer(self):
         v = self.v
         self.t7, self.tf, self.tl = v("cieux:7"), v("cieux:recoit"), v("cieux:sillumine")
-        self.carton("cieux:7-0.05", self.tl + .1, ["Les *7 cieux*"], etiquette="LE CORAN", ref="Sourate 41, verset 12", taille=108, voile=.44, accent=TURQUOISE, c_voile="040A24")
+        self.carton("cieux:7-0.05", self.t1 - .15, ["Les *7 cieux*"], etiquette="LE CORAN", ref="Sourate 41, verset 12", taille=108, voile=.62, accent=TURQUOISE, c_voile="040A24")
         self.fd = fond([(0, "050A26"), (.45, "102A62"), (.62, "2A6A94"), (1, "081430")])
         S = self.S = .60                                                                  # textures dessinées à l'échelle .6
         C = (("CFFBF6", "58C4CC"), ("9CE4EE", "2E92B8"), ("74C4E4", "22689E"), ("5AA2DC", "1E4E8E"), ("4C84D0", "1C3E80"), ("4468BC", "1A306E"), ("3E52A4", "18255A"))
@@ -2916,11 +2934,8 @@ class SeptCieux(Plan):
         rayons_dieu(img, X, Y_ - 160, .26 + .10 * lu, (.90, .96, .96), .84, .9)
         eclat(img, .78, .45)
         self.po.poser(img, cam, t, .8 * lu)                                                 # aucun point brillant dans le ciel avant les lampes
+        Y.assombrir(img, 60, 270, 760, 600, .60 * pas(self.t7 + .2, self.t7 + .8, t), "040A24", doux=230)      # voile sous le titre : les motifs passent derrière
         return img
-
-    def textes(self, img, t):
-        a = pas(self.t7 + .2, self.t7 + .8, t)                                              # les motifs passent derrière le titre
-        Y.assombrir(img, 60, 270, 760, 600 - 260 * pas(self.tl - .3, self.tl + .2, t), .50 * a, "040A24", doux=230)
 
     def moments(self):
         return [self.t7 + .5, self.tf + .5, self.tl + .7, self.t1 - .5]
@@ -3390,7 +3405,7 @@ class PorteVingtEtUn(G.PorteMonde):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.tn + .6, self.te - .2, "Sourate 21, verset 30", "Troisième porte", accent=TURQUOISE)
+        Y.legende(img, t, self.to + .62 * self.duree_ouverture, self.te - .2, "Sourate 21, verset 30", "Troisième porte", accent=TURQUOISE)
 
     def moments(self):
         return [self.t0 + .8, self.tm, self.ts + .6, self.te + .6, self.t1 - .6]
@@ -3682,7 +3697,7 @@ class CheminGenese(Plan):
 
     def preparer(self):
         v = self.v
-        self.tc, self.tr = v("chemin:genese"), v("chemin:repos")
+        self.tc, self.tr = v("chemin:genese"), v("chemin:jusquau") + .10                     # la septième scène s'allume avant le mot « repos » et reste
         self.ta = [G.tableau(k) for k in range(1, 8)]
         self.pt = [cv2.resize(x, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA) for x in self.ta]
         self.fd = fond([(0, "3A1E0E"), (.45, "9A5E2C"), (.70, "C8863E"), (1, "3A1C0C")])
@@ -3700,7 +3715,7 @@ class CheminGenese(Plan):
     def image(self, t):
         u = self.u(t)
         img = self.fd.copy()
-        cam = Camera(z=.03 * u, y=mix(-40, 120, doux((t - self.tr + .9) / 1.6)))
+        cam = Camera(z=.03 * u, y=mix(-40, 36, doux((t - self.tr + .9) / 1.6)))
         poser_libre(img, self.orn, 540, 960 - 20 * u, 1.05, 0, .40)
         halo(img, 540, 760, 700, "FFC870", .40)
         # le fil qui relie les jours
@@ -3782,12 +3797,12 @@ class CheminCoran(Plan):
         self.det = [dessin(arcs, "FFF4CC", "E8B65A", ombre=(0, 2, 5, .4), relief=.2, grain=0)]
 
         def monts(d):
-            for (x0, h, l) in ((c - 170, 190, 190), (c + 60, 250, 230), (c + 230, 160, 170)):
-                X = np.linspace(-1, 1, 60)
-                yy = yh + 14 - h * np.clip(1 - np.abs(X) ** 1.05, 0, 1) - 9 * V.bruit1(60, int(x0), 8, 4) * (1 - np.abs(X))
+            for (x0, h, l) in ((c - 180, 170, 210), (c + 230, 150, 190), (c + 50, 250, 270)):
+                X = np.linspace(-1, 1, 240)
+                yy = yh + 14 - h * profil_mont(240, int(x0) % 90 + 3)
                 d.ligne(np.vstack([np.column_stack([x0 + X * l, yy]), [(x0 + l, yh + 60), (x0 - l, yh + 60)]]), True).plein()
         a = dessin(monts, "E8CFA0", "7A6460", bord=("FFF8E0", .8, 4), ombre=(0, 8, 14, .5), relief=.3)
-        a = O._sur(a, dessin(lambda d: (V.palmier(d, c - 235, yh + 46, 170, 3), V.palmier(d, c + 262, yh + 50, 190, 7), V.arbre(d, c - 130, yh + 44, 110, 9, "olivier")), "9AD09A", "2E6A54", bord=("FFFFE0", .6, 3), ombre=(0, 5, 9, .4)))
+        a = O._sur(a, dessin(lambda d: (V.arbre(d, c - 235, yh + 46, 150, 3, "chene"), V.arbre(d, c + 256, yh + 50, 165, 7, "chene"), V.arbre(d, c - 130, yh + 44, 105, 9, "olivier")), "9AD09A", "2E6A54", bord=("FFFFE0", .6, 3), ombre=(0, 5, 9, .4)))
         self.det.append(a)
 
         def eau_(d):

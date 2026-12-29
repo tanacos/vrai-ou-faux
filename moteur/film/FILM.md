@@ -103,6 +103,9 @@ par-dessus, `sons()` liste `(instant, bruitage, paramètres)`. Outils : `Dessin`
 Titres (`self.carton(repère, fin, lignes, …)`) : `ref` toujours remplie quand un passage est montré ; `retard=0.6` fait arriver l'étiquette et la référence
 avant les mots (référence lisible au moins 1,2 s) ; `bande=True` sur un ciel clair ; `voile` de 0,4 à 0,6. Les sujets importants passent **entre y = 700 et 1060** ou sous 1230,
 jamais derrière le titre. `Y.sens_du_mot` écrit plusieurs traductions d'un mot côte à côte.
+**Sur un fond clair (ciel, lumière, parchemin), écrire à l'encre, pas en blanc sur un voile** : le voile y fait une tache sombre. Titre : `voile=0, accent="8A4A1A", encre=("3A1E10", "A8421A")` ;
+carnet et sous-titres : `encre = (texte, accent)` sur le plan, et `part_encre(t)` renvoie la part d'encre `(carnet, sous-titres)` de 0 à 1 quand le fond change pendant le plan
+(`JourUn` : à l'encre dès que la lumière est là ; `JourTrois` : carnet et titre à l'encre, sous-titres blancs sur la terre ; `SoirMatin` : encre le jour, clair la nuit).
 
 Pièges connus : laisser 40 à 90 px de marge dans une texture pour son ombre (sinon bord carré visible) ; hasard toujours avec graine ; aucune dérive
 proportionnelle à `t` absolu (utiliser `t - self.t0`) ; épis ou troncs isolés en silhouette sombre : ils se lisent comme des jambes ; ≤ 0,8 s de calcul par image.
@@ -153,6 +156,7 @@ voisins bleu nuit ; une texture dont l'ombre est coupée (marges de 60 px au moi
 ### Ce que la contre-vérification des images a corrigé (ép. 1, 29/12/2026) : à relire avant de dessiner un épisode
 
 - **Une lumière sans soleil** ne doit pas ressembler à un lever de soleil : ni foyer à l'horizon, ni rayons, ni traînée sur l'eau, ni ciel orange. Elle emplit toute l'ouverture (`JourUn`, `D.vignette(1)`).
+  Même règle pour les jours 2 et 3, avant le soleil du quatrième : `N.eau(…, reflet=.22, largeur=1500)`, aucun `halo` au centre ; et pour « les cieux et la terre » du verset 1, pas de dégradé clair à l'horizon.
 - **Pas d'étoile à six branches** dans un décor : on y lit l'étoile de David. Huit branches pour la géométrie islamique ; et aucune étoile décorative là où le texte place des lampes (`SeptCieux`).
 - **Deux textes côte à côte, jamais l'un au-dessus de l'autre**, et les sous-titres sur un sol commun et neutre : sinon une phrase sur la Bible s'écrit sur la moitié Coran, ou l'inverse (`moitie()` dans `ep01/film.py`).
 - **La parole d'origine des deux côtés** (« יהי אור », « كُن »), à la même taille : montrer l'hébreu et jamais l'arabe est un déséquilibre. Seulement des mots exacts, relus ; jamais de faux texte.

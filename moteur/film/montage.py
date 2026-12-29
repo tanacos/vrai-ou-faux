@@ -70,6 +70,11 @@ class Plan:
     force_st = .60
     encre = None                                                    # (texte, accent) sombres pour un fond clair, ex. parchemin
 
+    def part_encre(self, t):
+        """Part de l'encre sombre (0 à 1) pour le carnet et pour les sous-titres. À redéfinir quand le fond s'éclaire ou s'assombrit pendant le plan :
+        un voile sombre sur un ciel clair fait une tache, un texte à l'encre se lit sans rien salir."""
+        return 1.0, 1.0
+
     def __init__(self, voix, t0, t1):
         self.v, self.t0, self.t1 = voix, t0, t1
         self.cartons, self.pret = [], False
@@ -329,8 +334,17 @@ class Film:
                 c.dessiner(img, t)
         self.plans[k].textes(img, t)
         p = self.plans[k]
-        self.repere.dessiner(img, t, pas(-.5, .1, t) * (1 - pas(self.fin_rep - .3, self.fin_rep, t)), p.encre)
-        self.st.dessiner(img, t, 1 - pas(self.st_fin - .15, self.st_fin, t), col(p.voile_st), p.force_st, p.encre)
+        o_c, o_s = pas(-.5, .1, t) * (1 - pas(self.fin_rep - .3, self.fin_rep, t)), 1 - pas(self.st_fin - .15, self.st_fin, t)
+        e_c, e_s = p.part_encre(t) if p.encre else (0.0, 0.0)
+        journal = Y.JOURNAL
+        for a_c, a_s, encre in ((1 - e_c, 1 - e_s, None), (e_c, e_s, p.encre)):
+            Y.JOURNAL = journal if a_c >= .5 else None                                      # pendant le fondu blanc-encre, l'audit ne compte le texte qu'une fois
+            if a_c > .004:
+                self.repere.dessiner(img, t, o_c * a_c, encre)
+            Y.JOURNAL = journal if a_s >= .5 else None
+            if a_s > .004:
+                self.st.dessiner(img, t, o_s * a_s, col(p.voile_st), 0.0 if encre else p.force_st, encre)
+        Y.JOURNAL = journal
         if not sortie8:
             return img
         if tr and self.plans[tr[0]].etalon != self.plans[tr[1]].etalon:

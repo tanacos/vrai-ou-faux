@@ -162,6 +162,7 @@ Sans ces clés dans `episode.json`, rien ne change : « Vrai ou faux ? » garde 
 **Documentaire long (« UN RÉCIT, DEUX TEXTES », 29/12/2026)** : une voix posée, jamais traînante, et de vrais silences *entre* les blocs, pas dans les phrases. Réglages de `ep01` :
 `ecart_mots` 0, `bonus_pause` 0, `cfg` 2.0 (à 3.0 la même voix passe de 4,2 à 5,1 syllabes/s sur « La terre est informe et vide », de 4,9 à 5,4 sur le jour 2), `debit` `[4.1, 5.6]`, `prises` 2,
 `tentatives` 3, et **`cible_debit` 4.9** : le débit autour duquel la meilleure prise est choisie (5,4 sans cette clé). `note_suffisante` −1,05 évite une deuxième prise quand la première est déjà bonne.
+**`voix.pauses` 2.0** : garde les pauses naturelles de la prise (à 1,0 le montage coupe à 0,34 s après un point) ; mesuré : 156 → 150 mots/min, 86 → 11 silences coupés, plus longue pause 0,65 s.
 **`debit_plafond` 5.15** : un paragraphe dit plus vite est ralenti jusque-là (12 % au plus, même hauteur, mots horodatés compris) ; toute la narration garde la même allure.
 Un siècle écrit en chiffres romains par la transcription (« IVe » pour « quatrième ») ne fait plus refuser une bonne prise (`sans_romains`).
 La commande `voix` de `series/textes/fabriquer.py` mesure **bloc par bloc** (`diction.mesurer_blocs`) : une respiration voulue (`voix.respirations`) ne compte ni comme une pause ni comme une lenteur.
