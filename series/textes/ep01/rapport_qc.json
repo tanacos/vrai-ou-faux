@@ -1,7 +1,7 @@
 {
  "serie": "UN RÉCIT, DEUX TEXTES",
  "numero": 1,
- "debut": "2026-12-26 16:17:25",
+ "debut": "2026-12-30 01:08:28",
  "rendu": "film",
  "statut": "conforme",
  "controles": [
@@ -18,12 +18,12 @@
   {
    "controle": "durée",
    "ok": true,
-   "detail": "88.17 s (prévu 88.17 s, minimum 61 s)"
+   "detail": "286.50 s (prévu 286.50 s, minimum 61 s)"
   },
   {
    "controle": "poids",
    "ok": true,
-   "detail": "72.7 Mio"
+   "detail": "93.3 Mio"
   },
   {
    "controle": "lecture immédiate (faststart)",
@@ -38,17 +38,17 @@
   {
    "controle": "crête vraie",
    "ok": true,
-   "detail": "-3.0 dBTP (maximum -1)"
+   "detail": "-2.5 dBTP (maximum -1)"
   },
   {
    "controle": "nombre d'images",
    "ok": true,
-   "detail": "2645 images (prévu 2645)"
+   "detail": "8595 images (prévu 8595)"
   },
   {
    "controle": "miniature (1re image)",
    "ok": true,
-   "detail": "luminosité moyenne de la 1re image : 60/255"
+   "detail": "luminosité moyenne de la 1re image : 85/255"
   },
   {
    "controle": "pas d'image noire",
@@ -68,7 +68,7 @@
   {
    "controle": "synchro voix",
    "ok": true,
-   "detail": "décalage +0 ms, corrélation 0.80 (voix montée / vidéo)"
+   "detail": "décalage +0 ms, corrélation 0.78 (voix montée / vidéo)"
   },
   {
    "controle": "zones sûres TikTok",
@@ -83,52 +83,52 @@
   {
    "controle": "écran jamais vide",
    "ok": true,
-   "detail": "8 % de l'écran quasi noir en moyenne (maximum 25 %)"
+   "detail": "9 % de l'écran quasi noir en moyenne (maximum 25 %)"
   },
   {
    "controle": "image vivante",
    "ok": true,
-   "detail": "32 % de l'écran bouge en 0,1 s (minimum 18 %)"
+   "detail": "23 % de l'écran bouge en 0,1 s (minimum 18 %)"
   },
   {
    "controle": "rythme des plans",
    "ok": true,
-   "detail": "22 plans, 4.0 s en moyenne (maximum 6 s)"
+   "detail": "45 plans, 6.4 s en moyenne (maximum 9 s)"
   },
   {
    "controle": "aucun passage figé",
    "ok": true,
-   "detail": "plus long passage presque immobile : 0.7 s (maximum 1.6 s)"
+   "detail": "plus long passage presque immobile : 2.6 s (maximum 3.0 s)"
   },
   {
    "controle": "voix claire",
    "ok": true,
-   "detail": "voix au-dessus de la musique et des bruitages : 16.0 dB en médiane, 7.9 dB au 10e centile (minimum 10 et 3)"
+   "detail": "voix au-dessus de la musique et des bruitages : 18.5 dB en médiane, 8.9 dB au 10e centile (minimum 10 et 3)"
   }
  ],
- "duree_video": 88.16666666666667,
- "plans": 22,
+ "duree_video": 286.5,
+ "plans": 45,
  "bande_son": {
-  "lufs": -14.5629707303022,
-  "true_peak": -3.049999999999928,
-  "gain_db": 1.9308679565763747,
-  "max_gr_db": 1.2373816163204423,
+  "lufs": -14.577371174834672,
+  "true_peak": -3.049999999999933,
+  "gain_db": 2.099576015495291,
+  "max_gr_db": 2.819282521624469,
   "ducking_db": -8.0,
   "lufs_voix_seule": -16.5,
-  "duree": 88.167,
+  "duree": 286.5,
   "clarte": {
-   "mediane_db": 16.0,
-   "centile10_db": 7.9,
-   "pire_db": -1.0,
-   "pire_a": 66.0
+   "mediane_db": 18.5,
+   "centile10_db": 8.9,
+   "pire_db": -6.7,
+   "pire_a": 98.4
   }
  },
  "voix": {
-  "duree_prise": 93.3,
-  "duree_montee": 87.61,
-  "alignement": 0.936,
+  "duree_prise": 260.611,
+  "duree_montee": 283.941,
+  "alignement": 0.962,
   "tempo": 1.0
  },
- "fin": "2026-12-26 16:25:04",
- "duree_fabrication_s": 460
+ "fin": "2026-12-30 02:31:25",
+ "duree_fabrication_s": 4977
 }

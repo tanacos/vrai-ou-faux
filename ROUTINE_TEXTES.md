@@ -146,6 +146,9 @@ python3 moteur/publier.py legende  series/textes/epNN
 - Créneau : `getScheduledPosts` **depuis le 1er du mois en cours** jusqu'à J+60, réponse brute dans `/tmp/posts.json`, puis
   `python3 moteur/publier.py creneau --serie textes /tmp/posts.json`. Prends la date et l'heure telles quelles : le script
   protège le quota mensuel de Metricool (`quota_mensuel` dans `config.json`) et les créneaux des autres séries.
+- **Durée acceptée par le compte** : TikTok accorde 3 minutes à tous les comptes pour la publication automatique, 5 ou 10 minutes à certains seulement
+  (developers.tiktok.com, « Content Posting API Media Requirements », lu le 30/12/2026) ; Metricool n'affiche pas la limite du compte. Avant la toute première publication de plus de 3 minutes, un essai en privé
+  (`privacyOption: "SELF_ONLY"`), avec l'accord de Nathan, et lire son statut. En cas de refus : Nathan met la vidéo en ligne depuis l'application TikTok. Noter ici le résultat de l'essai : **pas encore fait**.
 - `createScheduledPost` (`blogId` 7381054), champ `info` : `autoPublish: true`, `draft: false` (true en MODE ESSAI),
   `providers: [{"network": "tiktok"}]`, `media: [lien direct]`, `text: légende`, `publicationDate: {dateTime,
   timezone: "Europe/Paris"}`, `tiktokData: {privacyOption: "PUBLIC_TO_EVERYONE", title: légende, isAigc: true,
