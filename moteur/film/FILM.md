@@ -166,6 +166,10 @@ voisins bleu nuit ; une texture dont l'ombre est coupée (marges de 60 px au moi
 - Montagnes : plusieurs sommets et des cols (`pic()`), sinon on lit des pyramides ; pas de pluie ni de gouttes que le texte ne dit pas ; un sable strié et brillant se lit comme une mer.
 - Une information utile au raisonnement reste au moins 2 s : la rosette « 6 » accompagne toute la phrase, la première porte revient dans la seconde énigme avec son « 6 jours ».
 - Même lumière pour les deux textes : `python3 series/textes/fabriquer.py clarte DOSSIER S1 S2` (écart accepté : moins de 1,5 fois).
+- **Le calme n'est pas l'immobilité.** Un plan long où seule la voix avance paraît figé : le contrôle a refusé le lac du septième jour (3 % de l'écran en mouvement), les fenêtres de la Genèse (0 %) et la fin
+  des deux énigmes (0 à 2 %). Remèdes, sans rien ajouter que le texte ne dise pas : des roseaux qui plient et un cerf qui relève la tête au mot « écoute », une caméra qui recule du détail jusqu'à l'ensemble, une
+  lueur qui court de fenêtre en fenêtre ou de lampe en lampe (l'œil compte avec elle), un sol d'eau qui ride les reflets, des ondes égales des deux côtés, la lumière de la lanterne qui passe sur les colonnes.
+  Viser au moins 5 % presque partout ; seul le noir voulu (lanterne soufflée) reste en dessous, 3 s au plus.
 
 ## Cuisine (série « LA SCIENCE DANS L'ASSIETTE », depuis le 28/12/2026)
 

@@ -502,9 +502,10 @@ class Fragment(Plan):
         lx, ly = mix(960, 480, doux(sat(lu * 1.15))), mix(430, 520, lu)
         mt = pas(self.tl - .1, self.te, t)
         lx, ly = mix(lx, 640, mt), mix(ly, 330, mt)
-        ang = .09 * math.sin(t * 1.9)
+        ang = .11 * math.sin(t * 1.9)
+        sw = 70 * math.sin(t * 1.9 - .5)                                              # la tache de lumière se balance avec la lanterne
         f = G.vacille(t)
-        G.eclairer(img, [(lx - 170 * lu * (1 - mt), ly + 260 + 120 * lu, mix(430, 860, mt), "FFD29A", (1.22 + .05 * mt) * f), (540, 960, 900, "FFBC80", .24 + .42 * mt), (80, 1500, 700, "5470C0", .22)], (.075, .080, .120))
+        G.eclairer(img, [(lx + sw - 170 * lu * (1 - mt), ly + 260 + 120 * lu, mix(430, 860, mt), "FFD29A", (1.22 + .05 * mt) * f), (540, 960, 900, "FFBC80", .24 + .42 * mt), (80, 1500, 700, "5470C0", .22)], (.075, .080, .120))
         # l'encre s'illumine au passage
         g = np.zeros((h, w, 4), np.uint8) if not hasattr(self, "_g") else self._g
         if not hasattr(self, "_g"):
@@ -578,13 +579,14 @@ class Souffle(Plan):
         ang = .035 * math.sin(t * 1.4) + .13 * g * math.exp(-max(t - self.ts, 0) * 1.3) * math.cos(max(t - self.ts, 0) * 4)
         fx, fy = self.la.flamme(x, y, 1.02, ang)
         f = G.vacille(t) * (1 - .35 * g * a)
-        G.eclairer(img, [(fx, fy, 640, "FFC078", 1.35 * a * f), (fx, fy, 1300, "FF8A40", .30 * a * f)], (.030 * a + .042 * (1 - a), .028 * a + .056 * (1 - a), .038 * a + .124 * (1 - a)))      # flamme éteinte : l'œil devine encore les lettres
+        G.eclairer(img, [(fx, fy, 640, "FFC078", 1.35 * a * f), (fx, fy, 1300, "FF8A40", .30 * a * f)], (.030 * a + .058 * (1 - a), .028 * a + .076 * (1 - a), .038 * a + .165 * (1 - a)))      # flamme éteinte : l'œil devine encore les lettres
         self.po.poser(img, Camera(z=.05 * v), t, .8 * a)
         self.la.poser(img, x, y, 1.02, ang, t, a, .8, penche=1.5 * g, op=mix(.36, 1, a) * (1 - .75 * pas(x_ + 1.2, self.t1 + .2, t)))
         if t > x_ - .02:
             q = t - x_
-            halo(img, fx, fy + 78, 26, "FF6A2A", 1.3 * math.exp(-q * 1.5))              # la mèche rougeoie encore un instant
-            G.fumee_filet(img, fx, fy + 62, t, pas(0, .25, q) * (1 - pas(1.4, 3.0, q)) * .95, 560, "A8B8E8")
+            halo(img, fx, fy + 78, 26, "FF6A2A", 1.3 * math.exp(-q * .85) * (1 + .18 * math.sin(t * 7)))      # la mèche rougeoie encore un instant
+            halo(img, fx, fy + 60, 210, "8A3A1A", .20 * math.exp(-q * .85))
+            G.fumee_filet(img, fx, fy + 62, t * 1.5, pas(0, .25, q) * (1 - pas(2.0, 3.4, q)) * 1.0, 620, "B8C6F0")
         if g > 0 and a > 0 or 0 < t - self.ts < .8:                                     # filets d'air
             w = sat((t - self.ts + .1) / .75)
             d = Dessin(W // 2, H // 2)
@@ -626,20 +628,20 @@ class Commencement(Plan):
 
     def image(self, t):
         v, w, h = t - self.t0, W // 4, H // 4
-        a = 8 + 60 * pas(self.ti - .9, self.ti, t) + 620 * doux((t - self.ti + .25) / 2.1)            # les contours se défont
+        a = 34 + 40 * pas(self.ti - .9, self.ti, t) + 620 * doux((t - self.ti + .25) / 2.1)           # les contours respirent, puis se défont
         N.graine(52)
-        n1 = N.bruit(w, h, 1 + t * .05, 2, .0100, .0100, t * .11, 3, .5)
-        n2 = N.bruit(w, h, 7, 5 - t * .05, .0100, .0100, 4 + t * .11, 3, .5)
+        n1 = N.bruit(w, h, 1 + t * .05, 2, .0100, .0100, t * .34, 3, .5)
+        n2 = N.bruit(w, h, 7, 5 - t * .05, .0100, .0100, 4 + t * .34, 3, .5)
         N.graine(7)
-        z = 1 + .035 * v
+        z = 1 + .055 * v
         X = (self.x - 540) / z + 540 + a * n1
         Y_ = (self.y - 1060) / z + 1060 + a * 1.15 * n2
         ye = 1070 + 40 * np.sin(X / 205 + 1.1) + 22 * np.sin(X / 83 + .4) + 9 * np.sin(X / 31)
         d = Y_ - ye
         ciel = np.clip(.98 - (-d + 70 * np.sin(X / 300 + Y_ / 420)) / 1230, 0, .999)
         sol = np.clip(.98 - (d + 26 * np.sin(X / 120 + d / 90)) / 900, 0, .999)
-        A = G.strates(ciel, 9, self.pc, "9486E8", lum=.80) * (.52 + .48 * pas(self.tc - .45, self.tc + .9, t))
-        B_ = G.strates(sol, 7, self.pt, "E0A880", lum=.70) * (.44 + .56 * pas(self.tt - .45, self.tt + .9, t))
+        A = G.strates(ciel, 9, self.pc, "9486E8", lum=.80) * (.80 + .30 * pas(self.tc - .45, self.tc + .9, t))
+        B_ = G.strates(sol, 7, self.pt, "E0A880", lum=.70) * (.62 + .48 * pas(self.tt - .45, self.tt + .9, t))
         m = cv2.resize(np.clip(d / (5 + .10 * a) + .5, 0, 1).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
         img = A * (1 - m) + B_ * m
         img *= 1.16 - .40 * pas(self.ti, self.ti + 1.6, t)
@@ -1256,6 +1258,7 @@ class Enigme1(Plan):
         self.carton("enigme1:dou-0.05", self.t1 + .1, ["D'où venait", "la *lumière* ?"], etiquette="PREMIÈRE ÉNIGME", taille=100, voile=.44)
         self.ta = [G.tableau(k) for k in (1, 2, 3, 4)]
         self.fd = fond([(0, "0A0C26"), (.40, "1E2258"), (.62, "3A2E5E"), (1, "0A0814")])
+        self.so = D.soleil(66)
         self.et = Etoiles(700, 12, -200, 1500, -600, W + 900)
         self.dal = fond([(0, "1A1A44"), (1, "05050F")])
         self.po = Poussieres(170, 18, (1, .88, .62), 2.4, 0, H, (5, -10))
@@ -1268,7 +1271,7 @@ class Enigme1(Plan):
         img = self.fd.copy()
         cam = Camera(x=cx, y=0, z=.05 * self.u(t))
         self.et.poser(img, Camera(x=cx * 4, z=.05), t, .9)
-        zo = 1 + .12 * pas(self.t0 + 1.2, self.td - .2, t) * (1 - pas(self.td - .2, self.td + .5, t)) + .14 * pas(self.tl + .2, self.t1 + .4, t)
+        zo = 1 + .20 * pas(self.t0 + 1.2, self.td - .2, t) * (1 - pas(self.td - .2, self.td + .5, t)) + .14 * pas(self.tl + .2, self.t1 + .4, t)
         ys = 1330
         img[ys:] = self.dal[ys:]
         for k in range(4):                                                              # reflets, puis tableaux
@@ -1277,7 +1280,7 @@ class Enigme1(Plan):
                 e = 1.02
                 h = self.ta[k].shape[0]
                 act = math.exp(-((X - 540) / 330) ** 2)
-                for sy, op in ((-1, .22), (1, 1)):
+                for sy, op in ((-1, .40), (1, 1)):
                     M = [[e, 0, X - e * self.ta[k].shape[1] / 2], [0, sy * e, ys - 34 - sy * e * (h - 60) if sy > 0 else ys + 30 + e * (h - 60)]]
                     g = mix(.46, 1.08, act)
                     N.poser(img, self.ta[k], M, op, (g, g, g), 0, False, None if sy > 0 else ys, None)
@@ -1290,8 +1293,14 @@ class Enigme1(Plan):
             halo(img, X1, 1010, 560, "FFE2A0", .42 * p * (1 + .06 * math.sin(t * 3)))
             rayons_dieu(img, X1, 1010, .32 * p, (1, .88, .62), .84, .9)
         q = pas(self.ts - .2, self.ts + .3, t) * (1 - pas(self.td, self.td + .6, t))
+        if -200 < X4 < W + 300:                                                         # le soleil tourne dans sa fenêtre
+            poser_libre(img, self.so, X4 - 103, 699, 1 + .05 * q, .42 * t, 1, teinte=(mix(.5, 1.05, math.exp(-((X4 - 540) / 330) ** 2)),) * 3)
         if q > 0:
-            halo(img, X4 - 100, 690, 330, "FFC860", .60 * q)
+            halo(img, X4 - 103, 699, 330, "FFC860", .60 * q * (1 + .10 * math.sin(t * 2.6)))
+        b = img[ys:]                                                                    # le sol est une eau calme : les reflets y ondulent
+        y = np.arange(b.shape[0], dtype=np.float32)
+        dx = (2 + .030 * y) * np.sin(y / (7 + .030 * y) - t * 3.4) + (1 + .010 * y) * np.sin(y / 31 + t * 1.7)
+        img[ys:] = cv2.remap(b, np.arange(W, dtype=np.float32)[None] + dx[:, None], np.repeat(y[:, None], W, 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         img = G.recadrer(img, zo, 540, 1000)
         eclat(img, .76, .45)
         self.po.poser(img, Camera(x=cx * .6), t, .8)
@@ -1363,7 +1372,7 @@ class LampeBasile(Plan):
             X, Y_, k = cam.point(330, y, 1.6)
             poser_libre(img, a, X, Y_, k * .95, 0, ax=.5, ay=.5)
             y -= h * .93
-        v = G.vacille(t)
+        v = 1 + 1.7 * (G.vacille(t) - 1)
         G.eclairer(img, [(fx, fy - 40, 560 + 200 * m, "FFD094", 1.05 * f * v), (560, 720, 800, "A4B6F6", 1.15), (540, 1480, 760, "FFA868", .42 + .10 * f * v)], (.42, .42, .56))
         X, Y_, k = cam.point(560, 1412, 1.45)
         g = mix(np.float32((.78, .74, .82)), np.float32((1.0, .90, .74)), f) * (1 - .38 * m)
@@ -1378,7 +1387,7 @@ class LampeBasile(Plan):
             P = [[mix(847, fx, a), mix(1290, fy + 14, a), 4.0, *col("FFE9B0"), .85 * w * (.55 + .45 * math.sin(t * 4 - 9 * a))] for a in np.linspace(.08, .90, 13)]
             N.semer(img, np.float32(P), 0)
         r = doux((t - self.t0 + .1) / (self.tl - self.t0 + .1))                            # on part de la fenêtre et de la ville, puis on recule jusqu'à la table
-        img = G.recadrer(img, mix(1.62, 1.0, r), 560, mix(760, 960, r))
+        img = G.recadrer(img, mix(1.62, 1.0, r) + .10 * doux((t - self.tl - .1) / (self.t1 - self.tl + .4)), 560, mix(760, 960, r))
         eclat(img, .76, .45)
         self.po.poser(img, cam, t, .3 + .6 * f)
         return img
@@ -1430,17 +1439,17 @@ class SoleilPorte(Plan):
         cam = Camera(x=14 * math.sin(t * .6), z=.05 * self.u(t))
         x, y = 540, 815                                                                  # le soleil tient entre le titre et les sous-titres
         for k, c in enumerate(self.nu[:2]):
-            c.poser(img, cam, dx=(22, -16)[k] * (t - self.t0), teinte=tuple(mix(np.float32((.52, .48, .74)), np.float32((1, .95, .90)), l)))
+            c.poser(img, cam, dx=(56, -44)[k] * (t - self.t0), teinte=tuple(mix(np.float32((.52, .48, .74)), np.float32((1, .95, .90)), l)))
         v = 1 + .05 * math.sin(t * 2.4)
         halo(img, x, y, 620, "FFD890", .75 * v)
         halo(img, x, y, 230, "FFF6DC", 1.25 * v)
         halo(img, x, y, 90, "FFFFFF", 1.3)
         r = np.linspace(0, TAU, 7)[:-1] + .12 * t                                       # la lumière seule : une clarté sans bord, quelques cercles qui s'en vont
         for q in range(3):
-            w = ((t * .42 + q / 3) % 1)
+            w = ((t * .55 + q / 3) % 1)
             d = Dessin(W // 4, H // 4)
-            d.rond(x / 4, y / 4, (60 + 420 * w) / 4).trait(3.2)
-            N.ajouter(img, cv2.GaussianBlur(d.alpha(), (0, 0), 2.2)[..., None] * col("FFE8B0"), .34 * (1 - w) * (1 - l) * min(w * 6, 1), True)
+            d.rond(x / 4, y / 4, (60 + 520 * w) / 4).trait(3.6)
+            N.ajouter(img, cv2.GaussianBlur(d.alpha(), (0, 0), 1.6)[..., None] * col("FFE8B0"), .62 * (1 - w) * (1 - l) * min(w * 6, 1), True)
         del r
         X = x + 1050 * (1 - m)
         Y_ = y + 180 * (1 - m) ** 2
@@ -1450,10 +1459,10 @@ class SoleilPorte(Plan):
                 poser_libre(img, self.eteint, X, Y_, .78, -.5 * (1 - m), a if m > .8 else 1, teinte=tuple(np.float32((1, 1, 1)) * (.9 + .5 * m)))
         if l > 0:
             halo(img, x, y, 760, "FFC860", .80 * l)
-            poser_libre(img, self.so, x, y, .74 + .06 * ressort(l), .20 * t, l)
+            poser_libre(img, self.so, x, y, .74 + .06 * ressort(l), .55 * t, l)
             halo(img, x, y, 250, "FFF4D0", .45 * l)
             rayons_dieu(img, x, y, .55 * l, (1, .86, .58), .82, .95, 48, .972)
-        self.nu[2].poser(img, cam, dx=-12 * (t - self.t0), teinte=tuple(mix(np.float32((.50, .46, .72)), np.float32((1, .93, .86)), l)))
+        self.nu[2].poser(img, cam, dx=-48 * (t - self.t0), teinte=tuple(mix(np.float32((.50, .46, .72)), np.float32((1, .93, .86)), l)))
         eclat(img, .80, .42)
         self.po.poser(img, cam, t, .9)
         return img
@@ -1818,7 +1827,8 @@ class Empreintes(Plan):
 
 # ================================================================ JOUR 7
 class JourSept(Jour):
-    """Tout ralentit : un lac d'or, un cerf immobile sur la rive, trois grues qui planent au loin. Le silence, d'abord."""
+    """Tout ralentit : un lac d'or qui scintille, des roseaux dans le vent, trois grues qui planent au loin. Un cerf broute sur la rive ; au mot « écoute », il relève la
+    tête et ne bouge plus. Le silence, d'abord."""
     debut = "ecoute:debut-0.50"
     transition = ("fondu", 1.10)
     jour, titre, ref, taille, quand, voile, c_voile = 7, ("Dieu se", "*repose*"), "Genèse 2, 1-3", 108, "repos:dieu-0.10", .56, "5A2408"
@@ -1837,7 +1847,20 @@ class JourSept(Jour):
         ti, yi, ri = D.ile(1250, 640, 150, 18, 19, "7A4A2C", "3E2216", lambda d, y: (V.arbre(d, 860, y[860], 560, 12, "olivier"), V.arbre(d, 1010, y[1010], 300, 7, "cypres"), V.buisson(d, 700, y[700] + 6, 46, 4)),
                              (420, (8, 26), 4), ("FFE6B0", .7, 3), .84)
         self.rive = Calque(ti, 905, 1236, 3.0, ax=.5, ay=ri / ti.shape[0])
-        self.cerf = F.Animal("cerf", 168, "5A3222", "2E1812", bord=("FFE0A8", .8, 3), marche=0, fond="FFE0A0", tete=-.05)
+        self.tec = v("ecoute:ecoute")
+        self.cerfs = [F.Animal("cerf", 168, "5A3222", "2E1812", bord=("FFE0A8", .8, 3), marche=0, fond="FFE0A0", tete=q) for q in np.linspace(-.06, .50, 15)]      # de la tête levée à la tête baissée
+        self.cerf = self.cerfs[0]
+        self.ro = []                                                                     # roseaux du premier plan : chaque touffe plie dans le vent
+        r = np.random.default_rng(23)
+        for k in range(6):
+            d = Dessin(240, 520)
+            V.herbe(d, np.full(240, 516.0), 8, (200, 400), 60 + k, .06, 0, False)
+            for q in range(2):
+                x, h = 74 + 86 * q + r.uniform(-20, 20), r.uniform(380, 490)
+                d.ligne([(x, 516), (x + 10, 516 - h)]).trait(3.2)
+                d.ligne([(x + 8.4, 516 - h * .86), (x + 9.8, 516 - h * .97)]).trait(12)                # massette
+            self.ro.append(decoupe(d.alpha(), "3A1C10", "140806", y0=20, y1=510, bord=("FFD08A", .55, 2.5), ombre=(0, 4, 8, .3), grain=.03))
+        self.rx = [(k % 6, x, e, r.uniform(1965, 2010)) for k, (x, e) in enumerate(((330, .90), (470, 1.06), (600, .96), (742, 1.16), (868, 1.28), (985, 1.12), (1100, 1.34), (-30, 1.10)))]      # leur pied est hors de l'image
         self.av = bande(1500, 860, 560, 1560, 1.2, 26, 41, 1.8, "colline", "3E2014", "160A07",
                         lambda d, y: (V.palmier(d, 236, y[236] + 30, 800, 6, .12), V.fougere(d, 330, y[330] + 20, 230, .1, 3), V.fougere(d, 1290, y[1290] + 24, 260, -.1, 5)), (900, (26, 100), 12), x=560,
                         bord=("FFCE8A", .5, 3))
@@ -1848,27 +1871,29 @@ class JourSept(Jour):
         u = sat((t - self.t0) / 14)
         v = t - self.t0
         img = self.fd.copy()
-        cam = Camera(x=-34 + 60 * u, y=-8 * u, z=.18 * u)
+        cam = Camera(x=-70 + 150 * u, y=-8 * u, z=.02 + .34 * u)
         yh = self.yh
         sx, sy = 470, 850
         ben, san = pas(self.tb - .1, self.tb + .8, t), pas(self.ts - .1, self.ts + .7, t)
         halo(img, sx, sy, 620 + 160 * ben, "FFD486", .85 + .25 * ben)
         halo(img, sx, sy, 170, "FFFFF0", 1.45 + .35 * ben)
         for vo, x, y, p in self.av2:
-            X, Y_, k = cam.point(x + 15 * v, y - 5 * v, 9)
+            X, Y_, k = cam.point(x - 60 + 34 * v, y + 20 - 9 * v, 9)
             poser_libre(img, vo.texture(t, p), X, Y_, k, -.32)
         self.b[0].poser(img, cam)
         brume(img, 900, 1030, "FFF0C8", .6, t, .008, .03, 2)
         self.b[1].poser(img, cam)
         ciel = degrade([(0, "FFF4D4"), (.25, "FFDA92"), (.6, "F0A85E"), (1, "B4683E")], 40)
-        N.eau(img, yh, ciel, t * .50, sx, reflet=1.35 + .3 * ben, agitation=.38, lumiere=(1, .90, .62), fond=(.42, .22, .12), echelle=1.05, largeur=120)
+        N.eau(img, yh, ciel, t * 1.05, sx, reflet=1.35 + .3 * ben, agitation=.56, lumiere=(1, .90, .62), fond=(.42, .22, .12), echelle=1.05, largeur=150)
         self.b[1].poser(img, cam, dy=22, sy=-.7, op=.30, ymin=yh, teinte=(.9, .8, .7))
         brume(img, 960, 1110, "FFF0C4", .50, t * .5, .008, .03, 4)
         X, Yr, k = cam.point(self.rive.x, self.rive.y, self.rive.z)
         self.rive.poser(img, cam, sy=-.55, op=.42, ymin=Yr, teinte=(.85, .7, .6))
         self.rive.poser(img, cam, ymax=Yr + 5)
         X, Y_, k = cam.point(690, 1196, self.rive.z)
-        poser_libre(img, self.cerf.im[0], X, Y_, k * (1 + .003 * math.sin(t * 1.6)), .004 * math.sin(t * .9), ax=self.cerf.ax, ay=self.cerf.ay)
+        b = (1 - doux((t - self.tec + .12) / .75)) * (.80 + .20 * math.sin(t * 2.1))       # il broute, puis relève la tête au mot « écoute »
+        i = b * (len(self.cerfs) - 1)
+        poser_libre(img, self.cerfs[int(i + .5)].im[0], X, Y_, k * (1 + .003 * math.sin(t * 1.6)), .004 * math.sin(t * .9), ax=self.cerf.ax, ay=self.cerf.ay)
         rayons_dieu(img, sx, sy, .42 + .22 * ben, (1, .88, .58), .90, .92, 46, .972)
         for tt, f in ((self.tb, 1.0), (self.ts, .8)):                                # onde de lumière douce
             w = t - tt
@@ -1877,6 +1902,10 @@ class JourSept(Jour):
                 d.rond(sx / 4, sy / 4, (110 + 900 * sortie(w / 2.0)) / 4).trait(14)
                 N.ajouter(img, cv2.GaussianBlur(d.alpha(), (0, 0), 7)[..., None] * col("FFF0C0"), .75 * f * (1 - w / 2.0), True)
         self.av.poser(img, cam)
+        for q, (g, x, e, y) in enumerate(self.rx):
+            X, Y_, k = cam.point(x, y, 1.1)
+            vent = .050 * math.sin(t * 1.55 - x / 190) + .022 * math.sin(t * 3.7 + q * 1.9) + .035
+            poser_libre(img, self.ro[g], X, Y_, e * k, vent, ax=.5, ay=.97)
         eclat(img, .84, .42)
         self.po.poser(img, cam, t, .55 + .5 * san)
         return img
@@ -2756,8 +2785,8 @@ class Fumee(Plan):
         img = self.m.fd.copy()
         p = max(t - self.tv, 0)
         on = pas(self.tv - .05, self.tv + .25, t) * math.exp(-max(p - .9, 0) * .8)
-        self.m.fumee(img, t * 1.2, .96, 0, 420 * haut, .22 * on)
-        self.m.volutes(img, Camera(x=cam.x, y=0, z=cam.z + .5 * haut), t, .95, 0, 40 + 330 * haut, tuple(np.float32((1, 1, 1)) * (1 + .25 * on)))
+        self.m.fumee(img, t * 2.3, .96, 0, 420 * haut, .22 * on)
+        self.m.volutes(img, Camera(x=cam.x, y=0, z=cam.z + .5 * haut), t * 1.8, .95, 0, 40 + 330 * haut, tuple(np.float32((1, 1, 1)) * (1 + .25 * on)))
         self.m.terre(img, cam, t, self.TERRE, self.TERRE, self.TERRE, .55 * on, 760 * haut + 60)
         # l'appel : une onde de lumière venue du haut, hors champ, qui traverse le ciel puis la terre
         for q in range(3):
@@ -2919,7 +2948,8 @@ class SeptCieux(Plan):
             te = np.float32((g, g, g)) if i else mix(np.float32((g, g, g)), np.float32((.20, .34, .66)), nuit)
             poser_libre(img, self.ar[i], X, Y_, s, 0, min(v * 3, 1), teinte=tuple(te), ax=.5, ay=self.ay[i])
             if on > 0:
-                poser_libre(img, self.mo[i], X, Y_, s, 0, on * (1 if i else 1 - nuit), teinte=(1 + .5 * math.exp(-max(t - self.tf - .13 * i, 0) * 2),) * 3, ax=.5, ay=self.ay[i])
+                tour = (.055 if i % 2 else -.055) * (t - self.tf)                          # les motifs tournent lentement, une voûte sur deux dans l'autre sens
+                poser_libre(img, self.mo[i], X, Y_, s, tour, on * (1 if i else 1 - nuit), teinte=(1 + .5 * math.exp(-max(t - self.tf - .13 * i, 0) * 2),) * 3, ax=.5, ay=self.ay[i])
         X, Y_, k = cam.point(540, BASE, 6)
         for a, r, p in self.la:                                                            # les lampes du ciel le plus proche
             on = pas(self.tl - .15 + .5 * p, self.tl + .10 + .5 * p, t)
@@ -3056,8 +3086,8 @@ class Enigme2(Plan):
     def decor(self, img, t):
         cam = Camera(x=16 * math.sin(t * .3), z=.04 * self.u(t))
         self.et.poser(img, cam, t, .6)
-        poser_libre(img, self.res, 540, 800, 1.10, 0, .55)
-        N.eau(img, 1400, self.ciel, t * .8, 540, reflet=.8, agitation=.4, lumiere=(1, .88, .62), fond=(.02, .07, .18), echelle=1.1, largeur=380)
+        poser_libre(img, self.res, 540, 800, 1.10 + .010 * (t - self.t0), .012 * (t - self.t0), .55)
+        N.eau(img, 1400, self.ciel, t * 1.4, 540, reflet=.95, agitation=.55, lumiere=(1, .88, .62), fond=(.02, .07, .18), echelle=1.1, largeur=380)
         return cam
 
     def image(self, t):
@@ -3069,10 +3099,11 @@ class Enigme2(Plan):
             for j, i in enumerate(g):
                 on = pas(tk + .09 * j, tk + .09 * j + .28, t)
                 des = doux((t - self.t0 - .05 * i + .2) / 1.1)                            # elles descendent d'abord, éteintes
-                L.append((self.X[i], mix(-330, (672, 632, 672)[self.G_.index(g)] + 16 * (j % 2), des), on, i))
+                L.append((self.X[i] + self.balance(i, t), mix(-330, (672, 632, 672)[self.G_.index(g)] + 16 * (j % 2), des), on, i))
         self.la.chaines_et_reflets(img, [(x, y, 1, .30 * on, i) for x, y, on, i in L], t)
         for x, y, on, i in L:
             self.la.poser(img, x, y, t, on, .76, 1, i)
+        self.onde(img, [(x, y) for x, y, _, _ in L], t, self.tk[2] + .8)
         self.comptes(img, t)
         p = rebond(sat((t - self.tpo + .15) / .6), 1.2)
         if p > .01:
@@ -3084,6 +3115,22 @@ class Enigme2(Plan):
         eclat(img, .78, .42)
         self.po.poser(img, cam, t, .8)
         return img
+
+    @staticmethod
+    def balance(i, t):
+        """Les lampes se balancent à peine, chacune à son rythme."""
+        return 6 * math.sin(t * (1.15 + .06 * i) + 1.7 * i)
+
+    @staticmethod
+    def onde(img, P, t, t0):
+        """Une lueur passe de lampe en lampe, de la première à la dernière : l'œil les compte."""
+        if t > t0:
+            n = len(P)
+            c = ((t - t0) / 2.6 % 1) * (n + 2.5) - 1
+            for i, (x, y) in enumerate(P):
+                a = math.exp(-((c - i) / .75) ** 2)
+                if a > .02:
+                    halo(img, x, y + 130, 185, "FFE6A0", .75 * a)
 
     def comptes(self, img, t):
         """Chiffre et sens de chaque groupe, sous les lampes."""
@@ -3240,7 +3287,7 @@ class Calcul(Enigme2):
         cad = pas(self.tc - .9, self.tc - .4, t) * (1 - r)
         if cad > .01:
             poser_libre(img, self.cadre, 554, 772, .86, 0, cad)
-        L = [(mix(self.X[i], X6[i - 2], r), mix((632 if i < 6 else 672) + 16 * (i % 2), 672, r), i) for i in (2, 3, 4, 5, 6, 7)]
+        L = [(mix(self.X[i], X6[i - 2], r) + self.balance(i, t), mix((632 if i < 6 else 672) + 16 * (i % 2), 672, r), i) for i in (2, 3, 4, 5, 6, 7)]
         self.la.chaines_et_reflets(img, [(x, y, 1, .30, i) for x, y, i in L] + [(self.X[i], 672 + 16 * (i % 2), 1 - pas(0, .12, m), 0, i) for i in (0, 1)], t)
         for x, y, i in L:
             on = 1.0 if i > 3 else 1 + .35 * math.exp(-max(t - self.tp, 0) * 2.4) * (t > self.tp)
@@ -3250,9 +3297,10 @@ class Calcul(Enigme2):
         for i in (0, 1):                                                                # les deux premières : elles se posent dans les lampes qui les comptent déjà
             a = 1 - pas(.86, 1.0, m)
             if a > 0:
-                x = mix(self.X[i], self.X[i + 2], m)
+                x = mix(self.X[i], self.X[i + 2], m) + self.balance(i, t)
                 y = mix(672 + 16 * (i % 2), 632 + 16 * (i % 2), m) + 70 * math.sin(math.pi * m)
                 self.la.poser(img, x, y, t, 1, .76, a, i)
+        self.onde(img, [(x, y) for x, y, _ in L], t, self.tp + 1.5)
         # chiffres
         b = 1 - r
         if b > .01:
@@ -3660,8 +3708,15 @@ class Paroles(Plan):
             halo(im, x, y, 270 + 330 * on, c, .26 + .34 * on + .6 * fl)
             halo(im, x, y, 110 + 50 * on, "FFFFFF", .06 + .10 * on + .9 * fl)
             if on > 0:
+                for i in range(3):                                                      # la parole se propage : les mêmes ondes des deux côtés
+                    w = (t - tk) / 2.1 - i / 3
+                    if w > 0:
+                        w %= 1
+                        d = Dessin(W // 4, H // 4)
+                        d.rond(x / 4, y / 4, (110 + 640 * w ** .85) / 4).trait(3.0)
+                        N.ajouter(im, cv2.GaussianBlur(d.alpha(), (0, 0), 1.5)[..., None] * col(c), .60 * (1 - w) ** 1.2 * min(w * 7, 1), True)
                 for i in range(10):
-                    q = TAU * i / 10 + .16 * t
+                    q = TAU * i / 10 + .30 * t
                     D.faisceau(im, x, y, x + math.cos(q) * 1100, y + math.sin(q) * 1100, 10, 90, c, .16 * on + .5 * fl, t, i)
         img = moitie(np.empty_like(a), a, b, t)
         eclat(img, .80, .42)
@@ -3689,7 +3744,8 @@ class Paroles(Plan):
 
 
 class CheminGenese(Plan):
-    """La Genèse avance comme un calendrier : sept scènes s'éclairent dans l'ordre, jusqu'au repos."""
+    """Tout près des premières fenêtres, encore éteintes ; on recule, et le mur entier apparaît. La Genèse avance comme un calendrier : une lueur court de fenêtre en
+    fenêtre et les sept scènes s'éclairent dans l'ordre, jusqu'au repos."""
     debut = "chemin:debut-0.45"
     transition = ("fondu", .80)
     etalon = "genese"
@@ -3715,8 +3771,10 @@ class CheminGenese(Plan):
     def image(self, t):
         u = self.u(t)
         img = self.fd.copy()
-        cam = Camera(z=.03 * u, y=mix(-40, 36, doux((t - self.tr + .9) / 1.6)))
-        poser_libre(img, self.orn, 540, 960 - 20 * u, 1.05, 0, .40)
+        e0 = 1 - doux((t - self.t0 + .35) / 2.9)                                          # de tout près, on recule jusqu'au mur entier
+        cam = Camera(x=-250 * e0, y=-330 * e0 + mix(-40, 36, doux((t - self.tr + .9) / 1.6)), z=.44 * e0 + .05 * u)
+        X, Y_, s = cam.point(540, 960, 1.0)
+        poser_libre(img, self.orn, X, Y_, 1.05 * s, 0, .40)
         halo(img, 540, 760, 700, "FFC870", .40)
         # le fil qui relie les jours
         Q = [cam.point(x, y, 1.0)[:2] for x, y, _ in self.P]
@@ -3727,6 +3785,11 @@ class CheminGenese(Plan):
                 x0, y0 = Q[k]
                 x1, y1 = Q[k + 1]
                 d.ligne([(x0 / 2, y0 / 2), (mix(x0, x1, a) / 2, mix(y0, y1, a) / 2)]).trait(2.2)
+        g = min(max((t - self.tc + .05) / (self.tr - self.tc) * 6, 0), 6)                  # la lueur qui court de fenêtre en fenêtre
+        k = min(int(g), 5)
+        lx, ly = (mix(a, b, g - k) for a, b in zip(Q[k], Q[k + 1]))
+        f = pas(self.tc - .5, self.tc - .1, t) * (1 - pas(self.tr + .3, self.tr + 1.0, t))
+        halo(img, lx, ly, 460, "FFD48A", .40 * f)
         m = d.alpha()
         N.ajouter(img, cv2.GaussianBlur(m, (0, 0), 4)[..., None] * col("FFD88A"), 1.1, True)
         N.ajouter(img, m[..., None] * col("FFF0C8"), .8, True)
@@ -3739,6 +3802,10 @@ class CheminGenese(Plan):
                 halo(img, X, Y_, 330 * e / .37 * (.8 if k == 6 else .6), "FFE0A0", .55 * on)
             g = mix(.34, 1.05, on)
             poser_libre(img, self.pt[k], X, Y_, 2 * e * r * s, 0, 1, teinte=(g, g * mix(.92, 1, on), g * mix(.86, 1, on)))
+        if f > .01:
+            halo(img, lx, ly, 40 * (1 + .12 * math.sin(t * 13)), "FFF6DA", 1.1 * f)
+            N.semer(img, np.float32([[lx - (lx - Q[k][0]) * w * .30 + 9 * math.sin(t * 9 + 5 * w), ly - (ly - Q[k][1]) * w * .30 + 7 * math.cos(t * 8 + 7 * w), 3.4 * (1 - w) + .8, 1, .94, .74, .9 * (1 - w) * f]
+                                     for w in np.linspace(0, 1, 9)]), 2)
         l = pas(self.tr - .1, self.tr + .6, t)
         halo(img, *Q[6], 620, "FFE0A0", .30 * l)
         eclat(img, .82, .38)
@@ -4188,7 +4255,9 @@ class Isaie(Plan):
         for s, xx in ((-1, x + (a - 750) * e), (1, x + (b - 750) * e)):
             poser_libre(img, self.rl, xx, y, .74, .01 * math.sin(t + s), 1)
         f = G.vacille(t)
-        G.eclairer(img, [(540, 720, 640, "FFDCA8", 1.22 * f), (540, 1100, 900, "FFB878", .32), (60, 1560, 700, "5470C0", .22)], (.085, .085, .125))
+        bal = .30 + .70 * o                                                                  # la lanterne passe devant les colonnes : de droite à gauche, puis elle revient
+        lx, ly = 540 + 320 * bal * math.cos(1.45 * (t - self.t0 - .5)), 720 + 130 * bal * math.sin(1.45 * (t - self.t0 - .5))
+        G.eclairer(img, [(lx, ly, 520, "FFDCA8", 1.12 * f), (540, 740, 760, "FFD49A", .40), (540, 1100, 900, "FFB878", .32), (60, 1560, 700, "5470C0", .22)], (.085, .085, .125))
         if on > 0:
             z = np.zeros((H, W, 3), np.float32)
             q = np.empty(self.ligne.shape + (4,), np.uint8)
