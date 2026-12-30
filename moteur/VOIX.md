@@ -136,7 +136,8 @@ humaines) : le « haché » venait des pauses longues à chaque ponctuation (5 p
 aucune au-delà de 0,11 s chez la vraie lectrice) ; le « bruit » du timbre de la lectrice (rapport harmoniques/bruit
 12,2 dB dans son vrai enregistrement, 19,9 dB pour Estelle), aggravé par l'exciteur d'`eclaircir` (−2,9 dB). Pas
 d'anomalie de rythme, de micro-coupures ni de battement à 12,5 Hz (trames du codec Mimi) par rapport aux voix humaines.
-Crédit obligatoire pour une voix CML-TTS (CC BY 4.0) : ajouté par `publier.py legende`.
+Crédit obligatoire pour une voix CML-TTS (CC BY 4.0) : ajouté par `publier.py legende`, ou affiché en petit sur la dernière image (`publication.credit_dans_la_video`: true, depuis le
+30/12/2026 pour UN RÉCIT, DEUX TEXTES). La licence laisse choisir la forme « raisonnable » du crédit selon le support (article 3(a)(2)) ; l'étiquette IA de TikTok ne le remplace pas.
 
 ## Débit et fluidité (28/12/2026)
 
@@ -159,7 +160,19 @@ Deux causes, deux leviers :
 `series/assiette/fabriquer.py` mesure la voix montée, `valider` et `tout` refusent un épisode dont la voix est trop lente, trop rapide ou coupée par une pause de plus d'une seconde.
 Sans ces clés dans `episode.json`, rien ne change : « Vrai ou faux ? » garde sa diction.
 
-**Documentaire long (« UN RÉCIT, DEUX TEXTES », 29/12/2026)** : une voix posée, jamais traînante, et de vrais silences *entre* les blocs, pas dans les phrases. Réglages de `ep01` :
+**Documentaire long (« UN RÉCIT, DEUX TEXTES »)** : une voix posée, jamais traînante, et de vrais silences *entre* les blocs, pas dans les phrases.
+
+**Depuis le 30/12/2026, même lectrice que la cuisine** (CML-TTS 12977 ; Nathan, sur la version dite par Estelle : « c'est pas la bonne »). Réglages de `ep01` : `ecart_mots` 0, `bonus_pause` −0,5,
+`cfg` 3.0, `debit` `[4.5, 6.1]`, `cible_debit` 5.2, `debit_plafond` 5.3, `prises` 2, `tentatives` 3, `note_suffisante` 0.35 ; montage `traitement` `"naturel"`, `eclaircir` false, `pauses` 1.3, `pause_max_s` 0.45.
+Essai sur trois blocs : avec `bonus_pause` 0 la voix monte à 6,1 syllabes/s au lieu de ralentir ; −0,5 donne 5,0 à 5,7 et aucune pause de plus de 0,3 s. Résultat : 5,2 syllabes/s, 151 mots/min silences compris,
+37 % de silence, 38 paragraphes sur 38 relus par Whisper large-v3 sans mot faux. Le crédit CML-TTS s'affiche sur la dernière image.
+**Souffler entre deux phrases d'un même paragraphe** : `voix.respirations` accepte `"bloc:mot": secondes` (ou `"bloc:mot#2"`) = silence minimal **avant** ce mot. La voix doit déjà y marquer un blanc (40 ms),
+sinon la commande `voix` refuse ; la mesure de diction ignore ces silences. À mettre après un point, quand l'image a besoin de temps : `"jour1:dieu": 1.3` laisse la lumière s'installer après « Et la lumière fut »,
+`"jour5:et": 1.4` laisse passer le grand poisson. 0,45 à 1,4 s ; 25 respirations de ce genre dans `ep01`, 15 s en tout.
+**« sourate » avec cette lectrice** : Whisper medium écrit « Sourad », large-v3 « sourate » ; au voisement (Praat) la consonne est bien sourde, donc un t. D'où `voix_libre.equivalents` = `{"sourate": ["sourad"]}`
+(graphies acceptées pour un mot de `mots_exacts` après contrôle à la mesure ou à la deuxième oreille, jamais pour faire passer un mot faux) et `prononciation_blocs` `souratte` pour les nouvelles prises.
+
+Réglages d'Estelle (29/12/2026), gardés pour mémoire :
 `ecart_mots` 0, `bonus_pause` 0, `cfg` 2.0 (à 3.0 la même voix passe de 4,2 à 5,1 syllabes/s sur « La terre est informe et vide », de 4,9 à 5,4 sur le jour 2), `debit` `[4.1, 5.6]`, `prises` 2,
 `tentatives` 3, et **`cible_debit` 4.9** : le débit autour duquel la meilleure prise est choisie (5,4 sans cette clé). `note_suffisante` −1,05 évite une deuxième prise quand la première est déjà bonne.
 **`voix.pauses` 2.0** : garde les pauses naturelles de la prise (à 1,0 le montage coupe à 0,34 s après un point) ; mesuré : 156 → 150 mots/min, 86 → 11 silences coupés, plus longue pause 0,65 s.

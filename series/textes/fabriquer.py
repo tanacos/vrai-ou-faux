@@ -96,7 +96,7 @@ def cmd_voix(ep_dir):
         from vf import diction
         from vf.nombres import parlable
         paras = [p.strip() for p in open(os.path.join(ep_dir, c["narration"]), encoding="utf-8").read().split("\n\n") if p.strip()]
-        m = diction.mesurer_blocs(M.voix, V.SR, ch["blocs"], {b: parlable(V.Narration.sans_balises(p)) for b, p in zip(c["blocs"], paras)})
+        m = diction.mesurer_blocs(M.voix, V.SR, ch["blocs"], {b: parlable(V.Narration.sans_balises(p)) for b, p in zip(c["blocs"], paras)}, M.silences_dedans)
         ch["diction"] = m
         log(f"diction : {m['syllabes_s']} syllabes/s, {m['mots_min_avec_silences']} mots/min silences compris, {round(m['part_silence'] * 100)} % de silence ; plus rapide {m['plus_rapide']}, "
             f"plus lent {m['plus_lent']}, plus longue pause dans une phrase {m['pause_max_s']} s ({m['pause_max_bloc']})")

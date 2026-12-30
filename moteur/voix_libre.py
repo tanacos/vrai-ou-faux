@@ -121,13 +121,14 @@ def ressemblance(attendus, entendus):
     return max(r1, r2)
 
 
-def verifier(transcrire, audio16, attendu, exacts=()):
+def verifier(transcrire, audio16, attendu, exacts=(), equivalents=None):
     """Transcription indépendante d'un paragraphe. Échec si un passage de 3 mots ou plus manque, si 3 mots ou plus
     s'ajoutent (hors nombres transcrits en chiffres), ou si quelque chose est ajouté avant le premier mot.
     Échec aussi si un passage est remplacé par autre chose (13/12/2026, ASSIETTE 01 : « elle est très lente »
     prononcé « pas d'emprendre connaissance » était passé, la règle « mots déformés mais présents » ne regardant que
     le nombre de mots) ou si un mot de `exacts` (mots clés de l'épisode, voix_libre.mots_exacts) n'est pas entendu
-    autant de fois qu'il est écrit (« steak » prononcé « stack »).
+    autant de fois qu'il est écrit (« steak » prononcé « stack »). equivalents (voix_libre.equivalents) : graphies que la transcription donne à un mot
+    clé pourtant bien dit, après contrôle au voisement ou à la deuxième oreille : {"sourate": ["sourad"]} (le t y est sourd, mesuré le 30/12/2026).
     La même transcription fournit les mots horodatés du paragraphe (« mots », en secondes depuis son début)."""
     entendu, mots_h = transcrire(audio16)
     e, h = mots(attendu), mots(sans_romains(entendu))
@@ -163,9 +164,11 @@ def verifier(transcrire, audio16, attendu, exacts=()):
         p = duree_parole(audio16)
         if p > 0.3 * syllabes(attendu) + 0.35:
             etire = round(p, 2)
+    muet = [w.rstrip("e") for w in h]                      # « Sourat 7 » pour « sourate 7 » : même son, l'e final ne s'entend pas
     for x in exacts:
         for w in set(mots(x)):
-            if h.count(w) < e.count(w):
+            formes = {q.rstrip("e") for q in [w] + [y for v in (equivalents or {}).get(x, []) for y in mots(v)]}   # graphies de la transcription déjà contrôlées à la mesure
+            if sum(muet.count(q) for q in formes) < e.count(w):
                 deforme.append(f"mot clé mal dit : {w}")
     ok = not trous and not ajouts and not ajout_debut and not court and not deforme and etire is None
     return ok, {"entendu": entendu, "trous": trous + deforme, "ajouts": ajouts, "ajout_debut": ajout_debut,
@@ -454,7 +457,7 @@ def generer(ep_dir, declarer=False, refaire=None):
             det = dict(trous=v.get("trous", []), ajouts=v.get("ajouts", []), ajout_debut=v.get("ajout_debut", False),
                        entendu=v.get("entendu", ""), mots=mots_b, diction=v.get("diction"))
             if not ok:                                     # prise refusée par des règles corrigées depuis : relue avec celles d'aujourd'hui, sans la refaire
-                ok, relu = verifier(transcrire, resample_poly(a, 2, 3).astype(np.float32), attendu, exacts=r.get("mots_exacts") or ())
+                ok, relu = verifier(transcrire, resample_poly(a, 2, 3).astype(np.float32), attendu, exacts=r.get("mots_exacts") or (), equivalents=r.get("equivalents"))
                 det = dict(relu, diction=v.get("diction") or diction.mesurer(a, sr, lu))
                 print(f"  {bid} : prise relue avec les règles actuelles, {'acceptée' if ok else 'toujours refusée'}", flush=True)
         elif lu in deja:                                   # même phrase (« Vrai ! ») : même prise vérifiée
@@ -473,7 +476,7 @@ def generer(ep_dir, declarer=False, refaire=None):
             for _ in range(n_max + prises_voulues - 1):
                 a = produire(lu)
                 ok, det = verifier(transcrire, resample_poly(a, 2, 3).astype(np.float32), attendu,
-                                   exacts=r.get("mots_exacts") or ())
+                                   exacts=r.get("mots_exacts") or (), equivalents=r.get("equivalents"))
                 if r["debit"]:                     # débit demandé (syllabes par seconde, pauses exclues) : une prise lente ou précipitée ne compte pas
                     det["diction"] = diction.mesurer(a, sr, lu)
                     det["au_debit"] = r["debit"][0] <= det["diction"]["syllabes_s"] <= r["debit"][1]

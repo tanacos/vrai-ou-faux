@@ -61,23 +61,27 @@
  ],
  "voix_libre": {
   "moteur": "kyutai-1.6b",
+  "voix_16b": "cml-tts/fr/12977_10625_000037-0001_enhanced.wav",
+  "nom_voix": "lectrice CML-TTS 12977 (livres audio LibriVox)",
+  "licence_voix": "CML-TTS (CC BY 4.0) : crédit « Voix : CML-TTS (CC BY 4.0) » sur la dernière image de la vidéo, pas dans la légende (30/12/2026) ; modèle Kyutai TTS 1.6B (poids CC BY 4.0)",
+  "temperature_16b": 0.6,
+  "cfg": 3.0,
+  "prises": 2,
+  "tentatives": 3,
+  "ecart_mots": 0,
+  "bonus_pause": -0.5,
+  "debit": [
+   4.5,
+   6.1
+  ],
+  "cible_debit": 5.2,
+  "note_suffisante": 0.35,
+  "debit_plafond": 5.3,
   "mots_exacts": [
    "Genèse",
    "Coran",
    "sourate"
   ],
-  "cfg": 2.0,
-  "prises": 2,
-  "tentatives": 3,
-  "ecart_mots": 0,
-  "bonus_pause": 0.0,
-  "debit": [
-   4.1,
-   5.9
-  ],
-  "cible_debit": 4.9,
-  "note_suffisante": -1.2,
-  "debit_plafond": 5.15,
   "prononciation_blocs": {
    "coran7": {
     "sourate": "souratte"
@@ -85,67 +89,105 @@
    "coran41": {
     "sourate": "souratte"
    },
-   "reponse": {
-    "obéissants": "obéissant"
+   "enigme2": {
+    "sourate": "souratte"
+   },
+   "coran21": {
+    "sourate": "souratte"
+   },
+   "coran50": {
+    "sourate": "souratte"
    }
+  },
+  "equivalents": {
+   "sourate": [
+    "sourad"
+   ]
   }
  },
  "voix": {
   "fournisseur": "Kyutai",
   "modele": "kyutai/tts-1.6b-en_fr",
-  "nom": "Estelle",
-  "voix_16b": "unmute-prod-website/developpeuse-3.wav",
+  "nom": "lectrice CML-TTS 12977 (livres audio LibriVox)",
+  "voix_16b": "cml-tts/fr/12977_10625_000037-0001_enhanced.wav",
   "tempo": 1.0,
-  "eclaircir": true,
+  "eclaircir": false,
   "prise": "voix/prise.mp3",
   "mots": "voix/prise_mots.json",
   "horodatage": "faster-whisper medium (transcription indépendante)",
-  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0",
+  "licence": "CML-TTS (CC BY 4.0) : crédit « Voix : CML-TTS (CC BY 4.0) » sur la dernière image de la vidéo, pas dans la légende (30/12/2026) ; modèle Kyutai TTS 1.6B (poids CC BY 4.0)",
   "temperature": 0.6,
-  "cfg": 2.0,
+  "cfg": 3.0,
   "prises": 2,
   "ecart_mots": 0,
-  "bonus_pause": 0.0,
+  "bonus_pause": -0.5,
   "respirations": {
-   "hook": 0.55,
-   "question": 1.5,
-   "grotte": 1.2,
-   "fragment": 1.4,
-   "souffle": 1.2,
-   "abime": 2.0,
-   "parole": 2.3,
-   "jour1": 1.5,
-   "jour2": 2.0,
-   "jour3": 2.2,
-   "jour4": 2.0,
-   "enigme1": 1.6,
-   "lampe": 1.9,
-   "jour5": 2.0,
-   "jour6": 0.8,
-   "humain": 1.6,
-   "ecoute": 2.0,
-   "repos": 2.2,
-   "desert": 1.6,
-   "feuillets": 1.8,
-   "portes": 1.5,
-   "coran7": 1.7,
-   "astres": 2.0,
-   "coran41": 1.3,
-   "fumee": 1.5,
-   "appel": 1.3,
-   "reponse": 1.8,
-   "cieux": 2.2,
-   "enigme2": 1.6,
-   "calcul": 1.8,
-   "coran21": 2.0,
-   "coran50": 1.8,
-   "compare": 1.0,
-   "soit": 1.8,
-   "chemin": 1.4,
-   "doute": 1.1,
-   "hebreu": 1.6
+   "hook": 0.6,
+   "question": 1.9,
+   "grotte": 1.6,
+   "fragment": 1.8,
+   "souffle": 1.6,
+   "abime": 2.6,
+   "parole": 2.6,
+   "jour1": 2.0,
+   "jour2": 2.6,
+   "jour3": 2.8,
+   "jour4": 2.6,
+   "enigme1": 2.0,
+   "lampe": 2.4,
+   "jour5": 2.5,
+   "jour6": 1.2,
+   "humain": 2.1,
+   "ecoute": 2.3,
+   "repos": 2.6,
+   "desert": 2.0,
+   "feuillets": 2.2,
+   "portes": 2.0,
+   "coran7": 2.8,
+   "astres": 2.6,
+   "coran41": 1.7,
+   "fumee": 2.0,
+   "appel": 1.7,
+   "reponse": 2.2,
+   "cieux": 2.8,
+   "enigme2": 2.0,
+   "calcul": 2.2,
+   "coran21": 2.6,
+   "coran50": 2.3,
+   "compare": 1.5,
+   "soit": 2.1,
+   "chemin": 1.8,
+   "doute": 1.5,
+   "hebreu": 2.0,
+   "hook:on#2": 0.45,
+   "fragment:on": 0.85,
+   "abime:la#2": 1.1,
+   "jour1:dieu": 1.3,
+   "jour1:il#2": 0.45,
+   "jour2:les#2": 0.8,
+   "jour3:elle": 0.9,
+   "lampe:pour": 0.9,
+   "jour5:les": 0.85,
+   "repos:dieu": 0.8,
+   "repos:et#2": 1.1,
+   "portes:alors": 0.8,
+   "coran7:dieu": 1.0,
+   "coran41:on": 1.0,
+   "calcul:pour": 0.8,
+   "coran21:les": 0.9,
+   "coran21:dieu": 1.0,
+   "coran50:encore": 0.8,
+   "compare:des": 0.9,
+   "soit:sois": 0.9,
+   "chemin:la": 0.7,
+   "chemin:le#3": 0.95,
+   "hebreu:et": 0.95,
+   "outro:la#2": 1.2,
+   "jour5:et": 1.4
   },
-  "pauses": 2.0
+  "pauses": 1.3,
+  "traitement": "naturel",
+  "pause_max_s": 0.45
  },
  "sources": [
   {
@@ -378,8 +420,9 @@
  "images": "Voyage en papier découpé : le spectateur traverse les deux livres, une lanterne à la main (jamais montrée tenue par quelqu'un). Ni Dieu, ni prophète, ni ange, ni silhouette humaine ; le Trône et l'être humain sont dits, jamais dessinés. Tailles et distances non à l'échelle. Bible = or ; Coran = bleu nuit et turquoise.",
  "publication": {
   "titre": "Voyage au début du monde : la Genèse et le Coran",
-  "legende": "Voyage au début du monde : 7 jours dans la Genèse, 4 portes dans le Coran, 2 énigmes. UN RÉCIT, DEUX TEXTES, épisode 1.\nÀ lire : Genèse 1 et 2,1-3, Ésaïe 40,28 ; Coran 7:54, 41:9-12, 21:30, 50:38 et 2:117. Traductions : Segond 1910, Hamidullah.\nPour les énigmes : Talmud, Haguiga 12a ; Basile de Césarée, Hexaéméron 6 ; Ibn Kathir sur 41:9-12.\n#unrecitdeuxtextes #bible #coran #culturegenerale #documentaire",
-  "contenu_ia": true
+  "legende": "Comment le monde a commencé, dans la Bible et le Coran.\n#unrecitdeuxtextes #bible #coran #culturegenerale #documentaire",
+  "contenu_ia": true,
+  "credit_dans_la_video": true
  },
  "prochain": "Adam et l'arbre interdit (Genèse 2,4 à 3,24 ; Coran 2:30-39, 7:11-27, 20:115-123)"
 }

@@ -66,10 +66,18 @@ def mesurer(x, sr, texte):
                 pauses_min=round(len(pauses) / max(dur, .01) * 60, 1), pause_max_s=round(max(pauses or [0]), 2), melodie_dt=round(melodie(x, sr), 1))
 
 
-def mesurer_blocs(x, sr, blocs, textes):
+def mesurer_blocs(x, sr, blocs, textes, silences=()):
     """Diction d'une voix montée avec de vrais silences entre les blocs (documentaire long) : chaque bloc est mesuré à part, si bien qu'une respiration
-    voulue ne compte ni comme une pause ni comme une lenteur. blocs : {id: (début, fin)} en secondes ; textes : {id: texte tel qu'il est lu}."""
-    D = {b: mesurer(x[int(max(t0 - .04, 0) * sr):int((t1 + .08) * sr)], sr, textes[b]) for b, (t0, t1) in blocs.items()}
+    voulue ne compte ni comme une pause ni comme une lenteur. blocs : {id: (début, fin)} en secondes ; textes : {id: texte tel qu'il est lu} ;
+    silences : [(début, fin)] insérés entre deux phrases d'un même bloc (respirations « bloc:mot »), retirés avant la mesure."""
+    dit_ = np.ones(len(x), bool)
+    for a, b in silences:
+        dit_[int(a * sr):int(b * sr)] = False
+
+    def bout(t0, t1):
+        i, j = int(max(t0 - .04, 0) * sr), int((t1 + .08) * sr)
+        return x[i:j][dit_[i:j]]
+    D = {b: mesurer(bout(t0, t1), sr, textes[b]) for b, (t0, t1) in blocs.items()}
     syl = sum(syllabes(textes[b]) for b in D)
     parole = sum(syllabes(textes[b]) / max(m["syllabes_s"], .1) for b, m in D.items())
     dit = sum(m["duree_s"] for m in D.values())

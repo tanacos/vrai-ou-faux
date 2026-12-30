@@ -376,22 +376,26 @@ class Carnet:
                 poser_libre(img, self.lant[q], x, y - 13, .92, .07 * math.sin(t * 2.2), a * op, ax=.5, ay=.12)
 
 
-def legende(img, t, t0, t1, haut, bas, y=1008, x=GAUCHE, accent=OR):
-    """Légende de documentaire (bandeau de bas d'image) : un filet, un nom, une précision. Entre les titres et les sous-titres (y 960 à 1040)."""
+def legende(img, t, t0, t1, haut, bas="", y=1008, x=GAUCHE, accent=OR, voile=.54, encre=None, taille=36):
+    """Légende de documentaire (bandeau de bas d'image) : un filet, un nom, une précision facultative. Entre les titres et les sous-titres (y 960 à 1040) ; dans un
+    film sans texte fixe, plus bas (y = 1196) et sous un voile léger. encre = (texte, filet) : sur un fond clair, sans voile ni ombre."""
     a = pas(t0, t0 + .45, t) * (1 - pas(t1 - .35, t1, t))
     if a <= .01:
         return
     u = sortie((t - t0) / .6)
-    L = max(largeur(haut, "corps", 36), largeur(bas, "moyen", 33))
-    assombrir(img, -200, y - 60, x + L - 40, y + 20, .54 * a, doux=230)
+    c, f, omb = (IVOIRE, accent, .9) if encre is None else (col(encre[0]), encre[1], 0)
+    L = max(largeur(haut, "corps", taille), largeur(bas, "moyen", min(taille, 33)) if bas else 0)
+    if encre is None:
+        assombrir(img, -200, y - 60, x + L - 40, y + 20, voile * a, doux=230)
     if not A_SEC[0]:
         m = np.zeros((84, 7, 4), np.uint8)
-        h = max(int(78 * u), 2)
-        m[3:3 + h, 1:6] = np.append(np.clip(col(accent), 0, 1) * 255, 255).astype(np.uint8)
+        h = max(int((78 if bas else 42) * u), 2)
+        m[3:3 + h, 1:6] = np.append(np.clip(col(f), 0, 1) * 255, 255).astype(np.uint8)
         N.poser(img, m, [[1, 0, x], [0, 1, y - 46]], a)
     dx = 22 + 16 * (1 - u)
-    ecrire(img, haut, x + dx, y - 14, "corps", 36, IVOIRE, a, .2, .9)
-    ecrire(img, bas, x + dx, y + 29, "moyen", 33, IVOIRE, a, .2, .9)
+    ecrire(img, haut, x + dx, y - 14, "corps", taille, c, a, .2, omb)
+    if bas:
+        ecrire(img, bas, x + dx, y + 29, "moyen", min(taille, 33), c, a, .2, omb)
 
 
 class CompteurJours:

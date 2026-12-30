@@ -284,6 +284,7 @@ class Film:
         self.st = Y.SousTitres(self.chrono, open(os.path.join(self.d, self.ep["narration"]), encoding="utf-8").read(), T0,
                                **getattr(self.m, "SOUS_TITRES", {}))
         self.st_fin = self.v(getattr(self.m, "FIN_SOUS_TITRES", self.DUR))
+        self.texte_fixe = bool(getattr(self.m, "TEXTE_FIXE", True))                  # False : ni bandeau de série, ni carnet de voyage, ni sous-titres
         self._garde = []
 
     def prets(self, *ks):
@@ -337,7 +338,7 @@ class Film:
         o_c, o_s = pas(-.5, .1, t) * (1 - pas(self.fin_rep - .3, self.fin_rep, t)), 1 - pas(self.st_fin - .15, self.st_fin, t)
         e_c, e_s = p.part_encre(t) if p.encre else (0.0, 0.0)
         journal = Y.JOURNAL
-        for a_c, a_s, encre in ((1 - e_c, 1 - e_s, None), (e_c, e_s, p.encre)):
+        for a_c, a_s, encre in ((1 - e_c, 1 - e_s, None), (e_c, e_s, p.encre)) if self.texte_fixe else ():
             Y.JOURNAL = journal if a_c >= .5 else None                                      # pendant le fondu blanc-encre, l'audit ne compte le texte qu'une fois
             if a_c > .004:
                 self.repere.dessiner(img, t, o_c * a_c, encre)
@@ -378,8 +379,9 @@ class Film:
                     for c in self.plans[j].cartons:
                         c.dessiner(img, t)
             self.plans[k].textes(img, t)
-            self.repere.dessiner(img, t, 1 - pas(self.fin_rep - .3, self.fin_rep, t))
-            self.st.dessiner(img, t, 1 - pas(self.st_fin - .15, self.st_fin, t))
+            if self.texte_fixe:
+                self.repere.dessiner(img, t, 1 - pas(self.fin_rep - .3, self.fin_rep, t))
+                self.st.dessiner(img, t, 1 - pas(self.st_fin - .15, self.st_fin, t))
             for cle in Y.audit_zones(Y.JOURNAL):
                 pb.setdefault(cle, round(t, 2))
         Y.JOURNAL, Y.A_SEC[0] = None, False

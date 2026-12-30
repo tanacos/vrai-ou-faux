@@ -33,7 +33,7 @@ CHAPITRES = [("LE DÉPART", "hook"), ("LA GROTTE", "grotte"), ("JOUR 1", "souffl
              ("JOUR 7", "ecoute"), ("LE DÉSERT", "desert"), ("SOURATE 7", "coran7"), ("SOURATE 41", "coran41"), ("SOURATE 21", "coran21"), ("SOURATE 50", "coran50"), ("CÔTE À CÔTE", "compare")]
 FIN_SOUS_TITRES = "outro:fin+0.4"
 FIN_CHAPITRES = "outro:fin+1.6"
-LANTERNE = ("souffle:car-0.10", "outro:rallume+0.10")                             # la petite lanterne du carnet s'éteint et se rallume avec celle du récit
+TEXTE_FIXE = False                                                                # ni bandeau, ni plan du voyage, ni sous-titres (demande de Nathan, 30/12/2026)
 QUEUE = 2.0                                                                       # on laisse vivre la dernière image
 GRAIN = .62
 
@@ -65,26 +65,21 @@ def reflet_astre(img, x, yh, larg, c, force, t, graine=0, y1=H):
     N.ajouter(img, d.alpha()[..., None] * col(c), force, True)
 
 
+def reference(img, t, t0, haut, bas="", t1=1e9, duree=3.8, y=1196, **k):
+    """Une référence ou un lieu, en petit, en bas à gauche, quelques secondes : le seul texte posé sur le voyage (ni bandeau, ni plan, ni sous-titres, ni grands titres)."""
+    Y.legende(img, t, t0, min(t0 + duree, t1), haut, bas, y=y, voile=.30, **k)
+
+
 class Jour(Plan):
-    """Une journée de la Genèse : le numéro du jour et sa référence s'affichent quelques secondes, puis l'image reste libre."""
+    """Une journée de la Genèse : sa référence s'affiche en petit quelques secondes, puis l'image est libre."""
     etalon = "genese"
-    jour, titre, ref, duree_titre, quand = 1, ("",), "", 3.9, None
-    taille, voile, c_voile = 100, .44, "101A34"
+    ref, quand, encre_ref = "", None, None                                            # encre_ref : (texte, filet) sombres quand le fond est clair
 
-    def annonce(self, **k):
-        t = self.v(self.quand) if self.quand is not None else self.t0 + .45
-        self.t_an = t
-        o = dict(voile=self.voile, c_voile=self.c_voile, accent="FFE3A3")
-        o.update(k)
-        self.carton(t, t + self.duree_titre, list(self.titre), etiquette=f"JOUR {self.jour}", ref=self.ref, taille=self.taille, **o)
-        self.cj = Y.CompteurJours(7)
-
-    def compteur(self, img, t):
-        a = pas(self.t_an - .1, self.t_an + .35, t) * (1 - pas(self.t_an + self.duree_titre - .4, self.t_an + self.duree_titre, t))
-        self.cj.dessiner(img, t, [(k, 0) for k in range(1, self.jour)] + [(self.jour, self.t_an + .25)], a)
+    def annonce(self):
+        self.t_an = self.v(self.quand) if self.quand is not None else self.t0 + .45
 
     def textes(self, img, t):
-        self.compteur(img, t)
+        reference(img, t, self.t_an, self.ref, t1=self.t1 - .1, encre=self.encre_ref)
 
 
 # ================================================================ LE DÉPART
@@ -157,215 +152,74 @@ class LivreMonde(Plan):
         return [(0, "ouverture", {}), (0, "nuit", dict(d=self.t1 + 1)), (.1, "pages", dict(d=1.2)), (self.tv + .1, "souffle_doux", {})]
 
 
-class CarteVoyage(Plan):
-    """La carte du voyage, à l'encre sur un parchemin : une grotte, sept arches, un désert, quatre portes, un jardin. Un chemin en pointillé s'y dessine, suivi d'une petite lanterne."""
+class Envol(Plan):
+    """On quitte les livres et on vole : la lanterne ouvre la route au-dessus des nuages du soir, la mer Morte s'étend dessous, les falaises de l'autre rive grandissent."""
     debut = "question:debut-0.40"
-    transition = ("page", 1.0, {})
-    etalon = "parchemin"
-    force_st = 0.0
-    encre = ("2E170A", "A8421A")
-    S = 1.5                                                                       # finesse du dessin (pour pouvoir s'approcher)
-    GROTTE = (212, 1405)
-    ARCHES = ((372, 1440), (468, 1424), (564, 1412), (660, 1408), (756, 1414), (852, 1428), (948, 1450))
-    PORTES = ((884, 986), (716, 956), (548, 942), (380, 956))
-    ROUTE = ((96, 1590), (140, 1500), GROTTE, (290, 1470)) + ARCHES + ((1008, 1390), (998, 1270), (962, 1130)) + PORTES + ((330, 944), (300, 906))
-    # (texte, x, y, alignement, part du chemin où le nom apparaît)
-    NOMS = (("la grotte", 262, 1512, 0, .04), ("sept jours", 660, 1512, 0, .22), ("le désert", 868, 1294, 0, .47), ("quatre portes", 548, 1040, 0, .66), ("un jardin", 176, 872, 0, .93))
+    transition = ("fondu", 1.2)
+    etalon = "neutre"
 
     def preparer(self):
-        self.carton("question:comment-0.05", self.t1 - .12, ["Comment le monde", "a-t-il *commencé* ?"], etiquette="LA QUESTION", taille=88, voile=0, accent="8A4A1A", encre=("2E170A", "A8421A"))
-        S = self.S
-        w, h = int(1240 * S), int(2100 * S)
-        self.ox, self.oy = 80, 90                                                     # la feuille déborde l'écran
-        t = G.feuille_parchemin(w, h, 23, "F4DDAC")
-        P = lambda x, y: ((x + self.ox) * S, (y + self.oy) * S)
-
-        def piece(fn, a, b, **k):
-            d = Dessin(w, h)
-            fn(d)
-            o = dict(bord=("FFF2D0", .75, 4), ombre=(0, 6, 9, .50), relief=.30, y0=0, y1=h)
-            o.update(k)
-            return decoupe(d.alpha(), a, b, **o)
-        plat = dict(ombre=None, relief=.05, grain=0, bord=None)
-
-        def cadre(d):                                                                 # filet de cartographe : double trait et graduations
-            for m, e in ((26, 5), (50, 2.2)):
-                x0, y0 = P(m, m)
-                x1, y1 = P(W - m, H - m)
-                d.c.rectangle(x0, y0, x1 - x0, y1 - y0)
-                d.trait(e * S)
-            n = 30
-            for k in range(0, n, 2):
-                a, b = 50 + (H - 100) * k / n, 50 + (H - 100) * (k + 1) / n
-                for x in (38, W - 38):
-                    d.ligne([P(x, a), P(x, b)]).trait(15 * S)
-            n = 16
-            for k in range(0, n, 2):
-                a, b = 50 + (W - 100) * k / n, 50 + (W - 100) * (k + 1) / n
-                for y in (38, H - 38):
-                    d.ligne([P(a, y), P(b, y)]).trait(15 * S)
-        t = O._sur(t, piece(cadre, "7A4A24", "6A3C1C", **plat))
-
-        def plume(d):                                                                 # reliefs et vagues tracés à la plume
-            for x, y, n in ((330, 1322, 3), (108, 1302, 3), (930, 1584, 3), (600, 760, 4), (820, 700, 3)):
-                for k in range(n):
-                    X, Y_ = P(x + 38 * k, y + 13 * (k % 2))
-                    d.courbe([(X - 27 * S, Y_), (X, Y_ - 32 * S), (X + 27 * S, Y_)], False, .2).trait(3.2 * S)
-                    for q in range(3):
-                        d.ligne([(X + (4 + 6 * q) * S, Y_ - (24 - 8 * q) * S), (X + (10 + 6 * q) * S, Y_ - (6 - q) * S)]).trait(1.8 * S)
-            for x, y, n in ((330, 1610, 9), (560, 1650, 10), (300, 1696, 11), (600, 1738, 8), (150, 1780, 10), (420, 1800, 9), (100, 1660, 5)):
-                X, Y_ = P(x, y)
-                d.courbe([(X + 17 * S * k, Y_ + (6 if k % 2 else -6) * S) for k in range(n)]).trait(2.8 * S)
-        t = O._sur(t, piece(plume, "8A5426", "74401C", **plat))
-
-        def rose(c, k):                                                               # rose des vents
-            def f(d):
-                X, Y_ = P(872, 1706)
-                if k == 0:
-                    O.etoile(d, X, Y_, 92 * S, 4, .22).plein()
-                elif k == 1:
-                    O.etoile(d, X, Y_, 62 * S, 4, .30, math.pi / 4).plein()
-                else:
-                    for r, e in ((104, 4), (92, 1.8), (30, 2.4)):
-                        d.rond(X, Y_, r * S).trait(e * S)
-            return piece(f, *c)
-        t = O._sur(t, rose(("7A4A24", "6A3C1C"), 2))
-        t = O._sur(t, rose(("D8973E", "9A5A22"), 1))
-        t = O._sur(t, rose(("B4562A", "6E2A16"), 0))
-
-        def mont(d):                                                                  # la grotte
-            X, Y_ = P(*self.GROTTE)
-            d.courbe([(X - 128 * S, Y_ + 58 * S), (X - 104 * S, Y_ - 30 * S), (X - 66 * S, Y_ - 62 * S), (X - 36 * S, Y_ - 112 * S), (X + 22 * S, Y_ - 122 * S), (X + 58 * S, Y_ - 74 * S), (X + 96 * S, Y_ - 52 * S), (X + 126 * S, Y_ + 58 * S)], True, .30).plein()
-
-        def couches(d):
-            X, Y_ = P(*self.GROTTE)
-            for dy, a, b in ((-64, -56, 52), (-20, -98, 100), (22, -114, 112)):
-                d.courbe([(X + mix(a, b, q) * S, Y_ + (dy + 7 * math.sin(9 * q + dy)) * S) for q in np.linspace(0, 1, 7)]).trait(3 * S)
-
-        def trou(d):
-            X, Y_ = P(*self.GROTTE)
-            d.courbe([(X - 40 * S, Y_ + 58 * S), (X - 46 * S, Y_ - 4 * S), (X - 10 * S, Y_ - 52 * S), (X + 34 * S, Y_ - 20 * S), (X + 42 * S, Y_ + 58 * S)], True, .5).plein()
-        t = O._sur(t, piece(mont, "C07C44", "7A4524"))
-        t = O._sur(t, piece(couches, "8A4E28", "5A3018", **plat))
-        t = O._sur(t, piece(trou, "2A160C", "120A06", ombre=None, bord=("FFD9A0", .7, 4)))
-
-        def seuils(d):
-            for x, y in self.ARCHES:
-                X, Y_ = P(x, y - 26)
-                O.arc_plein(d.c, X, Y_, 50 * S, 66 * S)
-                d.plein()
-
-        def sept(d):
-            for x, y in self.ARCHES:
-                X, Y_ = P(x, y - 26)
-                O.arcade(d, X, Y_, 54 * S, 78 * S, 9 * S)
-        t = O._sur(t, piece(seuils, "FFF0C0", "F2C878", ombre=None, bord=None, relief=.1))
-        t = O._sur(t, piece(sept, "C98424", "8A4E14"))
-        for k, (x, y) in enumerate(self.ARCHES):
-            t = self.mot(t, str(k + 1), x, y - 40, "titre", 36, "7A3A12")
-
-        def dunes(d):
-            for x, y, l, a in ((724, 1236, 146, 42), (850, 1226, 172, 54)):
-                X, Y_ = P(x, y)
-                d.courbe([(X - l * S, Y_ + 16 * S), (X - .42 * l * S, Y_ - .42 * a * S), (X - .04 * l * S, Y_ - a * S), (X + .30 * l * S, Y_ - .34 * a * S), (X + l * .92 * S, Y_ + 16 * S)], True, .22).plein()
-        t = O._sur(t, piece(dunes, "E0A050", "A86630"))
-        ch = F.Animal("chameau", int(64 * S), "4A2816", "2E170C", bord=None, fond="E8B878", n=6, ombre=None)
-        for k, (x, y) in enumerate(((684, 1207), (762, 1192), (842, 1174))):
-            X, Y_ = P(x, y)
-            q = ch.im[(2 * k) % 6]
-            z = np.zeros((h, w, 4), np.uint8)
-            x0, y0 = int(X - ch.ax * q.shape[1]), int(Y_ - ch.ay * q.shape[0])
-            z[y0:y0 + q.shape[0], x0:x0 + q.shape[1]] = q
-            t = O._sur(t, z)
-
-        def portes(d):
-            for x, y in self.PORTES:
-                X, Y_ = P(x, y)
-                O.arc_brise(d.c, X, Y_ - 14 * S, 78 * S, 122 * S)
-                d.plein()
-
-        def etoiles(d):
-            for x, y in self.PORTES:
-                X, Y_ = P(x, y)
-                O.etoile(d, X, Y_ - 66 * S, 23 * S, 8, .62).trait(3.4 * S)
-                O.arc_brise(d.c, X, Y_ - 22 * S, 62 * S, 104 * S)
-                d.trait(2.6 * S)
-        t = O._sur(t, piece(portes, "2A76B4", "123866"))
-        t = O._sur(t, piece(etoiles, "FFE2A0", "E8B45A", ombre=None, grain=0, bord=None))
-
-        def tronc(d):
-            X, Y_ = P(172, 826)
-            V.arbre(d, X, Y_, 176 * S, 23, "chene", 1.2)
-        t = O._sur(t, piece(tronc, "5E8E46", "2E5A34"))
-        self.map = t
-        # le chemin, point par point
-        R = np.array(self.ROUTE, float)
-        k = np.linspace(0, len(R) - 1, 900)
-        q = np.stack([np.interp(k, np.arange(len(R)), R[:, j]) for j in (0, 1)], 1)
-        for _ in range(60):
-            q[1:-1] = .25 * q[:-2] + .5 * q[1:-1] + .25 * q[2:]
-        s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T))])
-        u = np.arange(0, s[-1], 20.0)
-        self.pt = np.stack([np.interp(u, s, q[:, j]) for j in (0, 1)], 1)
+        self.yh = 985
+        self.fd = fond([(0, "080E2C"), (.20, "232A66"), (.36, "7A5488"), (.455, "F0946A"), (.515, "FFDDA0"), (1, "2A2048")])
+        self.ciel = degrade([(0, "FFDDA0"), (.16, "F09A70"), (.45, "84568A"), (1, "1C2458")], 40)
+        self.et = Etoiles(760, 21, -200, 820)
+        self.fa = [bande(2500, 60, 900, 985, 11.0, 90, 44, 2.8, "montagne", "D8987A", "A86A5C", x=560, bord=("FFE6B8", .5, 3)),
+                   bande(2700, 60, 1000, 990, 8.2, 130, 49, 2.4, "montagne", "B87450", "7A4632", x=520, bord=("FFE0AE", .55, 3))]
+        r = np.random.default_rng(9)
+        self.nu = []
+        for k in range(30):                                                           # deux files de nuages, de part et d'autre de la route
+            z = 1.1 + .30 * k + r.uniform(-.08, .08)
+            c = 1 if k % 2 else -1
+            x = 540 + c * r.uniform(330, 900) + (r.uniform(-240, 240) if k % 5 == 0 else 0)
+            q = sat(z / 9)
+            self.nu.append(Calque(D.banc_nuages(r.uniform(700, 1050), r.uniform(150, 240), melange("8E86C8", "FFD8B8", q), melange("33346E", "B87A8A", q), 70 + k, bord=("FFE8C8", .75, 4), ombre=(0, 12, 22, .30)),
+                                  x, self.yh + r.uniform(250, 620), z))
+        self.nu.sort(key=lambda c: -c.z)
+        n = self.n = 420
+        self.a, self.r, self.z, self.s = r.uniform(0, TAU, n), r.uniform(.25, 1.6, n), r.uniform(0, 8, n), r.uniform(.5, 1.5, n)
         self.la = G.Lanterne()
-        self.fd = fond([(0, "2A160C"), (.5, "4A2A16"), (1, "1E0F08")])
-        self.po = Poussieres(120, 81, (1, .88, .62), 2.6, 0, H, (5, -8))
-
-    def mot(self, t, txt, x, y, police, taille, c):
-        """Un mot à l'encre, centré en x, ligne de base en y (dans la texture de la carte)."""
-        S = self.S
-        a, m, b = Y._tex(txt, police, int(taille * S), tuple(round(float(v), 3) for v in col(c)), 0, 0)
-        z = np.zeros_like(t)
-        x0, y0 = int((x + self.ox) * S - a.shape[1] / 2), int((y + self.oy) * S - b)
-        z[y0:y0 + a.shape[0], x0:x0 + a.shape[1]] = a
-        return O._sur(t, z)
-
-    def vue(self, t):
-        """(zoom, x, y) : point de la carte au centre de l'écran."""
-        e = doux((t - self.t0 + .1) / (self.t1 - self.t0 - .5))
-        return mix(1.52, 1.0, e), mix(430, 540, e), mix(1118, 960, e)
 
     def image(self, t):
+        d = self.t1 - self.t0 + 1.2
+        w = t - self.t0 + .6
+        cz = 7.0 * (w / d) ** 1.18                                                       # le vol prend de la vitesse
         img = self.fd.copy()
-        z, cx, cy = self.vue(t)
-        r = .010 * math.sin(t * .5) * pas(1.0, 1.3, z)
-        s = z / self.S
-        a = lambda x, y: (540 + z * ((x - cx) * math.cos(r) - (y - cy) * math.sin(r)), 960 + z * ((x - cx) * math.sin(r) + (y - cy) * math.cos(r)))
-        X, Y_ = a(-self.ox, -self.oy)
-        c, n = math.cos(r) * s, math.sin(r) * s
-        N.poser(img, self.map, [[c, -n, X], [n, c, Y_]], 1.0, (1, 1, 1))
-        u = sat((t - self.t0 + .05) / (self.t1 - self.t0 - .75))
-        p = .06 + .94 * doux(u) ** .92
-        k = int(len(self.pt) * p)
-        Q = [(*a(x, y), 5.0 * z, *col("A82A14"), .95) for x, y in self.pt[:k]]
-        N.semer(img, np.float32(Q), 2)
-        for txt, x, y, al, q in self.NOMS:
-            o = pas(q - .02, q + .06, p)
-            if o > 0:
-                X, Y_ = a(x, y)
-                Y.ecrire(img, txt, X, Y_ + 8 * (1 - o), "titre_it", int(38 * z), "4A2410", o, 0, 0, al, 1.0, False)
-        fl = .92 + .08 * math.sin(t * 11) * math.sin(t * 4.3)
-        x, y = a(*self.pt[min(max(k - 1, 0), len(self.pt) - 1)])
-        halo(img, x, y - 40, 260, "FFB040", .20 * fl)
-        self.la.poser(img, x, y - 168 * z * .8, .28 * z, .10 * math.sin(t * 2.4), t, 1, .32)
-        gx, gy = np.meshgrid(np.linspace(-1, 1, W // 8), np.linspace(-1, 1, H // 8))
-        N.voile(img, np.clip(np.hypot(gx * .95, gy * .86) - .70, 0, 1).astype(np.float32) * 1.1, col("2A1206"), .55)
-        eclat(img, .90, .22)
-        self.po.poser(img, Camera(z=.1 * u), t, .6)
+        cam = Camera(x=70 * math.sin(w * .75), y=34 * math.sin(w * 1.1), z=cz, cy=self.yh)
+        self.et.poser(img, Camera(x=cam.x * .5, z=.02 * cz), t, .85)
+        halo(img, 540, self.yh - 20, 760, "FFB870", .50)
+        N.eau(img, self.yh, self.ciel, t * 1.5, 540, reflet=1.05, agitation=.55, lumiere=(1, .82, .56), fond=(.13, .09, .20), echelle=1.25, largeur=210)
+        for c in self.fa:
+            c.poser(img, cam)
+        brume(img, self.yh - 90, self.yh + 60, "FFC896", .36, t, .008, .10, 3)
+        for c in self.nu:
+            e = c.z - cz
+            if .16 < e < 7.5:
+                c.poser(img, cam, op=pas(7.5, 5.6, e) * pas(.16, .55, e))
+        zz = (self.z - cz * 1.15) % 8 + .10                                              # poussières d'or qui filent vers nous
+        X, Y_ = 540 + np.cos(self.a) * self.r * 430 / zz, self.yh - 60 + np.sin(self.a) * self.r * 430 / zz
+        al = np.clip(zz / .5, 0, 1) * np.clip((8 - zz) / 3, 0, 1)
+        N.semer(img, np.column_stack([X, Y_, np.clip(self.s * 1.7 / zz, .6, 5), np.repeat(col("FFE0A8")[None], self.n, 0), al * .7]).astype(np.float32), 0)
+        lx, ly = 540 + 60 * math.sin(w * .9), 560 + 26 * math.sin(w * 1.5)
+        self.la.poser(img, lx, ly, .74, .16 * math.sin(w * 1.7), t, 1, .95)
+        a = .030 * math.sin(w * .75 + .5)                                                # l'horizon penche un peu, comme en vol
+        z = 1.07
+        M = np.float32([[z * math.cos(a), -z * math.sin(a), 540 - z * (540 * math.cos(a) - 960 * math.sin(a))], [z * math.sin(a), z * math.cos(a), 960 - z * (540 * math.sin(a) + 960 * math.cos(a))]])
+        img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        eclat(img, .76, .48)
         return img
 
     def moments(self):
         return [self.t0 + .8, self.t0 + 2.4, self.t1 - .6]
 
     def sons(self):
-        return [(self.t0 - .2, "parchemin", {}), (self.t0 + .3, "calame", dict(d=self.t1 - self.t0 - 1.4)), (self.t1 - .5, "souffle", {})]
+        return [(self.t0 - .3, "elevation", dict(d=2.4)), (self.t0, "vent", dict(d=self.t1 - self.t0 + .6)), (self.t0 + 1.4, "passage", dict(k=1)), (self.t0 + 2.9, "passage", dict(k=2)), (self.t1 - .5, "souffle", {})]
 
 
 # ================================================================ LA GROTTE
 class Grotte(Plan):
     """Les falaises de la mer Morte au soir ; une bouche d'ombre ; on y entre, la lanterne trouve des jarres et des rouleaux."""
     debut = "grotte:debut-0.55"
-    transition = ("traversee", 1.1, dict(cx=212, cy=1390, fort=2.4))                  # on entre dans la grotte dessinée sur la carte
+    transition = ("traversee", 1.1, dict(cx=540, cy=985, fort=1.1))                   # le vol se pose devant les falaises
     etalon = "neutre"
     voile_st = "140A08"
 
@@ -453,7 +307,7 @@ class Grotte(Plan):
         return 1 - np.clip(g[..., 0], 0, 1)
 
     def textes(self, img, t):
-        Y.legende(img, t, self.t0 + .9, self.t1 - .2, "Première étape", "Grottes de Qumrân, mer Morte")
+        reference(img, t, self.t0 + .9, "Grottes de Qumrân", "Mer Morte", self.t1 - .2)
 
     def moments(self):
         return [self.t0 + .5, self.t0 + 1.9, self.t0 + 3.4, self.t1 - .6]
@@ -528,7 +382,7 @@ class Fragment(Plan):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.t0 + 1.0, self.tl + .2, "Fragment 4Q7 (évocation)", "Copié entre 100 et 1 av. J.-C.")
+        reference(img, t, self.t0 + 1.0, "Fragment 4Q7 (évocation)", "Copié entre 100 et 1 av. J.-C.", self.tl + .2, 5.0)
 
     def moments(self):
         return [self.t0 + 1.0, self.th + .9, self.tl + .7, self.t1 - .5]
@@ -651,7 +505,7 @@ class Commencement(Plan):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.t0 + 1.0, self.t0 + 5.0, "On entre dans la Genèse", "Chapitre 1, versets 1 et 2")
+        reference(img, t, self.t0 + 1.0, "Genèse 1, 1-2")
 
     def moments(self):
         return [self.tc + .6, self.tt + .7, self.t1 - .5]
@@ -721,19 +575,13 @@ class JourUn(Jour):
     ni foyer, ni disque, ni traînée sur l'eau, car il n'y a pas encore de soleil."""
     debut = "parole:debut-0.45"
     transition = ("fondu", .90)
-    jour, titre, ref, taille = 1, ("La *lumière*",), "Genèse 1, 3-5", 112
-    encre = ("3A1E10", "A8421A")
-
-    def part_encre(self, t):                                                             # à l'encre dès que la lumière est là : aucun voile sombre sur elle
-        e = pas(self.tl + .10, self.tl + .45, t)
-        return e, e
+    ref, encre_ref = "Genèse 1, 3-5", ("4A2A18", "A8641E")                             # à l'encre : aucun voile sombre sur la lumière
 
     def preparer(self):
         self.tp = self.v("parole:parole")
         self.tl = self.v("parole:soit") + .62                                       # l'éclat vient dans le silence, après le mot
-        self.quand = self.tl + .42
-        self.duree_titre = self.t1 - self.quand + .1
-        self.annonce(voile=0, accent="8A4A1A", encre=self.encre)
+        self.quand = self.tl + .60
+        self.annonce()
         self.yh = 1010
         self.cs = degrade([(0, "4A5A96"), (.5, "26326A"), (1, "121A40")], 40)
         self.cj_ = degrade([(0, "FFF8E6"), (.35, "FBE7C0"), (.7, "E6CBA4"), (1, "B09A94")], 40)
@@ -888,10 +736,6 @@ class SoirMatin(Plan):
     etalon = "genese"
     voile_st = "101430"
     LUMIERE = JourUn
-    encre = ("3A1E10", "A8421A")
-
-    def part_encre(self, t):                                                             # carnet à l'encre le jour, en clair la nuit
-        return pas(.55, .95, .5 + .5 * math.cos(self.angle(t))), 0.0
 
     def preparer(self):
         v = self.v
@@ -919,7 +763,7 @@ class SoirMatin(Plan):
         N.eau(img, yh, ciel, t * 1.1, 560, reflet=.16 * (1 - n) + .10, agitation=.70, lumiere=mix(col("FFF0CC"), col("8AA0F0"), n), fond=mix(col("8E7E7A"), col("060A1C"), n), echelle=1.12, largeur=1400)
         brume(img, yh - 110, yh + 90, mix(col("FFE0B0"), col("4A5CA8"), n), .34, t, .010, .08, 2)
         s = rebond(sat((t - self.t0 + .25) / .9), .9)
-        self.r.poser(img, a, t, [self.tm + .15], .90 + .10 * s, min(s * 1.4, 1), lueur=1 - n)
+        self.r.poser(img, a, t, [self.tm + .15], .90 + .10 * s, min(s * 1.4, 1), lueur=1 - n, mots=0)
         # la lumière et les ténèbres se séparent : un trait clair court entre les deux moitiés
         w = (t - self.td + .1) / 1.1
         if 0 < w < 1:
@@ -941,7 +785,7 @@ class JourDeux(Jour):
     étale : ni foyer, ni rayon, ni traînée sur l'eau, car il n'y a pas encore de soleil."""
     debut = "jour2:debut-0.50"
     transition = ("fondu", .90)
-    jour, titre, ref, taille, quand = 2, ("Le *ciel*",), "Genèse 1, 6-8", 112, "jour2:debut+0.35"
+    ref, quand = "Genèse 1, 6-8", "jour2:debut+0.35"
     voile_st = "0A2444"
 
     def preparer(self):
@@ -1002,17 +846,13 @@ class JourTrois(Jour):
     """Les eaux se retirent, la terre nue émerge ; une vague de vert la parcourt, l'herbe monte, puis des arbres poussent et donnent leurs fruits."""
     debut = "jour3:debut-0.50"
     transition = ("fondu", .90)
-    jour, titre, ref, taille, quand = 3, ("La terre", "*verte*"), "Genèse 1, 9-13", 104, "jour3:debut+0.30"
-    encre = ("22301C", "2F7A3C")
-
-    def part_encre(self, t):                                                             # carnet et titre à l'encre sur le ciel clair ; sous-titres en blanc sur l'eau et la terre
-        return 1.0, 0.0
+    ref, quand = "Genèse 1, 9-13", "jour3:debut+0.30"
     voile_st = "0E2A24"
 
     def preparer(self):
         v = self.v
         self.te, self.tv, self.th, self.tse, self.ta, self.tf = v("jour3:terre"), v("jour3:verdure"), v("jour3:dherbe"), v("jour3:semence"), v("jour3:darbres"), v("jour3:fruits")
-        self.annonce(voile=0, accent="3C6A34", encre=self.encre)
+        self.annonce()
         self.fd = fond([(0, "5AB4D8"), (.24, "A8E0EE"), (.44, "FFF6DE"), (.53, "FFECC0"), (1, "8AB8C8")])
         self.haut = G.MerPlafond(3, "A6E8EE", "5AAED0", 6, 40)
         self.yh = 1015
@@ -1167,7 +1007,7 @@ class JourQuatre(Jour):
     """Au quatrième jour seulement : le soleil se lève et passe, puis la lune, et les étoiles s'allument une à une."""
     debut = "jour4:debut-0.50"
     transition = ("fondu", .90)
-    jour, titre, ref, taille, quand, voile, c_voile = 4, ("Les deux", "*luminaires*"), "Genèse 1, 14-19", 98, "jour4:debut+0.30", .50, "1A2A5C"
+    ref, quand = "Genèse 1, 14-19", "jour4:debut+0.30"
     voile_st = "101C40"
 
     def preparer(self):
@@ -1254,8 +1094,6 @@ class Enigme1(Plan):
     def preparer(self):
         v = self.v
         self.tt, self.ts, self.td, self.tl = v("enigme1:talmud"), v("enigme1:soleil"), v("enigme1:dou"), v("enigme1:lumiere")
-        self.carton("enigme1:une+0.05", v("enigme1:si+0.10"), ["Une *énigme*"], etiquette="PREMIÈRE ÉNIGME", ref="Talmud de Babylone, Haguiga 12a", taille=108, voile=.44)
-        self.carton("enigme1:dou-0.05", self.t1 + .1, ["D'où venait", "la *lumière* ?"], etiquette="PREMIÈRE ÉNIGME", taille=100, voile=.44)
         self.ta = [G.tableau(k) for k in (1, 2, 3, 4)]
         self.fd = fond([(0, "0A0C26"), (.40, "1E2258"), (.62, "3A2E5E"), (1, "0A0814")])
         self.so = D.soleil(66)
@@ -1305,6 +1143,9 @@ class Enigme1(Plan):
         eclat(img, .76, .45)
         self.po.poser(img, Camera(x=cx * .6), t, .8)
         return img
+
+    def textes(self, img, t):
+        reference(img, t, self.tt - .10, "Talmud de Babylone", "Haguiga 12a", self.t1 - .1, y=284)
 
     def moments(self):
         return [self.t0 + 1.0, self.ts + .4, self.td + .75, self.t1 - .5]
@@ -1393,7 +1234,7 @@ class LampeBasile(Plan):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.v("lampe:basile") - .1, self.tn - .05, "Basile de Césarée, IVe siècle", "Hexaéméron, homélie 6", y=1008)
+        reference(img, t, self.v("lampe:basile") - .1, "Basile de Césarée, IVe siècle", "Hexaéméron, homélie 6", self.t1 - .1, 4.6, y=1084)
 
     def moments(self):
         return [self.t0 + 1.2, self.tl + .5, self.tn - .2, self.t1 - .4]
@@ -1408,16 +1249,10 @@ class SoleilPorte(Plan):
     transition = ("fondu", .70)
     etalon = "neutre"
     voile_st = "140E20"
-    encre = ("33200F", "B4521A")
-
-    def part_encre(self, t):                                                             # le jour se lève : tout passe à l'encre
-        e = pas(self.tp + .30, self.tp + .75, t)
-        return e, e
 
     def preparer(self):
         v = self.v
         self.ts, self.tp, self.ta = v("lampe:soleil"), v("lampe:porte#2"), v("lampe:avant")
-        self.carton(max(self.ta - .55, self.tp + .75), self.t1 + .1, ["Le soleil la *porte*"], etiquette="LA RÉPONSE DE BASILE", taille=88, voile=0, accent="8A4A1A", encre=self.encre)
         self.nuit = fond([(0, "141A48"), (.42, "3A3A80"), (.62, "8A5A80"), (1, "1E1838")])
         self.jour_ = fond([(0, "4C8CD0"), (.34, "9CCCEC"), (.60, "FFE8BC"), (1, "E8A860")])
         self.so = D.soleil(210)
@@ -1437,7 +1272,7 @@ class SoleilPorte(Plan):
         l = pas(.72, 1.0, m)
         img = cv2.addWeighted(self.nuit, 1 - .85 * l, self.jour_, .85 * l, 0)
         cam = Camera(x=14 * math.sin(t * .6), z=.05 * self.u(t))
-        x, y = 540, 815                                                                  # le soleil tient entre le titre et les sous-titres
+        x, y = 540, 880
         for k, c in enumerate(self.nu[:2]):
             c.poser(img, cam, dx=(56, -44)[k] * (t - self.t0), teinte=tuple(mix(np.float32((.52, .48, .74)), np.float32((1, .95, .90)), l)))
         v = 1 + .05 * math.sin(t * 2.4)
@@ -1456,21 +1291,16 @@ class SoleilPorte(Plan):
         if m < 1 or True:
             a = 1 - pas(.80, 1.0, m)
             if a > 0:
-                poser_libre(img, self.eteint, X, Y_, .78, -.5 * (1 - m), a if m > .8 else 1, teinte=tuple(np.float32((1, 1, 1)) * (.9 + .5 * m)))
+                poser_libre(img, self.eteint, X, Y_, .98, -.5 * (1 - m), a if m > .8 else 1, teinte=tuple(np.float32((1, 1, 1)) * (.9 + .5 * m)))
         if l > 0:
             halo(img, x, y, 760, "FFC860", .80 * l)
-            poser_libre(img, self.so, x, y, .74 + .06 * ressort(l), .55 * t, l)
+            poser_libre(img, self.so, x, y, .92 + .08 * ressort(l), .55 * t, l)
             halo(img, x, y, 250, "FFF4D0", .45 * l)
             rayons_dieu(img, x, y, .55 * l, (1, .86, .58), .82, .95, 48, .972)
         self.nu[2].poser(img, cam, dx=-48 * (t - self.t0), teinte=tuple(mix(np.float32((.50, .46, .72)), np.float32((1, .93, .86)), l)))
         eclat(img, .80, .42)
         self.po.poser(img, cam, t, .9)
         return img
-
-    def textes(self, img, t):
-        a = pas(self.t0 + .45, self.t0 + .85, t) * (1 - pas(self.tp - .2, self.tp + .1, t))
-        if a > .01:
-            Y.ecrire(img, "La lumière", 540, 1024, "titre_it", 60, OR_CLAIR, a, 0, .6, 0)
 
     def moments(self):
         return [self.t0 + .8, self.tp + .1, self.t1 - .5]
@@ -1483,12 +1313,8 @@ class SoleilPorte(Plan):
 class Plongee(Jour):
     """On passe sous la surface : bulles, bancs de poissons, jardins de corail ; un très grand poisson passe tout près."""
     debut = "jour5:debut-0.50"
-    transition = ("lumiere", .90, dict(cx=540, cy=815, c=(1, .95, .80)))              # la clarté emplit l'écran : jamais deux soleils superposés
-    jour, titre, ref, taille, quand, voile, c_voile, duree_titre = 5, ("La vie", "dans les *eaux*"), "Genèse 1, 20-23", 100, "jour5:plonge+0.30", .46, "0A3A5C", 3.2
-    encre = ("1A2C3C", "A8521A")
-
-    def part_encre(self, t):                                                             # carnet à l'encre dans l'air, en blanc dès que la surface l'a recouvert
-        return 1 - pas(self.tp + .02, self.tp + .30, t), 0.0
+    transition = ("lumiere", .90, dict(cx=540, cy=880, c=(1, .95, .80)))              # la clarté emplit l'écran : jamais deux soleils superposés
+    ref, quand = "Genèse 1, 20-23", "jour5:plonge+0.30"
     voile_st = "06304E"
 
     def preparer(self):
@@ -1562,7 +1388,7 @@ class Plongee(Jour):
                 poser_libre(img, self.gp2.texture(t, .7), mix(-420, 1500, g2), 720 + 30 * math.sin(t), .80, .05 * math.sin(t * .8), 1, teinte=(.80, .95, 1.0))
             self.bu.poser(img, cam, t, fl, 1.4)
             # le très grand poisson : il vient de la droite et passe tout près
-            q = (t - self.tg + .85) / 3.3
+            q = (t - self.tg + .95) / 4.3
             if 0 < q < 1:
                 X = mix(2150, -1150, q)
                 e = 1.18 + .28 * math.sin(math.pi * q)
@@ -1659,13 +1485,12 @@ class JourSix(Jour):
     """Au petit matin, la terre s'anime : un troupeau, un lézard sur une pierre tout près de nous, puis les grands animaux."""
     debut = "jour6:debut-0.50"
     transition = ("fondu", .80)
-    jour, titre, ref, taille, quand, voile, c_voile = 6, ("Les *animaux*",), "Genèse 1, 24-25", 108, "jour6:debut+0.25", .50, "4A1C10"
+    ref, quand = "Genèse 1, 24-25", "jour6:debut+0.25"
     voile_st = "3A1408"
 
     def preparer(self):
         v = self.v
         self.tb, self.tr, self.ta_ = v("jour6:betail"), v("jour6:reptiles"), v("jour6:animaux")
-        self.duree_titre = 3.0
         self.annonce()
         self.ciel = fond([(0, "C8643C"), (.20, "F0904E"), (.40, "FFC878"), (.53, "FFF0C4"), (1, "FFD890")])
         ac = lambda *P: (lambda d, y: [V.arbre(d, x, y[x], h, g, k) for x, h, g, k in P])
@@ -1753,7 +1578,6 @@ class Empreintes(Plan):
     def preparer(self):
         v = self.v
         self.th = v("humain:humain")
-        self.carton("humain:letre-0.02", self.t1 - .6, ["L'être *humain*,", "homme et femme"], etiquette="JOUR 6", ref="Genèse 1, 27", taille=84, voile=.50, c_voile="4A1C10", accent="FFE3A3")
         self.fd = fond([(0, "6A3A5A"), (.16, "C8604A"), (.32, "FFA85A"), (.415, "FFE6A8"), (1, "D8924A")])
         self.sable = D.sable()
         f = self.sable.astype(np.float32)                                              # au loin, les rides s'effacent : du sable mat, pas une mer
@@ -1818,6 +1642,9 @@ class Empreintes(Plan):
         self.po.poser(img, c2, t, .9)
         return img
 
+    def textes(self, img, t):
+        reference(img, t, self.t0 + .60, "Genèse 1, 27", t1=self.t1 - .1, encre=("3A1408", "8A3A1A"))
+
     def moments(self):
         return [self.t0 + .8, self.th + 1.4, self.t1 - .5]
 
@@ -1831,13 +1658,12 @@ class JourSept(Jour):
     tête et ne bouge plus. Le silence, d'abord."""
     debut = "ecoute:debut-0.50"
     transition = ("fondu", 1.10)
-    jour, titre, ref, taille, quand, voile, c_voile = 7, ("Dieu se", "*repose*"), "Genèse 2, 1-3", 108, "repos:dieu-0.10", .56, "5A2408"
+    ref, quand = "Genèse 2, 1-3", "repos:dieu-0.10"
     voile_st = "4A2008"
 
     def preparer(self):
         v = self.v
         self.tb, self.ts = v("repos:benit"), v("repos:sanctifie")
-        self.duree_titre = 3.8
         self.annonce()
         self.yh = 1010
         self.fd = fond([(0, "A8603E"), (.14, "E89A54"), (.30, "FFC67A"), (.45, "FFE8AE"), (.527, "FFF6DA"), (1, "FFE0A0")])
@@ -1940,9 +1766,8 @@ class RefrainAbsent(Plan):
         l = pas(self.tr - .2, self.tr + .9, t)
         halo(img, 540, self.r.Y, 520, "FFE6A8", .10 * s + .16 * l)
         al = [self.t0 - 9 + .1 * k for k in range(6)] + [self.t0 + .75]
-        mots = 1 - pas(self.ts - .10, self.tr + .10, t)
         ann = 1 - .97 * pas(self.ts + .30, self.tr + 1.3, t)
-        self.r.poser(img, math.pi / 2 + .30 * (t - self.t0), t, al, .92 + .08 * s + .10 * (1 - ann), s, lueur=.4 * l, mots=2.2 * mots if mots < .45 else 1.0, anneau=ann)
+        self.r.poser(img, math.pi / 2 + .30 * (t - self.t0), t, al, .92 + .08 * s + .10 * (1 - ann), s, lueur=.4 * l, mots=0, anneau=ann)
         eclat(img, .82, .30)
         return img
 
@@ -2013,9 +1838,6 @@ class Desert(Plan):
         self.me.poser(img, t, .55, -340)
         eclat(img, .82, .40)
         return img
-
-    def textes(self, img, t):
-        Y.legende(img, t, self.t0 + .8, self.t1 - .1, "Du fragment aux feuillets", "Plus de 500 ans plus tard")
 
     def moments(self):
         return [self.t0 + .8, self.t0 + 2.2, self.t0 + 3.4, self.t1 - .5]
@@ -2111,8 +1933,7 @@ class Feuillets(Plan):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.td + .1, self.t1 - .25, "Feuillets de Birmingham (évocation)", "Parchemin daté de 568 à 645", accent=TURQUOISE, y=1040 - 32)
-
+        reference(img, t, self.td + .1, "Feuillets de Birmingham (évocation)", "Parchemin daté de 568 à 645", self.t1 - .25, 5.0, accent=TURQUOISE)
     def moments(self):
         return [self.t0 + 1.0, self.td + .8, self.tp + 1.0, self.t1 - .6]
 
@@ -2134,7 +1955,6 @@ class Couloir(Plan):
         v = self.v
         self.tr = [v("portes:creation"), v("portes:scenes"), v("portes:dune"), v("portes:lautre")]
         self.ta = v("portes:avance")
-        self.carton("portes:debut+0.10", v("portes:alors"), ["Porte après", "*porte*"], etiquette="LE CORAN", taille=104, voile=.46, accent=TURQUOISE, c_voile="040A20")
         self.affiche = ["numéros de sourate sur les portes : 7, 41, 21, 50"]
         self.p = T.Portes(620, 1700, "23509E", "0C2150", 206)
         self.ros = O.rosace(200)
@@ -2158,7 +1978,7 @@ class Couloir(Plan):
         cam2 = Camera(x=70 * pos[0], z=.02 * (7.4 - pos[2]))
         self.et.poser(img, cam2, t, .95)
         f = 1650
-        cy = mix(846, 960, self.pr)                                                       # en rang, les portes se tiennent entre le titre et les sous-titres
+        cy = mix(930, 960, self.pr)
         proj = lambda P, dx=0.0: T.Cam3D(tuple(pos), tuple(cib), f, 540, cy, rl).proj(np.array(P, float))
         yh = proj([[0, -1.72 * self.E, -400.0]])[0, 1]
         halo(img, 540, yh, 520, "7CE0F0", .55)
@@ -2285,7 +2105,6 @@ class PorteSept(G.PorteMonde):
         self.t6 = self.v("coran7:6")
         self.tm = self.v("coran7:cieux")
         self.m = MondeBleu()
-        self.cj = Y.CompteurJours(6, mode="ensemble", accent=TURQUOISE)
 
     def monde(self, t):
         u = self.u(t)
@@ -2293,9 +2112,7 @@ class PorteSept(G.PorteMonde):
         return self.m.image(t, Camera(x=-20 + 40 * u, y=60 - 70 * u, z=.16 * u), (t - self.to + .10) / 1.6, sat((t - self.to - .10) / 1.5), lampes, self.t6)
 
     def textes(self, img, t):
-        Y.legende(img, t, self.to + .55 * self.duree_ouverture, self.t1 + .1, "Sourate 7, verset 54", "Première porte", accent=TURQUOISE)
-        self.cj.dessiner(img, t, [(k, self.t6) for k in range(1, 7)], pas(self.t6 - .5, self.t6 - .1, t), texte="6" if t >= self.t6 else "")
-
+        reference(img, t, self.to + .55 * self.duree_ouverture, "Sourate 7, verset 54", t1=self.t1 + .1, accent=TURQUOISE)
     def moments(self):
         return [self.t0 + .8, self.tn + .4, self.to + .8, self.t6 + .5]
 
@@ -2312,7 +2129,6 @@ class Trone(Plan):
 
     def preparer(self):
         self.t6 = self.v("coran7:6")
-        self.cj = Y.CompteurJours(6, mode="ensemble", accent=TURQUOISE)                    # la rosette « 6 » reste jusqu'au bout de la phrase
         self.fd = fond([(0, "9AD4EC"), (.5, "A8DCF0"), (1, "90CCE8")])
         r = np.random.default_rng(8)
         self.nu = []
@@ -2336,9 +2152,7 @@ class Trone(Plan):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.t0 + .3, self.t1 + .1, "Sourate 7, verset 54", "Le Trône n'est pas représenté", accent=TURQUOISE)
-        self.cj.dessiner(img, t, [(k, self.t6) for k in range(1, 7)], 1 - pas(self.t1 - .5, self.t1 - .1, t), texte="6")
-
+        reference(img, t, self.t0 + .3, "Sourate 7, verset 54", "Le Trône n'est pas représenté", self.t1 + .1, encre=("10304E", "1E7A8A"))
     def moments(self):
         return [self.t0 + .6, self.t1 - .4]
 
@@ -2348,7 +2162,7 @@ class Trone(Plan):
 
 class NuitPoursuit(Plan):
     """La nuit, lourde d'étoiles, court derrière le jour, qui court devant elle, sans jamais s'arrêter."""
-    debut = "astres:debut-0.40"
+    debut = "astres:debut-0.95"
     transition = ("fondu", .70)
     etalon = "coran"
     voile_st = "0A1838"
@@ -2388,9 +2202,6 @@ class NuitPoursuit(Plan):
         self.po.poser(img, cam, t, .7)
         return img
 
-    def textes(self, img, t):
-        Y.legende(img, t, self.t0 + .1, self.t1 + .1, "Sourate 7, verset 54", "La nuit poursuit le jour", accent=TURQUOISE)
-
     def moments(self):
         return [self.t0 + .5, self.t0 + 1.4, self.t1 - .2]
 
@@ -2409,7 +2220,6 @@ class AstresSoumis(Plan):
     def preparer(self):
         v = self.v
         self.ts, self.tl, self.te, self.tm, self.tc = v("astres:soleil"), v("astres:lune"), v("astres:etoiles"), v("astres:soumis"), v("astres:commandement")
-        self.carton("astres:soumis-0.05", self.t1 - .1, ["Soumis au", "*commandement* de Dieu"], etiquette="LE CORAN", ref="Sourate 7, verset 54", taille=74, voile=.50, accent=TURQUOISE, c_voile="040A24")
         self.fd = fond([(0, "040820"), (.5, "10265E"), (1, "050A24")])
         self.et = Etoiles(900, 47, -100, H + 100)
         self.an = []
@@ -2756,8 +2566,7 @@ class PorteQuaranteEtUn(G.PorteMonde):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.to + .62 * self.duree_ouverture, self.t1 - .2, "Sourate 41, versets 9 et 10", "Deuxième porte", accent=TURQUOISE)
-
+        reference(img, t, self.to + .62 * self.duree_ouverture, "Sourate 41, versets 9 et 10", t1=self.t1 - .2, accent=TURQUOISE)
     def moments(self):
         return [self.t0 + .9, self.to + .9, self.tm + .5, self.tr + .7]
 
@@ -2805,8 +2614,7 @@ class Fumee(Plan):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.t0 + .8, self.ta - .3, "Le ciel, « alors fumée »", "Sourate 41, verset 11", accent=TURQUOISE)
-
+        reference(img, t, self.t0 + .8, "Sourate 41, verset 11", t1=self.ta - .1, accent=TURQUOISE)
     def moments(self):
         return [self.t0 + .6, self.tf + .3, self.ta + .3, self.tv + .6, self.t1 - .5]
 
@@ -2845,9 +2653,6 @@ class Reponse(Plan):
         self.m.po.poser(img, cam, t, .9)
         return img
 
-    def textes(self, img, t):
-        Y.legende(img, t, self.t0 + .5, self.t1 - .2, "« Nous venons obéissants »", "Sourate 41, verset 11", accent=TURQUOISE)
-
     def moments(self):
         return [self.t0 + .9, self.tn + .7, self.t1 - .5]
 
@@ -2865,7 +2670,6 @@ class SeptCieux(Plan):
     def preparer(self):
         v = self.v
         self.t7, self.tf, self.tl = v("cieux:7"), v("cieux:recoit"), v("cieux:sillumine")
-        self.carton("cieux:7-0.05", self.t1 - .15, ["Les *7 cieux*"], etiquette="LE CORAN", ref="Sourate 41, verset 12", taille=108, voile=.62, accent=TURQUOISE, c_voile="040A24")
         self.fd = fond([(0, "050A26"), (.45, "102A62"), (.62, "2A6A94"), (1, "081430")])
         S = self.S = .60                                                                  # textures dessinées à l'échelle .6
         C = (("CFFBF6", "58C4CC"), ("9CE4EE", "2E92B8"), ("74C4E4", "22689E"), ("5AA2DC", "1E4E8E"), ("4C84D0", "1C3E80"), ("4468BC", "1A306E"), ("3E52A4", "18255A"))
@@ -2964,8 +2768,10 @@ class SeptCieux(Plan):
         rayons_dieu(img, X, Y_ - 160, .26 + .10 * lu, (.90, .96, .96), .84, .9)
         eclat(img, .78, .45)
         self.po.poser(img, cam, t, .8 * lu)                                                 # aucun point brillant dans le ciel avant les lampes
-        Y.assombrir(img, 60, 270, 760, 600, .60 * pas(self.t7 + .2, self.t7 + .8, t), "040A24", doux=230)      # voile sous le titre : les motifs passent derrière
         return img
+
+    def textes(self, img, t):
+        reference(img, t, self.t7 + .2, "Sourate 41, verset 12", t1=self.t1 - .1, accent=TURQUOISE)
 
     def moments(self):
         return [self.t7 + .5, self.tf + .5, self.tl + .7, self.t1 - .5]
@@ -3051,24 +2857,19 @@ class Lampes:
 
 
 class Enigme2(Plan):
-    """Des lampes s'allument dans la nuit : 2, puis 4, puis 2. En face, la première porte et son 6."""
+    """Des lampes s'allument dans la nuit : 2, puis 4, puis 2. « 6, et non 8 ? » : deux lampes baissent, six restent vives ; puis les huit."""
     debut = "enigme2:debut-0.45"
     transition = ("etoile", .90, dict(cy=760))
     etalon = "coran"
     voile_st = "040A24"
     X = (128, 236, 392, 500, 608, 716, 872, 980)                                         # abscisses des huit lampes
     G_ = ((0, 1), (2, 3, 4, 5), (6, 7))
-    SENS = ("terre", "monts et ressources", "7 cieux")
 
     def preparer(self):
         v = self.v
         self.tk = [v("enigme2:2") - .05, v("enigme2:4") - .05, v("enigme2:2#2") - .05]
         self.tq, self.t6, self.t8 = v("enigme2:pourquoi"), v("enigme2:6"), v("enigme2:8")
-        self.carton("enigme2:enigme-0.05", v("enigme2:compte"), ["Une *énigme*"], etiquette="DEUXIÈME ÉNIGME", ref="Sourate 41, versets 9 à 12", taille=108, voile=.42, accent=TURQUOISE, c_voile="040A24")
-        self.carton("enigme2:pourquoi-0.05", self.t1 + .1, ["*6* jours,", "ou 8 ?"], etiquette="DEUXIÈME ÉNIGME", ref="Sourate 41, versets 9 à 12", taille=84, voile=.42, accent=TURQUOISE, c_voile="040A24")
         self.fond_()
-        self.ros = O.rosace(150)                                                        # la première porte : son médaillon revient, avec son « 6 jours »
-        self.tpo = v("enigme2:premiere")
 
     def fond_(self):
         self.la = Lampes()
@@ -3098,20 +2899,20 @@ class Enigme2(Plan):
         for g, tk in zip(self.G_, self.tk):
             for j, i in enumerate(g):
                 on = pas(tk + .09 * j, tk + .09 * j + .28, t)
+                if i > 5:                                                               # « 6 » : les deux dernières baissent ; « 8 » : elles se rallument
+                    on *= 1 - .82 * pas(self.t6 - .25, self.t6 + .10, t) * (1 - pas(self.t8 - .10 + .10 * (i - 6), self.t8 + .20 + .10 * (i - 6), t))
                 des = doux((t - self.t0 - .05 * i + .2) / 1.1)                            # elles descendent d'abord, éteintes
                 L.append((self.X[i] + self.balance(i, t), mix(-330, (672, 632, 672)[self.G_.index(g)] + 16 * (j % 2), des), on, i))
         self.la.chaines_et_reflets(img, [(x, y, 1, .30 * on, i) for x, y, on, i in L], t)
         for x, y, on, i in L:
             self.la.poser(img, x, y, t, on, .76, 1, i)
-        self.onde(img, [(x, y) for x, y, _, _ in L], t, self.tk[2] + .8)
+        if t < self.t6 - .2:
+            self.onde(img, [(x, y) for x, y, _, _ in L], t, self.tk[2] + .5)
+        elif t > self.t8 + .5:
+            self.onde(img, [(x, y) for x, y, _, _ in L], t, self.t8 + .5)
+        else:
+            self.onde(img, [(x, y) for x, y, _, _ in L[:6]], t, self.t6 - .2)
         self.comptes(img, t)
-        p = rebond(sat((t - self.tpo + .15) / .6), 1.2)
-        if p > .01:
-            halo(img, 800, 430, 230, "FFE0A0", .46 * p)
-            poser_libre(img, self.ros, 800, 430, .74 * p, .10 * t, min(p * 2, 1))
-            Y.ecrire(img, "7", 800, 456, "titre", 78, IVOIRE, min(p, 1), 0, .7, 0, ech=min(p, 1.1), note=False)
-            six = pas(self.t6 - .10, self.t6 + .20, t)
-            Y.ecrire(img, "6 jours", 800, 596, "titre", 50, OR_CLAIR, six, 0, .85, 0, ech=1 + .3 * (1 - six))
         eclat(img, .78, .42)
         self.po.poser(img, cam, t, .8)
         return img
@@ -3133,14 +2934,13 @@ class Enigme2(Plan):
                     halo(img, x, y + 130, 185, "FFE6A0", .75 * a)
 
     def comptes(self, img, t):
-        """Chiffre et sens de chaque groupe, sous les lampes."""
-        for (g, tk, n, l) in zip(self.G_, self.tk, "242", self.SENS):
+        """Le nombre de lampes de chaque groupe."""
+        for g, tk, n in zip(self.G_, self.tk, "242"):
             a = pas(tk - .02, tk + .22, t)
             if a > .01:
                 x = (self.X[g[0]] + self.X[g[-1]]) / 2
                 e = 1 + .5 * (1 - sortie((t - tk) / .4))
-                Y.ecrire(img, n, x, 990, "titre", 104, OR_CLAIR, a, 0, .8, 0, ech=e)
-                Y.ecrire(img, l, x, 1040, "corps", 36, IVOIRE, a, 0, .9, 0)
+                Y.ecrire(img, n, x, 1000, "titre", 112, OR_CLAIR, a, 0, .8, 0, ech=e)
 
     def moments(self):
         return [self.t0 + 1.0, self.tk[0] + .5, self.tk[1] + .7, self.tk[2] + .6, self.t8 + .3]
@@ -3249,7 +3049,7 @@ class EtudeDamas(Plan):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.v("calcul:ibn") - .15, self.t1 - .05, "Ibn Kathir, Damas, XIVe siècle", "Commentaire du Coran", accent=TURQUOISE, y=1008)
+        reference(img, t, self.v("calcul:ibn") - .15, "Ibn Kathir, Damas, XIVe siècle", "Commentaire du Coran", self.t1 - .05, 4.6, y=1084, accent=TURQUOISE)
 
     def moments(self):
         return [self.t0 + .8, self.t0 + 2.0, self.t1 - .5]
@@ -3266,7 +3066,6 @@ class Calcul(Enigme2):
     def preparer(self):
         v = self.v
         self.tc, self.tp, self.t6 = v("calcul:comprennent"), v("calcul:premiers"), v("calcul:6")
-        self.carton("calcul:pour-0.05", self.t1 + .1, ["2 + 2 + 2", "= *6 jours*"], etiquette="LA RÉPONSE D'IBN KATHIR", taille=104, voile=.42, accent=TURQUOISE, c_voile="040A24")
         self.fond_()
         d = Dessin(560, 420)                                                            # cadre fin autour du groupe de quatre
         d.c.new_sub_path()
@@ -3282,7 +3081,6 @@ class Calcul(Enigme2):
         halo(img, 540, 820, 560, "2E9CC4", .40)
         m = doux((t - self.tc + .15) / max(self.tp - self.tc + .35, .8))                    # les deux premières rejoignent les deux premières du groupe de quatre
         r = doux((t - self.tp - .35) / 1.0)                                               # puis les six s'espacent régulièrement
-        f = pas(self.tp - .05, self.tp + .30, t)
         X6 = [140 + 160 * k for k in range(6)]
         cad = pas(self.tc - .9, self.tc - .4, t) * (1 - r)
         if cad > .01:
@@ -3304,20 +3102,15 @@ class Calcul(Enigme2):
         # chiffres
         b = 1 - r
         if b > .01:
-            for x, n, l, op in ((182, "2", self.SENS[0], 1 - pas(.05, .6, m)), (554, "4", "dont les 2 premiers" if f > .5 else self.SENS[1], 1), (926, "2", self.SENS[2], 1)):
-                q = op * b * (abs(2 * f - 1) if x == 554 and 0 < f < 1 else 1)
-                Y.ecrire(img, n, x, 990, "titre", 104, OR_CLAIR, op * b, 0, .8, 0)
-                Y.ecrire(img, l, x, 1040, "corps", 36, IVOIRE, q, 0, .9, 0)
+            for x, n, op in ((182, "2", 1 - pas(.05, .6, m)), (554, "4", 1), (926, "2", 1)):
+                Y.ecrire(img, n, x, 1000, "titre", 112, OR_CLAIR, op * b, 0, .8, 0)
         if r > .01:
             for k, x in enumerate(X6):
                 a = pas(.25 + .10 * k, .55 + .08 * k, r)
-                Y.ecrire(img, str(k + 1), x, 1020, "titre", 74, OR_CLAIR, a, 0, .8, 0)
+                Y.ecrire(img, str(k + 1), x, 1020, "titre", 84, OR_CLAIR, a, 0, .8, 0)
         eclat(img, .78, .42)
         self.po.poser(img, cam, t, .8)
         return img
-
-    def textes(self, img, t):
-        Y.legende(img, t, self.t0 + .45, self.v("calcul:pour") - .15, "La réponse d'Ibn Kathir", "Sourate 41, versets 9 à 12", accent=TURQUOISE, y=404)
 
     def moments(self):
         return [self.t0 + .9, self.tc + .6, self.tp + .2, self.t6 + .4]
@@ -3453,8 +3246,7 @@ class PorteVingtEtUn(G.PorteMonde):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.to + .62 * self.duree_ouverture, self.te - .2, "Sourate 21, verset 30", "Troisième porte", accent=TURQUOISE)
-
+        reference(img, t, self.to + .62 * self.duree_ouverture, "Sourate 21, verset 30", t1=self.te - .1, accent=TURQUOISE)
     def moments(self):
         return [self.t0 + .8, self.tm, self.ts + .6, self.te + .6, self.t1 - .6]
 
@@ -3489,8 +3281,6 @@ class PorteCinquante(G.PorteMonde):
     def decor(self):
         v = self.v
         self.t6, self.tl = v("coran50:6"), v("coran50:lassitude")
-        self.carton("coran50:aucune-0.05", self.t1 + .1, ["*Aucune*", "lassitude"], etiquette="LE CORAN", ref="Sourate 50, verset 38", taille=108, voile=.42, accent=TURQUOISE, c_voile="040A24")
-        self.cj = Y.CompteurJours(6, mode="ensemble", accent=TURQUOISE)
         w = 1980                                                                 # demi-côté plus grand que la diagonale visible : aucun coin à l'écran
         self.tex = []
         coin = self.coin(w)
@@ -3555,9 +3345,7 @@ class PorteCinquante(G.PorteMonde):
         return img
 
     def textes(self, img, t):
-        a = pas(self.t6 - .5, self.t6 - .1, t)
-        self.cj.dessiner(img, t, [(k, self.t6) for k in range(1, 7)], a, texte="6" if t >= self.t6 else "")
-
+        reference(img, t, self.to + .62 * self.duree_ouverture, "Sourate 50, verset 38", t1=self.t1 - .1, accent=TURQUOISE)
     def moments(self):
         return [self.t0 + .8, self.to + .8, self.t6 + .3, self.tl + .5, self.t1 - .5]
 
@@ -3573,7 +3361,7 @@ class PorteCinquante(G.PorteMonde):
 
 # ================================================================ CÔTE À CÔTE
 class CoteACote(Plan):
-    """Les deux livres, à la même hauteur et dans la même lumière. Trois points communs s'allument entre eux."""
+    """Les deux livres, à la même hauteur et dans la même lumière. Trois points communs : trois fils de lumière se tendent de l'un à l'autre."""
     debut = "compare:debut-0.45"
     transition = ("lumiere", 1.0, dict(cx=540, cy=960, c=(1, .94, .80)))
     etalon = "neutre"
@@ -3600,7 +3388,7 @@ class CoteACote(Plan):
         self.et.poser(img, cam, t, .9)
         for b in self.b[:1]:
             b.poser(img, cam)
-        c3 = T.Cam3D((.12 * math.sin(t * .35), mix(2.35, 2.05, u), mix(4.75, 4.45, u)), (0, .22, 0), 1500, 540, 1400, .008 * math.sin(t * .5))
+        c3 = T.Cam3D((.06 * math.sin(t * .35), mix(2.55, 2.20, u), mix(5.35, 5.05, u)), (0, .22, 0), 1500, 540, 1270, .008 * math.sin(t * .5))
         ec = .93
         b = c3.proj(np.array([[-ec, .1, 0], [ec, .1, 0]]))
         f = 1 + .06 * math.sin(t * 2.1)
@@ -3619,8 +3407,18 @@ class CoteACote(Plan):
         for k, tk in enumerate(self.tk):
             a = pas(tk, tk + .3, t)
             if a > 0:
-                y = 470 + 128 * k
+                y = 500 + 160 * k
                 e = rebond(sat((t - tk) / .5), 1.6)
+                q = sortie((t - tk - .30) / .8)                                           # le fil se tend entre les deux perles, depuis ses deux bouts
+                if q > .02:
+                    d = Dessin(W // 2, H // 2)
+                    for s in (-1, 1):
+                        d.courbe([((540 + s * 330 * (1 - z * q)) / 2, (y - 14 + 44 * (1 - (1 - z * q) ** 2) + 3 * math.sin(t * 2.2 + 6 * z)) / 2) for z in np.linspace(0, 1, 14)]).trait(1.9)
+                    m = d.alpha()
+                    N.ajouter(img, cv2.GaussianBlur(m, (0, 0), 5)[..., None] * col("FFE0A0"), 1.5 * a, True)
+                    N.ajouter(img, m[..., None] * col("FFF6DC"), .9 * a, True)
+                    if q > .97:                                                           # au milieu, là où les deux moitiés se rejoignent
+                        halo(img, 540, y + 30, 90, "FFF0CC", .50 * pas(.97, 1.0, q) * (1 + .2 * math.sin(t * 3 + k)))
                 for s, c in ((-1, "FFC45E"), (1, "4FE0DC")):                              # un fil de chaque livre vers la perle
                     x0, y0 = b[0 if s < 0 else 1, 0], b[0, 1] - 60
                     q = sortie((t - tk) / .7)
@@ -3636,14 +3434,6 @@ class CoteACote(Plan):
         self.po.poser(img, cam, t, .8)
         return img
 
-    def textes(self, img, t):
-        for k, (tk, l) in enumerate(zip(self.tk, ("Un seul Dieu", "6 jours", "Une parole qui suffit"))):
-            a = pas(tk, tk + .3, t)
-            if a > .01:
-                y = 470 + 128 * k
-                Y.assombrir(img, 300, y - 50, 780, y + 10, .30 * a, "0A0E26", doux=160)
-                Y.ecrire(img, l, 540, y + 6, "titre", 64 if k < 2 else 56, IVOIRE, a, 0, .85, 0, ech=1 + .16 * (1 - sortie((t - tk) / .4)))
-
     def moments(self):
         return [self.t0 + 1.0, self.tk[0] + .6, self.tk[2] + .8]
 
@@ -3651,9 +3441,8 @@ class CoteACote(Plan):
         return [(self.t0, "pages", dict(d=1.4)), (self.t0, "nuit", dict(d=self.t1 - self.t0 + .5))] + [(tk, "perle", {}) for tk in self.tk] + [(self.tk[2] + .2, "accord_doux", {})]
 
 
-def moitie(img, a, b, t, y0=1040, sol="0B0B1C"):
-    """Deux scènes côte à côte, à la même hauteur et de même largeur, séparées par un pli de papier. Dessous, une eau sombre commune, où chacune se reflète de son
-    côté, et où passent les sous-titres : aucune phrase ne s'écrit sur la moitié de l'autre livre."""
+def moitie(img, a, b, t, y0=1390, sol="0B0B1C"):
+    """Deux scènes côte à côte, à la même hauteur et de même largeur, séparées par un pli de papier. Dessous, une eau sombre commune, où chacune se reflète de son côté."""
     y = np.arange(H, dtype=np.float32)[:, None]
     x = np.arange(W, dtype=np.float32)[None]
     d = x - (540 + 9 * np.sin(y / 118 + t * .5) + 4 * np.sin(y / 47 - t * .7))
@@ -3675,7 +3464,7 @@ def moitie(img, a, b, t, y0=1040, sol="0B0B1C"):
 
 
 class Paroles(Plan):
-    """« Que la lumière soit » sur l'or, « Sois » sur le bleu, côte à côte : chaque parole dans sa langue et en français, deux éclats de même force."""
+    """« Que la lumière soit » sur l'or, « Sois » sur le bleu, côte à côte : chaque parole dans sa langue (la voix la dit en français), deux éclats de même force."""
     debut = "soit:debut-0.40"
     transition = ("fondu", .70)
     etalon = "neutre"
@@ -3689,7 +3478,7 @@ class Paroles(Plan):
         self.a = fond([(0, "5A2E12"), (.27, "B06E2C"), (.42, "D8923E"), (.60, "8A4E1E"), (1, "3A1C0C")])
         self.b = fond([(0, "0E3264"), (.27, "1E6CA0"), (.42, "3A94C0"), (.60, "1A5A92"), (1, "061430")])
         d = Dessin(W, H)
-        for q in range(7):
+        for q in range(9):
             O.frise_vegetale(d, -30, 90 + 165 * q, 580, 90 + 165 * q, 60, 5)
         self.oa = decoupe(d.alpha(), "FFD890", "B8742E", ombre=(0, 4, 8, .4), relief=.28, grain=0)
         d = Dessin(W, H)
@@ -3704,7 +3493,7 @@ class Paroles(Plan):
             poser_libre(im, orn, 540, 960, 1.02 + .03 * u, 0, .36)
             on = pas(tk - .08, tk + .12, t)
             fl = math.exp(-max(t - tk, 0) * 2.0) * on
-            y = 610
+            y = 700
             halo(im, x, y, 270 + 330 * on, c, .26 + .34 * on + .6 * fl)
             halo(im, x, y, 110 + 50 * on, "FFFFFF", .06 + .10 * on + .9 * fl)
             if on > 0:
@@ -3724,16 +3513,13 @@ class Paroles(Plan):
         return img
 
     def textes(self, img, t):
-        for tk, x, mot, pol, L, ref, c in ((self.ta - .55, self.CX_[0], "\u05d9\u05d4\u05d9 \u05d0\u05d5\u05e8", "hebreu", ("« Que la", "lumière", "soit »"), "Genèse 1, 3", "3A1A08"),
-                                           (self.tb - .45, self.CX_[1], "\u0643\u064f\u0646", "arabe", ("« Sois »",), "Coran 2, 117", "04122E")):
+        for tk, x, mot, pol, T_, ref, c in ((self.ta - .55, self.CX_[0], "\u05d9\u05d4\u05d9 \u05d0\u05d5\u05e8", "hebreu", 100, "Genèse 1, 3", "3A1A08"),
+                                            (self.tb - .45, self.CX_[1], "\u0643\u064f\u0646", "arabe", 160, "Coran 2, 117", "04122E")):
             a = pas(tk, tk + .35, t)
             if a <= .01:
                 continue
-            Y.assombrir(img, x - 130, 450, x + 130, 790, .46 * a, c, doux=170)
-            Y.ecrire(img, mot, x, 480, pol, 102, OR_CLAIR, a, 0, .85, 0, ech=1 + .08 * (1 - sortie((t - tk) / .6)))
-            y = 640 - 38 * (len(L) - 1) + 26
-            for k, l in enumerate(L):
-                Y.ecrire(img, l, x, y + 76 * k, "titre", 74, IVOIRE, a, 0, .9, 0, ech=1 + .08 * (1 - sortie((t - tk) / .6)))
+            Y.assombrir(img, x - 120, 600, x + 120, 760, .34 * a, c, doux=190)
+            Y.ecrire(img, mot, x, 712, pol, T_, OR_CLAIR, a, 0, .85, 0, ech=1 + .08 * (1 - sortie((t - tk) / .6)))
             Y.ecrire(img, ref, x, 828, "corps", 36, IVOIRE, a, .2, .9, 0)
 
     def moments(self):
@@ -3935,7 +3721,7 @@ class CheminCoran(Plan):
 
 
 class Doute(Plan):
-    """Le lac immobile d'un côté, les portes qui ne ralentissent jamais de l'autre : deux citations, côte à côte, à la même hauteur et de même taille."""
+    """Le lac immobile d'un côté, les portes qui ne ralentissent jamais de l'autre : les deux passages côte à côte, à la même hauteur et de même taille."""
     debut = "doute:debut-0.45"
     transition = ("fondu", .80)
     etalon = "neutre"
@@ -3954,9 +3740,9 @@ class Doute(Plan):
 
     def image(self, t):
         A = self.a.image(t)                                                               # le cerf et la rive, ramenés dans la moitié gauche, au-dessus du sol commun
-        A = cv2.warpAffine(A, np.float32([[.62, 0, -20], [0, .62, 262]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * .88
+        A = cv2.warpAffine(A, np.float32([[.80, 0, -292], [0, .80, 150]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * .88
         B_ = self.b.monde(self.b.t1 - 3 + (t - self.t0))
-        B_ = cv2.warpAffine(B_, np.float32([[.80, 0, 784 - .80 * 540], [0, .80, 640 - .80 * 905]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) * 1.12
+        B_ = cv2.warpAffine(B_, np.float32([[.86, 0, 784 - .86 * 540], [0, .86, 740 - .86 * 905]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) * 1.12
         img = moitie(np.empty_like(A), A, B_, t)
         r = pas(self.tr - .1, self.tr + .8, t)                                            # « regardons les mots » : les deux scènes s'effacent un peu, ensemble
         img *= 1 - .24 * r
@@ -3964,15 +3750,11 @@ class Doute(Plan):
         return img
 
     def textes(self, img, t):
-        for tk, x, L, ref, c in ((self.ta, self.CX_[0], ("« Il se", "reposa »"), "Genèse 2, 2", "3A1A08"), (self.tb, self.CX_[1], ("« Sans", "éprouver", "la moindre", "lassitude »"), "Coran 50, 38", "04122E")):
+        for tk, x, ref in ((self.ta, self.CX_[0], "Genèse 2, 2"), (self.tb, self.CX_[1], "Coran 50, 38")):
             a = pas(tk, tk + .35, t)
-            if a <= .01:
-                continue
-            Y.assombrir(img, x - 140, 400, x + 140, 740, .52 * a, c, doux=170)
-            y = 560 - 35 * (len(L) - 1) + 20
-            for k, l in enumerate(L):
-                Y.ecrire(img, l, x, y + 70 * k, "titre", 64, IVOIRE, a, 0, .9, 0, ech=1 + .08 * (1 - sortie((t - tk) / .6)))
-            Y.ecrire(img, ref, x, 758, "corps", 36, IVOIRE, a, .2, .9, 0)
+            if a > .01:
+                Y.assombrir(img, x - 70, 293, x + 70, 313, (.20 if x < 540 else .55) * a, "2A1408" if x < 540 else "0A1236", doux=130)
+                Y.ecrire(img, ref, x, 308, "corps", 36, IVOIRE, a, .2, .9, 0)
 
     def moments(self):
         return [self.ta + .6, self.tb + .6, self.t1 - .5]
@@ -3982,17 +3764,14 @@ class Doute(Plan):
 
 
 class Hebreu(Plan):
-    """Le verbe hébreu s'écrit au calame, de droite à gauche ; deux traits en partent : « se reposer », sa traduction, et « cesser », son sens premier."""
+    """Le verbe hébreu s'écrit au calame, de droite à gauche ; à « veut d'abord dire cesser », l'encre devient or."""
     debut = "hebreu:debut-0.45"
     transition = ("page", .90, {})
     etalon = "parchemin"
-    force_st = 0.0
-    encre = ("2E170A", "B4481A")
 
     def preparer(self):
         v = self.v
         self.th, self.tv, self.tr, self.tc = v("hebreu:verbe") - .30, v("hebreu:verbe"), v("hebreu:reposer"), v("hebreu:veut") + .10      # « cesser » s'affiche dès « veut d'abord dire »
-        self.carton(self.t0 + .35, self.t1 + .1, ["Le verbe *shabat*"], etiquette="EN HÉBREU", ref="Genèse 2, 2 · selon la NET Bible", taille=92, voile=0, accent="8A4A1A", encre=("2E170A", "A8421A"))
         h, w = 2200, 1400
         N.graine(19)
         a = N.bruit(w, h, 1, 2, .0022, .0022, .5, 5, .55, 0, 1.0)
@@ -4037,7 +3816,7 @@ class Hebreu(Plan):
             x -= 46
         dx = (540 - (self.let[-1][1] + 905) / 2)
         self.let = [(g, a_ + dx, b_, c_, d_, e_) for g, a_, b_, c_, d_, e_ in self.let]
-        self.base = 893
+        self.base = 985
         self.deb = [self.th - .02, self.th + .72, self.th + 1.16]
         self.dur = [.66, .40, .46]
         # calame
@@ -4168,8 +3947,7 @@ class Hebreu(Plan):
         return img
 
     def textes(self, img, t):
-        Y.sens_du_mot(img, t, (("traduit par", "se reposer", self.tr, False), ("d'abord", "cesser", self.tc, True)), (540, 912))
-
+        reference(img, t, self.th, "Genèse 2, 2", "Sens du verbe : note de la NET Bible", self.t1 - .1, 4.6, encre=("2E170A", "A8421A"))
     def moments(self):
         return [self.t0 + .8, self.th + .45, self.tr + .1, self.tc + .35]
 
@@ -4270,12 +4048,7 @@ class Isaie(Plan):
         return img
 
     def textes(self, img, t):
-        a = pas(self.ti - .25, self.ti + .20, t)
-        if a > .01:
-            Y.assombrir(img, 100, 330, 980, 470, .55 * a, "140A08", doux=220)
-            Y.ecrire(img, "« Il ne se fatigue point »", 540, 420, "titre", 72, IVOIRE, a, 0, .9, 0, ech=1 + .06 * (1 - sortie((t - self.ti + .25) / .6)))
-            Y.ecrire(img, "Isaïe 40, 28", 540, 476, "moyen", 32, OR_CLAIR, a, .4, .9, 0)
-
+        reference(img, t, self.ti - .25, "Isaïe 40, 28", t1=self.t1 - .1)
     def moments(self):
         return [self.t0 + .8, self.ti + .4, self.td + .7]
 
@@ -4291,9 +4064,9 @@ class Jardin(Plan):
 
     def preparer(self):
         v = self.v
-        self.ta, self.ti, self.ts = v("outro:arbre"), v("outro:interdit"), v("outro:interdit") + .75
+        self.ta, self.ti, self.ts = v("outro:arbre"), v("outro:interdit"), v("outro:arbre") + .25
         self.tl = v("outro:rallume") + .15
-        self.carton("outro:jardin-0.10", self.t1 + 1, ["Adam et l'arbre", "*interdit*"], etiquette="PROCHAINE ÉTAPE", taille=104, voile=.44, c_voile="081024")
+        self.carton("outro:jardin-0.10", self.t1 + 1, ["Adam et l'arbre", "*interdit*"], etiquette="ÉPISODE 2", taille=104, voile=.40, c_voile="081024")
         self.la = G.Lanterne()
         self.fd = fond([(0, "070C2C"), (.28, "1E2A6A"), (.48, "6A4A9A"), (.60, "E0808A"), (.68, "FFC89A"), (1, "2A2046")])
         self.et = Etoiles(420, 95, 0, 900)
@@ -4401,11 +4174,7 @@ class Jardin(Plan):
         return img
 
     def textes(self, img, t):
-        a = pas(self.ts - .1, self.ts + .3, t)
-        if a > .01:
-            Y.assombrir(img, 60, 1230, 460, 1290, .40 * a, "060A18")
-            Y.ecrire(img, "Sources en description", 120, 1246, "fin", 36, (.95, .93, .88), a, 1.0, .9)
-
+        Y.legende(img, t, self.ts - .1, self.t1 + 1, "Traductions : Segond 1910, Hamidullah", "Voix : CML-TTS (CC BY 4.0)", y=1196, voile=.36, taille=32)
     def moments(self):
         return [self.t0 + .5, self.tl + .7, self.ta + .2, self.ti + .6, self.t1 - .3]
 
@@ -4414,7 +4183,7 @@ class Jardin(Plan):
 
 
 
-PLANS = [LivreMonde, CarteVoyage, Grotte, Fragment, Souffle, Commencement, Abime, JourUn, SoirMatin, JourDeux, JourTrois, JourQuatre, Enigme1, LampeBasile, SoleilPorte, Plongee, Oiseaux, JourSix, Empreintes, JourSept, RefrainAbsent,
+PLANS = [LivreMonde, Envol, Grotte, Fragment, Souffle, Commencement, Abime, JourUn, SoirMatin, JourDeux, JourTrois, JourQuatre, Enigme1, LampeBasile, SoleilPorte, Plongee, Oiseaux, JourSix, Empreintes, JourSept, RefrainAbsent,
          Desert, Feuillets, Couloir, PorteSept, Trone, NuitPoursuit, AstresSoumis, PorteQuaranteEtUn, Fumee, Reponse, SeptCieux, Enigme2, EtudeDamas, Calcul, PorteVingtEtUn, PorteCinquante,
          CoteACote, Paroles, CheminGenese, CheminCoran, Doute, Hebreu, Isaie, Jardin]
 

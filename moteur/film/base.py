@@ -361,7 +361,7 @@ def _grille(w, h):
 
 def halo(img, x, y, r, c, force=1.0, ecran=True):
     """Grand halo doux (calculé au quart)."""
-    if force <= .002:
+    if force <= .002 or r <= .5:
         return
     gx, gy = _grille(QW, QH)
     d = ((gx - x / 4) ** 2 + (gy - y / 4) ** 2) / (r / 4) ** 2

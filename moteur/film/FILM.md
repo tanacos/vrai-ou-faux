@@ -104,8 +104,10 @@ Titres (`self.carton(repère, fin, lignes, …)`) : `ref` toujours remplie quand
 avant les mots (référence lisible au moins 1,2 s) ; `bande=True` sur un ciel clair ; `voile` de 0,4 à 0,6. Les sujets importants passent **entre y = 700 et 1060** ou sous 1230,
 jamais derrière le titre. `Y.sens_du_mot` écrit plusieurs traductions d'un mot côte à côte.
 **Sur un fond clair (ciel, lumière, parchemin), écrire à l'encre, pas en blanc sur un voile** : le voile y fait une tache sombre. Titre : `voile=0, accent="8A4A1A", encre=("3A1E10", "A8421A")` ;
-carnet et sous-titres : `encre = (texte, accent)` sur le plan, et `part_encre(t)` renvoie la part d'encre `(carnet, sous-titres)` de 0 à 1 quand le fond change pendant le plan
-(`JourUn` : à l'encre dès que la lumière est là ; `JourTrois` : carnet et titre à l'encre, sous-titres blancs sur la terre ; `SoirMatin` : encre le jour, clair la nuit).
+bandeau et sous-titres : `encre = (texte, accent)` sur le plan, et `part_encre(t)` renvoie la part d'encre `(bandeau, sous-titres)` de 0 à 1 quand le fond change pendant le plan.
+**Film sans texte fixe** : `TEXTE_FIXE = False` dans `film.py` retire le bandeau de série, le carnet de voyage et les sous-titres (UN RÉCIT, DEUX TEXTES depuis le 30/12/2026, demande de
+Nathan). Alors plus de `self.carton`, sauf à l'ouverture et à la fin ; une référence ou un lieu passe par `reference(img, t, instant, "Genèse 1, 3-5")` (`ep01/film.py`, sur `Y.legende` : petite,
+en bas à gauche, 3 à 5 s ; `encre=(texte, filet)` sur un fond clair ; `y=` si un objet passe derrière ; `taille=32` pour une ligne longue : sous y = 840, rien ne dépasse x = 780, `audit` le vérifie). Le sujet se recentre dans l'image, et **l'image dit ce que disait le titre**.
 
 Pièges connus : laisser 40 à 90 px de marge dans une texture pour son ombre (sinon bord carré visible) ; hasard toujours avec graine ; aucune dérive
 proportionnelle à `t` absolu (utiliser `t - self.t0`) ; épis ou troncs isolés en silhouette sombre : ils se lisent comme des jambes ; ≤ 0,8 s de calcul par image.

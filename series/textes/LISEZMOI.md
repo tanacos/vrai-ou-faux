@@ -34,26 +34,31 @@ biblique étape par étape ; le Coran, **une sourate = une porte** ; deux énigm
 
 ## Traductions
 
-Bible : Louis Segond 1910. Coran : Muhammad Hamidullah (quran.com/fr). Les nommer dans la légende. Reformuler ;
+Bible : Louis Segond 1910. Coran : Muhammad Hamidullah (quran.com/fr). Les nommer sur la dernière image. Reformuler ;
 une citation exacte fait au plus 12 mots et porte sa référence. Un mot hébreu, grec ou arabe commenté exige deux sources.
 
 ## Images : un documentaire animé (`moteur/film/FILM.md`)
 
 Décisions de Nathan : 26/12/2026, « beaucoup plus visuel, de l'animation, du motion design, ressentir un documentaire » ; 29/12/2026, « un voyage à travers
 les livres ». Chaque épisode a son `film.py` : 36 à 46 plans plein écran en papier découpé et lumière, 5 à 11 s chacun, calés sur la voix. Modèle : `ep01/film.py`.
-**Peu de texte à l'écran** : le titre d'une étape reste 4 s, puis l'image est libre ; une légende de bas d'image pour un lieu, un objet daté, un auteur.
+**Presque aucun texte à l'écran.** Nathan, le 30/12/2026 : « enlève le texte inutile et fixe […] on a pas besoin voir le plan ou de voir les paroles de la fille ». Donc ni bandeau
+de série, ni plan ou carte du voyage, ni sous-titres, ni grands titres, ni phrase que la voix dit déjà (`TEXTE_FIXE = False` dans `film.py`). Restent : le titre d'ouverture (miniature), une
+référence, un lieu ou un auteur en petit en bas à gauche (`reference(…)`, 3 à 5 s, un seul à la fois), les chiffres d'une énigme sous leurs objets, un mot hébreu ou arabe quand c'est
+lui le sujet, l'annonce de l'épisode suivant avec les traductions et le crédit de la voix. **Ce que la voix dit, on le montre** : trois points communs = trois fils de lumière entre les
+deux livres ; « 6, et non 8 » = deux lampes qui baissent ; « le soleil la porte » = un disque éteint qui se pose sur la lumière.
 
 **Jamais Dieu, un prophète, un ange, ni aucune silhouette humaine**, même de dos : lieux, objets, animaux, traces, lumière. Ne pas dessiner le Trône.
-Bible = or, parchemin, enluminure végétale ; Coran = bleu nuit, turquoise, étoiles à huit branches ; même soin et même durée. Références affichées
-(`ref` des titres). **Une image affirme** : elle ne montre que ce que dit le passage lu.
+Bible = or, parchemin, enluminure végétale ; Coran = bleu nuit, turquoise, étoiles à huit branches ; même soin et même durée. Chaque passage lu a sa référence
+affichée une fois. **Une image affirme** : elle ne montre que ce que dit le passage lu.
 
-Chapitres : les escales du voyage (elles s'affichent comme des points sur le chemin du carnet, en haut à gauche ; leurs noms ne s'affichent pas).
 Finir par un point de méthode ou une nuance (sens critique) quand une source solide le permet.
 
 ## Voix et étiquette
 
-Voix Estelle (choix de Nathan de novembre 2026 pour les religions). `isAigc: true` : règle de TikTok sur les sons
-réalistes générés par IA.
+Voix : la lectrice CML-TTS 12977, la même que LA SCIENCE DANS L'ASSIETTE (choisie par Nathan à l'écoute le 13/12/2026 ; Estelle, utilisée jusqu'au 29/12/2026, n'était « pas la bonne »).
+Son crédit de licence, « Voix : CML-TTS (CC BY 4.0) », s'affiche en petit sur la dernière image, pas dans la légende (`publication.credit_dans_la_video`: true).
+`isAigc: true` : étiquette « contenu généré par IA » voulue par Nathan (30/12/2026) et exigée par TikTok pour les sons réalistes générés par IA.
+Elle ne remplace pas le crédit de la voix : l'une est une règle de TikTok, l'autre la licence de l'enregistrement.
 
 ## Programme : toute la Bible (à suivre dans l'ordre ; références à relire dans le texte avant d'écrire)
 

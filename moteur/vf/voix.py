@@ -270,7 +270,8 @@ class Montage:
                  respirations=None, eclaircir=False, traitement="radio", pause_max=None):
         """tempo > 1 accélère légèrement la voix sans changer sa hauteur (ffmpeg atempo, 1,03 à 1,08 conseillé).
         respirations = {id de bloc: secondes} : silence minimal APRÈS ce bloc (laisser « atterrir » une révélation,
-        le temps d'une image forte et de la musique), obtenu en insérant du silence."""
+        le temps d'une image forte et de la musique), obtenu en insérant du silence. {"bloc:mot": secondes} (ou « bloc:mot#2 ») : silence minimal AVANT ce
+        mot, à l'intérieur du bloc, pour souffler entre deux phrases ; la voix doit déjà y marquer un blanc (40 ms au moins), sinon erreur."""
         self.narr = narr
         self.tempo = float(tempo)
         x = lire_audio(prise_mp3)
@@ -297,6 +298,7 @@ class Montage:
         cuts = []                                    # (début, fin) des tranches retirées, en secondes de la prise
         W = narr.mots
         garde = {}                                   # pause conservée après le mot i
+        blancs = {}                                  # vrai silence après le mot i : (début, longueur)
         for i in range(len(W) - 1):
             a0 = times[i][0] + 0.6 * (times[i][1] - times[i][0])
             a1 = times[i + 1][0] + 0.03
@@ -311,6 +313,7 @@ class Montage:
                 if cur > best:
                     best, bstart = cur, k - cur + 1
             L = best * hop
+            blancs[i] = ((i0 + bstart) * hop, L)
             fin_bloc = W[i + 1]["bloc"] != W[i]["bloc"]
             P = pause_cible(W[i]["texte"], fin_bloc, W[i + 1]["pause_avant"]) * garder_pauses
             garde[i] = min(L, P + 0.05)
@@ -384,11 +387,32 @@ class Montage:
         if t < N / SR:
             keep.append((t, N / SR))
         # respirations : silence ajouté juste avant le premier mot du bloc suivant
-        inserts = []
+        inserts, dedans = [], []
         for bid, sec in (respirations or {}).items():
+            bid, _, mot = bid.partition(":")
             if bid not in narr.ids:
                 raise ValueError(f"respiration : bloc inconnu {bid!r}")
             bi = narr.ids.index(bid)
+            if mot:                                  # entre deux phrases d'un même bloc
+                mot, _, rang = mot.partition("#")
+                js = [k for k, w in enumerate(W) if w["bloc"] == bi and nettoyer_mot(w["texte"]).replace("'", "") == nettoyer_mot(mot).replace("'", "")]
+                if len(js) < int(rang or 1):
+                    raise ValueError(f"respiration : mot introuvable {bid}:{mot}")
+                j = js[int(rang or 1) - 1]
+                s0, L = blancs.get(j - 1, (0.0, 0.0))
+                if j == 0 or W[j - 1]["bloc"] != bi or L < 0.04 - 1e-6:
+                    raise ValueError(f"respiration : la voix ne marque aucun blanc avant {bid}:{mot} ({W[j - 1]['texte']} … {W[j]['texte']})")
+                ti = s0 + min(L / 2, 0.05)           # au début du blanc, dans la moitié que les coupes gardent
+                for c0, c1 in cuts:
+                    if c0 <= ti <= c1:
+                        ti = c0 - 0.004
+                d = sec - min(garde.get(j - 1, 0.0), pause_max or 9.0)
+                if d > 0.02:
+                    inserts.append((ti, d))
+                    dedans.append(ti)
+                    times[j - 1] = (times[j - 1][0], max(min(times[j - 1][1], ti), times[j - 1][0] + 0.02))      # l'horodatage déborde sur les blancs : chaque mot reste de son côté
+                    times[j] = (max(times[j][0], ti + 0.01), max(times[j][1], ti + 0.03))
+                continue
             j = next((k for k, w in enumerate(W) if w["bloc"] == bi + 1), None)
             if j is None:
                 continue
@@ -399,6 +423,7 @@ class Montage:
         fade = int(0.008 * SR)
         parts = []
         self.map_pts = []                            # (temps prise, temps monté)
+        self.silences_dedans = []
         tm = 0.0
         pieces = []
         for k0, k1 in keep:                          # découpe des segments gardés aux points d'insertion
@@ -411,6 +436,8 @@ class Montage:
             pieces.append((cur, k1, 0.0))
         for k0, k1, d in pieces:
             if d > 0:
+                if any(abs(k0 - q) < 1e-6 for q in dedans):
+                    self.silences_dedans.append((round(tm / self.tempo, 3), round((tm + d) / self.tempo, 3)))      # silence voulu DANS un bloc : la mesure de diction l'ignore
                 self.map_pts.append((k0 + 5e-7, tm))
                 tm += d
                 self.map_pts.append((k0 + 1e-6, tm))

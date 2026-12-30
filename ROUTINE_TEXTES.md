@@ -53,18 +53,21 @@ et `episode.json` (`"theme": "textes"`, `livre_biblique`, `passages`, `blocs`, `
    un second objet daté ; le Coran, une sourate = une **porte** ; les deux livres côte à côte ; une nuance sur un mot ou un verset ; l'étape suivante.
 3. **Deux énigmes**, une par texte, de même ton : la question est posée dans la tradition (Talmud, Père, commentateur), la réponse est **attribuée** (« pour lui »), jamais
    donnée comme la vérité. Une question fermée suivie d'une seule réponse est un verdict caché.
-4. **De vraies respirations** : `voix.respirations`, un silence après chaque bloc, 0,5 à 1,2 s dans une même scène, 1,4 à 2,2 s après une étape ou un moment fort (≈ 60 s au total). 115 à 160 mots par
+4. **De vraies respirations** : `voix.respirations`, un silence après chaque bloc, 0,5 à 1,2 s dans une même scène, 1,4 à 2,2 s après une étape ou un moment fort (≈ 60 s au total). Dans un paragraphe, souffle aussi entre deux phrases
+   quand l'image en a besoin (`"bloc:mot": 0.7 à 1.4`, voir `VOIX.md`). 115 à 160 mots par
    minute, silences compris (`valider` le contrôle ; vise 150 : la version jugée « beaucoup trop rapide » était à 171). `voix.pauses` = 2.0 garde les pauses naturelles
    entre les phrases d'un bloc ; sans cette clé, le montage les resserre. Dans le silence, l'image et le son continuent.
 5. Temps de parole équilibré entre les deux textes, même verbe pour le même fait (« Dieu crée les cieux et la terre » des deux côtés).
 
-Légende : accroche + « UN RÉCIT, DEUX TEXTES, épisode N. », puis « À lire : » et les références, les traductions, et les mots-dièse dont `#unrecitdeuxtextes`
-(indispensable au comptage). Lance ensuite `python3 moteur/publier.py journal series/textes/epNN --statut écrit`, commit, push.
+Légende (Nathan, 30/12/2026 : « trop longue, fait juste les # et une phrase courte ») : **une phrase courte, puis 5 mots-dièse au plus** (limite de TikTok), dont `#unrecitdeuxtextes`
+(indispensable au comptage). Ni liste de sources, ni traductions, ni crédit de voix : ils sont dans la vidéo (références au fil du voyage, dernière image) et dans `sources`.
+Mets `"credit_dans_la_video": true` dans `publication`. Lance ensuite `python3 moteur/publier.py journal series/textes/epNN --statut écrit`, commit, push.
 
 ## 4. Film : le documentaire animé (le cœur du travail)
 
 1. **Découpage**, avant tout code : un tableau « bloc → ce qu'on voit → ce qui bouge pendant le silence → son », 36 à 46 plans de 5 à 11 s.
-   Relis-le : chaque image se comprend-elle sans le son ? Deux plans voisins se ressemblent-ils ? Une image dit-elle plus que le verset ?
+   Relis-le : chaque image se comprend-elle sans aucun texte ? Deux plans voisins se ressemblent-ils ? Une image dit-elle plus que le verset ?
+   **Pas de texte fixe** (`TEXTE_FIXE = False`) : ni bandeau, ni plan du voyage, ni sous-titres, ni grands titres ; seulement ce que liste `LISEZMOI.md`, « Presque aucun texte à l'écran ».
 2. **`series/textes/epNN/film.py`** selon `FILM.md` (section « Documentaire long ») : accessoires de `voyage.py`, modèles de `plans.py`, et au moins 12 plans
    écrits pour l'épisode. Écris et regarde par paquets de 5 ou 6 plans. Un objet qui manque se dessine dans le moteur et servira aux épisodes suivants.
 3. Contrôle au fur et à mesure, sans attendre la fin :
@@ -97,7 +100,7 @@ juif, chrétien ou musulman jugerait partiale ou irrespectueuse ; tout déséqui
 Rends la liste des écarts avec une correction, ou « aucun écart ». » Zéro écart exigé, 2 tours au maximum. Au moindre doute non
 résolu, **ne publie pas** et signale-le.
 
-## 6. Voix (Estelle, Kyutai TTS 1.6B)
+## 6. Voix (lectrice CML-TTS 12977, Kyutai TTS 1.6B)
 
 Identique à ROUTINE_REPORTAGE.md, étape 6, avec `series/textes/epNN` :
 ```bash
@@ -155,9 +158,8 @@ python3 moteur/publier.py legende  series/textes/epNN
   disableComment: false, disableDuet: false, disableStitch: false, autoAddMusic: false,
   commercialContentThirdParty: false, commercialContentOwnBrand: false}`, plus `descendants: []`,
   `firstCommentText: ""`, `hasNotReadNotes: false`, `mediaAltText: []`, `shortener: false`, `smartLinkData: {ids: []}`.
-- `isAigc: true` : TikTok exige d'étiqueter tout contenu généré par IA qui contient un son réaliste, et la voix
-  d'Estelle en est un (règle de TikTok, pas un choix de la routine). La légende, elle, ne mentionne ni la voix ni
-  l'IA (décision de Nathan du 28/10/2026).
+- `isAigc: true` : étiquette « contenu généré par IA » demandée par Nathan (30/12/2026) et exigée par TikTok pour tout son réaliste généré par IA, ce qu'est la voix.
+  Le texte de la légende, lui, ne parle ni de la voix ni de l'IA : l'étiquette suffit.
 - Vérifie avec `getScheduledPosts` que la publication existe et que son `media` pointe vers `static.metricool.com`.
 
 ## 9. Journal et sauvegarde
