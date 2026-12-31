@@ -1,7 +1,7 @@
 {
  "serie": "UN RÉCIT, DEUX TEXTES",
  "numero": 1,
- "debut": "2026-12-30 01:08:28",
+ "debut": "2026-12-31 00:14:26",
  "rendu": "film",
  "statut": "conforme",
  "controles": [
@@ -18,12 +18,12 @@
   {
    "controle": "durée",
    "ok": true,
-   "detail": "286.50 s (prévu 286.50 s, minimum 61 s)"
+   "detail": "285.20 s (prévu 285.20 s, minimum 61 s)"
   },
   {
    "controle": "poids",
    "ok": true,
-   "detail": "93.3 Mio"
+   "detail": "93.0 Mio"
   },
   {
    "controle": "lecture immédiate (faststart)",
@@ -38,12 +38,12 @@
   {
    "controle": "crête vraie",
    "ok": true,
-   "detail": "-2.5 dBTP (maximum -1)"
+   "detail": "-2.8 dBTP (maximum -1)"
   },
   {
    "controle": "nombre d'images",
    "ok": true,
-   "detail": "8595 images (prévu 8595)"
+   "detail": "8556 images (prévu 8556)"
   },
   {
    "controle": "miniature (1re image)",
@@ -68,7 +68,7 @@
   {
    "controle": "synchro voix",
    "ok": true,
-   "detail": "décalage +0 ms, corrélation 0.78 (voix montée / vidéo)"
+   "detail": "décalage +0 ms, corrélation 0.74 (voix montée / vidéo)"
   },
   {
    "controle": "zones sûres TikTok",
@@ -83,7 +83,7 @@
   {
    "controle": "écran jamais vide",
    "ok": true,
-   "detail": "9 % de l'écran quasi noir en moyenne (maximum 25 %)"
+   "detail": "7 % de l'écran quasi noir en moyenne (maximum 25 %)"
   },
   {
    "controle": "image vivante",
@@ -93,42 +93,42 @@
   {
    "controle": "rythme des plans",
    "ok": true,
-   "detail": "45 plans, 6.4 s en moyenne (maximum 9 s)"
+   "detail": "45 plans, 6.3 s en moyenne (maximum 9 s)"
   },
   {
    "controle": "aucun passage figé",
    "ok": true,
-   "detail": "plus long passage presque immobile : 2.6 s (maximum 3.0 s)"
+   "detail": "plus long passage presque immobile : 2.3 s (maximum 3.0 s)"
   },
   {
    "controle": "voix claire",
    "ok": true,
-   "detail": "voix au-dessus de la musique et des bruitages : 18.5 dB en médiane, 8.9 dB au 10e centile (minimum 10 et 3)"
+   "detail": "voix au-dessus de la musique et des bruitages : 20.3 dB en médiane, 11.3 dB au 10e centile (minimum 10 et 3)"
   }
  ],
- "duree_video": 286.5,
+ "duree_video": 285.2,
  "plans": 45,
  "bande_son": {
-  "lufs": -14.577371174834672,
-  "true_peak": -3.049999999999933,
-  "gain_db": 2.099576015495291,
-  "max_gr_db": 2.819282521624469,
+  "lufs": -14.601315431163103,
+  "true_peak": -3.049999999999928,
+  "gain_db": 2.5203983497733216,
+  "max_gr_db": 4.03644315603426,
   "ducking_db": -8.0,
   "lufs_voix_seule": -16.5,
-  "duree": 286.5,
+  "duree": 285.2,
   "clarte": {
-   "mediane_db": 18.5,
-   "centile10_db": 8.9,
-   "pire_db": -6.7,
-   "pire_a": 98.4
+   "mediane_db": 20.3,
+   "centile10_db": 11.3,
+   "pire_db": 0.1,
+   "pire_a": 132.8
   }
  },
  "voix": {
-  "duree_prise": 260.611,
-  "duree_montee": 283.941,
+  "duree_prise": 228.062,
+  "duree_montee": 282.65,
   "alignement": 0.962,
   "tempo": 1.0
  },
- "fin": "2026-12-30 02:31:25",
- "duree_fabrication_s": 4977
+ "fin": "2026-12-31 01:20:16",
+ "duree_fabrication_s": 3950
 }

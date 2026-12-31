@@ -433,14 +433,27 @@ class Souffle(Plan):
         ang = .035 * math.sin(t * 1.4) + .13 * g * math.exp(-max(t - self.ts, 0) * 1.3) * math.cos(max(t - self.ts, 0) * 4)
         fx, fy = self.la.flamme(x, y, 1.02, ang)
         f = G.vacille(t) * (1 - .35 * g * a)
-        G.eclairer(img, [(fx, fy, 640, "FFC078", 1.35 * a * f), (fx, fy, 1300, "FF8A40", .30 * a * f)], (.030 * a + .058 * (1 - a), .028 * a + .076 * (1 - a), .038 * a + .165 * (1 - a)))      # flamme éteinte : l'œil devine encore les lettres
+        G.eclairer(img, [(fx, fy, 640, "FFC078", 1.35 * a * f), (fx, fy, 1300, "FF8A40", .30 * a * f)], (.030 * a + .066 * (1 - a), .028 * a + .088 * (1 - a), .038 * a + .195 * (1 - a)))      # flamme éteinte : l'œil devine encore les lettres
+        nuit = (1 - a) * pas(x_, x_ + .9, t)
+        if nuit > .01:                                                                  # la nuit n'est pas vide : de grandes nappes sombres roulent sur les lettres, avant la première image du commencement
+            N.graine(41)
+            b = N.bruit(W // 4, H // 4, 1.2 + t * .34, 2.1 - t * .12, .0055, .0120, t * .16, 4, .54, 0, 1.1)
+            N.graine(7)
+            N.ajouter(img, (np.exp(-(b / .085) ** 2) + .30 * np.exp(-((b - .30) / .06) ** 2) + .10 * np.clip(b + .2, 0, 1))[..., None].astype(np.float32) * col("3C58C0"), .30 * nuit, True)
         self.po.poser(img, Camera(z=.05 * v), t, .8 * a)
         self.la.poser(img, x, y, 1.02, ang, t, a, .8, penche=1.5 * g, op=mix(.36, 1, a) * (1 - .75 * pas(x_ + 1.2, self.t1 + .2, t)))
         if t > x_ - .02:
             q = t - x_
             halo(img, fx, fy + 78, 26, "FF6A2A", 1.3 * math.exp(-q * .85) * (1 + .18 * math.sin(t * 7)))      # la mèche rougeoie encore un instant
             halo(img, fx, fy + 60, 210, "8A3A1A", .20 * math.exp(-q * .85))
-            G.fumee_filet(img, fx, fy + 62, t * 1.5, pas(0, .25, q) * (1 - pas(2.0, 3.4, q)) * 1.0, 620, "B8C6F0")
+            fu = pas(0, .25, q) * (1 - .6 * pas(2.4, 3.6, q))
+            G.fumee_filet(img, fx, fy + 62, t * 1.6, 1.9 * fu, 760, "C4D0F6")
+            G.fumee_filet(img, fx + 6, fy + 60, t * 1.25 + 2.1, .9 * fu, 560, "9FB0E0")
+            for i, k in enumerate(self.r[34:52]):                                       # quelques étincelles montent de la mèche et s'éteignent
+                w = (q - .9 * k[0]) / (.7 + .9 * k[1])
+                if 0 < w < 1:
+                    X = fx + (k[2] - .5) * 260 * w + 26 * math.sin(6 * w + 9 * k[3])
+                    halo(img, X, fy + 50 - (180 + 420 * k[3]) * w, 13, "FFB060", 1.5 * (1 - w) ** 1.4)
         if g > 0 and a > 0 or 0 < t - self.ts < .8:                                     # filets d'air
             w = sat((t - self.ts + .1) / .75)
             d = Dessin(W // 2, H // 2)
@@ -748,7 +761,8 @@ class SoirMatin(Plan):
 
     def angle(self, t):
         """0 au départ (clarté en haut), le soir en haut à ts, le matin en haut à tm."""
-        return math.pi * (doux((t - self.ts + .75) / .95) + doux((t - self.tm + .60) / .95))
+        berce = .13 * math.sin(1.9 * max(t - self.t0 - .4, 0)) * (1 - pas(self.ts - 1.2, self.ts - .7, t))      # avant de tourner, l'anneau se balance
+        return math.pi * (doux((t - self.ts + .75) / .95) + doux((t - self.tm + .60) / .95)) + berce
 
     def image(self, t):
         a = self.angle(t)
@@ -764,6 +778,9 @@ class SoirMatin(Plan):
         brume(img, yh - 110, yh + 90, mix(col("FFE0B0"), col("4A5CA8"), n), .34, t, .010, .08, 2)
         s = rebond(sat((t - self.t0 + .25) / .9), .9)
         self.r.poser(img, a, t, [self.tm + .15], .90 + .10 * s, min(s * 1.4, 1), lueur=1 - n, mots=0)
+        for k in range(2):                                                              # deux éclats font le tour de l'anneau
+            q = 1.15 * (t - self.t0) + math.pi * k
+            halo(img, 540 + 406 * math.cos(q), self.r.Y + 406 * math.sin(q), 74, "FFF4D0", .85 * min(s * 1.4, 1))
         # la lumière et les ténèbres se séparent : un trait clair court entre les deux moitiés
         w = (t - self.td + .1) / 1.1
         if 0 < w < 1:
