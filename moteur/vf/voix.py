@@ -267,7 +267,7 @@ class Montage:
     """Prise resserrée : silences trop longs raccourcis, voix traitée, mots replacés sur la nouvelle chronologie."""
 
     def __init__(self, narr, prise_mp3, mots_json, debut=0.12, fin=0.35, garder_pauses=1.0, tempo=1.0,
-                 respirations=None, eclaircir=False, traitement="radio", pause_max=None):
+                 respirations=None, eclaircir=False, traitement="radio", pause_max=None, egalisation=None):
         """tempo > 1 accélère légèrement la voix sans changer sa hauteur (ffmpeg atempo, 1,03 à 1,08 conseillé).
         respirations = {id de bloc: secondes} : silence minimal APRÈS ce bloc (laisser « atterrir » une révélation,
         le temps d'une image forte et de la musique), obtenu en insérant du silence. {"bloc:mot": secondes} (ou « bloc:mot#2 ») : silence minimal AVANT ce
@@ -466,6 +466,8 @@ class Montage:
         for i in range(len(self.mots) - 1):
             self.mots[i]["e"] = min(self.mots[i]["e"], self.mots[i + 1]["s"])
         self.voix = traiter_naturel(self.brut) if traitement == "naturel" else traiter(self.brut, eclaircir_voix=eclaircir)
+        if egalisation:
+            self.voix = egaliser(self.voix, egalisation)
 
     def vers_monte(self, t):
         pts = self.map_pts
@@ -685,6 +687,19 @@ def traiter_naturel(x, cible_lufs=-16.5, plafond_db=-1.5, aigus_db=2.5):
     y = _deesseur(y, seuil_db=-30.0, ratio=3.0)
     y = signal.sosfiltfilt(signal.butter(8, 11500, "lowpass", fs=SR, output="sos"), y)
     y *= 10 ** ((cible_lufs - _lufs_mono(y)) / 20)
+    y, _ = LN.limiter(y[:, None], plafond_db, look_ms=2.0, rel_ms=80.0)
+    return y[:, 0]
+
+
+def egaliser(x, bandes, plafond_db=-1.5):
+    """Corrige le timbre d'une voix sans changer son niveau perçu. bandes : [["lowshelf" | "peak" | "highshelf", fréquence, q, gain en dB], …] (« voix.egalisation »).
+    Sert surtout aux voix très graves : la moitié de l'énergie du vieux conteur est sous 150 Hz, qu'un haut-parleur de téléphone ne rend pas."""
+    n0 = _lufs_mono(x)
+    y = np.asarray(x, np.float64)
+    for kind, f, q, g in bandes:
+        b, a = _biquad(kind, float(f), float(q), float(g))
+        y = signal.lfilter(b, a, y)
+    y = y * 10 ** ((n0 - _lufs_mono(y)) / 20)
     y, _ = LN.limiter(y[:, None], plafond_db, look_ms=2.0, rel_ms=80.0)
     return y[:, 0]
 

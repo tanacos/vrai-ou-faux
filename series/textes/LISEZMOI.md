@@ -40,11 +40,12 @@ une citation exacte fait au plus 12 mots et porte sa référence. Un mot hébreu
 ## Images : un documentaire animé (`moteur/film/FILM.md`)
 
 Décisions de Nathan : 26/12/2026, « beaucoup plus visuel, de l'animation, du motion design, ressentir un documentaire » ; 29/12/2026, « un voyage à travers
-les livres ». Chaque épisode a son `film.py` : 36 à 46 plans plein écran en papier découpé et lumière, 5 à 11 s chacun, calés sur la voix. Modèle : `ep01/film.py`.
+les livres » ; 31/12/2026, « j'aimerais même encore plus de détail dans la vidéo, plus d'animation ». Chaque épisode a son `film.py` : 36 à 46 plans plein écran en papier découpé et lumière, 5 à 11 s chacun, calés sur la voix. Modèle : `ep01/film.py`.
 **Presque aucun texte à l'écran.** Nathan, le 30/12/2026 : « enlève le texte inutile et fixe […] on a pas besoin voir le plan ou de voir les paroles de la fille ». Donc ni bandeau
 de série, ni plan ou carte du voyage, ni sous-titres, ni grands titres, ni phrase que la voix dit déjà (`TEXTE_FIXE = False` dans `film.py`). Restent : le titre d'ouverture (miniature), une
 référence, un lieu ou un auteur en petit en bas à gauche (`reference(…)`, 3 à 5 s, un seul à la fois), les chiffres d'une énigme sous leurs objets, un mot hébreu ou arabe quand c'est
-lui le sujet, l'annonce de l'épisode suivant avec les traductions. **Ce que la voix dit, on le montre** : trois points communs = trois fils de lumière entre les
+lui le sujet, l'annonce de l'épisode suivant avec les traductions. **Des scènes pleines de vie** : dans chaque plan, un premier plan qui bouge, de l'air, deux ou trois gestes calés sur les mots, une lumière
+qui vit (`moteur/film/vie.py`, mode d'emploi et interdits dans `FILM.md`). **Ce que la voix dit, on le montre** : trois points communs = trois fils de lumière entre les
 deux livres ; « 6, et non 8 » = deux lampes qui baissent ; « le soleil la porte » = un disque éteint qui se pose sur la lumière.
 
 **Jamais Dieu, un prophète, un ange, ni aucune silhouette humaine**, même de dos : lieux, objets, animaux, traces, lumière. Ne pas dessiner le Trône.
@@ -56,7 +57,8 @@ Finir par un point de méthode ou une nuance (sens critique) quand une source so
 ## Voix et étiquette
 
 **La voix de quelqu'un qui raconte, pas d'un professionnel qui lit.** Estelle n'était « pas la bonne » (30/12/2026) ; la lectrice de la cuisine, essayée ensuite, est « trop professionnelle pour ce genre de vidéo »
-(31/12/2026). Depuis : une voix créée sur mesure, `amie` (`moteur/VOIX.md`, « Voix créée sur mesure »), **choix à confirmer par Nathan** parmi 1 `amie`, 2 `conteuse`, 3 `guide`, 4 `conteur`. Aucun crédit à afficher.
+(31/12/2026). **La voix de la série est le vieux conteur** (`conteur`, `allure` 1.10) : « j'aime le vieux conteur mais juste un peu plus rapide et c'est parfait » (Nathan, 31/12/2026). Réglages dans `moteur/VOIX.md`,
+« Voix créée sur mesure » ; copier `voix` et `voix_libre` de `ep01/episode.json`. Aucun crédit à afficher.
 **Le texte parle à une seule personne**, au présent : « Regarde ce petit morceau », « Attends. Souffle-la. », « Compte avec moi », « Tu viens ? ». Le tutoiement s'adresse au voyageur, jamais au croyant : aucun « tu crois »,
 « ta foi », aucun conseil. Les faits et les verbes attribués aux textes restent ceux des traductions.
 `isAigc: true` : étiquette « contenu généré par IA » voulue par Nathan (30/12/2026) et exigée par TikTok pour les sons réalistes générés par IA.

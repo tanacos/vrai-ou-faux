@@ -25,7 +25,7 @@ séries ont leurs routines : ne touche ni à leurs journaux ni à leurs publicat
 4. Lis en entier `series/textes/LISEZMOI.md` (règles, programme), **`moteur/film/FILM.md`** dont la section « Documentaire long », `moteur/film/voyage.py`,
    `moteur/film/plans.py`, et l'exemple `series/textes/ep01/` : `narration.txt`, `episode.json`, `film.py`. **Format demandé par Nathan le 29/12/2026** :
    « une vidéo documentaire, comme un voyage à travers les livres, une expérience vivante et d'aventure » ; la version de 90 s était « beaucoup trop
-   rapide et pas assez dans le détail ». Ajoute une ligne en tête de
+   rapide et pas assez dans le détail ». Le 31/12/2026 : « j'aimerais même encore plus de détail dans la vidéo, plus d'animation ». Ajoute une ligne en tête de
    `journal_des_runs_textes.md` (« démarré »), commit, push.
 
 ## 1. Sujet
@@ -69,7 +69,8 @@ Mets `"credit_dans_la_video": true` dans `publication`. Lance ensuite `python3 m
    Relis-le : chaque image se comprend-elle sans aucun texte ? Deux plans voisins se ressemblent-ils ? Une image dit-elle plus que le verset ?
    **Pas de texte fixe** (`TEXTE_FIXE = False`) : ni bandeau, ni plan du voyage, ni sous-titres, ni grands titres ; seulement ce que liste `LISEZMOI.md`, « Presque aucun texte à l'écran ».
 2. **`series/textes/epNN/film.py`** selon `FILM.md` (section « Documentaire long ») : accessoires de `voyage.py`, modèles de `plans.py`, et au moins 12 plans
-   écrits pour l'épisode. Écris et regarde par paquets de 5 ou 6 plans. Un objet qui manque se dessine dans le moteur et servira aux épisodes suivants.
+   écrits pour l'épisode. **Chaque plan est plein de vie** (`moteur/film/vie.py` et `FILM.md`, « Des scènes pleines de vie ») : un premier plan qui bouge, de l'air, deux ou trois gestes calés sur les mots, une lumière qui vit ;
+   puis relis la liste d'interdits de cette section (rien avant son heure, rien ne tombe près d'un livre, mêmes ornements des deux côtés). Écris et regarde par paquets de 5 ou 6 plans. Un objet qui manque se dessine dans le moteur et servira aux épisodes suivants.
 3. Contrôle au fur et à mesure, sans attendre la fin :
 ```bash
 python3 series/textes/fabriquer.py provisoire series/textes/epNN          # chronologie estimée, sans voix
@@ -102,9 +103,9 @@ juif, chrétien ou musulman jugerait partiale ou irrespectueuse ; tout déséqui
 Rends la liste des écarts avec une correction, ou « aucun écart ». » Zéro écart exigé, 2 tours au maximum. Au moindre doute non
 résolu, **ne publie pas** et signale-le.
 
-## 6. Voix (créée sur mesure, Qwen3-TTS)
+## 6. Voix (le vieux conteur, choisi par Nathan le 31/12/2026)
 
-Réglages recopiés de `ep01` (`voix_libre` et `voix`), voir la dernière section de `moteur/VOIX.md` :
+Voix créée sur mesure, Qwen3-TTS, un peu accélérée (`allure` 1.10). Réglages recopiés de `ep01` (`voix_libre` et `voix`), voir la dernière section de `moteur/VOIX.md` :
 ```bash
 python3 moteur/voix_libre.py installer qwen3-tts   # ≈ 3 min, une fois par session
 setsid nohup python3 moteur/voix_libre.py generer series/textes/epNN --declarer --refaire auto \

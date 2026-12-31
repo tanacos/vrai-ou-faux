@@ -91,7 +91,7 @@ def cmd_voix(ep_dir):
     narr = V.Narration(open(os.path.join(ep_dir, c["narration"]), encoding="utf-8").read(), ids=c["blocs"])
     M = V.Montage(narr, prise, mots, tempo=v.get("tempo", 1.0), respirations=v.get("respirations"),
                   garder_pauses=v.get("pauses", 1.0), eclaircir=v.get("eclaircir", False),
-                  traitement=v.get("traitement", "radio"), pause_max=v.get("pause_max_s"))
+                  traitement=v.get("traitement", "radio"), pause_max=v.get("pause_max_s"), egalisation=v.get("egalisation"))
     ch = M.chrono()
     if (c.get("voix_libre") or {}).get("debit"):                    # débit contrôlé par `valider`, bloc par bloc : les silences voulus entre les blocs ne comptent pas
         from vf import diction

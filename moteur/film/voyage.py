@@ -29,6 +29,7 @@ from . import objets as B
 from . import objets3d as T
 from . import ornement as O
 from . import typo as Y
+from . import vie as K
 from .base import (CX, H, IVOIRE, OR, OR_CLAIR, TAU, TURQUOISE, W, Calque, Camera, Dessin, Etoiles, Poussieres, brume, col, decoupe, degrade, doux, eclat, flou, floutex, fond, halo,
                    image8, melange, mix, papier, pas, poser_libre, rayons_dieu, rebond, ressort, sat, sortie, vers8)
 from .montage import Plan
@@ -581,6 +582,7 @@ class PorteMonde(Plan):
     numero, quand_numero, quand_ouvre, duree_ouverture = 7, None, None, 1.5
     etalon, voile_st = "coran", "040A24"
     lueur_porte = "FFE6B0"
+    gerbe = True                                                                    # des grains de lumière jaillissent à l'ouverture (non quand le texte interdit tout point brillant)
 
     def preparer(self):
         self.tn = self.v(self.quand_numero) if self.quand_numero is not None else self.t0 + .5
@@ -590,6 +592,7 @@ class PorteMonde(Plan):
         self.ros = O.rosace(300)
         # le mur autour de la porte : on ne voit pas de bord pendant l'approche
         self.po_ = Poussieres(120, 18, (.75, .95, 1), 2.5, 0, H, (4, -12))
+        self.lv_ = K.LampeVerre()
         self.decor()
 
     def decor(self):
@@ -618,6 +621,14 @@ class PorteMonde(Plan):
         if base is not None:
             v = pas(.72, .98, o)
             img = cv2.addWeighted(img, 1 - v, base, v, 0)
+        if on > 0 and o < .9:                                                            # la lumière du monde passe déjà par les étoiles ajourées
+            rayons_dieu(img, x, y, .34 * on * (1 - o), (1, .88, .64), .74, .92, 40, .968)
+        z_ = (k / (1900 / 5.05)) ** 1.25
+        for i, c_ in enumerate((-1, 1)):                                                  # deux lampes veillent de part et d'autre ; on passe entre elles
+            self.lv_.poser(img, x + c_ * 402 * z_, y - 640 * z_, t, .30 + .70 * on, 1.02 * z_, 2 * i, 1 - pas(.55, .85, o))
+        K.trainee(img, lambda q: (x + 262 * math.cos(3.1 * (q - self.tn)), y + 262 * math.sin(3.1 * (q - self.tn))), t, 70, 1.1, ("FFE6B0", "FFFFFF", "8AE4F0"), 3.0, (0, 40), 90, .95 * (1 - pas(.1, .5, o)), 81, self.tn - .1, self.to + .3)
+        if self.gerbe:
+            K.trainee(img, lambda q: (x + 30 * math.sin(40 * q), y + 760 * math.sin(97.3 * q)), t, 170, 1.3, ("FFE6B0", "FFFFFF", "8AE4F0"), 3.2, (0, -30), 420, .95, 83, self.to + .05, self.to + .8)          # la porte s'entrouvre : une gerbe de lumière
         a = 1 - pas(.18, .60, o)                                                        # le médaillon est là dès le début ; il s'éclaire quand la voix dit son numéro
         if a > 0:
             e = .92 * (1 + .06 * math.sin(math.pi * sat((t - self.tn + .1) / .5))) * (1 + 1.5 * o ** 1.5) * (k / 413.0) ** .5

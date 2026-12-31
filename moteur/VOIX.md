@@ -201,13 +201,19 @@ Nathan, sur UN RÉCIT, DEUX TEXTES dit par la lectrice CML-TTS (celle de la cuis
 - **Installer** : `python3 moteur/voix_libre.py installer qwen3-tts` (environnement à part, `/opt/voix-qwen3`, puis 2 × 4,3 Go depuis Hugging Face). Mêmes domaines réseau que Kyutai.
 - **Créer une voix** : `python3 moteur/voix_libre.py creer-voix NOM "description en anglais"` écrit `voix_creees/NOM.wav` et sa fiche (texte, description, graine). Ce qui a marché : décrire une personne et une situation
   (« like a friend sharing an incredible true story across the table »), et dire ce qu'on ne veut pas (« not an announcer, not a commercial voice-over »).
-- **S'en servir** : `voix_libre` = `{"moteur": "qwen3-tts", "voix_creee": "amie", "temperature_qwen": 0.9, "prises": 1, "tentatives": 4, "debit": [4.0, 6.6], "mots_exacts": […]}`, puis `generer` comme d'habitude.
-- **Voix prêtes** : 1 `amie`, 2 `conteuse`, 3 `guide`, 4 `conteur` (envoyées à Nathan le 31/12/2026 ; `ep01` est dit par la n° 1, en attendant son choix).
-- **Montage** : `traitement` `"naturel"`, `tempo` 1.04, `pauses` 1.0, `pause_max_s` 0.40. Cette voix marque de longs blancs aux virgules (0,25 à 0,5 s) : resserrés, elle parle ; laissés, elle lit. Les vrais silences
-  se placent à la main (`respirations`). Résultat sur `ep01` : 5,1 syllabes/s, 154 mots/min, 34 % de silence.
+- **S'en servir** : `voix_libre` = `{"moteur": "qwen3-tts", "voix_creee": "conteur", "allure": 1.10, "temperature_qwen": 0.9, "prises": 1, "tentatives": 4, "debit": [3.4, 6.0], "cible_debit": 4.6, "debit_plafond": 5.2,
+  "debit_plancher": 4.3, "mots_exacts": […]}`, puis `generer` comme d'habitude (≈ 45 min pour 5 min de récit).
+- **Voix prêtes** : 1 `amie`, 2 `conteuse`, 3 `guide`, 4 `conteur`. **Choix de Nathan, 31/12/2026 : la n° 4**, « j'aime le vieux conteur mais juste un peu plus rapide et c'est parfait ». C'est la voix de UN RÉCIT, DEUX TEXTES.
+- **« Un peu plus rapide » = `allure`** : l'extrait modèle est joué 1,10 fois plus vite (hauteur inchangée) et la voix prend d'elle-même ce rythme. Le conteur passe de 4,0 à 4,7 syllabes/s (+17 %) sans aucun étirement : timbre intact.
+  Garder `tempo` ≈ 1.0 au montage. `debit_plafond` et `debit_plancher` ramènent les phrases extrêmes (12 % au plus) : même allure d'un bout à l'autre.
+- **Une voix grave se perd sur un téléphone** : la moitié de l'énergie du conteur est sous 150 Hz ; au même niveau, un petit haut-parleur la rend 2,5 dB plus faible que `amie`. D'où `voix.egalisation` =
+  `[["lowshelf", 150, 0.7, -4.5], ["peak", 1800, 0.6, 2.3]]` (chaleur gardée au casque), et des bruitages et une musique un peu plus bas (`MIXAGE = dict(sons=-12.8, effacement=-10.0, effacement_sons=.85)`).
+- **Montage** : `traitement` `"naturel"`, `tempo` 1.01 (`amie` : 1.04), `pauses` 1.0, `pause_max_s` 0.40. Ces voix marquent de longs blancs aux virgules (0,25 à 0,5 s) : resserrés, on parle ; laissés, on lit. Les vrais silences
+  se placent à la main (`respirations`). Résultat sur `ep01` avec le conteur : 4,7 syllabes/s, 154 mots/min, 28 % de silence, 297 s.
 - **Elle bute parfois sur un mot** : « à traverser » dit « à se rap-traverser », « obéissants » incertain. Whisper medium l'avait écrit et la règle avait laissé passer : ajouter les mots sensibles à `mots_exacts`, et
-  **relire toute la prise avec Whisper large-v3** avant le rendu (`vf/seconde_oreille.py`), puis `--refaire bloc`.
-- **Un bloc peut sortir trop haut** : « Et le septième jour, écoute. » à 316 Hz pour une voix à 213. `seconde_oreille.py` signale maintenant tout bloc à plus de 5 demi-tons du reste.
+  **relire toute la prise avec Whisper large-v3** avant le rendu (`vf/seconde_oreille.py`), puis `--refaire bloc`. Le conteur disait « nous venons, obéiss**ons** » : 13 prises à 3 orthographes, triées par large-v3 et medium, la fin écoutée seule. Une prise choisie ainsi se range avec la vérification habituelle
+  (faux modèle qui rend le fichier : `Qwen3TTSModel.from_pretrained` remplacé avant d'appeler `generer(ep, refaire={bloc})`).
+- **Un bloc peut sortir trop haut** : « Et le septième jour, écoute. » à 316 Hz pour une voix à 213. `generer` refuse maintenant une prise à plus de 4,5 demi-tons de l'extrait modèle, et `seconde_oreille.py` signale tout bloc à plus de 5 demi-tons du reste.
 - **Redire une phrase après le rendu, sans refaire les images** : ranger la nouvelle prise dans `voix/` et déclarer `voix.retouches` = `{"ecoute": "voix/ecoute.wav"}`. Elle prend la place du bloc, chronologie inchangée ; elle doit
   tenir dans le bloc et le silence qui le suit. Décaler à la main, dans `BANDE_SON`, le son qui répondait à la fin de cette phrase.
 - **Écrire pour elle** : du français parlé, à une seule personne (« Regarde », « Attends », « Tu viens ? »), des questions, des phrases qu'on dirait à table. C'est la moitié du naturel.

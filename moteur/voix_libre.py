@@ -361,14 +361,29 @@ def melodie(a, sr):
     return float(np.percentile(st, 95) - np.percentile(st, 5))
 
 
-def poser_debit(a, sr, det, lu, plafond):
-    """Paragraphe dit plus vite que le plafond (syllabes par seconde, pauses exclues) : ralenti jusqu'au plafond, sans changer la hauteur (12 % au
-    plus). Un documentaire garde ainsi la même allure d'un bout à l'autre. Les mots horodatés suivent."""
+def hauteur(a, sr):
+    """Hauteur médiane de la voix (Hz) ; 0 sans parselmouth ou sans voix."""
+    try:
+        import parselmouth
+    except ImportError:
+        return 0.0
+    f = parselmouth.Sound(np.asarray(a, np.float64), sampling_frequency=sr).to_pitch(.01, 60, 500).selected_array["frequency"]
+    return float(np.median(f[f > 0])) if (f > 0).sum() > 10 else 0.0
+
+
+def poser_debit(a, sr, det, lu, plafond, plancher=None):
+    """Paragraphe dit plus vite que le plafond, ou plus lentement que le plancher (syllabes par seconde, pauses exclues) : ramené à la borne, sans changer la
+    hauteur (12 % au plus). Un documentaire garde ainsi la même allure d'un bout à l'autre. Les mots horodatés suivent."""
     d = det.get("diction")
-    if not plafond or not d or d["syllabes_s"] <= plafond + 0.05:
+    if not d or not d["syllabes_s"]:
+        return a, det
+    if plafond and d["syllabes_s"] > plafond + 0.05:
+        f = max(plafond / d["syllabes_s"], 0.88)
+    elif plancher and d["syllabes_s"] < plancher - 0.05:
+        f = min(plancher / d["syllabes_s"], 1.12)
+    else:
         return a, det
     from vf import voix as VX
-    f = max(plafond / d["syllabes_s"], 0.88)
     a = VX.atempo(np.asarray(a, np.float64), f, sr).astype(np.float32)
     n = diction.mesurer(a, sr, lu)
     print(f"  débit posé : {d['syllabes_s']} → {n['syllabes_s']} syll/s", flush=True)
@@ -388,7 +403,7 @@ def generer(ep_dir, declarer=False, refaire=None):
     c = json.load(open(path_ep, encoding="utf-8"))
     r = dict(moteur="kyutai-1.6b", voix="estelle", langue="french_24l", temperature=0.4, max_tokens=80, tentatives=4,
              silence_entre_blocs=0.5, temperature_16b=0.6, voix_16b=VOIX_16B, asr="medium", cfg=2.0, prises=1,
-             ecart_mots=1, bonus_pause=0.0, debit=None, note_suffisante=None, cible_debit=None, debit_plafond=None, temperature_qwen=0.9)
+             ecart_mots=1, bonus_pause=0.0, debit=None, note_suffisante=None, cible_debit=None, debit_plafond=None, debit_plancher=None, temperature_qwen=0.9, allure=1.0)
     r.update(c.get("voix_libre") or {})
     blocs = blocs_a_lire(ep_dir, c)
     t0 = time.time()
@@ -420,8 +435,14 @@ def generer(ep_dir, declarer=False, refaire=None):
         from qwen_tts import Qwen3TTSModel
         fiche = json.load(open(os.path.join(VOIX_CREEES, r["voix_creee"] + ".json"), encoding="utf-8"))
         qw = Qwen3TTSModel.from_pretrained(QWEN, device_map="cpu", dtype=torch.bfloat16)
-        invite = qw.create_voice_clone_prompt(ref_audio=os.path.join(VOIX_CREEES, r["voix_creee"] + ".wav"), ref_text=fiche["texte"])
+        ref = os.path.join(VOIX_CREEES, r["voix_creee"] + ".wav")
+        if abs(float(r["allure"]) - 1) > 1e-3:              # allure : l'extrait modèle est joué plus vite (ou moins), sans changer sa hauteur ; la voix prend d'elle-même ce rythme-là
+            from vf import voix as VX
+            x = VX.atempo(VX.lire_audio(ref), float(r["allure"]))
+            ref = (np.clip(resample_poly(x, 1, VX.SR // 24000), -1, 1).astype(np.float32), 24000)
+        invite = qw.create_voice_clone_prompt(ref_audio=ref, ref_text=fiche["texte"])
         sr = 24000
+        h0 = hauteur(resample_poly(np.asarray(ref[0]), 1, 1), 24000) if isinstance(ref, tuple) else hauteur(lire_prise(ref, sr), sr)
         dtype = "bfloat16"
 
         def produire(texte):
@@ -471,7 +492,7 @@ def generer(ep_dir, declarer=False, refaire=None):
     # les réglages n'ont pas changé ; un documentaire de 4 min demande 1 h 30 à 2 h de calcul sur 2 cœurs, on ne repart pas de zéro
     partiel = os.path.join(ep_dir, "voix", "partiel")
     reglages = {k: r.get(k) for k in ("moteur", "voix", "voix_16b", "cfg", "temperature_16b", "prises", "tentatives", "debit", "cible_debit", "note_suffisante",
-                                      "ecart_mots", "bonus_pause", "mots_exacts") + (("voix_creee", "temperature_qwen") if r["moteur"] == "qwen3-tts" else ())}
+                                      "ecart_mots", "bonus_pause", "mots_exacts") + (("voix_creee", "temperature_qwen", "allure") if r["moteur"] == "qwen3-tts" else ())}
 
     def fichier_partiel(bid, lu):
         cle = hashlib.sha1(json.dumps([bid, lu, reglages], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
@@ -508,6 +529,12 @@ def generer(ep_dir, declarer=False, refaire=None):
                 a = produire(lu)
                 ok, det = verifier(transcrire, resample_poly(a, 2, 3).astype(np.float32), attendu,
                                    exacts=r.get("mots_exacts") or (), equivalents=r.get("equivalents"))
+                if r["moteur"] == "qwen3-tts" and h0:       # une phrase partie dans l'aigu ou le grave sonne comme une autre personne (constaté le 31/12/2026)
+                    h = hauteur(a, sr)
+                    det["hauteur_hz"] = round(h)
+                    if h and abs(12 * np.log2(h / h0)) > 4.5:
+                        ok = False
+                        print(f"  {bid} : prise refusée, hauteur {h:.0f} Hz pour une voix à {h0:.0f}", flush=True)
                 if r["debit"]:                     # débit demandé (syllabes par seconde, pauses exclues) : une prise lente ou précipitée ne compte pas
                     det["diction"] = diction.mesurer(a, sr, lu)
                     det["au_debit"] = r["debit"][0] <= det["diction"]["syllabes_s"] <= r["debit"][1]
@@ -538,7 +565,7 @@ def generer(ep_dir, declarer=False, refaire=None):
                 np.save(fichier_partiel(bid, lu) + ".npy", a)
                 json.dump(dict(bloc=bid, ok=bool(ok), essais=n_essais, det=det), open(fichier_partiel(bid, lu) + ".json", "w", encoding="utf-8"), ensure_ascii=False,
                           default=lambda x: x.item() if hasattr(x, "item") else str(x))
-        a, det = poser_debit(a, sr, det, lu, r["debit_plafond"])
+        a, det = poser_debit(a, sr, det, lu, r["debit_plafond"], r["debit_plancher"])
         rapport.append(dict(bloc=bid, texte_lu=lu, essais=n_essais, verifie=ok, trous=det["trous"],
                             ajouts=det.get("ajouts", []), ajout_debut=det["ajout_debut"], entendu=det["entendu"],
                             **({"diction": det["diction"]} if det.get("diction") else {})))

@@ -174,6 +174,28 @@ et **`PorteMonde`** : une porte étoilée porte le numéro d'une sourate, s'écl
 **`CarteVoyage`** (la carte de l'épisode à l'encre : chaque étape a son dessin et son nom, une petite lanterne trace le chemin pendant que la voix pose la question ; à refaire à chaque épisode avec ses propres étapes, puis
 on entre dans la première), `LampeBasile` et `EtudeDamas` (la table de travail d'un commentateur : même place, même lumière des deux côtés, aucun personnage).
 
+### Des scènes pleines de vie (`vie.py`, depuis le 31/12/2026)
+
+Nathan, sur la version à la voix « amie » : « j'aimerais même encore plus de détail dans la vidéo, plus d'animation ». Donc, dans **chaque** plan :
+
+1. **Un premier plan qui bouge** : `Touffes` (herbe ou roseaux, le vent passe en vagues), `Palmes`, `Algues`, `roche`, `Parterre` de `Fleurs`, vagues de papier (`B.Vagues`), nuages flous qu'on frôle.
+2. **De l'air** : `Rubans` (le vent dessiné, une boucle au bout), `Graines`, `Plumes`, pétales (`B.Meteo`), `Lambeaux` (matière informe ; `volutes_papier` pour la fumée), `envol` (grains de lumière qui montent).
+3. **Deux ou trois gestes calés sur les mots** : une fleur qui s'ouvre, une cascade qui naît (`cascade`), une gerbe (`Jaillissement`), des ronds sur l'eau (`ronds_eau`), une comète qui porte son motif à chaque ciel (`trainee`),
+   une onde dans un treillis (`onde_reseau`), des oiseaux qui quittent une fenêtre. Repères de `self.v(…)`, jamais des secondes écrites à la main.
+4. **Une lumière qui vit** : `ombres_lanterne` (les montants balaient les murs), `lueur_mouvante` (caustiques), `ombres_nuages`, `lueurs` (beaucoup de petits halos d'un coup ; `halo` coûte 20 ms pièce).
+5. **Des habitants, quand le texte le permet** : `Papillons`, `Meduses`, `Nageur` (tortue, raie), `Tortue`, `Nenuphars`, `Lampions` (lampes sur l'eau), `Tenture`, `LampeVerre`, `Filantes`, `Constellations`.
+
+`python3` d'une planche d'essai : dessiner chaque objet une fois, regarder, puis seulement l'employer. Coût : 5 à 60 ms par image et par plan.
+
+Règles qui passent avant la richesse (relues plan par plan le 31/12/2026) :
+- **rien avant son heure** : pas de goutte ni de pluie au deuxième jour (Genèse 2, 5) ; aucun animal avant le cinquième jour, même un papillon ; dans la sourate 41, ni étincelle ni gerbe brillante avant les lampes du
+  ciel le plus proche (`gerbe = False` sur la porte) : volutes et feuilles de papier à la place ;
+- **rien ne tombe, ne brûle ni ne s'effrite près d'un livre ou d'un manuscrit** : ni sable, ni miettes, ni taches ; des livres montent des `Ornements` (feuillages d'or pour la Bible, étoiles pour le Coran), jamais des pages arrachées ;
+- « une masse compacte » reste entière jusqu'au mot « séparés » ;
+- **même nombre, même taille, même vol des deux côtés** (`Ornements` et `lampes_communes()` sont faits en miroir) ;
+- `Lambeaux.poser` et `Graines.poser` reçoivent le temps **du plan**, pas du film : sinon le vent les a déjà emportés hors de l'image ;
+- ne pas nommer un attribut `self.to`, `self.tn`, `self.p` dans une `PorteMonde` : la classe mère s'en sert.
+
 Pièges constatés : un voile de sous-titres assombrit un seul des deux livres posés côte à côte (`force_st = .40`, ou les livres sous y = 1250) ; un nuage ou une étoile de décor avant son heure ; deux plans
 voisins bleu nuit ; une texture dont l'ombre est coupée (marges de 60 px au moins) ; un attribut `self.ta` écrasé par la classe mère ; un élément qui n'est dessiné qu'à partir d'un certain moment de l'approche
 (regarder aussi les premières images de chaque plan, pas seulement son milieu). Temps de calcul : ≈ 0,45 s par image, soit ≈ 35 min pour 8 000 images sur 2 cœurs.
