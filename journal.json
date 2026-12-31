@@ -1138,8 +1138,11 @@
     }
    ],
    "prochain": "« Nos ancêtres ont croisé des dinosaures. »",
-   "statut": "hébergé",
-   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c43b76da0d913d8feef7e8620e223779520c5255/vrai_ou_faux_24_chaudfroid.mp4"
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c43b76da0d913d8feef7e8620e223779520c5255/vrai_ou_faux_24_chaudfroid.mp4",
+   "publication": "2027-01-02T18:00:00+01:00",
+   "metricool_id": "495546698",
+   "metricool_uuid=-3779521761468201667": "--video"
   }
  ]
 }
