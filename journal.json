@@ -1,1148 +1,1148 @@
 {
-  "description": "Journal de la série : un épisode par entrée. Tenu à jour par la routine après chaque programmation.",
-  "dernier_numero": 24,
-  "prochaine_affirmation": "« Nos ancêtres ont croisé des dinosaures. »",
-  "episodes": [
+ "description": "Journal de la série : un épisode par entrée. Tenu à jour par la routine après chaque programmation.",
+ "dernier_numero": 24,
+ "prochaine_affirmation": "« Nos ancêtres ont croisé des dinosaures. »",
+ "episodes": [
+  {
+   "numero": 1,
+   "slug": "foudre",
+   "titre": "4 IDÉES REÇUES SUR LA FOUDRE",
+   "theme": "la foudre",
+   "idees": [
     {
-      "numero": 1,
-      "slug": "foudre",
-      "titre": "4 IDÉES REÇUES SUR LA FOUDRE",
-      "theme": "la foudre",
-      "idees": [
-        {
-          "affirmation": "« La foudre ne tombe jamais deux fois au même endroit. »",
-          "verdict": "FAUX"
-        },
-        {
-          "affirmation": "« Pendant un orage, s'abriter sous un arbre, c'est sûr. »",
-          "verdict": "FAUX"
-        },
-        {
-          "affirmation": "« La foudre est plus chaude que la surface du Soleil. »",
-          "verdict": "VRAI"
-        },
-        {
-          "affirmation": "« Toucher une personne foudroyée est dangereux : elle est électrisée. »",
-          "verdict": "FAUX"
-        }
-      ],
-      "sources_ecran": "National Weather Service et NSSL (NOAA), UCAR, service-public.gouv.fr",
-      "prochain": "« On n'utilise que 10 % de notre cerveau »",
-      "fabrication": "script sur mesure (archives/ep01x.py)",
-      "metricool_id": "394082686",
-      "publication": "2026-10-14T18:00:00+02:00",
-      "statut": "programmé"
+     "affirmation": "« La foudre ne tombe jamais deux fois au même endroit. »",
+     "verdict": "FAUX"
     },
     {
-      "numero": 2,
-      "slug": "cerveau",
-      "titre": "4 IDÉES REÇUES SUR LE CERVEAU",
-      "theme": "le cerveau",
-      "idees": [
-        {
-          "affirmation": "« On n'utilise que 10 % de notre cerveau. »",
-          "verdict": "FAUX"
-        },
-        {
-          "affirmation": "« Le cerveau ne ressent pas la douleur. »",
-          "verdict": "VRAI"
-        },
-        {
-          "affirmation": "« Les logiques utilisent le cerveau gauche, les créatifs le droit. »",
-          "verdict": "FAUX"
-        },
-        {
-          "affirmation": "« Il y a plus de neurones dans ton cerveau que d'étoiles dans la Voie lactée. »",
-          "verdict": "FAUX"
-        }
-      ],
-      "sources_ecran": "Santé.fr · PNAS 2002 · BrainFacts (SfN) · Université de l'Utah · Azevedo et al. 2009 · NASA · UCLA",
-      "prochain": "« La Grande Muraille de Chine se voit depuis l'espace »",
-      "fabrication": "script sur mesure (archives/ep02.py)",
-      "metricool_id": "394082937",
-      "publication": "2026-10-16T18:00:00+02:00",
-      "statut": "programmé"
+     "affirmation": "« Pendant un orage, s'abriter sous un arbre, c'est sûr. »",
+     "verdict": "FAUX"
     },
     {
-      "numero": 3,
-      "slug": "espace",
-      "titre": "4 IDÉES REÇUES SUR L'ESPACE",
-      "theme": "espace",
-      "idees": [
-        {
-          "affirmation": "« La Grande Muraille de Chine se voit depuis l'espace. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.esa.int/ESA_Multimedia/Images/2021/05/Great_Wall_of_China_from_space",
-            "https://www.esa.int/ESA_Multimedia/Images/2018/06/Great_Wall_of_China",
-            "https://www.nasa.gov/image-article/great-wall/",
-            "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/"
-          ]
-        },
-        {
-          "affirmation": "« Sur Vénus, une journée dure plus longtemps qu'une année. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://science.nasa.gov/venus/venus-facts/",
-            "https://bira-iasb.be/en/encyclopedia/venus-backwards-rotation-and-orbital-period"
-          ]
-        },
-        {
-          "affirmation": "« Dans la Station spatiale, il n'y a pas de gravité. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
-            "https://cnes.fr/dossiers/impesanteur"
-          ]
-        },
-        {
-          "affirmation": "« Dans l'espace, les astronautes grandissent. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.nasa.gov/image-article/spinal-ultrasound-investigation/",
-            "https://www.scientificamerican.com/article/astronauts-get-taller-in-space/"
-          ]
-        }
-      ],
-      "prochain": "« On avale 8 araignées par an en dormant. »",
-      "statut": "programmé",
-      "publication": "2026-10-17T18:00:00+02:00",
-      "metricool_id": "394446875",
-      "metricool_uuid": "8738986342292604104",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/b5e44234ca4787343aaad26597db0112d42fe85f/vrai_ou_faux_03_espace.mp4",
-      "fabrication": "moteur générique, refabriqué le 13 octobre (chevauchement de textes corrigé), 15/15 contrôles conformes"
+     "affirmation": "« La foudre est plus chaude que la surface du Soleil. »",
+     "verdict": "VRAI"
     },
     {
-      "numero": 4,
-      "slug": "sommeil",
-      "titre": "4 IDÉES REÇUES SUR LE SOMMEIL",
-      "theme": "le sommeil",
-      "idees": [
-        {
-          "affirmation": "« On avale 8 araignées par an en dormant. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-they-sleep1/",
-            "https://www.thenakedscientists.com/node/190173"
-          ]
-        },
-        {
-          "affirmation": "« Les dauphins dorment avec un œil ouvert. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.scientificamerican.com/article/how-do-whales-and-dolphin/",
-            "https://www.scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open/",
-            "https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/",
-            "https://www.smithsonianmag.com/smart-news/dolphins-sleep-with-only-half-their-brain-at-a-time-81426439/"
-          ]
-        },
-        {
-          "affirmation": "« À l'adolescence, l'horloge du sommeil se décale. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://member.thoracic.org/patients/patient-resources/resources/healthy-sleep-in-teens.pdf",
-            "https://www.sante.fr/node/1409399"
-          ]
-        },
-        {
-          "affirmation": "« On ne rêve qu'en noir et blanc. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.thenakedscientists.com/node/172520",
-            "https://bps.org.uk/research-digest/older-people-have-more-black-and-white-dreams",
-            "https://pubmed.ncbi.nlm.nih.gov/18845457/"
-          ]
-        }
-      ],
-      "prochain": "« Le poisson rouge a une mémoire de 3 secondes. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/56e41a49b657c9d75b0d00c56c0431fe7b4c37e1/vrai_ou_faux_04_sommeil.mp4",
-      "publication": "2026-10-21T18:00:00+02:00",
-      "metricool_id": "399628161",
-      "metricool_uuid": "-2960338805566193440",
-      "fabrication": "moteur générique, 15/15 contrôles conformes ; contre-vérification : tour 1 = 1 écart (œil ouvert, source ajoutée), tour 2 = 1 écart (15 jours de vigilance : panneau retiré)"
-    },
-    {
-      "numero": 5,
-      "slug": "animaux",
-      "titre": "4 IDÉES REÇUES SUR LES ANIMAUX",
-      "theme": "les animaux",
-      "idees": [
-        {
-          "affirmation": "« Le poisson rouge a une mémoire de 3 secondes. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.discoverwildlife.com/animal-facts/fish/goldfish-memory",
-            "https://www.thenakedscientists.com/node/174167",
-            "https://livescience.com/goldfish-memory.html"
-          ]
-        },
-        {
-          "affirmation": "« La pieuvre a trois cœurs. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
-            "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/"
-          ]
-        },
-        {
-          "affirmation": "« Les chauves-souris sont aveugles. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.usgs.gov/faqs/are-bats-blind",
-            "https://www.ucdavis.edu/magazine/debunking-myths-about-bats",
-            "https://www.nationalgeographic.com/animals/article/141031-bats-myths-vampires-animals-science-halloween"
-          ]
-        },
-        {
-          "affirmation": "« Les flamants roses sont roses à cause de ce qu'ils mangent. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts",
-            "https://livescience.com/32968-why-are-flamingos-pink.html"
-          ]
-        }
-      ],
-      "prochain": "« On perd la plupart de sa chaleur par la tête. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/426a0462169e342f5322e1e2d4e424832c793b34/vrai_ou_faux_05_animaux.mp4",
-      "publication": "2026-10-28T18:00:00+01:00",
-      "metricool_id": "406252451",
-      "metricool_uuid": "-1660009297078695015"
-    },
-    {
-      "numero": 6,
-      "slug": "corps",
-      "titre": "4 IDÉES REÇUES SUR LE CORPS HUMAIN",
-      "theme": "le corps humain",
-      "idees": [
-        {
-          "affirmation": "« On perd la plupart de sa chaleur par la tête. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.livescience.com/34411-body-heat-loss-head.html",
-            "https://www.scientificamerican.com/blog/news-blog/dont-be-fooled-six-holiday-health-m-2008-12-18/",
-            "https://www.npr.org/transcripts/98453682"
-          ]
-        },
-        {
-          "affirmation": "« Un bébé a plus d'os qu'un adulte. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://health.clevelandclinic.org/how-many-bones-does-a-baby-have",
-            "https://www.teachengineering.org/content/wpi_/lessons/wpi_bones/wpi_bones_lesson01_howbonesgrow_article_v2_tedl_dwc.pdf",
-            "https://www.popsci.com/story/health/bones-human-skeleton/"
-          ]
-        },
-        {
-          "affirmation": "« Le plus petit os du corps se trouve dans l'oreille. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.livescience.com/longest-bone-shortest-bone",
-            "https://my.clevelandclinic.org/health/body/ossicles",
-            "https://www.guinnessworldrecords.com/world-records/smallest-bone/"
-          ]
-        },
-        {
-          "affirmation": "« Les ongles et les cheveux continuent de pousser après la mort. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://livescience.com/32174-do-hair-and-nails-keep-growing-after-death.html",
-            "https://snopes.com/science/nailgrow.asp",
-            "https://uamshealth.com/medical-myths/do-a-persons-hair-and-fingernails-continue-to-grow-after-death"
-          ]
-        }
-      ],
-      "prochain": "« Les carottes font voir dans le noir. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/35fcea8cfe08e6f21f7bcef23e53bfce71008a75/vrai_ou_faux_06_corps.mp4",
-      "publication": "2026-10-31T18:00:00+01:00",
-      "metricool_id": "409426680",
-      "metricool_uuid": "6658323634995216655"
-    },
-    {
-      "numero": 7,
-      "slug": "table",
-      "titre": "4 IDÉES REÇUES À TABLE",
-      "theme": "à table",
-      "idees": [
-        {
-          "affirmation": "« Les carottes font voir dans le noir. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.smithsonianmag.com/arts-culture/a-wwii-propaganda-campaign-popularized-the-myth-that-carrots-help-you-see-in-the-dark-28812484/",
-            "https://www.sciencenorway.no/culture-food-and-health-war/where-the-carrot-myth-comes-from/2665915"
-          ]
-        },
-        {
-          "affirmation": "« À la cuisson, l'alcool s'évapore entièrement. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.winespectator.com/webfeature/show/id/52878",
-            "https://www.drweil.com/diet-nutrition/cooking-cookware/does-alcohol-really-cook-out-of-food/",
-            "https://www.ars.usda.gov/Services/docs.htm?docid=9448",
-            "https://www.thenakedscientists.com/node/190964"
-          ]
-        },
-        {
-          "affirmation": "« Les bananes sont radioactives. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.mcgill.ca/oss/article/you-asked/it-true-banana-radioactive",
-            "https://epa.gov/radtown/natural-radioactivity-food"
-          ]
-        },
-        {
-          "affirmation": "« Pour un botaniste, la tomate est un fruit. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.britannica.com/story/is-a-tomato-a-fruit-or-a-vegetable",
-            "https://yardandgarden.extension.iastate.edu/faq/tomato-fruit-or-vegetable"
-          ]
-        }
-      ],
-      "prochain": "« Les Vikings portaient des casques à cornes. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/646bed49e2af37550a6ae0cd1932a51929eca910/vrai_ou_faux_07_table.mp4",
-      "publication": "2026-11-04T18:00:00+01:00",
-      "metricool_id": "409725343",
-      "metricool_uuid": "-2309051710365545419"
-    },
-    {
-      "numero": 8,
-      "slug": "histoire",
-      "titre": "4 IDÉES REÇUES SUR L'HISTOIRE",
-      "theme": "l'histoire",
-      "idees": [
-        {
-          "affirmation": "« Les Vikings portaient des casques à cornes. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.history.com/articles/did-vikings-really-wear-horned-helmets",
-            "https://www.smithsonianmag.com/smart-news/iconic-viking-horned-helmets-actually-3000-years-old-180979339/",
-            "https://www.livescience.com/horned-viking-helmets-from-different-civilization",
-            "https://www.snopes.com/articles/459569/vikings-horns-helmets"
-          ]
-        },
-        {
-          "affirmation": "« Des mammouths vivaient encore quand on a bâti les pyramides de Gizeh. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://su.se/english/news/new-genetic-study-reveals-the-woolly-mammoths-journey-towards-extinction-1.746552",
-            "https://www.snexplores.org/article/why-woolly-mammoths-died-out",
-            "https://www.nationalgeographic.com/history/archaeology/giza-pyramids/"
-          ]
-        },
-        {
-          "affirmation": "« Napoléon était tout petit. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.britannica.com/story/was-napoleon-short",
-            "https://www.napoleon.org/histoire-des-2-empires/articles/la-taille-de-napoleon",
-            "https://www.history.com/articles/napoleon-complex-short"
-          ]
-        },
-        {
-          "affirmation": "« La tour Eiffel devait être démontée après 20 ans. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.toureiffel.paris/en/news/130-years/how-did-radio-save-tower",
-            "https://www.snexplores.org/article/how-science-saved-eiffel-tower"
-          ]
-        }
-      ],
-      "prochain": "« Il fait plus chaud l'été parce que la Terre est plus proche du Soleil. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/40909266cf9347c36661836bed4ca5e064f6dbf9/vrai_ou_faux_08_histoire.mp4",
-      "publication": "2026-11-07T18:00:00+01:00",
-      "metricool_id": "413591489",
-      "metricool_uuid": "-7372784540523151360"
-    },
-    {
-      "numero": 9,
-      "slug": "terre",
-      "titre": "4 IDÉES REÇUES SUR LA TERRE",
-      "theme": "la Terre",
-      "idees": [
-        {
-          "affirmation": "« Il fait plus chaud l'été parce que la Terre est plus proche du Soleil. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://spaceplace.nasa.gov/seasons/en",
-            "https://www.livescience.com/17762-earth-closest-approach-sun-perihelion.html",
-            "https://www.nationalgeographic.com/science/article/what-is-perihelion-earth-orbit"
-          ]
-        },
-        {
-          "affirmation": "« Près du centre de la Terre, il fait aussi chaud qu'à la surface du Soleil. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.esrf.fr/news/general/Earth-Center-Hotter",
-            "https://livescience.com/29054-earth-core-hotter.html",
-            "https://science.nasa.gov/sun/facts/"
-          ]
-        },
-        {
-          "affirmation": "« Au temps des dinosaures, les journées étaient plus courtes. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.vub.be/en/news/days-were-shorter-in-past",
-            "https://www.space.com/ancient-clam-fossil-reveals-earth-shorter-day.html"
-          ]
-        },
-        {
-          "affirmation": "« Le plus grand désert du monde, c'est le Sahara. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.livescience.com/largest-desert-on-earth",
-            "https://britannica.com/topic/worlds-largest-deserts-2225895"
-          ]
-        }
-      ],
-      "prochain": "« Il peut faire trop froid pour neiger. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/bfa1c560d40bb2fd04b162efbd54660dbefb46b6/vrai_ou_faux_09_terre.mp4",
-      "publication": "2026-11-11T18:00:00+01:00",
-      "metricool_id": "417381123",
-      "metricool_uuid": "-5587593926789084302"
-    },
-    {
-      "numero": 10,
-      "slug": "meteo",
-      "titre": "4 IDÉES REÇUES SUR LA MÉTÉO",
-      "theme": "la météo",
-      "idees": [
-        {
-          "affirmation": "« Il peut faire trop froid pour neiger. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.nssl.noaa.gov/education/svrwx101/winter/faq/",
-            "https://www.scientificamerican.com/article/what-is-the-meaning-of-th/",
-            "https://nsidc.org/learn/snow"
-          ]
-        },
-        {
-          "affirmation": "« Un simple nuage pèse des centaines de tonnes. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/how-much-does-a-cloud-weigh/",
-            "https://www.earthdate.org/episodes/puffy-clouds-weigh-in"
-          ]
-        },
-        {
-          "affirmation": "« La neige, c'est de la pluie gelée. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://nsidc.org/learn/snow",
-            "https://extension.illinois.edu/weather/snow"
-          ]
-        },
-        {
-          "affirmation": "« Un arc-en-ciel est en fait un cercle. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.usgs.gov/media/images/if-there-no-landscape-interfere-rainbows-are-actually-circular",
-            "https://www.scientificamerican.com/article/why-are-rainbows-curved-i",
-            "https://site.extension.uga.edu/climate/archive/post/why-rainbows-are-curved/"
-          ]
-        }
-      ],
-      "prochain": "« Une abeille meurt toujours après avoir piqué. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/fab77020ebadcb62a8e8fee146bea802067b4b35/vrai_ou_faux_10_meteo.mp4",
-      "publication": "2026-11-14T18:00:00+01:00",
-      "metricool_id": "421394214",
-      "metricool_uuid": "1088161990064687478"
-    },
-    {
-      "numero": 11,
-      "slug": "betes",
-      "titre": "4 IDÉES REÇUES SUR LES PETITES BÊTES",
-      "theme": "les petites bêtes",
-      "idees": [
-        {
-          "affirmation": "« Une abeille meurt toujours après avoir piqué. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://britannica.com/science/Do-Bees-Die-After-Stinging",
-            "https://www.sciencefocus.com/nature/why-do-bees-die-when-they-sting-you/",
-            "https://www.livescience.com/do-bees-die-after-stinging"
-          ]
-        },
-        {
-          "affirmation": "« Une fourmi peut porter des dizaines de fois son poids. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://askabiologist.asu.edu/content/ant-factoids",
-            "https://www.fws.gov/story/2016-03/5-fascinating-facts-about-leaf-cutter-ants"
-          ]
-        },
-        {
-          "affirmation": "« Les moustiques préfèrent certaines personnes. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.scientificamerican.com/article/some-people-really-are-mosquito-magnets-and-theyre-stuck-that-way",
-            "https://www.rockefeller.edu/news/33019-why-mosquitoes-bite-some-people-more/"
-          ]
-        },
-        {
-          "affirmation": "« L'araignée est un insecte. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://australian.museum/learn/animals/spiders/",
-            "https://britannica.com/EBchecked/topic/559817/spider",
-            "https://www.burkemuseum.org/static/spidermyth/myths/arachnid.html"
-          ]
-        }
-      ],
-      "prochain": "« Le mot oignon peut aussi s'écrire sans i. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/00328d34d5916f2dfc663c19638b93d1e0c0dbae/vrai_ou_faux_11_betes.mp4",
-      "publication": "2026-11-18T18:00:00+01:00",
-      "metricool_id": "425308843",
-      "metricool_uuid": "1414454715735491066"
-    },
-    {
-      "numero": 12,
-      "slug": "langue",
-      "titre": "4 IDÉES REÇUES SUR LE FRANÇAIS",
-      "theme": "la langue française",
-      "idees": [
-        {
-          "affirmation": "« Le mot oignon peut aussi s'écrire sans i. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://dictionnaire-academie.fr/article/A9O0302",
-            "https://vitrinelinguistique.oqlf.gouv.qc.ca/23175/lorthographe/rectifications-de-lorthographe/rectifications-liees-aux-anomalies/rectifications-liees-a-la-suppression-danomalies"
-          ]
-        },
-        {
-          "affirmation": "« Après « après que », on met le subjonctif. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://dictionnaire-academie.fr/article/A9A2289",
-            "https://vitrinelinguistique.oqlf.gouv.qc.ca/21132/la-grammaire/le-verbe/modes/concordance-des-temps/mode-verbal-avec-apres-que-et-avant-que"
-          ]
-        },
-        {
-          "affirmation": "« Au pluriel, hibou prend un x. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://vitrinelinguistique.oqlf.gouv.qc.ca/22605/la-grammaire/le-nom/pluriel-des-noms/pluriel-en-x/pluriel-des-noms-en-8209ou",
-            "https://dictionnaire-academie.fr/article/DNP1161"
-          ]
-        },
-        {
-          "affirmation": "« La réforme de 1990 a supprimé l'accent circonflexe. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.dictionnaire-academie.fr/annexes/rectifications-orthographe.html",
-            "https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=23166",
-            "https://www.culture.gouv.fr/content/download/93529/file/lc_7_nouvelle_orthographe_def.pdf"
-          ]
-        }
-      ],
-      "prochain": "« La mer est salée à cause des rivières. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/a88677add0a9c9b299f5831e7f20e1805a4a3e88/vrai_ou_faux_12_langue.mp4",
-      "publication": "2026-11-21T18:00:00+01:00",
-      "metricool_id": "429630158",
-      "metricool_uuid": "-3307994680349734570"
-    },
-    {
-      "numero": 13,
-      "slug": "mer",
-      "titre": "4 IDÉES REÇUES SUR LA MER",
-      "theme": "la mer",
-      "idees": [
-        {
-          "affirmation": "« La mer est salée à cause des rivières. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.usgs.gov/faqs/why-ocean-salty",
-            "https://oceanservice.noaa.gov/facts/riversnotsalty.html",
-            "https://www.whoi.edu/ocean-learning-hub/ocean-facts/what-makes-the-ocean-salty/"
-          ]
-        },
-        {
-          "affirmation": "« Le Pacifique est plus grand que toutes les terres émergées réunies. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://oceanexplorer.noaa.gov/facts/pacific-size.html",
-            "https://www.britannica.com/summary/Pacific-Ocean"
-          ]
-        },
-        {
-          "affirmation": "« Les requins doivent nager sans arrêt pour respirer. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.britannica.com/story/do-sharks-really-die-if-they-stop-swimming",
-            "https://www.neaq.org/fun-facts-about-nurse-sharks/",
-            "https://www.britannica.com/animal/nurse-shark-family"
-          ]
-        },
-        {
-          "affirmation": "« L'eau de mer gèle à 0 °C. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://oceanservice.noaa.gov/facts/oceanfreeze.html",
-            "https://www.metoffice.gov.uk/research/climate/cryosphere-oceans/sea-ice/overview"
-          ]
-        }
-      ],
-      "prochain": "« Il faut vider la batterie de son téléphone avant de la recharger. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/f139eb95235263227fe7a4f6a8ae69dfc6da3834/vrai_ou_faux_13_mer.mp4",
-      "publication": "2026-11-25T18:00:00+01:00",
-      "metricool_id": "433801224",
-      "metricool_uuid": "-8841381110956930082"
-    },
-    {
-      "numero": 14,
-      "slug": "techno",
-      "titre": "4 IDÉES REÇUES SUR LA TECHNOLOGIE",
-      "theme": "la technologie",
-      "idees": [
-        {
-          "affirmation": "« Il faut vider la batterie de son téléphone avant de la recharger. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.csiro.au/en/news/all/articles/2018/january/power-up-our-battery-advice-free-of-charge",
-            "https://www.popsci.com/diy/4-battery-myths-and-why-theyre-not-true/"
-          ]
-        },
-        {
-          "affirmation": "« Le tout premier SMS était un message de Noël. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.history.com/this-day-in-history/december-3/first-sms-text-message-sent",
-            "https://www.npr.org/2017/12/04/568393428/the-first-text-messages-celebrates-25-years",
-            "https://www.cbc.ca/news/science/text-message-anniversary-1.4430659"
-          ]
-        },
-        {
-          "affirmation": "« La navigation privée rend anonyme sur Internet. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://support.mozilla.org/en-US/kb/common-myths-about-private-browsing",
-            "https://www.cnil.fr/fr/la-navigation-privee-pour-limiter-les-risques-de-piratage-de-vos-comptes-en-ligne"
-          ]
-        },
-        {
-          "affirmation": "« Le mot « robot » est né dans une pièce de théâtre. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.britannica.com/topic/RUR",
-            "https://thereader.mitpress.mit.edu/origin-word-robot-rur",
-            "https://www.sciencefriday.com/segments/the-origin-of-the-word-robot/"
-          ]
-        }
-      ],
-      "prochain": "« Einstein était nul en maths. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/989b2b8bce43ec8b06985b46e2a9b84d05ed6073/vrai_ou_faux_14_techno.mp4",
-      "publication": "2026-11-28T18:00:00+01:00",
-      "metricool_id": "438327555",
-      "metricool_uuid": "8370735589862033766"
-    },
-    {
-      "numero": 15,
-      "slug": "savants",
-      "titre": "4 IDÉES REÇUES SUR LES SAVANTS",
-      "theme": "les grands savants",
-      "idees": [
-        {
-          "affirmation": "« Einstein était nul en maths. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://content.time.com/time/specials/packages/article/0,28804,1936731_1936743_1936758,00.html",
-            "https://www.britannica.com/one-good-fact/did-einstein-ever-fail-math",
-            "https://history.howstuffworks.com/history-vs-myth/did-einstein-really-fail-math.htm"
-          ]
-        },
-        {
-          "affirmation": "« Galilée a inventé le télescope. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question37.html",
-            "https://www.skyatnightmagazine.com/space-science/who-invented-the-telescope",
-            "https://www.cabinet.ox.ac.uk/telescope"
-          ]
-        },
-        {
-          "affirmation": "« Marie Curie a reçu deux prix Nobel, dans deux sciences différentes. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.britannica.com/question/What-awards-did-Marie-Curie-win",
-            "https://lshtm.ac.uk/node/109166",
-            "https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts"
-          ]
-        },
-        {
-          "affirmation": "« Darwin a fait le tour du monde en bateau. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.amnh.org/exhibitions/darwin/trip/five.php",
-            "https://www.nationalgeographic.com/history/history-magazine/article/darwin-voyage-beagle-first-only-trip-around-world-scientific-revolution",
-            "https://media.nationalarchives.gov.uk/index.php/charles-darwin-and-the-beagle"
-          ]
-        }
-      ],
-      "prochain": "« Les autruches cachent leur tête dans le sable. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/79bd3172832f5a1ea15045fa86f86ea47f958121/vrai_ou_faux_15_savants.mp4",
-      "publication": "2026-12-02T18:00:00+01:00",
-      "metricool_id": "442685023",
-      "metricool_uuid": "-3589817185600189654"
-    },
-    {
-      "numero": 16,
-      "slug": "animaux2",
-      "titre": "4 IDÉES REÇUES SUR LES ANIMAUX",
-      "theme": "les animaux (suite)",
-      "idees": [
-        {
-          "affirmation": "« Les autruches cachent leur tête dans le sable. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://livescience.com/animals/birds/do-ostriches-really-bury-their-heads-in-the-sand",
-            "https://kids.nationalgeographic.com/nature/article/animal-myths-busted",
-            "https://www.mcgill.ca/oss/article/did-you-know/ostriches-their-heads-sand"
-          ]
-        },
-        {
-          "affirmation": "« Les éléphants ne peuvent pas sauter. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-can-elephants-jump-180957921/",
-            "https://livescience.com/54606-why-elephants-cannot-jump.html"
-          ]
-        },
-        {
-          "affirmation": "« Le chameau garde de l'eau dans sa bosse. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.britannica.com/story/do-camels-store-water-in-their-humps",
-            "https://www.loc.gov/everyday-mysteries/zoology/item/how-much-water-does-a-camels-hump-hold/",
-            "https://www.worldwildlife.org/stories/what-do-camels-store-in-their-humps-and-other-camel-superpowers"
-          ]
-        },
-        {
-          "affirmation": "« Les koalas ont des empreintes digitales presque identiques aux nôtres. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.pbs.org/wgbh/nova/article/koala-fingerprints",
-            "https://www.livescience.com/14007-koalas-human-fingerprints.html"
-          ]
-        }
-      ],
-      "prochain": "« Au Moyen Âge, on croyait que la Terre était plate. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/cc5edb192ddb874b55730578935d40a42248da6a/vrai_ou_faux_16_animaux2.mp4",
-      "publication": "2026-12-05T18:00:00+01:00",
-      "metricool_id": "447228493",
-      "metricool_uuid": "7442722333587689463"
-    },
-    {
-      "numero": 17,
-      "slug": "moyenage",
-      "titre": "4 IDÉES REÇUES SUR LE MOYEN ÂGE",
-      "theme": "le Moyen Âge",
-      "idees": [
-        {
-          "affirmation": "« Au Moyen Âge, on croyait que la Terre était plate. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.historytoday.com/archive/inventing-flat-earth",
-            "https://dhayton.haverford.edu/blog/2014/12/02/washington-irvings-columbus-and-the-flat-earth/",
-            "https://www.medievalists.net/2023/05/the-myth-of-the-flat-earth/"
-          ]
-        },
-        {
-          "affirmation": "« Des Vikings ont mis le pied en Amérique avant Christophe Colomb. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.cbsnews.com/news/vikings-north-america-470-years-before-christopher-columbus",
-            "https://www.npr.org/2021/10/21/1047797376/researchers-discovered-the-date-vikings-arrived-in-canada",
-            "https://www.rug.nl/news/2021/10/europeans-in-the-americas-1000-years-ago"
-          ]
-        },
-        {
-          "affirmation": "« Les lunettes de vue ont été inventées au Moyen Âge. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.cabinet.ox.ac.uk/node/10901",
-            "https://sites.utexas.edu/ransomcentermagazine/2012/04/17/medieval-spectacles/"
-          ]
-        },
-        {
-          "affirmation": "« Les chevaliers en armure devaient être hissés à cheval avec une grue. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.metmuseum.org/toah/hd/aams/hd_aams.htm",
-            "https://www.smithsonianmag.com/smart-news/study-shows-knights-were-pretty-spry-their-suits-armor-180959699/"
-          ]
-        }
-      ],
-      "prochain": "« Un chewing-gum avalé reste 7 ans dans l'estomac. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/f4fd66d7948a0030b5b261759b4ffc10e9546a72/vrai_ou_faux_17_moyenage.mp4",
-      "publication": "2026-12-09T18:00:00+01:00",
-      "metricool_id": "452061607",
-      "metricool_uuid": "4413195686191188832"
-    },
-    {
-      "numero": 18,
-      "slug": "corps2",
-      "titre": "4 IDÉES REÇUES SUR LE CORPS HUMAIN",
-      "theme": "le corps humain (suite)",
-      "idees": [
-        {
-          "affirmation": "« Un chewing-gum avalé reste 7 ans dans l'estomac. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.mayoclinic.org/digestive-system/expert-answers/faq-20058446",
-            "https://www.dukehealth.org/blog/myth-or-fact-it-takes-seven-years-digest-chewing-gum",
-            "https://health.clevelandclinic.org/what-happens-when-you-swallow-gum"
-          ]
-        },
-        {
-          "affirmation": "« On est plus grand le matin que le soir. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.manchester.ac.uk/discover/news/back-pain-link-to-24-hour-body-clock-revealed/",
-            "https://mechse.illinois.edu/news/blogs/how-get-taller-any-age",
-            "https://www.nzherald.co.nz/nz/ithe-big-questioni-people-are-taller-in-the-morning/Z6M4RQSTPCJH6RRTA5XPP4AVI4"
-          ]
-        },
-        {
-          "affirmation": "« Chaque zone de la langue ne perçoit qu'un seul goût. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.livescience.com/7113-tongue-map-tasteless-myth-debunked.html",
-            "https://www.smithsonianmag.com/arts-culture/neat-and-tidy-map-tastes-on-tongue-you-learned-school-all-wrong-180963407/",
-            "https://www.mcgill.ca/oss/node/11820"
-          ]
-        },
-        {
-          "affirmation": "« On a à peu près autant de poils qu'un chimpanzé. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://pmc.ncbi.nlm.nih.gov/articles/PMC6289065",
-            "https://www.discovermagazine.com/what-happened-when-humans-became-hairless-41030"
-          ]
-        }
-      ],
-      "prochain": "« Le verre des vieilles fenêtres a coulé vers le bas. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/e43ebedea5f65ed95d8fd3df2d8b5f08d24dfa68/vrai_ou_faux_18_corps2.mp4",
-      "publication": "2026-12-12T18:00:00+01:00",
-      "metricool_id": "457248705",
-      "metricool_uuid": "-6517732637437771242"
-    },
-    {
-      "numero": 19,
-      "slug": "physique",
-      "titre": "4 IDÉES REÇUES SUR LA PHYSIQUE",
-      "theme": "la physique du quotidien",
-      "idees": [
-        {
-          "affirmation": "« Le verre des vieilles fenêtres a coulé vers le bas. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.scientificamerican.com/article/fact-fiction-glass-liquid/",
-            "https://www.psu.edu/news/research/story/researcher-uses-westminster-abbey-windows-shine-light-glass-myth",
-            "https://ceramics.org/news/glass-viscosity-calculations-definitively-debunk-the-myth-of-observable-flow-in-medieval-windows/",
-            "https://oldblog.cmog.org/?p=7689",
-            "https://www.doitpoms.ac.uk/tlplib/glass-transition/myth.php"
-          ]
-        },
-        {
-          "affirmation": "« L'eau bout toujours à 100 °C. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://britannica.com/question/When-does-water-boil",
-            "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_%28CK-12%29/13%3A_States_of_Matter/13.09%3A_Boiling",
-            "https://hyperphysics.gsu.edu/hbase/Kinetic/vappre.html"
-          ]
-        },
-        {
-          "affirmation": "« Le verre est fabriqué avec du sable. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.britannica.com/topic/glass",
-            "https://libanswers.cmog.org/faq/143798",
-            "https://www.corning.com/worldwide/en/innovation/materials-science/glass/how-glass-made.html"
-          ]
-        },
-        {
-          "affirmation": "« Dans le vide, une plume et un marteau tombent à la même vitesse. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html",
-            "https://science.nasa.gov/image-article/apod-2011-november-1-hammer-versus-feather-on-the-moon/",
-            "https://www.sfu.ca/phys/demos/demoindex/mechanics/mech1c/coin_and_feather.html"
-          ]
-        }
-      ],
-      "prochain": "« Le sang est bleu dans les veines. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/1c007fc73427740da49ad1a966ff4074b3a5518c/vrai_ou_faux_19_physique.mp4",
-      "publication": "2026-12-16T18:00:00+01:00",
-      "metricool_id": "461918514",
-      "metricool_uuid": "3132974396741995851"
-    },
-    {
-      "numero": 20,
-      "slug": "couleurs",
-      "titre": "4 IDÉES REÇUES SUR LES COULEURS",
-      "theme": "les couleurs",
-      "idees": [
-        {
-          "affirmation": "« Le sang est bleu dans les veines. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.wtamu.edu/~cbaird/sq/2012/12/18/why-are-veins-blue/",
-            "https://www.livescience.com/32212-if-blood-is-red-why-are-veins-blue.html",
-            "https://health.clevelandclinic.org/what-color-is-blood/amp"
-          ]
-        },
-        {
-          "affirmation": "« Sous sa fourrure, l'ours polaire a la peau noire. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://polarbearsinternational.org/news-media/articles/why-polar-bears-have-black-skin",
-            "https://education.nationalgeographic.org/resource/animals-101-polar-bears/",
-            "https://www.sciencefocus.com/polar-bears-arent-actually-white-heres-why"
-          ]
-        },
-        {
-          "affirmation": "« La lumière blanche contient toutes les couleurs de l'arc-en-ciel. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://micro.magnet.fsu.edu/primer/java/scienceopticsu/newton",
-            "https://www.nsta.org/science-teacher/science-teacher-novemberdecember-2020/newtons-prisms",
-            "https://animations.physics.unsw.edu.au/jw/light/Newtons-prisms.htm"
-          ]
-        },
-        {
-          "affirmation": "« Les chiens voient en noir et blanc. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.scientificamerican.com/article/what-colors-do-dogs-see/",
-            "https://www.akc.org/expert-advice/health/are-dogs-color-blind/",
-            "https://www.snopes.com/fact-check/dog-eyesight-shades-blue-yellow/"
-          ]
-        }
-      ],
-      "prochain": "« Le cœur s'arrête quand on éternue. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/7cb73de8f03e567d002bc9558436b3d296db885b/vrai_ou_faux_20_couleurs.mp4",
-      "publication": "2026-12-19T18:00:00+01:00",
-      "metricool_id": "467137157",
-      "metricool_uuid": "-5848090561379808393"
-    },
-    {
-      "numero": 21,
-      "slug": "reflexes",
-      "titre": "4 IDÉES REÇUES SUR NOS RÉFLEXES",
-      "theme": "nos réflexes",
-      "idees": [
-        {
-          "affirmation": "« Le cœur s'arrête quand on éternue. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://health.clevelandclinic.org/does-your-heart-stop-when-you-sneeze/",
-            "https://www.livescience.com/32306-does-your-heart-really-stop-when-you-sneeze.html",
-            "https://www.medicalnewstoday.com/articles/does-your-heart-stop-when-you-sneeze"
-          ]
-        },
-        {
-          "affirmation": "« Bâiller, c'est contagieux. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.nottingham.ac.uk/news/pressreleases/2017/august/yawning-why-is-it-so-contagious-and-why-should-it-matter.aspx",
-            "https://www.nationalgeographic.com/science/article/111213-contagious-yawning-health-science-empathy-evolution",
-            "https://www.pbs.org/newshour/amp/science/why-are-yawns-contagious-we-asked-a-scientist"
-          ]
-        },
-        {
-          "affirmation": "« Dans le bain, les doigts se fripent parce que la peau gonfle d'eau. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/",
-            "https://www.the-scientist.com/the-science-behind-pruney-fingers-71410",
-            "https://www.popsci.com/science/why-do-fingers-wrinkle-in-water/"
-          ]
-        },
-        {
-          "affirmation": "« La chair de poule nous vient de nos ancêtres poilus. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://scientificamerican.com/article/why-do-humans-get-goosebu/",
-            "https://www.livescience.com/32349-what-causes-goose-bumps.html"
-          ]
-        }
-      ],
-      "prochain": "« La face cachée de la Lune est toujours dans le noir. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/b59a7dc84f3a7d33ea07b14452332cc753092226/vrai_ou_faux_21_reflexes.mp4",
-      "publication": "2026-12-23T18:00:00+01:00",
-      "metricool_id": "472306166",
-      "metricool_uuid": "793932412935293286"
-    },
-    {
-      "numero": 22,
-      "slug": "lune",
-      "titre": "4 IDÉES REÇUES SUR LA LUNE",
-      "theme": "la Lune",
-      "idees": [
-        {
-          "affirmation": "« La face cachée de la Lune est toujours dans le noir. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/dark_side.html",
-            "https://svs.gsfc.nasa.gov/14992",
-            "https://www.skyatnightmagazine.com/space-science/dark-side-of-the-moon",
-            "https://www.pbs.org/newshour/science/never-see-far-side-moon"
-          ]
-        },
-        {
-          "affirmation": "« La Lune s'éloigne de la Terre un peu plus chaque année. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/",
-            "https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html",
-            "https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why"
-          ]
-        },
-        {
-          "affirmation": "« La Lune tourne sur elle-même. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.space.com/24871-does-the-moon-rotate.html",
-            "https://www.livescience.com/does-moon-rotate.html"
-          ]
-        },
-        {
-          "affirmation": "« La Lune est plus grosse quand elle est près de l'horizon. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://science.nasa.gov/earth/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/",
-            "https://www.scientificamerican.com/article/why-does-the-moon-look-bigger-near-the-horizon/",
-            "https://astronomy.com/news/observing/2022/05/no-the-moon-is-not-really-bigger-when-near-the-horizon",
-            "https://www.nationalgeographic.com/science/article/moon-illusion-explained-horizon-size-supermoon-space-science"
-          ]
-        }
-      ],
-      "prochain": "« Le ciel est bleu parce qu'il reflète la mer. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c25c0f2129623a14d751291208eab44b2beb00d0/vrai_ou_faux_22_lune.mp4",
-      "publication": "2026-12-26T18:00:00+01:00",
-      "metricool_id": "477972303",
-      "metricool_uuid": "8155111263527651720"
-    },
-    {
-      "numero": 23,
-      "slug": "ciel",
-      "titre": "4 IDÉES REÇUES SUR LE CIEL",
-      "theme": "le ciel",
-      "idees": [
-        {
-          "affirmation": "« Le ciel est bleu parce qu'il reflète la mer. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue",
-            "https://www.mcgill.ca/oss/node/8097",
-            "https://bigthink.com/starts-with-a-bang/why-sky-ocean-blue/"
-          ]
-        },
-        {
-          "affirmation": "« Sur Mars, le coucher de soleil est bleu. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://svs.gsfc.nasa.gov/11875",
-            "https://www.csmonitor.com/Science/2015/0511/A-blue-sunset-on-the-Red-Planet-animation",
-            "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue"
-          ]
-        },
-        {
-          "affirmation": "« L'étoile du Berger est une étoile. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.futura-sciences.com/sciences/definitions/venus-etoile-berger-4354/",
-            "https://www.cite-sciences.fr/fileadmin/fileadmin_CSI/fichiers/vous-etes/enseignant/Documents-pedagogiques/_documents/Ressources-en-ligne/5.Venus.pdf",
-            "https://cnes.fr/node/252"
-          ]
-        },
-        {
-          "affirmation": "« Si les étoiles scintillent, c'est à cause de notre atmosphère. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.scientificamerican.com/article/why-do-stars-twinkle/",
-            "https://earthsky.org/astronomy-essentials/why-dont-planets-twinkle-as-stars-do/",
-            "https://news.wisc.edu/curiosities-why-do-stars-appear-to-twinkle-in-the-night-sky",
-            "https://www.skyatnightmagazine.com/space-science/why-do-stars-twinkle"
-          ]
-        }
-      ],
-      "prochain": "« À la même température, le métal est plus froid que le bois. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/9ca434aea5f971aa7ca11ca8ae1db2caa6ee2411/vrai_ou_faux_23_ciel.mp4",
-      "publication": "2026-12-30T18:00:00+01:00",
-      "metricool_id": "483717153",
-      "metricool_uuid": "-4529625464700386975"
-    },
-    {
-      "numero": 24,
-      "slug": "chaudfroid",
-      "titre": "4 IDÉES REÇUES SUR LE FROID",
-      "theme": "le froid",
-      "idees": [
-        {
-          "affirmation": "« À la même température, le métal est plus froid que le bois. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://van.physics.illinois.edu/ask/listing/1829",
-            "https://hyperphysics.gsu.edu/hbase/thermo/woodmet.html",
-            "https://www.iflscience.com/why-does-metal-feel-colder-than-wood-even-when-its-actually-the-same-temperature-76819"
-          ]
-        },
-        {
-          "affirmation": "« La glace flotte parce qu'elle est moins dense que l'eau. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.usgs.gov/water-science-school/science/water-density",
-            "https://www.sciencefocus.com/science/why-does-ice-float-on-water",
-            "https://www.livescience.com/chemistry/why-does-ice-float",
-            "https://www.usgs.gov/media/images/ninety-percent-iceberg-below-waterline"
-          ]
-        },
-        {
-          "affirmation": "« Il existe une température la plus froide possible. »",
-          "verdict": "VRAI",
-          "sources": [
-            "https://www.snexplores.org/blog/scientists-say/scientists-say-absolute-zero",
-            "https://www.nbcnews.com/mach/science/what-absolute-zero-ncna936581",
-            "https://www.smithsonianmag.com/science-nature/absolute-zero-13930448/"
-          ]
-        },
-        {
-          "affirmation": "« Les animaux à sang froid ont le sang froid. »",
-          "verdict": "FAUX",
-          "sources": [
-            "https://www.ifaw.org/international/journal/cold-blooded-animals",
-            "https://tpwd.texas.gov/publications/nonpwdpubs/young_naturalist/animals/warm_and_cold_blooded_animals/",
-            "https://www.sciencelearn.org.nz/videos/620-cold-blooded"
-          ]
-        }
-      ],
-      "prochain": "« Nos ancêtres ont croisé des dinosaures. »",
-      "statut": "programmé",
-      "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c43b76da0d913d8feef7e8620e223779520c5255/vrai_ou_faux_24_chaudfroid.mp4",
-      "publication": "2027-01-02T18:00:00+01:00",
-      "metricool_id": "495546698",
-      "metricool_uuid": "-3779521761468201667"
+     "affirmation": "« Toucher une personne foudroyée est dangereux : elle est électrisée. »",
+     "verdict": "FAUX"
     }
-  ]
+   ],
+   "sources_ecran": "National Weather Service et NSSL (NOAA), UCAR, service-public.gouv.fr",
+   "prochain": "« On n'utilise que 10 % de notre cerveau »",
+   "fabrication": "script sur mesure (archives/ep01x.py)",
+   "metricool_id": "394082686",
+   "publication": "2026-10-14T18:00:00+02:00",
+   "statut": "programmé"
+  },
+  {
+   "numero": 2,
+   "slug": "cerveau",
+   "titre": "4 IDÉES REÇUES SUR LE CERVEAU",
+   "theme": "le cerveau",
+   "idees": [
+    {
+     "affirmation": "« On n'utilise que 10 % de notre cerveau. »",
+     "verdict": "FAUX"
+    },
+    {
+     "affirmation": "« Le cerveau ne ressent pas la douleur. »",
+     "verdict": "VRAI"
+    },
+    {
+     "affirmation": "« Les logiques utilisent le cerveau gauche, les créatifs le droit. »",
+     "verdict": "FAUX"
+    },
+    {
+     "affirmation": "« Il y a plus de neurones dans ton cerveau que d'étoiles dans la Voie lactée. »",
+     "verdict": "FAUX"
+    }
+   ],
+   "sources_ecran": "Santé.fr · PNAS 2002 · BrainFacts (SfN) · Université de l'Utah · Azevedo et al. 2009 · NASA · UCLA",
+   "prochain": "« La Grande Muraille de Chine se voit depuis l'espace »",
+   "fabrication": "script sur mesure (archives/ep02.py)",
+   "metricool_id": "394082937",
+   "publication": "2026-10-16T18:00:00+02:00",
+   "statut": "programmé"
+  },
+  {
+   "numero": 3,
+   "slug": "espace",
+   "titre": "4 IDÉES REÇUES SUR L'ESPACE",
+   "theme": "espace",
+   "idees": [
+    {
+     "affirmation": "« La Grande Muraille de Chine se voit depuis l'espace. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.esa.int/ESA_Multimedia/Images/2021/05/Great_Wall_of_China_from_space",
+      "https://www.esa.int/ESA_Multimedia/Images/2018/06/Great_Wall_of_China",
+      "https://www.nasa.gov/image-article/great-wall/",
+      "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/"
+     ]
+    },
+    {
+     "affirmation": "« Sur Vénus, une journée dure plus longtemps qu'une année. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://science.nasa.gov/venus/venus-facts/",
+      "https://bira-iasb.be/en/encyclopedia/venus-backwards-rotation-and-orbital-period"
+     ]
+    },
+    {
+     "affirmation": "« Dans la Station spatiale, il n'y a pas de gravité. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+      "https://cnes.fr/dossiers/impesanteur"
+     ]
+    },
+    {
+     "affirmation": "« Dans l'espace, les astronautes grandissent. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.nasa.gov/image-article/spinal-ultrasound-investigation/",
+      "https://www.scientificamerican.com/article/astronauts-get-taller-in-space/"
+     ]
+    }
+   ],
+   "prochain": "« On avale 8 araignées par an en dormant. »",
+   "statut": "programmé",
+   "publication": "2026-10-17T18:00:00+02:00",
+   "metricool_id": "394446875",
+   "metricool_uuid": "8738986342292604104",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/b5e44234ca4787343aaad26597db0112d42fe85f/vrai_ou_faux_03_espace.mp4",
+   "fabrication": "moteur générique, refabriqué le 13 octobre (chevauchement de textes corrigé), 15/15 contrôles conformes"
+  },
+  {
+   "numero": 4,
+   "slug": "sommeil",
+   "titre": "4 IDÉES REÇUES SUR LE SOMMEIL",
+   "theme": "le sommeil",
+   "idees": [
+    {
+     "affirmation": "« On avale 8 araignées par an en dormant. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-they-sleep1/",
+      "https://www.thenakedscientists.com/node/190173"
+     ]
+    },
+    {
+     "affirmation": "« Les dauphins dorment avec un œil ouvert. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.scientificamerican.com/article/how-do-whales-and-dolphin/",
+      "https://www.scientificamerican.com/article/meet-the-animals-that-literally-sleep-with-one-eye-open/",
+      "https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/",
+      "https://www.smithsonianmag.com/smart-news/dolphins-sleep-with-only-half-their-brain-at-a-time-81426439/"
+     ]
+    },
+    {
+     "affirmation": "« À l'adolescence, l'horloge du sommeil se décale. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://member.thoracic.org/patients/patient-resources/resources/healthy-sleep-in-teens.pdf",
+      "https://www.sante.fr/node/1409399"
+     ]
+    },
+    {
+     "affirmation": "« On ne rêve qu'en noir et blanc. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.thenakedscientists.com/node/172520",
+      "https://bps.org.uk/research-digest/older-people-have-more-black-and-white-dreams",
+      "https://pubmed.ncbi.nlm.nih.gov/18845457/"
+     ]
+    }
+   ],
+   "prochain": "« Le poisson rouge a une mémoire de 3 secondes. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/56e41a49b657c9d75b0d00c56c0431fe7b4c37e1/vrai_ou_faux_04_sommeil.mp4",
+   "publication": "2026-10-21T18:00:00+02:00",
+   "metricool_id": "399628161",
+   "metricool_uuid": "-2960338805566193440",
+   "fabrication": "moteur générique, 15/15 contrôles conformes ; contre-vérification : tour 1 = 1 écart (œil ouvert, source ajoutée), tour 2 = 1 écart (15 jours de vigilance : panneau retiré)"
+  },
+  {
+   "numero": 5,
+   "slug": "animaux",
+   "titre": "4 IDÉES REÇUES SUR LES ANIMAUX",
+   "theme": "les animaux",
+   "idees": [
+    {
+     "affirmation": "« Le poisson rouge a une mémoire de 3 secondes. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.discoverwildlife.com/animal-facts/fish/goldfish-memory",
+      "https://www.thenakedscientists.com/node/174167",
+      "https://livescience.com/goldfish-memory.html"
+     ]
+    },
+    {
+     "affirmation": "« La pieuvre a trois cœurs. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
+      "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/"
+     ]
+    },
+    {
+     "affirmation": "« Les chauves-souris sont aveugles. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.usgs.gov/faqs/are-bats-blind",
+      "https://www.ucdavis.edu/magazine/debunking-myths-about-bats",
+      "https://www.nationalgeographic.com/animals/article/141031-bats-myths-vampires-animals-science-halloween"
+     ]
+    },
+    {
+     "affirmation": "« Les flamants roses sont roses à cause de ce qu'ils mangent. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts",
+      "https://livescience.com/32968-why-are-flamingos-pink.html"
+     ]
+    }
+   ],
+   "prochain": "« On perd la plupart de sa chaleur par la tête. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/426a0462169e342f5322e1e2d4e424832c793b34/vrai_ou_faux_05_animaux.mp4",
+   "publication": "2026-10-28T18:00:00+01:00",
+   "metricool_id": "406252451",
+   "metricool_uuid": "-1660009297078695015"
+  },
+  {
+   "numero": 6,
+   "slug": "corps",
+   "titre": "4 IDÉES REÇUES SUR LE CORPS HUMAIN",
+   "theme": "le corps humain",
+   "idees": [
+    {
+     "affirmation": "« On perd la plupart de sa chaleur par la tête. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.livescience.com/34411-body-heat-loss-head.html",
+      "https://www.scientificamerican.com/blog/news-blog/dont-be-fooled-six-holiday-health-m-2008-12-18/",
+      "https://www.npr.org/transcripts/98453682"
+     ]
+    },
+    {
+     "affirmation": "« Un bébé a plus d'os qu'un adulte. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://health.clevelandclinic.org/how-many-bones-does-a-baby-have",
+      "https://www.teachengineering.org/content/wpi_/lessons/wpi_bones/wpi_bones_lesson01_howbonesgrow_article_v2_tedl_dwc.pdf",
+      "https://www.popsci.com/story/health/bones-human-skeleton/"
+     ]
+    },
+    {
+     "affirmation": "« Le plus petit os du corps se trouve dans l'oreille. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.livescience.com/longest-bone-shortest-bone",
+      "https://my.clevelandclinic.org/health/body/ossicles",
+      "https://www.guinnessworldrecords.com/world-records/smallest-bone/"
+     ]
+    },
+    {
+     "affirmation": "« Les ongles et les cheveux continuent de pousser après la mort. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://livescience.com/32174-do-hair-and-nails-keep-growing-after-death.html",
+      "https://snopes.com/science/nailgrow.asp",
+      "https://uamshealth.com/medical-myths/do-a-persons-hair-and-fingernails-continue-to-grow-after-death"
+     ]
+    }
+   ],
+   "prochain": "« Les carottes font voir dans le noir. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/35fcea8cfe08e6f21f7bcef23e53bfce71008a75/vrai_ou_faux_06_corps.mp4",
+   "publication": "2026-10-31T18:00:00+01:00",
+   "metricool_id": "409426680",
+   "metricool_uuid": "6658323634995216655"
+  },
+  {
+   "numero": 7,
+   "slug": "table",
+   "titre": "4 IDÉES REÇUES À TABLE",
+   "theme": "à table",
+   "idees": [
+    {
+     "affirmation": "« Les carottes font voir dans le noir. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.smithsonianmag.com/arts-culture/a-wwii-propaganda-campaign-popularized-the-myth-that-carrots-help-you-see-in-the-dark-28812484/",
+      "https://www.sciencenorway.no/culture-food-and-health-war/where-the-carrot-myth-comes-from/2665915"
+     ]
+    },
+    {
+     "affirmation": "« À la cuisson, l'alcool s'évapore entièrement. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.winespectator.com/webfeature/show/id/52878",
+      "https://www.drweil.com/diet-nutrition/cooking-cookware/does-alcohol-really-cook-out-of-food/",
+      "https://www.ars.usda.gov/Services/docs.htm?docid=9448",
+      "https://www.thenakedscientists.com/node/190964"
+     ]
+    },
+    {
+     "affirmation": "« Les bananes sont radioactives. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.mcgill.ca/oss/article/you-asked/it-true-banana-radioactive",
+      "https://epa.gov/radtown/natural-radioactivity-food"
+     ]
+    },
+    {
+     "affirmation": "« Pour un botaniste, la tomate est un fruit. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.britannica.com/story/is-a-tomato-a-fruit-or-a-vegetable",
+      "https://yardandgarden.extension.iastate.edu/faq/tomato-fruit-or-vegetable"
+     ]
+    }
+   ],
+   "prochain": "« Les Vikings portaient des casques à cornes. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/646bed49e2af37550a6ae0cd1932a51929eca910/vrai_ou_faux_07_table.mp4",
+   "publication": "2026-11-04T18:00:00+01:00",
+   "metricool_id": "409725343",
+   "metricool_uuid": "-2309051710365545419"
+  },
+  {
+   "numero": 8,
+   "slug": "histoire",
+   "titre": "4 IDÉES REÇUES SUR L'HISTOIRE",
+   "theme": "l'histoire",
+   "idees": [
+    {
+     "affirmation": "« Les Vikings portaient des casques à cornes. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.history.com/articles/did-vikings-really-wear-horned-helmets",
+      "https://www.smithsonianmag.com/smart-news/iconic-viking-horned-helmets-actually-3000-years-old-180979339/",
+      "https://www.livescience.com/horned-viking-helmets-from-different-civilization",
+      "https://www.snopes.com/articles/459569/vikings-horns-helmets"
+     ]
+    },
+    {
+     "affirmation": "« Des mammouths vivaient encore quand on a bâti les pyramides de Gizeh. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://su.se/english/news/new-genetic-study-reveals-the-woolly-mammoths-journey-towards-extinction-1.746552",
+      "https://www.snexplores.org/article/why-woolly-mammoths-died-out",
+      "https://www.nationalgeographic.com/history/archaeology/giza-pyramids/"
+     ]
+    },
+    {
+     "affirmation": "« Napoléon était tout petit. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.britannica.com/story/was-napoleon-short",
+      "https://www.napoleon.org/histoire-des-2-empires/articles/la-taille-de-napoleon",
+      "https://www.history.com/articles/napoleon-complex-short"
+     ]
+    },
+    {
+     "affirmation": "« La tour Eiffel devait être démontée après 20 ans. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.toureiffel.paris/en/news/130-years/how-did-radio-save-tower",
+      "https://www.snexplores.org/article/how-science-saved-eiffel-tower"
+     ]
+    }
+   ],
+   "prochain": "« Il fait plus chaud l'été parce que la Terre est plus proche du Soleil. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/40909266cf9347c36661836bed4ca5e064f6dbf9/vrai_ou_faux_08_histoire.mp4",
+   "publication": "2026-11-07T18:00:00+01:00",
+   "metricool_id": "413591489",
+   "metricool_uuid": "-7372784540523151360"
+  },
+  {
+   "numero": 9,
+   "slug": "terre",
+   "titre": "4 IDÉES REÇUES SUR LA TERRE",
+   "theme": "la Terre",
+   "idees": [
+    {
+     "affirmation": "« Il fait plus chaud l'été parce que la Terre est plus proche du Soleil. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://spaceplace.nasa.gov/seasons/en",
+      "https://www.livescience.com/17762-earth-closest-approach-sun-perihelion.html",
+      "https://www.nationalgeographic.com/science/article/what-is-perihelion-earth-orbit"
+     ]
+    },
+    {
+     "affirmation": "« Près du centre de la Terre, il fait aussi chaud qu'à la surface du Soleil. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.esrf.fr/news/general/Earth-Center-Hotter",
+      "https://livescience.com/29054-earth-core-hotter.html",
+      "https://science.nasa.gov/sun/facts/"
+     ]
+    },
+    {
+     "affirmation": "« Au temps des dinosaures, les journées étaient plus courtes. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.vub.be/en/news/days-were-shorter-in-past",
+      "https://www.space.com/ancient-clam-fossil-reveals-earth-shorter-day.html"
+     ]
+    },
+    {
+     "affirmation": "« Le plus grand désert du monde, c'est le Sahara. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.livescience.com/largest-desert-on-earth",
+      "https://britannica.com/topic/worlds-largest-deserts-2225895"
+     ]
+    }
+   ],
+   "prochain": "« Il peut faire trop froid pour neiger. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/bfa1c560d40bb2fd04b162efbd54660dbefb46b6/vrai_ou_faux_09_terre.mp4",
+   "publication": "2026-11-11T18:00:00+01:00",
+   "metricool_id": "417381123",
+   "metricool_uuid": "-5587593926789084302"
+  },
+  {
+   "numero": 10,
+   "slug": "meteo",
+   "titre": "4 IDÉES REÇUES SUR LA MÉTÉO",
+   "theme": "la météo",
+   "idees": [
+    {
+     "affirmation": "« Il peut faire trop froid pour neiger. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.nssl.noaa.gov/education/svrwx101/winter/faq/",
+      "https://www.scientificamerican.com/article/what-is-the-meaning-of-th/",
+      "https://nsidc.org/learn/snow"
+     ]
+    },
+    {
+     "affirmation": "« Un simple nuage pèse des centaines de tonnes. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/how-much-does-a-cloud-weigh/",
+      "https://www.earthdate.org/episodes/puffy-clouds-weigh-in"
+     ]
+    },
+    {
+     "affirmation": "« La neige, c'est de la pluie gelée. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://nsidc.org/learn/snow",
+      "https://extension.illinois.edu/weather/snow"
+     ]
+    },
+    {
+     "affirmation": "« Un arc-en-ciel est en fait un cercle. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.usgs.gov/media/images/if-there-no-landscape-interfere-rainbows-are-actually-circular",
+      "https://www.scientificamerican.com/article/why-are-rainbows-curved-i",
+      "https://site.extension.uga.edu/climate/archive/post/why-rainbows-are-curved/"
+     ]
+    }
+   ],
+   "prochain": "« Une abeille meurt toujours après avoir piqué. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/fab77020ebadcb62a8e8fee146bea802067b4b35/vrai_ou_faux_10_meteo.mp4",
+   "publication": "2026-11-14T18:00:00+01:00",
+   "metricool_id": "421394214",
+   "metricool_uuid": "1088161990064687478"
+  },
+  {
+   "numero": 11,
+   "slug": "betes",
+   "titre": "4 IDÉES REÇUES SUR LES PETITES BÊTES",
+   "theme": "les petites bêtes",
+   "idees": [
+    {
+     "affirmation": "« Une abeille meurt toujours après avoir piqué. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://britannica.com/science/Do-Bees-Die-After-Stinging",
+      "https://www.sciencefocus.com/nature/why-do-bees-die-when-they-sting-you/",
+      "https://www.livescience.com/do-bees-die-after-stinging"
+     ]
+    },
+    {
+     "affirmation": "« Une fourmi peut porter des dizaines de fois son poids. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://askabiologist.asu.edu/content/ant-factoids",
+      "https://www.fws.gov/story/2016-03/5-fascinating-facts-about-leaf-cutter-ants"
+     ]
+    },
+    {
+     "affirmation": "« Les moustiques préfèrent certaines personnes. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.scientificamerican.com/article/some-people-really-are-mosquito-magnets-and-theyre-stuck-that-way",
+      "https://www.rockefeller.edu/news/33019-why-mosquitoes-bite-some-people-more/"
+     ]
+    },
+    {
+     "affirmation": "« L'araignée est un insecte. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://australian.museum/learn/animals/spiders/",
+      "https://britannica.com/EBchecked/topic/559817/spider",
+      "https://www.burkemuseum.org/static/spidermyth/myths/arachnid.html"
+     ]
+    }
+   ],
+   "prochain": "« Le mot oignon peut aussi s'écrire sans i. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/00328d34d5916f2dfc663c19638b93d1e0c0dbae/vrai_ou_faux_11_betes.mp4",
+   "publication": "2026-11-18T18:00:00+01:00",
+   "metricool_id": "425308843",
+   "metricool_uuid": "1414454715735491066"
+  },
+  {
+   "numero": 12,
+   "slug": "langue",
+   "titre": "4 IDÉES REÇUES SUR LE FRANÇAIS",
+   "theme": "la langue française",
+   "idees": [
+    {
+     "affirmation": "« Le mot oignon peut aussi s'écrire sans i. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://dictionnaire-academie.fr/article/A9O0302",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/23175/lorthographe/rectifications-de-lorthographe/rectifications-liees-aux-anomalies/rectifications-liees-a-la-suppression-danomalies"
+     ]
+    },
+    {
+     "affirmation": "« Après « après que », on met le subjonctif. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://dictionnaire-academie.fr/article/A9A2289",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/21132/la-grammaire/le-verbe/modes/concordance-des-temps/mode-verbal-avec-apres-que-et-avant-que"
+     ]
+    },
+    {
+     "affirmation": "« Au pluriel, hibou prend un x. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/22605/la-grammaire/le-nom/pluriel-des-noms/pluriel-en-x/pluriel-des-noms-en-8209ou",
+      "https://dictionnaire-academie.fr/article/DNP1161"
+     ]
+    },
+    {
+     "affirmation": "« La réforme de 1990 a supprimé l'accent circonflexe. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.dictionnaire-academie.fr/annexes/rectifications-orthographe.html",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/index.php?id=23166",
+      "https://www.culture.gouv.fr/content/download/93529/file/lc_7_nouvelle_orthographe_def.pdf"
+     ]
+    }
+   ],
+   "prochain": "« La mer est salée à cause des rivières. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/a88677add0a9c9b299f5831e7f20e1805a4a3e88/vrai_ou_faux_12_langue.mp4",
+   "publication": "2026-11-21T18:00:00+01:00",
+   "metricool_id": "429630158",
+   "metricool_uuid": "-3307994680349734570"
+  },
+  {
+   "numero": 13,
+   "slug": "mer",
+   "titre": "4 IDÉES REÇUES SUR LA MER",
+   "theme": "la mer",
+   "idees": [
+    {
+     "affirmation": "« La mer est salée à cause des rivières. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.usgs.gov/faqs/why-ocean-salty",
+      "https://oceanservice.noaa.gov/facts/riversnotsalty.html",
+      "https://www.whoi.edu/ocean-learning-hub/ocean-facts/what-makes-the-ocean-salty/"
+     ]
+    },
+    {
+     "affirmation": "« Le Pacifique est plus grand que toutes les terres émergées réunies. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://oceanexplorer.noaa.gov/facts/pacific-size.html",
+      "https://www.britannica.com/summary/Pacific-Ocean"
+     ]
+    },
+    {
+     "affirmation": "« Les requins doivent nager sans arrêt pour respirer. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.britannica.com/story/do-sharks-really-die-if-they-stop-swimming",
+      "https://www.neaq.org/fun-facts-about-nurse-sharks/",
+      "https://www.britannica.com/animal/nurse-shark-family"
+     ]
+    },
+    {
+     "affirmation": "« L'eau de mer gèle à 0 °C. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://oceanservice.noaa.gov/facts/oceanfreeze.html",
+      "https://www.metoffice.gov.uk/research/climate/cryosphere-oceans/sea-ice/overview"
+     ]
+    }
+   ],
+   "prochain": "« Il faut vider la batterie de son téléphone avant de la recharger. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/f139eb95235263227fe7a4f6a8ae69dfc6da3834/vrai_ou_faux_13_mer.mp4",
+   "publication": "2026-11-25T18:00:00+01:00",
+   "metricool_id": "433801224",
+   "metricool_uuid": "-8841381110956930082"
+  },
+  {
+   "numero": 14,
+   "slug": "techno",
+   "titre": "4 IDÉES REÇUES SUR LA TECHNOLOGIE",
+   "theme": "la technologie",
+   "idees": [
+    {
+     "affirmation": "« Il faut vider la batterie de son téléphone avant de la recharger. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.csiro.au/en/news/all/articles/2018/january/power-up-our-battery-advice-free-of-charge",
+      "https://www.popsci.com/diy/4-battery-myths-and-why-theyre-not-true/"
+     ]
+    },
+    {
+     "affirmation": "« Le tout premier SMS était un message de Noël. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.history.com/this-day-in-history/december-3/first-sms-text-message-sent",
+      "https://www.npr.org/2017/12/04/568393428/the-first-text-messages-celebrates-25-years",
+      "https://www.cbc.ca/news/science/text-message-anniversary-1.4430659"
+     ]
+    },
+    {
+     "affirmation": "« La navigation privée rend anonyme sur Internet. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://support.mozilla.org/en-US/kb/common-myths-about-private-browsing",
+      "https://www.cnil.fr/fr/la-navigation-privee-pour-limiter-les-risques-de-piratage-de-vos-comptes-en-ligne"
+     ]
+    },
+    {
+     "affirmation": "« Le mot « robot » est né dans une pièce de théâtre. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.britannica.com/topic/RUR",
+      "https://thereader.mitpress.mit.edu/origin-word-robot-rur",
+      "https://www.sciencefriday.com/segments/the-origin-of-the-word-robot/"
+     ]
+    }
+   ],
+   "prochain": "« Einstein était nul en maths. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/989b2b8bce43ec8b06985b46e2a9b84d05ed6073/vrai_ou_faux_14_techno.mp4",
+   "publication": "2026-11-28T18:00:00+01:00",
+   "metricool_id": "438327555",
+   "metricool_uuid": "8370735589862033766"
+  },
+  {
+   "numero": 15,
+   "slug": "savants",
+   "titre": "4 IDÉES REÇUES SUR LES SAVANTS",
+   "theme": "les grands savants",
+   "idees": [
+    {
+     "affirmation": "« Einstein était nul en maths. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://content.time.com/time/specials/packages/article/0,28804,1936731_1936743_1936758,00.html",
+      "https://www.britannica.com/one-good-fact/did-einstein-ever-fail-math",
+      "https://history.howstuffworks.com/history-vs-myth/did-einstein-really-fail-math.htm"
+     ]
+    },
+    {
+     "affirmation": "« Galilée a inventé le télescope. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question37.html",
+      "https://www.skyatnightmagazine.com/space-science/who-invented-the-telescope",
+      "https://www.cabinet.ox.ac.uk/telescope"
+     ]
+    },
+    {
+     "affirmation": "« Marie Curie a reçu deux prix Nobel, dans deux sciences différentes. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.britannica.com/question/What-awards-did-Marie-Curie-win",
+      "https://lshtm.ac.uk/node/109166",
+      "https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts"
+     ]
+    },
+    {
+     "affirmation": "« Darwin a fait le tour du monde en bateau. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.amnh.org/exhibitions/darwin/trip/five.php",
+      "https://www.nationalgeographic.com/history/history-magazine/article/darwin-voyage-beagle-first-only-trip-around-world-scientific-revolution",
+      "https://media.nationalarchives.gov.uk/index.php/charles-darwin-and-the-beagle"
+     ]
+    }
+   ],
+   "prochain": "« Les autruches cachent leur tête dans le sable. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/79bd3172832f5a1ea15045fa86f86ea47f958121/vrai_ou_faux_15_savants.mp4",
+   "publication": "2026-12-02T18:00:00+01:00",
+   "metricool_id": "442685023",
+   "metricool_uuid": "-3589817185600189654"
+  },
+  {
+   "numero": 16,
+   "slug": "animaux2",
+   "titre": "4 IDÉES REÇUES SUR LES ANIMAUX",
+   "theme": "les animaux (suite)",
+   "idees": [
+    {
+     "affirmation": "« Les autruches cachent leur tête dans le sable. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://livescience.com/animals/birds/do-ostriches-really-bury-their-heads-in-the-sand",
+      "https://kids.nationalgeographic.com/nature/article/animal-myths-busted",
+      "https://www.mcgill.ca/oss/article/did-you-know/ostriches-their-heads-sand"
+     ]
+    },
+    {
+     "affirmation": "« Les éléphants ne peuvent pas sauter. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-can-elephants-jump-180957921/",
+      "https://livescience.com/54606-why-elephants-cannot-jump.html"
+     ]
+    },
+    {
+     "affirmation": "« Le chameau garde de l'eau dans sa bosse. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.britannica.com/story/do-camels-store-water-in-their-humps",
+      "https://www.loc.gov/everyday-mysteries/zoology/item/how-much-water-does-a-camels-hump-hold/",
+      "https://www.worldwildlife.org/stories/what-do-camels-store-in-their-humps-and-other-camel-superpowers"
+     ]
+    },
+    {
+     "affirmation": "« Les koalas ont des empreintes digitales presque identiques aux nôtres. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.pbs.org/wgbh/nova/article/koala-fingerprints",
+      "https://www.livescience.com/14007-koalas-human-fingerprints.html"
+     ]
+    }
+   ],
+   "prochain": "« Au Moyen Âge, on croyait que la Terre était plate. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/cc5edb192ddb874b55730578935d40a42248da6a/vrai_ou_faux_16_animaux2.mp4",
+   "publication": "2026-12-05T18:00:00+01:00",
+   "metricool_id": "447228493",
+   "metricool_uuid": "7442722333587689463"
+  },
+  {
+   "numero": 17,
+   "slug": "moyenage",
+   "titre": "4 IDÉES REÇUES SUR LE MOYEN ÂGE",
+   "theme": "le Moyen Âge",
+   "idees": [
+    {
+     "affirmation": "« Au Moyen Âge, on croyait que la Terre était plate. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.historytoday.com/archive/inventing-flat-earth",
+      "https://dhayton.haverford.edu/blog/2014/12/02/washington-irvings-columbus-and-the-flat-earth/",
+      "https://www.medievalists.net/2023/05/the-myth-of-the-flat-earth/"
+     ]
+    },
+    {
+     "affirmation": "« Des Vikings ont mis le pied en Amérique avant Christophe Colomb. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.cbsnews.com/news/vikings-north-america-470-years-before-christopher-columbus",
+      "https://www.npr.org/2021/10/21/1047797376/researchers-discovered-the-date-vikings-arrived-in-canada",
+      "https://www.rug.nl/news/2021/10/europeans-in-the-americas-1000-years-ago"
+     ]
+    },
+    {
+     "affirmation": "« Les lunettes de vue ont été inventées au Moyen Âge. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.cabinet.ox.ac.uk/node/10901",
+      "https://sites.utexas.edu/ransomcentermagazine/2012/04/17/medieval-spectacles/"
+     ]
+    },
+    {
+     "affirmation": "« Les chevaliers en armure devaient être hissés à cheval avec une grue. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.metmuseum.org/toah/hd/aams/hd_aams.htm",
+      "https://www.smithsonianmag.com/smart-news/study-shows-knights-were-pretty-spry-their-suits-armor-180959699/"
+     ]
+    }
+   ],
+   "prochain": "« Un chewing-gum avalé reste 7 ans dans l'estomac. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/f4fd66d7948a0030b5b261759b4ffc10e9546a72/vrai_ou_faux_17_moyenage.mp4",
+   "publication": "2026-12-09T18:00:00+01:00",
+   "metricool_id": "452061607",
+   "metricool_uuid": "4413195686191188832"
+  },
+  {
+   "numero": 18,
+   "slug": "corps2",
+   "titre": "4 IDÉES REÇUES SUR LE CORPS HUMAIN",
+   "theme": "le corps humain (suite)",
+   "idees": [
+    {
+     "affirmation": "« Un chewing-gum avalé reste 7 ans dans l'estomac. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.mayoclinic.org/digestive-system/expert-answers/faq-20058446",
+      "https://www.dukehealth.org/blog/myth-or-fact-it-takes-seven-years-digest-chewing-gum",
+      "https://health.clevelandclinic.org/what-happens-when-you-swallow-gum"
+     ]
+    },
+    {
+     "affirmation": "« On est plus grand le matin que le soir. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.manchester.ac.uk/discover/news/back-pain-link-to-24-hour-body-clock-revealed/",
+      "https://mechse.illinois.edu/news/blogs/how-get-taller-any-age",
+      "https://www.nzherald.co.nz/nz/ithe-big-questioni-people-are-taller-in-the-morning/Z6M4RQSTPCJH6RRTA5XPP4AVI4"
+     ]
+    },
+    {
+     "affirmation": "« Chaque zone de la langue ne perçoit qu'un seul goût. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.livescience.com/7113-tongue-map-tasteless-myth-debunked.html",
+      "https://www.smithsonianmag.com/arts-culture/neat-and-tidy-map-tastes-on-tongue-you-learned-school-all-wrong-180963407/",
+      "https://www.mcgill.ca/oss/node/11820"
+     ]
+    },
+    {
+     "affirmation": "« On a à peu près autant de poils qu'un chimpanzé. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6289065",
+      "https://www.discovermagazine.com/what-happened-when-humans-became-hairless-41030"
+     ]
+    }
+   ],
+   "prochain": "« Le verre des vieilles fenêtres a coulé vers le bas. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/e43ebedea5f65ed95d8fd3df2d8b5f08d24dfa68/vrai_ou_faux_18_corps2.mp4",
+   "publication": "2026-12-12T18:00:00+01:00",
+   "metricool_id": "457248705",
+   "metricool_uuid": "-6517732637437771242"
+  },
+  {
+   "numero": 19,
+   "slug": "physique",
+   "titre": "4 IDÉES REÇUES SUR LA PHYSIQUE",
+   "theme": "la physique du quotidien",
+   "idees": [
+    {
+     "affirmation": "« Le verre des vieilles fenêtres a coulé vers le bas. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.scientificamerican.com/article/fact-fiction-glass-liquid/",
+      "https://www.psu.edu/news/research/story/researcher-uses-westminster-abbey-windows-shine-light-glass-myth",
+      "https://ceramics.org/news/glass-viscosity-calculations-definitively-debunk-the-myth-of-observable-flow-in-medieval-windows/",
+      "https://oldblog.cmog.org/?p=7689",
+      "https://www.doitpoms.ac.uk/tlplib/glass-transition/myth.php"
+     ]
+    },
+    {
+     "affirmation": "« L'eau bout toujours à 100 °C. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://britannica.com/question/When-does-water-boil",
+      "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_%28CK-12%29/13%3A_States_of_Matter/13.09%3A_Boiling",
+      "https://hyperphysics.gsu.edu/hbase/Kinetic/vappre.html"
+     ]
+    },
+    {
+     "affirmation": "« Le verre est fabriqué avec du sable. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.britannica.com/topic/glass",
+      "https://libanswers.cmog.org/faq/143798",
+      "https://www.corning.com/worldwide/en/innovation/materials-science/glass/how-glass-made.html"
+     ]
+    },
+    {
+     "affirmation": "« Dans le vide, une plume et un marteau tombent à la même vitesse. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html",
+      "https://science.nasa.gov/image-article/apod-2011-november-1-hammer-versus-feather-on-the-moon/",
+      "https://www.sfu.ca/phys/demos/demoindex/mechanics/mech1c/coin_and_feather.html"
+     ]
+    }
+   ],
+   "prochain": "« Le sang est bleu dans les veines. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/1c007fc73427740da49ad1a966ff4074b3a5518c/vrai_ou_faux_19_physique.mp4",
+   "publication": "2026-12-16T18:00:00+01:00",
+   "metricool_id": "461918514",
+   "metricool_uuid": "3132974396741995851"
+  },
+  {
+   "numero": 20,
+   "slug": "couleurs",
+   "titre": "4 IDÉES REÇUES SUR LES COULEURS",
+   "theme": "les couleurs",
+   "idees": [
+    {
+     "affirmation": "« Le sang est bleu dans les veines. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.wtamu.edu/~cbaird/sq/2012/12/18/why-are-veins-blue/",
+      "https://www.livescience.com/32212-if-blood-is-red-why-are-veins-blue.html",
+      "https://health.clevelandclinic.org/what-color-is-blood/amp"
+     ]
+    },
+    {
+     "affirmation": "« Sous sa fourrure, l'ours polaire a la peau noire. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://polarbearsinternational.org/news-media/articles/why-polar-bears-have-black-skin",
+      "https://education.nationalgeographic.org/resource/animals-101-polar-bears/",
+      "https://www.sciencefocus.com/polar-bears-arent-actually-white-heres-why"
+     ]
+    },
+    {
+     "affirmation": "« La lumière blanche contient toutes les couleurs de l'arc-en-ciel. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://micro.magnet.fsu.edu/primer/java/scienceopticsu/newton",
+      "https://www.nsta.org/science-teacher/science-teacher-novemberdecember-2020/newtons-prisms",
+      "https://animations.physics.unsw.edu.au/jw/light/Newtons-prisms.htm"
+     ]
+    },
+    {
+     "affirmation": "« Les chiens voient en noir et blanc. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.scientificamerican.com/article/what-colors-do-dogs-see/",
+      "https://www.akc.org/expert-advice/health/are-dogs-color-blind/",
+      "https://www.snopes.com/fact-check/dog-eyesight-shades-blue-yellow/"
+     ]
+    }
+   ],
+   "prochain": "« Le cœur s'arrête quand on éternue. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/7cb73de8f03e567d002bc9558436b3d296db885b/vrai_ou_faux_20_couleurs.mp4",
+   "publication": "2026-12-19T18:00:00+01:00",
+   "metricool_id": "467137157",
+   "metricool_uuid": "-5848090561379808393"
+  },
+  {
+   "numero": 21,
+   "slug": "reflexes",
+   "titre": "4 IDÉES REÇUES SUR NOS RÉFLEXES",
+   "theme": "nos réflexes",
+   "idees": [
+    {
+     "affirmation": "« Le cœur s'arrête quand on éternue. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://health.clevelandclinic.org/does-your-heart-stop-when-you-sneeze/",
+      "https://www.livescience.com/32306-does-your-heart-really-stop-when-you-sneeze.html",
+      "https://www.medicalnewstoday.com/articles/does-your-heart-stop-when-you-sneeze"
+     ]
+    },
+    {
+     "affirmation": "« Bâiller, c'est contagieux. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.nottingham.ac.uk/news/pressreleases/2017/august/yawning-why-is-it-so-contagious-and-why-should-it-matter.aspx",
+      "https://www.nationalgeographic.com/science/article/111213-contagious-yawning-health-science-empathy-evolution",
+      "https://www.pbs.org/newshour/amp/science/why-are-yawns-contagious-we-asked-a-scientist"
+     ]
+    },
+    {
+     "affirmation": "« Dans le bain, les doigts se fripent parce que la peau gonfle d'eau. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/",
+      "https://www.the-scientist.com/the-science-behind-pruney-fingers-71410",
+      "https://www.popsci.com/science/why-do-fingers-wrinkle-in-water/"
+     ]
+    },
+    {
+     "affirmation": "« La chair de poule nous vient de nos ancêtres poilus. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://scientificamerican.com/article/why-do-humans-get-goosebu/",
+      "https://www.livescience.com/32349-what-causes-goose-bumps.html"
+     ]
+    }
+   ],
+   "prochain": "« La face cachée de la Lune est toujours dans le noir. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/b59a7dc84f3a7d33ea07b14452332cc753092226/vrai_ou_faux_21_reflexes.mp4",
+   "publication": "2026-12-23T18:00:00+01:00",
+   "metricool_id": "472306166",
+   "metricool_uuid": "793932412935293286"
+  },
+  {
+   "numero": 22,
+   "slug": "lune",
+   "titre": "4 IDÉES REÇUES SUR LA LUNE",
+   "theme": "la Lune",
+   "idees": [
+    {
+     "affirmation": "« La face cachée de la Lune est toujours dans le noir. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/dark_side.html",
+      "https://svs.gsfc.nasa.gov/14992",
+      "https://www.skyatnightmagazine.com/space-science/dark-side-of-the-moon",
+      "https://www.pbs.org/newshour/science/never-see-far-side-moon"
+     ]
+    },
+    {
+     "affirmation": "« La Lune s'éloigne de la Terre un peu plus chaque année. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/",
+      "https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html",
+      "https://www.space.com/astronomy/moon/the-moon-is-getting-slightly-farther-away-from-the-earth-each-year-a-physicist-explains-why"
+     ]
+    },
+    {
+     "affirmation": "« La Lune tourne sur elle-même. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.space.com/24871-does-the-moon-rotate.html",
+      "https://www.livescience.com/does-moon-rotate.html"
+     ]
+    },
+    {
+     "affirmation": "« La Lune est plus grosse quand elle est près de l'horizon. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://science.nasa.gov/earth/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/",
+      "https://www.scientificamerican.com/article/why-does-the-moon-look-bigger-near-the-horizon/",
+      "https://astronomy.com/news/observing/2022/05/no-the-moon-is-not-really-bigger-when-near-the-horizon",
+      "https://www.nationalgeographic.com/science/article/moon-illusion-explained-horizon-size-supermoon-space-science"
+     ]
+    }
+   ],
+   "prochain": "« Le ciel est bleu parce qu'il reflète la mer. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c25c0f2129623a14d751291208eab44b2beb00d0/vrai_ou_faux_22_lune.mp4",
+   "publication": "2026-12-26T18:00:00+01:00",
+   "metricool_id": "477972303",
+   "metricool_uuid": "8155111263527651720"
+  },
+  {
+   "numero": 23,
+   "slug": "ciel",
+   "titre": "4 IDÉES REÇUES SUR LE CIEL",
+   "theme": "le ciel",
+   "idees": [
+    {
+     "affirmation": "« Le ciel est bleu parce qu'il reflète la mer. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue",
+      "https://www.mcgill.ca/oss/node/8097",
+      "https://bigthink.com/starts-with-a-bang/why-sky-ocean-blue/"
+     ]
+    },
+    {
+     "affirmation": "« Sur Mars, le coucher de soleil est bleu. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://svs.gsfc.nasa.gov/11875",
+      "https://www.csmonitor.com/Science/2015/0511/A-blue-sunset-on-the-Red-Planet-animation",
+      "https://www.rmg.co.uk/stories/space-astronomy/why-sky-blue"
+     ]
+    },
+    {
+     "affirmation": "« L'étoile du Berger est une étoile. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.futura-sciences.com/sciences/definitions/venus-etoile-berger-4354/",
+      "https://www.cite-sciences.fr/fileadmin/fileadmin_CSI/fichiers/vous-etes/enseignant/Documents-pedagogiques/_documents/Ressources-en-ligne/5.Venus.pdf",
+      "https://cnes.fr/node/252"
+     ]
+    },
+    {
+     "affirmation": "« Si les étoiles scintillent, c'est à cause de notre atmosphère. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.scientificamerican.com/article/why-do-stars-twinkle/",
+      "https://earthsky.org/astronomy-essentials/why-dont-planets-twinkle-as-stars-do/",
+      "https://news.wisc.edu/curiosities-why-do-stars-appear-to-twinkle-in-the-night-sky",
+      "https://www.skyatnightmagazine.com/space-science/why-do-stars-twinkle"
+     ]
+    }
+   ],
+   "prochain": "« À la même température, le métal est plus froid que le bois. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/9ca434aea5f971aa7ca11ca8ae1db2caa6ee2411/vrai_ou_faux_23_ciel.mp4",
+   "publication": "2026-12-30T18:00:00+01:00",
+   "metricool_id": "483717153",
+   "metricool_uuid": "-4529625464700386975"
+  },
+  {
+   "numero": 24,
+   "slug": "chaudfroid",
+   "titre": "4 IDÉES REÇUES SUR LE FROID",
+   "theme": "le froid",
+   "idees": [
+    {
+     "affirmation": "« À la même température, le métal est plus froid que le bois. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://van.physics.illinois.edu/ask/listing/1829",
+      "https://hyperphysics.gsu.edu/hbase/thermo/woodmet.html",
+      "https://www.iflscience.com/why-does-metal-feel-colder-than-wood-even-when-its-actually-the-same-temperature-76819"
+     ]
+    },
+    {
+     "affirmation": "« La glace flotte parce qu'elle est moins dense que l'eau. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.usgs.gov/water-science-school/science/water-density",
+      "https://www.sciencefocus.com/science/why-does-ice-float-on-water",
+      "https://www.livescience.com/chemistry/why-does-ice-float",
+      "https://www.usgs.gov/media/images/ninety-percent-iceberg-below-waterline"
+     ]
+    },
+    {
+     "affirmation": "« Il existe une température la plus froide possible. »",
+     "verdict": "VRAI",
+     "sources": [
+      "https://www.snexplores.org/blog/scientists-say/scientists-say-absolute-zero",
+      "https://www.nbcnews.com/mach/science/what-absolute-zero-ncna936581",
+      "https://www.smithsonianmag.com/science-nature/absolute-zero-13930448/"
+     ]
+    },
+    {
+     "affirmation": "« Les animaux à sang froid ont le sang froid. »",
+     "verdict": "FAUX",
+     "sources": [
+      "https://www.ifaw.org/international/journal/cold-blooded-animals",
+      "https://tpwd.texas.gov/publications/nonpwdpubs/young_naturalist/animals/warm_and_cold_blooded_animals/",
+      "https://www.sciencelearn.org.nz/videos/620-cold-blooded"
+     ]
+    }
+   ],
+   "prochain": "« Nos ancêtres ont croisé des dinosaures. »",
+   "statut": "programmé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c43b76da0d913d8feef7e8620e223779520c5255/vrai_ou_faux_24_chaudfroid.mp4",
+   "publication": "2027-01-02T18:00:00+01:00",
+   "metricool_id": "495546698",
+   "metricool_uuid": "-3779521761468201667"
+  }
+ ]
 }
