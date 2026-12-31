@@ -194,6 +194,9 @@ Règles qui passent avant la richesse (relues plan par plan le 31/12/2026) :
 - « une masse compacte » reste entière jusqu'au mot « séparés » ;
 - **même nombre, même taille, même vol des deux côtés** (`Ornements` et `lampes_communes()` sont faits en miroir) ;
 - `Lambeaux.poser` et `Graines.poser` reçoivent le temps **du plan**, pas du film : sinon le vent les a déjà emportés hors de l'image ;
+- sur un ciel clair, une lumière ajoutée ne se voit pas : `plein=True` (`Rubans`, `Jaillissement`, `envol`) pose de la matière opaque au lieu de lumière ;
+- **rien ne surgit en une image** : un astre se lève derrière la dune, une clarté monte en quelques images (`min(w * 7, 1)`). Le ciel en accéléré du `Desert` passe un jour en 1,2 s au plus vite : plus rapide, il clignote.
+  Après chaque fabrication, `a_coups` (dans `fabrication.py`) écrit « À REGARDER : saut d'une image à … » : ouvrir l'image, garder si c'est voulu (flamme soufflée, lampe qu'on allume), corriger sinon ;
 - ne pas nommer un attribut `self.to`, `self.tn`, `self.p` dans une `PorteMonde` : la classe mère s'en sert.
 
 Pièges constatés : un voile de sous-titres assombrit un seul des deux livres posés côte à côte (`force_st = .40`, ou les livres sous y = 1250) ; un nuage ou une étoile de décor avant son heure ; deux plans

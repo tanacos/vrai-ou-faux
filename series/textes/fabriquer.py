@@ -152,7 +152,10 @@ def cmd_tout_film(ep_dir):
     ok = all(x["ok"] for x in checks)
     for x in checks:
         log(("OK   " if x["ok"] else "ÉCHEC"), f"{x['controle']} : {x['detail']}")
-    rapport.update(statut="conforme" if ok else "contrôle qualité en échec", controles=checks, duree_video=f.DUR, plans=len(f.plans), bande_son=son,
+    sauts = FB.a_coups(mp4, f)
+    for t, nom, e, m_ in sauts:                                                      # élément qui surgit, éclair : regarder l'image, corriger si ce n'est pas voulu
+        log(f"À REGARDER : saut d'une image à {t:.2f} s, plan « {nom} » (écart {e} contre {m_} autour)")
+    rapport.update(statut="conforme" if ok else "contrôle qualité en échec", controles=checks, duree_video=f.DUR, plans=len(f.plans), bande_son=son, sauts_a_regarder=sauts,
                    voix=dict(duree_prise=ch["duree_prise"], duree_montee=ch["duree"], alignement=ch["taux_alignement"], tempo=c["voix"].get("tempo", 1.0)),
                    fin=time.strftime("%Y-%m-%d %H:%M:%S"), duree_fabrication_s=round(time.time() - t0))
     json.dump(rapport, open(os.path.join(out, "rapport.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=float)

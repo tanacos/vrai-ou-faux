@@ -378,6 +378,9 @@ class Fragment(Plan):
         self.fd = G.anneau_roche(-900, -900, 4, 4, 9, "6A4430", "2E1A12", lisere=None, w=1300, h=2200)
         self.la = G.Lanterne()
         self.po = Poussieres(200, 31, (1, .82, .54), 2.3, 100, 1800, (4, -8), (.4, 2.2))
+        self.sol = bande(1500, 40, 460, 1650, 2.0, 18, 9, 2.0, "colline", "9A6844", "2E1A10", x=540, bord=("FFC88A", .5, 3))          # au pied du fragment, ce qui l'entourait dans la grotte
+        self.ob = [(G.jarre(440, "B87A4A", "5A321E"), 214, 1760, .74, 0), (G.jarre(520), 60, 1850, .94, 0), (G.jarre(480, "D29A66", "70422A", False), 1004, 1838, .98, 0),
+                   (G.rouleau(430), 500, 1780, .80, -.03), (G.rouleau(380, "DDBE88", "8E6236"), 716, 1826, .86, .04)]
         q, m = 3, [b for b in self.bo if b[0] == 3][0]                               # le mot « ténèbres » : c'est par là qu'on entre
         self.cx, self.cy = (m[2] + m[4]) / 2, (m[3] + m[5]) / 2
         del q
@@ -406,6 +409,10 @@ class Fragment(Plan):
         h, w = self.par.shape[:2]
         poser_libre(img, self.par, x, y, z, rot, ax=cx / w, ay=cy / h)
         poser_libre(img, self.enc, x, y, z, rot, ax=cx / w, ay=cy / h)
+        if e < .45:                                                                      # les jarres et les rouleaux quittent le champ quand on entre dans l'encre
+            self.sol.poser(img, Camera(z=.05 * v / d), dy=2200 * e)
+            for o_, ox, oy, k_, r_ in self.ob:
+                o_.poser(img, 540 + (ox - 540) * (1 + 3 * e), oy + 2200 * e, k_ * (1 + .05 * v / d + 2 * e), r_)
         lu = pas(self.t0 + .3, self.th + 1.6, t)                                      # la lumière lit de droite à gauche, puis descend
         lx, ly = mix(960, 480, doux(sat(lu * 1.15))), mix(430, 520, lu)
         mt = pas(self.tl - .1, self.te, t)
@@ -414,7 +421,8 @@ class Fragment(Plan):
         sw = 70 * math.sin(t * 1.9 - .5)                                              # la tache de lumière se balance avec la lanterne
         f = G.vacille(t)
         K.ombres_lanterne(img, lx, ly - 60, ang, t, .22 * (1 - ex))
-        G.eclairer(img, [(lx + sw - 170 * lu * (1 - mt), ly + 260 + 120 * lu, mix(430, 860, mt), "FFD29A", (1.22 + .05 * mt) * f), (540, 960, 900, "FFBC80", .24 + .42 * mt), (80, 1500, 700, "5470C0", .22)], (.075, .080, .120))
+        G.eclairer(img, [(lx + sw - 170 * lu * (1 - mt), ly + 260 + 120 * lu, mix(430, 860, mt), "FFD29A", (1.22 + .05 * mt) * f), (540, 960, 900, "FFBC80", .24 + .42 * mt), (80, 1500, 700, "5470C0", .22),
+                         (540 + .62 * (lx + sw - 540), 1740, 540, "FFB070", .62 * f)], (.075, .080, .120))                       # la lumière descend jusqu'aux jarres et les balaie
         if e < .3:                                                                       # chaque mot éclairé garde un instant sa poussière d'or
             K.trainee(img, lambda q: (self.lecture(q)[0], self.lecture(q)[1]), t, 46, 1.3, ("FFD070", "FFF0C0", "FF9A40"), 2.6, (0, 46), 190, .95 * (1 - ex), 5, self.t0 + .4, self.te)
         # l'encre s'illumine au passage
@@ -430,7 +438,7 @@ class Fragment(Plan):
             poser_libre(c, g, x, y, z, rot, 1, 1, ax=cx / w, ay=cy / h)
             gx, gy = G._g8()
             m = cv2.resize(np.exp(-(((gx - lx + 170 * lu) / 210) ** 2 + ((gy - ly - 300) / 300) ** 2)).astype(np.float32), (W, H))
-            img += c * (m * .42 * (1 - mt))[..., None]
+            img += c * (m * .13 * (1 - mt))[..., None]                                      # à peine : une encre dorée sur une peau dorée ne se lit plus
         self.la.poser(img, lx, ly - 300 + 20 * mt - 700 * e, .64 + .1 * mt, ang, t, 1, .7)
         eclat(img, .76, .42)
         self.po.poser(img, Camera(z=.1 * v / d), t, .9)
@@ -1670,7 +1678,7 @@ class Plongee(Jour):
             self.ec[k].poser(img, t, self.tp - .02 + .10 * k, 240, 840, 1010, 1.05, 1050, .95, 1500)
         w = (t - self.tp - .10) / .9
         if 0 < w < 1:                                                                   # l'éclaboussure du plongeon
-            halo(img, 540, 900, 900, "F4FFFF", .75 * (1 - w) ** 1.5)
+            halo(img, 540, 900, 900, "F4FFFF", .75 * (1 - w) ** 1.5 * min(w * 7, 1))          # elle monte en quelques images : pas d'éclair
         eclat(img, .84, .36)
         return img
 
@@ -1886,6 +1894,9 @@ class Empreintes(Plan):
         self.pm = K.Palmes("5A2A22", "2A1210", 5, ("FFC890", .55, 3), 3, 700)
         self.ru, self.sb = K.Rubans(8, 800, 1800, 51, 1.3), B.Meteo("sable", 300, 6)
         self.pp = K.Papillons(2, 9, (("FFF0C8", "F2A24A"), ("C8E8FF", "5A8AD0")))
+        self.to = K.Touffes(22, 1975, (.98, 1.4), 61, "9A6A34", "3E2212", (90, 280), (.62, 1.0), bord=("FFE0A0", .6, 2.5), etage=170)          # des oyats de chaque côté, le milieu reste aux pas
+        self.to.q = [((x * .17 - 90) if i % 2 else (W + 90 - x * .17), y, z, k, e, p) for i, (x, y, z, k, e, p) in enumerate(self.to.q)]
+        self.ro = [(K.roche(a, g, "B8804E", "5A3420", ("FFE6B8", .7, 3)), x, y) for a, g, x, y in ((120, 3, 10, 1660), (70, 8, 92, 1742), (110, 12, 1076, 1690), (62, 17, 1000, 1768))]
         self.vl = G.OiseauHaut(30, ("7A3A30", "52262A"), ("8A4636", "5E2C2C"), None, 12, "8A4A38", ("FFE0B0", .5, 2), .9)
 
     def image(self, t):
@@ -1944,6 +1955,9 @@ class Empreintes(Plan):
                 for sx_ in (1, -1):
                     poser_libre(img, im, X, Y_, s, .22 * math.sin(1.9 * t), sat((t - self.th + .2) * 3), ax=.05, ay=.52, sx=sx_ * (.18 + .82 * b))
                 poser_libre(img, self.pp.corps, X, Y_, s * .8, .22 * math.sin(1.9 * t), sat((t - self.th + .2) * 3))
+        for tex, x, y in self.ro:
+            poser_libre(img, tex, x + 16 * u * (1 if x > 540 else -1), y + 30 * u, 1.0 + .10 * u, 0, 1, ax=.5, ay=.88)
+        self.to.poser(img, Camera(x=0, z=.06 * u), t, 1)
         self.pm.poser(img, t, -40, 90, 1, .84, base=.42)
         self.pm.poser(img, t + 2, W + 40, 40, -1, .70, base=.40)
         eclat(img, .82, .42)
@@ -2132,14 +2146,14 @@ class Desert(Plan):
     def phase(self, t):
         """Le jour part doucement, le temps s'emballe, puis s'arrête sur une nuit bleue."""
         w = sat((t - self.t0 + .3) / (self.t1 - self.t0 + .3))
-        return .10 + 3.62 * doux(w)
+        return .10 + 2.62 * doux(w)                                                     # plus vite, le ciel clignoterait
 
     def image(self, t):
         p = self.phase(t)
         q = p % 1.0
         v = t - self.t0
         img = fond(cles(self.ck, q))
-        nuit = pas(.48, .60, q) * (1 - pas(.84, .97, q))
+        nuit = pas(.46, .62, q) * (1 - pas(.82, .98, q))
         jour = 1 - nuit
         cam = Camera(x=70 * v, y=10 * math.sin(t * .7), z=.05 * self.u(t))
         self.et.poser(img, Camera(rot=-.5 * p, cy=1200), t, nuit)
@@ -2150,11 +2164,12 @@ class Desert(Plan):
         yh = 1000
         for tex, c, d0, f in ((self.so, "FFD890", 0.0, jour), (self.lu, "B8D0FF", .5, nuit)):
             a = ((q - d0) % 1.0) / .5                                                   # 0 lever, 1 coucher
-            if a < 1.05 and f > .02:
-                x, y = 60 + 960 * a, yh + 60 - 640 * math.sin(math.pi * a)
-                halo(img, x, y, 420, c, .75 * f)
+            e = pas(0, .16, a) * pas(1.02, .86, a)                                      # ils montent et descendent derrière la dune : ni disque ni clarté qui surgit
+            if a < 1.02 and f > .02:
+                x, y = 60 + 960 * a, yh + 60 - 640 * math.sin(math.pi * a) + 130 * (1 - e)
+                halo(img, x, y, 420, c, .75 * f * e)
                 poser_libre(img, tex, x, y, 1, .3 * t if d0 == 0 else -.2, f)
-        bleu = pas(2.6, 3.6, p)                                                          # l'or tourne au bleu
+        bleu = pas(1.6, 2.6, p)                                                          # l'or tourne au bleu
         g = mix(mix(np.float32((1.0, .94, .86)), np.float32((.34, .44, .86)), nuit), np.float32((.36, .56, .98)), bleu * nuit)
         for k, b in enumerate(self.b[:3]):
             b.poser(img, cam, dy=0, teinte=tuple(g * (1.04 - .02 * k)))
@@ -2474,8 +2489,20 @@ class PorteSept(G.PorteMonde):
 
     def monde(self, t):
         u = self.u(t)
-        lampes = pas(self.t6 - .05, self.t6 + .30, t)
-        return self.m.image(t, Camera(x=-20 + 40 * u, y=60 - 70 * u, z=.16 * u), (t - self.to + .10) / 1.6, sat((t - self.to - .10) / 1.5), lampes, self.t6)
+        cam = Camera(x=-20 + 40 * u, y=60 - 70 * u, z=.16 * u)
+        img = self.m.image(t, cam, (t - self.to + .10) / 1.6, sat((t - self.to - .10) / 1.5), 0, self.t6)
+        a, v = pas(self.t6 - .05, self.t6 + .22, t), max(t - self.t6, 0)
+        if a > 0:                                                                          # six lampes s'allument ensemble : des étoiles d'or nettes dans une clarté douce, pour qu'on les compte
+            e = ressort(v / .55) if v < 1.2 else 1
+            for k in range(6):
+                q = math.pi + math.pi * (k + .5) / 6
+                X, Y_, _ = cam.point(540 + 452 * math.cos(q), 1130 + 470 * math.sin(q), 5)
+                b = 1 + .08 * math.sin(5 * t + 1.9 * k)
+                halo(img, X, Y_, 118 * e, "FFB850", .46 * a * b)
+                poser_libre(img, self.m.lampe, X, Y_, 1.70 * e, .5 * t + k, a, teinte=(1.0, .84, .50))
+                poser_libre(img, self.m.lampe, X, Y_, .95 * e, .5 * t + k + .39, a)
+                K.trainee(img, lambda p, X=X, Y_=Y_: (X, Y_), t, 90, .9, ("FFE6A8", "FFFFFF", "FFC060"), 2.6, (0, 40), 150, .95 * a, 170 + k, self.t6 - .02, self.t6 + .16)      # une gerbe à l'allumage
+        return img
 
     def textes(self, img, t):
         reference(img, t, self.to + .55 * self.duree_ouverture, "Sourate 7, verset 54", t1=self.t1 + .1, accent=TURQUOISE)
@@ -3386,15 +3413,10 @@ class Enigme2(Plan):
                     on *= 1 - .82 * pas(self.t6 - .25, self.t6 + .10, t) * (1 - pas(self.t8 - .10 + .10 * (i - 6), self.t8 + .20 + .10 * (i - 6), t))
                 des = doux((t - self.t0 - .05 * i + .2) / 1.1)                            # elles descendent d'abord, éteintes
                 L.append((self.X[i] + self.balance(i, t), mix(-330, (672, 632, 672)[self.G_.index(g)] + 16 * (j % 2), des), on, i))
-        self.la.chaines_et_reflets(img, [(x, y, 1, .30 * on, i) for x, y, on, i in L], t)
+        A = self.compte(8, t, self.tk[2] + .5, self.t6 - .2) + self.compte(6, t, self.t6 - .2, self.t8 + .3) + self.compte(8, t, self.t8 + .5, self.t1 + 2)
+        self.la.chaines_et_reflets(img, [(x, y - 24 * A[i], 1, .30 * on, i) for x, y, on, i in L], t)
         for x, y, on, i in L:
-            self.la.poser(img, x, y, t, on, .76, 1, i)
-        if t < self.t6 - .2:
-            self.onde(img, [(x, y) for x, y, _, _ in L], t, self.tk[2] + .5)
-        elif t > self.t8 + .5:
-            self.onde(img, [(x, y) for x, y, _, _ in L], t, self.t8 + .5)
-        else:
-            self.onde(img, [(x, y) for x, y, _, _ in L[:6]], t, self.t6 - .2)
+            self.lampe(img, x, y, t, on, i, A[i])
         for g, tk in zip(self.G_, self.tk):                                               # chaque groupe qui s'allume jette une gerbe
             for i in g:
                 K.trainee(img, lambda q, i=i: (self.X[i], 790), t, 150, 1.2, ("FFE6A8", "FFFFFF", "FFC060"), 2.8, (0, 60), 130, .95, 140 + i, tk + .09 * (i - g[0]), tk + .09 * (i - g[0]) + .22)
@@ -3409,15 +3431,25 @@ class Enigme2(Plan):
         return 6 * math.sin(t * (1.15 + .06 * i) + 1.7 * i)
 
     @staticmethod
-    def onde(img, P, t, t0):
-        """Une lueur passe de lampe en lampe, de la première à la dernière : l'œil les compte."""
-        if t > t0:
-            n = len(P)
-            c = ((t - t0) / 2.6 % 1) * (n + 2.5) - 1
-            for i, (x, y) in enumerate(P):
-                a = math.exp(-((c - i) / .75) ** 2)
-                if a > .02:
-                    halo(img, x, y + 130, 185, "FFE6A0", .75 * a)
+    def compte(n, t, t0, t1):
+        """Une vague passe de lampe en lampe, de la première à la n-ième : l'œil les compte. Part de chacune des huit lampes, 0 à 1."""
+        i = np.arange(8)
+        if not t0 < t < t1:
+            return np.zeros(8)
+        c = ((t - t0) / 2.6 % 1) * (n + 3.6) - 1.6
+        return np.exp(-((c - i) / .70) ** 2) * (i < n) * (1 - pas(t1 - .25, t1, t))
+
+    def lampe(self, img, x, y, t, on, i, a=0.0, ech=.76, op=1.0):
+        """Une lampe allumée sans noyer ses voisines : clarté douce, cœur net. a : la vague qui compte passe par elle, elle se soulève et brille un peu plus."""
+        r, f, e = .035 * math.sin(t * 1.3 + 1.7 * i), 1 + .06 * math.sin(t * 7 + 3 * i), ech * (1 + .09 * a)
+        y = y - 24 * a
+        fx, fy = x - 170 * e * math.sin(r), y + 170 * e
+        if on > 0:
+            halo(img, fx, fy, (165 + 30 * a) * e, "FFC860", (.34 + .16 * a) * on * f * op)
+        g = mix(np.float32((.44, .56, .82)), np.float32((1.06, 1.0, .88)) * (1 + .12 * a), on)
+        poser_libre(img, self.la.v, x, y, e, r, op, teinte=tuple(g), ax=.5, ay=4 / 300)
+        if on > 0:
+            halo(img, fx, fy, 60 * e, "FFF0C4", (.68 + .22 * a) * on * f * op)
 
     def comptes(self, img, t):
         """Le nombre de lampes de chaque groupe."""
@@ -3594,21 +3626,19 @@ class Calcul(Enigme2):
         X6 = [140 + 160 * k for k in range(6)]
         cad = pas(self.tc - .9, self.tc - .4, t) * (1 - r)
         if cad > .01:
-            poser_libre(img, self.cadre, 554, 772, .86, 0, cad)
+            poser_libre(img, self.cadre, 554, 756, .86, 0, cad)
         L = [(mix(self.X[i], X6[i - 2], r) + self.balance(i, t), mix((632 if i < 6 else 672) + 16 * (i % 2), 672, r), i) for i in (2, 3, 4, 5, 6, 7)]
-        self.la.chaines_et_reflets(img, [(x, y, 1, .30, i) for x, y, i in L] + [(self.X[i], 672 + 16 * (i % 2), 1 - pas(0, .12, m), 0, i) for i in (0, 1)], t)
+        A = np.roll(self.compte(6, t, self.tp + 1.5, self.t1 + 2), 2)                      # les six qui restent portent les numéros 2 à 7
+        A[2:4] = np.maximum(A[2:4], math.exp(-max(t - self.tp, 0) * 2.4) * pas(self.tp - .12, self.tp + .05, t))      # les deux qui accueillent se soulèvent
+        self.la.chaines_et_reflets(img, [(x, y - 24 * A[i], 1, .30, i) for x, y, i in L] + [(self.X[i], 672 + 16 * (i % 2), 1 - pas(0, .12, m), 0, i) for i in (0, 1)], t)
         for x, y, i in L:
-            on = 1.0 if i > 3 else 1 + .35 * math.exp(-max(t - self.tp, 0) * 2.4) * (t > self.tp)
-            self.la.poser(img, x, y, t, min(on, 1), .76 + .10 * r, 1, i)
-            if on > 1:
-                halo(img, x, y + 130, 190, "FFE6A0", .8 * (on - 1) / .35)
+            self.lampe(img, x, y, t, 1, i, A[i], .76 + .10 * r)
         for i in (0, 1):                                                                # les deux premières : elles se posent dans les lampes qui les comptent déjà
             a = 1 - pas(.86, 1.0, m)
             if a > 0:
                 x = mix(self.X[i], self.X[i + 2], m) + self.balance(i, t)
                 y = mix(672 + 16 * (i % 2), 632 + 16 * (i % 2), m) + 70 * math.sin(math.pi * m)
-                self.la.poser(img, x, y, t, 1, .76, a, i)
-        self.onde(img, [(x, y) for x, y, _ in L], t, self.tp + 1.5)
+                self.lampe(img, x, y, t, 1, i, 0, .76, a)
         for i in (0, 1):                                                                 # les deux premières laissent un sillage en rejoignant les autres
             f_ = lambda q, i=i: (lambda m_: (mix(self.X[i], self.X[i + 2], m_), mix(672 + 16 * (i % 2), 632 + 16 * (i % 2), m_) + 70 * math.sin(math.pi * m_) + 126))(doux((q - self.tc + .15) / max(self.tp - self.tc + .35, .8)))
             K.trainee(img, f_, t, 80, 1.1, ("FFE6A8", "FFFFFF", "FFC060"), 3.0, (0, 50), 60, .95, 150 + i, self.tc - .1, self.tp + .25)

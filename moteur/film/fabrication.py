@@ -321,11 +321,51 @@ def apercu(ep, out, cache=False):
     return bad, m
 
 
+def _sig_son(film, voix_npy):
+    """Empreinte de tout ce dont dépend la bande-son : la voix, la musique et les bruitages calés, les niveaux, le code du son."""
+    h = hashlib.sha1(open(voix_npy, "rb").read())
+    h.update(json.dumps([film.DUR, film.ep.get("numero"), film.chrono, SO.mixage(film), getattr(film.m, "ORCHESTRE", False), getattr(film.m, "MUSIQUE", None), film.bruitages()],
+                        sort_keys=True, default=str).encode())
+    for x in ("son.py", "orchestre.py", "echantillons.py", "sons/fiches.json", "../vf/voix.py", "../vf/sound.py"):
+        h.update(open(os.path.join(ICI, x), "rb").read())
+    return h.hexdigest()
+
+
+def bande_son(film, voix_npy, wav):
+    """Bande-son du film (≈ 12 min pour 5 min de film) ; reprise telle quelle si rien de ce qui la compose n'a changé (images seules corrigées)."""
+    fiche, sg = wav[:-4] + ".json", _sig_son(film, voix_npy)
+    if os.path.exists(wav) and os.path.exists(fiche):
+        d = json.load(open(fiche, encoding="utf-8"))
+        if d.get("signature") == sg:
+            log("bande-son déjà faite sur ce contenu")
+            return d["mesures"]
+    info = SO.rendre(film, voix_npy, wav)
+    json.dump(dict(signature=sg, mesures=info), open(fiche, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=float)
+    return info
+
+
+def a_coups(mp4, film, facteur=3.0, plancher=1.2):
+    """Sauts isolés d'une image à l'autre À L'INTÉRIEUR des plans (élément qui surgit, éclair d'une image) : [(instant, plan, écart, écart habituel autour)].
+    À regarder, jamais bloquant : une flamme soufflée ou une lampe qu'on allume sont voulues. Les passages d'un plan à l'autre sont ignorés."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-vf", "scale=108:192:flags=area", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
+    v = np.frombuffer(raw, np.uint8).reshape(-1, 192, 108)
+    d = np.array([cv2.absdiff(a, b).mean() for a, b in zip(v[:-1], v[1:])])
+    o = []
+    for k, (p, (a, b)) in enumerate(zip(film.plans, bornes(film))):
+        i0 = a + int(film.duree_tr(k) / 2 * FPS) + 2
+        i1 = b - (int(film.duree_tr(k + 1) / 2 * FPS) + 3 if k + 1 < len(film.plans) else 2)
+        for i in range(i0, min(i1, len(d))):
+            m = float(np.median(d[max(i - 6, i0):i + 7]))
+            if d[i] > facteur * m + plancher:
+                o.append((round((i + 1) / FPS, 2), p.nom, round(float(d[i]), 1), round(m, 1)))
+    return o
+
+
 def tout(ep, out, voix_npy, bad):
     """Bande-son, plans, assemblage. Renvoie (film, chemin de la vidéo, infos du son, mesures sur la vidéo finale)."""
     f = MO.Film(ep)
     wav, mp4 = os.path.join(out, "audio.wav"), os.path.join(out, "video.mp4")
-    info = SO.rendre(f, voix_npy, wav)
+    info = bande_son(f, voix_npy, wav)
     log(f"bande-son : {info['lufs']:.2f} LUFS, crête vraie {info['true_peak']:.2f} dBTP, voix au-dessus du reste de {info['clarte']['mediane_db']} dB (médiane)")
     fichiers = rendre_plans(f, os.path.join(out, "plans"))
     assembler(fichiers, wav, mp4, f.DUR if est_long(f) else None)
