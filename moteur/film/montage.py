@@ -44,14 +44,15 @@ class Voix:
         return s + T0, e + T0
 
     def __call__(self, repere):
-        """« bloc:mot », « bloc:mot#2 », « bloc:mot+0.3 », « bloc:debut », « bloc:fin-0.2 » ou un nombre de secondes."""
+        """« bloc:mot », « bloc:mot#2 », « bloc:mot+0.3 », « bloc:debut », « bloc:fin-0.2 » ou un nombre de secondes. « bloc:mot> » (ou « bloc:mot#2>+0.1 ») : la fin du mot,
+        pour poser un son ou un geste dans le blanc qui le suit."""
         if isinstance(repere, (int, float)):
             return float(repere)
         b, q = repere.split(":", 1)
         if b not in self.c["blocs"]:
             raise KeyError(f"bloc inconnu dans {repere!r} ; blocs : {', '.join(self.c['blocs'])}")
-        m = re.match(r"^(.+?)(?:#(\d+))?([+-]\d+(?:\.\d+)?)?$", q)
-        mot, n, off = m.group(1), int(m.group(2) or 1) - 1, float(m.group(3) or 0)
+        m = re.match(r"^(.+?)(?:#(\d+))?(>)?([+-]\d+(?:\.\d+)?)?$", q)
+        mot, n, off = m.group(1), int(m.group(2) or 1) - 1, float(m.group(4) or 0)
         s, e = self.bloc(b)
         if mot in ("debut", "fin"):
             return (s if mot == "debut" else e) + off
@@ -59,7 +60,8 @@ class Voix:
         if not v or len(v) <= n:
             mots = [k.split(":", 1)[1] + (f" (×{len(x)})" if len(x) > 1 else "") for k, x in self.c["reperes"].items() if k.startswith(b + ":")]
             raise KeyError(f"repère introuvable : {repere!r} ; mots de ce bloc : {', '.join(mots)}")
-        return v[n] + T0 + off
+        x = v[n] if not m.group(3) else min((w for w in self.c["mots"] if w["b"] == b), key=lambda w: abs(w["s"] - v[n]))["e"]
+        return x + T0 + off
 
 
 class Plan:
@@ -387,13 +389,16 @@ class Film:
         Y.JOURNAL, Y.A_SEC[0] = None, False
         return pb
 
+    def sons_du_plan(self, k):
+        """Bruitages du plan k : ceux de BANDE_SON = {nom du plan: fonction(plan)} si le film.py écrit sa bande-son à part, sinon Plan.sons()."""
+        self.prets(k)
+        p = self.plans[k]
+        partition = getattr(self.m, "BANDE_SON", None) or {}
+        return partition[p.nom](p) if p.nom in partition else p.sons()
+
     def bruitages(self):
         """Tous les bruitages du film : [(instant, nom, paramètres, plan)] (leurs instants sont calculés dans preparer())."""
-        out = []
-        for k, p in enumerate(self.plans):
-            self.prets(k)
-            out += [(float(t), nom, par, p.nom) for t, nom, par in p.sons()]
-        return out
+        return [(float(t), nom, par, p.nom) for k, p in enumerate(self.plans) for t, nom, par in self.sons_du_plan(k)]
 
     def moments(self):
         ts = [0.0]

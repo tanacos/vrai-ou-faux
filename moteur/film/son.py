@@ -10,6 +10,8 @@ import os
 import numpy as np
 from scipy import signal
 
+from . import echantillons as E
+from . import orchestre as OR
 from vf import loudness as LN
 from vf import sound as S
 from vf import voix as V
@@ -482,6 +484,8 @@ def c_grains(p, r):
     return _semis(r, p.get("d", 1.4), 38, g)
 
 
+BRUITS["reel"] = lambda p, r: E.evenement(p, r)                                    # vrai enregistrement : voir echantillons.py
+
 BRUITS.update({
     "bouillon": c_bouillon, "sous_eau": c_sous_eau, "plouf": c_plouf, "gresille": c_gresille, "pschit": c_pschit, "embrase": c_embrase, "tic": c_tic, "couteau": c_couteau, "coupe": c_coupe, "grains": c_grains,
     "butee": lambda p, r: [(metal(81, 1.8), 0, .060, 0, .5), (coup(.5, 120, 50, .06), 0, .34, 0, .12), (metal(69, 2.2), .01, .040, 0, .6)],
@@ -539,24 +543,34 @@ def construire(film):
     fx = np.zeros((M.N, 2))
     r = np.random.default_rng(500 + num)
     tr = (0, 2, -2, 3, -3)[(num - 1) % 5]
-    for a, b, suite, genre, niv in getattr(film.m, "MUSIQUE", [("0", "fin", ["Dm", "Bb", "F", "C"], "tension", 1.0)]):
+    for a, b, suite, genre, niv, *opt in getattr(film.m, "MUSIQUE", [("0", "fin", ["Dm", "Bb", "F", "C"], "tension", 1.0)]):
         ta = 0.0 if a == "0" else film.v(a)
         tb = dur if b == "fin" else film.v(b)
-        section(M, ta, tb, suite, genre, tr, r, niv=niv)
+        if getattr(film.m, "ORCHESTRE", False):                                      # vraies notes d'orchestre (orchestre.py) au lieu des cordes de synthèse
+            OR.section(M, ta, tb, suite, genre, tr, r, A, niv, **{c: film.v(x) if isinstance(x, str) else x for c, x in (opt[0] if opt else {}).items()})
+        else:
+            section(M, ta, tb, suite, genre, tr, r, niv=niv)
     for t, nom, par, plan in film.bruitages():
         if nom not in BRUITS:
             raise KeyError(f"bruitage inconnu : {nom} (plan {plan})")
         for sig, dec, g, pan, rev in BRUITS[nom](par, r):
             M.put(t + dec, np.asarray(sig), g, pan, rev, bus=fx)
-    for k in range(1, len(film.plans)):                                            # souffle discret sur les transitions vives
+    for k in range(1, len(film.plans)) if not getattr(film.m, "BANDE_SON", None) else ():       # souffle discret sur les transitions vives (une bande-son écrite à part les pose elle-même)
         g, d = film.plans[k].transition[:2]
         if g in ("glisse", "traversee", "page"):
             M.put(film.plans[k].t0 - d * .8, glisse(d * 1.5, 420, 3400, cloche_env(.55), r), .055, 0, .25, bus=fx)
     return M, fx
 
 
+def mixage(film):
+    """Niveaux du film : MIXAGE dans film.py. musique, sons : écart à la voix en LU ; effacement : baisse de la musique sous la voix, en dB ;
+    effacement_sons : part de cette baisse appliquée aux bruitages (1 = autant que la musique : les sons s'ouvrent dans les silences)."""
+    return dict(dict(musique=-13.5, sons=-11.5, effacement=-8.0, effacement_sons=.45), **(getattr(film.m, "MIXAGE", None) or {}))
+
+
 def pistes(film, voix_npy):
     """Voix, musique + réverbération et bruitages, à leurs niveaux de mixage."""
+    q = mixage(film)
     M, fx = construire(film)
     ir = S.make_ir()
     wet = np.stack([signal.fftconvolve(M.send[:, c], ir[:, c])[:M.N] for c in range(2)], 1)
@@ -568,15 +582,15 @@ def pistes(film, voix_npy):
     n = min(len(voix), M.N - i0)
     v[i0:i0 + n] = voix[:n]
     Lv = LN.integrated_lufs(np.stack([v, v], 1))
-    lit *= 10 ** (((Lv - 13.5) - LN.integrated_lufs(lit)) / 20)
-    fx *= 10 ** (((Lv - 11.5) - LN.integrated_lufs(fx + 1e-9)) / 20)
+    lit *= 10 ** (((Lv + q["musique"]) - LN.integrated_lufs(lit)) / 20)
+    fx *= 10 ** (((Lv + q["sons"]) - LN.integrated_lufs(fx + 1e-9)) / 20)
     return v, lit, fx, Lv
 
 
-def clarte(v, lit, fx, ducking_db=-8.0, pas_s=.4):
+def clarte(v, lit, fx, ducking_db=-8.0, pas_s=.4, part_sfx=.45):
     """Écart voix / reste dans la bande de la parole (300 à 4000 Hz), par tranche où la voix parle : (médiane, 10e centile, pire, instant du pire)."""
     act = V.activite(v)
-    reste = bp(lit * 10 ** (ducking_db * act / 20)[:, None] + fx * 10 ** (.45 * ducking_db * act / 20)[:, None], 300, 4000).mean(axis=1)
+    reste = bp(lit * 10 ** (ducking_db * act / 20)[:, None] + fx * 10 ** (part_sfx * ducking_db * act / 20)[:, None], 300, 4000).mean(axis=1)
     vb = bp(v, 300, 4000)
     n = int(pas_s * SR)
     k = len(v) // n
@@ -589,10 +603,11 @@ def clarte(v, lit, fx, ducking_db=-8.0, pas_s=.4):
 
 def rendre(film, voix_npy, wav):
     v, lit, fx, Lv = pistes(film, voix_npy)
-    mix, info = V.mixer(v, lit, fx, ducking_db=-8.0)
+    q = mixage(film)
+    mix, info = V.mixer(v, lit, fx, ducking_db=q["effacement"], part_sfx=q["effacement_sons"])
     f = int(.02 * SR)
     mix[:int(.004 * SR)] *= np.linspace(0, 1, int(.004 * SR))[:, None]
     mix[-f:] *= np.linspace(1, 0, f)[:, None]
     V.ecrire_wav(wav, mix)
-    info.update(lufs_voix_seule=round(Lv, 2), duree=round(len(v) / SR, 3), clarte=clarte(v, lit, fx))
+    info.update(lufs_voix_seule=round(Lv, 2), duree=round(len(v) / SR, 3), clarte=clarte(v, lit, fx, q["effacement"], part_sfx=q["effacement_sons"]))
     return info

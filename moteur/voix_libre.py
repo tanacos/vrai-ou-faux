@@ -31,6 +31,9 @@ Moteurs (episode.json → "voix_libre" → "moteur") :
       unmute-prod-website/developpeuse-3.wav, cédée en CC0). Sur processeur : environ 10 fois plus lent que le temps
       réel sur 4 cœurs (≈ 15 à 20 min pour un épisode), environ 20 fois sur 2 cœurs.
       pip install "moshi==0.2.11" sphn faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+  "qwen3-tts" : Qwen3-TTS 1.7B (Apache 2.0, aucun crédit exigé), voix créée d'après une description (« voix_creee » : fiche et extrait dans
+      moteur/voix_creees/, repris à chaque épisode pour garder la même voix). Environ 5 fois le temps réel sur 2 cœurs. Environnement Python à part :
+      python3 moteur/voix_libre.py installer qwen3-tts ; nouvelle voix : python3 moteur/voix_libre.py creer-voix NOM "description en anglais"
   "pocket" : Kyutai Pocket TTS (100 M de paramètres), rapide mais plus robotique. pip install pocket-tts
 
 Constaté lors des essais (19-20/10/2026) : sans vérification, une prise sur trois ajoutait une syllabe parasite au
@@ -68,6 +71,11 @@ DECLARATION = {
     "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0",
 }
 MENTION = "Voix de synthèse : Kyutai TTS (CC BY 4.0)"
+QWEN = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+QWEN_CREATION = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+VOIX_CREEES = os.path.join(ICI, "voix_creees")
+TEXTE_CREATION = ("Ce soir, la Bible et le Coran, on ne va pas les lire. On va entrer dedans. Attends… souffle la lanterne. Ici, la lumière n'existe pas encore. "
+                  "Cinquième jour : on plonge ! Regarde, les grands poissons passent juste à côté de toi.")
 
 
 def texte_parle(bloc):
@@ -279,6 +287,17 @@ def niveau_parole(a, sr):
     return float(np.sqrt((act ** 2).mean())) if len(act) else float(rms.mean())
 
 
+def rogner(a, sr, avant=.06, apres=.14):
+    """Silence de tête et de queue ramené à presque rien (45 dB sous la trame la plus forte)."""
+    hop = int(sr * .01)
+    n = len(a) // hop
+    if n < 5:
+        return a
+    e = 20 * np.log10(np.sqrt((a[:n * hop].reshape(n, hop).astype(np.float64) ** 2).mean(1)) + 1e-9)
+    act = np.flatnonzero(e > e.max() - 45)
+    return a[max(int((act[0] * .01 - avant) * sr), 0):int((act[-1] * .01 + .01 + apres) * sr)]
+
+
 def lire_prise(path, sr):
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
@@ -369,7 +388,7 @@ def generer(ep_dir, declarer=False, refaire=None):
     c = json.load(open(path_ep, encoding="utf-8"))
     r = dict(moteur="kyutai-1.6b", voix="estelle", langue="french_24l", temperature=0.4, max_tokens=80, tentatives=4,
              silence_entre_blocs=0.5, temperature_16b=0.6, voix_16b=VOIX_16B, asr="medium", cfg=2.0, prises=1,
-             ecart_mots=1, bonus_pause=0.0, debit=None, note_suffisante=None, cible_debit=None, debit_plafond=None)
+             ecart_mots=1, bonus_pause=0.0, debit=None, note_suffisante=None, cible_debit=None, debit_plafond=None, temperature_qwen=0.9)
     r.update(c.get("voix_libre") or {})
     blocs = blocs_a_lire(ep_dir, c)
     t0 = time.time()
@@ -397,6 +416,18 @@ def generer(ep_dir, declarer=False, refaire=None):
             with dsm.mimi.streaming(1), torch.no_grad():
                 return np.concatenate([np.clip(dsm.mimi.decode(f[:, 1:, :]).cpu().numpy()[0, 0], -1, 1)
                                        for f in res.frames[dsm.delay_steps:]]).astype(np.float32)
+    elif r["moteur"] == "qwen3-tts":
+        from qwen_tts import Qwen3TTSModel
+        fiche = json.load(open(os.path.join(VOIX_CREEES, r["voix_creee"] + ".json"), encoding="utf-8"))
+        qw = Qwen3TTSModel.from_pretrained(QWEN, device_map="cpu", dtype=torch.bfloat16)
+        invite = qw.create_voice_clone_prompt(ref_audio=os.path.join(VOIX_CREEES, r["voix_creee"] + ".wav"), ref_text=fiche["texte"])
+        sr = 24000
+        dtype = "bfloat16"
+
+        def produire(texte):
+            w, _ = qw.generate_voice_clone(text=texte, language="French", voice_clone_prompt=invite, do_sample=True, temperature=float(r["temperature_qwen"]), top_k=50, top_p=1.0,
+                                           max_new_tokens=int(12.5 * (4 + len(texte) / 8)))      # 12,5 trames par seconde ; plafond large, contre une prise qui s'emballe
+            return rogner(np.asarray(w[0], np.float32), sr)
     else:
         from pocket_tts import TTSModel
         tts = TTSModel.load_model(language=r["langue"], temp=r["temperature"])
@@ -440,7 +471,7 @@ def generer(ep_dir, declarer=False, refaire=None):
     # les réglages n'ont pas changé ; un documentaire de 4 min demande 1 h 30 à 2 h de calcul sur 2 cœurs, on ne repart pas de zéro
     partiel = os.path.join(ep_dir, "voix", "partiel")
     reglages = {k: r.get(k) for k in ("moteur", "voix", "voix_16b", "cfg", "temperature_16b", "prises", "tentatives", "debit", "cible_debit", "note_suffisante",
-                                      "ecart_mots", "bonus_pause", "mots_exacts")}
+                                      "ecart_mots", "bonus_pause", "mots_exacts") + (("voix_creee", "temperature_qwen") if r["moteur"] == "qwen3-tts" else ())}
 
     def fichier_partiel(bid, lu):
         cle = hashlib.sha1(json.dumps([bid, lu, reglages], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
@@ -546,13 +577,19 @@ def generer(ep_dir, declarer=False, refaire=None):
         shutil.rmtree(partiel, ignore_errors=True)
     if declarer and tout_ok:
         v = dict(DECLARATION)
-        if r["moteur"] != "kyutai-1.6b":
+        if r["moteur"] == "qwen3-tts":
+            v = dict(fournisseur="Qwen", modele=QWEN, nom=fiche["nom"], voix_creee=r["voix_creee"], tempo=1.0, eclaircir=False, prise="voix/prise.mp3", mots="voix/prise_mots.json",
+                     horodatage=DECLARATION["horodatage"], licence=fiche["licence"])
+        elif r["moteur"] != "kyutai-1.6b":
             v.update(modele="kyutai/pocket-tts", voix_16b=None)
         elif r["voix_16b"] != VOIX_16B:
             v.update(voix_16b=r["voix_16b"], nom=r.get("nom_voix", r["voix_16b"].split("/")[-1]), eclaircir=False,
                      licence=r.get("licence_voix", "voix du dépôt kyutai/tts-voices : vérifier sa licence"))
-        v.update(temperature=r["temperature_16b"], cfg=r["cfg"], prises=r.get("prises", 1))
-        if r["ecart_mots"] != 1 or r["bonus_pause"]:
+        if r["moteur"] == "qwen3-tts":
+            v.update(temperature=r["temperature_qwen"], prises=r.get("prises", 1))
+        else:
+            v.update(temperature=r["temperature_16b"], cfg=r["cfg"], prises=r.get("prises", 1))
+        if r["moteur"] != "qwen3-tts" and (r["ecart_mots"] != 1 or r["bonus_pause"]):
             v.update(ecart_mots=r["ecart_mots"], bonus_pause=r["bonus_pause"])
         ancienne = c.get("voix") or {}
         for cle in ("tempo", "respirations", "pauses", "avance_image_s", "retraits", "narration_prise", "traitement",
@@ -624,10 +661,46 @@ def env_reseau():
 
 
 VENV = "/opt/voix-kyutai"            # environnement Python à part : moshi impose numpy < 2.3, le moteur vidéo en a un récent
+VENV_QWEN = "/opt/voix-qwen3"        # Qwen3-TTS : transformers récent, incompatible avec les versions qu'exige moshi
 
 
-def py_venv():
-    return os.path.join(VENV, "bin", "python")
+def py_venv(moteur="kyutai-1.6b"):
+    return os.path.join(VENV_QWEN if moteur == "qwen3-tts" else VENV, "bin", "python")
+
+
+def installer_qwen():
+    """Environnement de Qwen3-TTS (≈ 1 min 30) puis ses deux modèles (4,3 Go chacun, ≈ 1 min) : Base (narration) et VoiceDesign (création d'une voix)."""
+    env = env_reseau()
+    if not os.path.exists(py_venv("qwen3-tts")):
+        subprocess.run([sys.executable, "-m", "venv", VENV_QWEN], check=True, capture_output=True)
+    pip = [py_venv("qwen3-tts"), "-m", "pip", "install", "-q", "--disable-pip-version-check", "--retries", "2", "--timeout", "60"]
+    ok = True
+    for nom, cmd in (("torch (index CPU)", pip + ["torch", "torchaudio", "--index-url", "https://download.pytorch.org/whl/cpu"]),
+                     ("qwen-tts et vérification", pip + ["qwen-tts", "soundfile", "faster-whisper", "praat-parselmouth", "scipy"]),
+                     ("modèles", [py_venv("qwen3-tts"), "-c", f"from huggingface_hub import snapshot_download as s; s('{QWEN}'); s('{QWEN_CREATION}')"])):
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=2400, env=env)
+        ok = ok and r.returncode == 0
+        print(json.dumps(dict(etape=nom, ok=r.returncode == 0, detail=None if r.returncode == 0 else (r.stderr or r.stdout)[-300:]), ensure_ascii=False), flush=True)
+    return 0 if ok else 3
+
+
+def creer_voix(nom, description, texte=TEXTE_CREATION, graine=7, titre=None):
+    """Crée une voix d'après sa description et range l'extrait et sa fiche dans moteur/voix_creees/ : la narration la reprend ensuite à l'identique."""
+    import scipy.io.wavfile
+    import torch
+    from qwen_tts import Qwen3TTSModel
+    torch.set_num_threads(os.cpu_count() or 2)
+    m = Qwen3TTSModel.from_pretrained(QWEN_CREATION, device_map="cpu", dtype=torch.bfloat16)
+    torch.manual_seed(graine)
+    w, sr = m.generate_voice_design(text=texte, instruct=description, language="French", do_sample=True, temperature=.9, top_k=50, top_p=1.0, max_new_tokens=700)
+    a = rogner(np.asarray(w[0], np.float32), sr)
+    os.makedirs(VOIX_CREEES, exist_ok=True)
+    scipy.io.wavfile.write(os.path.join(VOIX_CREEES, nom + ".wav"), sr, (np.clip(a, -1, 1) * 32767).astype(np.int16))
+    json.dump(dict(nom=titre or nom, texte=texte, description=description, modele=QWEN_CREATION, reglages=dict(graine=graine, temperature=.9, top_k=50, top_p=1.0), date=time.strftime("%Y-%m-%d"),
+                   licence="modèle Apache 2.0 ; voix créée d'après une description, sans personne réelle : aucun crédit exigé"),
+              open(os.path.join(VOIX_CREEES, nom + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(json.dumps(dict(voix=nom, duree_s=round(len(a) / sr, 1)), ensure_ascii=False))
+    return 0
 
 
 def installer():
@@ -672,14 +745,20 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(1)
     if a[0] == "installer":
-        sys.exit(installer())
-    dans_venv = os.path.realpath(sys.prefix) == os.path.realpath(VENV)
-    if a[0] in ("diagnostic", "generer", "horodater") and os.path.exists(py_venv()) and not dans_venv:
+        sys.exit(installer_qwen() if a[1:] == ["qwen3-tts"] else installer())
+    moteur_ = "qwen3-tts" if a[0] == "creer-voix" else "kyutai-1.6b"
+    for d_ in a:                                          # l'épisode dit quel moteur il lui faut
+        if os.path.exists(os.path.join(d_, "episode.json")):
+            moteur_ = (json.load(open(os.path.join(d_, "episode.json"), encoding="utf-8")).get("voix_libre") or {}).get("moteur", moteur_)
+    dans_venv = os.path.realpath(sys.prefix) == os.path.realpath(VENV_QWEN if moteur_ == "qwen3-tts" else VENV)
+    if a[0] in ("diagnostic", "generer", "horodater", "creer-voix") and os.path.exists(py_venv(moteur_)) and not dans_venv:
         # relance dans l'environnement de la voix, avec les réglages réseau (env_reseau) et moins de mémoire
         # « réservée » par les fils de calcul (glibc)
         env = env_reseau()
         env["MALLOC_ARENA_MAX"] = "2"
-        os.execve(py_venv(), [py_venv(), os.path.abspath(__file__)] + a, env)
+        os.execve(py_venv(moteur_), [py_venv(moteur_), os.path.abspath(__file__)] + a, env)
+    if a[0] == "creer-voix":
+        sys.exit(creer_voix(a[1], a[2]))
     if a[0] == "diagnostic":
         sys.exit(0 if diagnostic()["ok"] else 3)
     if a[0] == "horodater":

@@ -1,0 +1,1259 @@
+{
+ "source": "VS Chamber Orchestra: Community Edition (VSCO 2 CE), Versilian Studios",
+ "adresse": "https://github.com/sgossner/VSCO-2-CE",
+ "licence": "CC0 1.0 (domaine public)",
+ "pupitres": {
+  "violons": [
+   {
+    "midi": 57,
+    "force": "p",
+    "fichier": "violons_57_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 57,
+    "force": "f",
+    "fichier": "violons_57_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 69,
+    "force": "p",
+    "fichier": "violons_69_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 69,
+    "force": "f",
+    "fichier": "violons_69_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 59,
+    "force": "p",
+    "fichier": "violons_59_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 59,
+    "force": "f",
+    "fichier": "violons_59_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 83,
+    "force": "p",
+    "fichier": "violons_83_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 83,
+    "force": "f",
+    "fichier": "violons_83_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 72,
+    "force": "p",
+    "fichier": "violons_72_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 72,
+    "force": "f",
+    "fichier": "violons_72_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 62,
+    "force": "p",
+    "fichier": "violons_62_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 62,
+    "force": "f",
+    "fichier": "violons_62_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 86,
+    "force": "p",
+    "fichier": "violons_86_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 86,
+    "force": "f",
+    "fichier": "violons_86_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 76,
+    "force": "p",
+    "fichier": "violons_76_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 76,
+    "force": "f",
+    "fichier": "violons_76_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 66,
+    "force": "p",
+    "fichier": "violons_66_p.ogg",
+    "duree": 8.94
+   },
+   {
+    "midi": 66,
+    "force": "f",
+    "fichier": "violons_66_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 55,
+    "force": "p",
+    "fichier": "violons_55_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 55,
+    "force": "f",
+    "fichier": "violons_55_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 79,
+    "force": "p",
+    "fichier": "violons_79_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 79,
+    "force": "f",
+    "fichier": "violons_79_f.ogg",
+    "duree": 9.0
+   }
+  ],
+  "altos": [
+   {
+    "midi": 69,
+    "force": "p",
+    "fichier": "altos_69_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 69,
+    "force": "f",
+    "fichier": "altos_69_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 59,
+    "force": "p",
+    "fichier": "altos_59_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 59,
+    "force": "f",
+    "fichier": "altos_59_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 83,
+    "force": "p",
+    "fichier": "altos_83_p.ogg",
+    "duree": 8.27
+   },
+   {
+    "midi": 83,
+    "force": "f",
+    "fichier": "altos_83_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 48,
+    "force": "p",
+    "fichier": "altos_48_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 48,
+    "force": "f",
+    "fichier": "altos_48_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 72,
+    "force": "p",
+    "fichier": "altos_72_p.ogg",
+    "duree": 8.64
+   },
+   {
+    "midi": 72,
+    "force": "f",
+    "fichier": "altos_72_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 50,
+    "force": "p",
+    "fichier": "altos_50_p.ogg",
+    "duree": 8.9
+   },
+   {
+    "midi": 50,
+    "force": "f",
+    "fichier": "altos_50_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 62,
+    "force": "p",
+    "fichier": "altos_62_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 62,
+    "force": "f",
+    "fichier": "altos_62_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 86,
+    "force": "p",
+    "fichier": "altos_86_p.ogg",
+    "duree": 7.85
+   },
+   {
+    "midi": 86,
+    "force": "f",
+    "fichier": "altos_86_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 52,
+    "force": "p",
+    "fichier": "altos_52_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 52,
+    "force": "f",
+    "fichier": "altos_52_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 76,
+    "force": "p",
+    "fichier": "altos_76_p.ogg",
+    "duree": 7.69
+   },
+   {
+    "midi": 76,
+    "force": "f",
+    "fichier": "altos_76_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 65,
+    "force": "p",
+    "fichier": "altos_65_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 65,
+    "force": "f",
+    "fichier": "altos_65_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 55,
+    "force": "p",
+    "fichier": "altos_55_p.ogg",
+    "duree": 7.48
+   },
+   {
+    "midi": 55,
+    "force": "f",
+    "fichier": "altos_55_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 79,
+    "force": "p",
+    "fichier": "altos_79_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 79,
+    "force": "f",
+    "fichier": "altos_79_f.ogg",
+    "duree": 9.0
+   }
+  ],
+  "violoncelles": [
+   {
+    "midi": 57,
+    "force": "p",
+    "fichier": "violoncelles_57_p.ogg",
+    "duree": 8.81
+   },
+   {
+    "midi": 57,
+    "force": "f",
+    "fichier": "violoncelles_57_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 47,
+    "force": "p",
+    "fichier": "violoncelles_47_p.ogg",
+    "duree": 8.9
+   },
+   {
+    "midi": 47,
+    "force": "f",
+    "fichier": "violoncelles_47_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 71,
+    "force": "p",
+    "fichier": "violoncelles_71_p.ogg",
+    "duree": 6.39
+   },
+   {
+    "midi": 71,
+    "force": "f",
+    "fichier": "violoncelles_71_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 36,
+    "force": "p",
+    "fichier": "violoncelles_36_p.ogg",
+    "duree": 8.79
+   },
+   {
+    "midi": 36,
+    "force": "f",
+    "fichier": "violoncelles_36_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 60,
+    "force": "p",
+    "fichier": "violoncelles_60_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 60,
+    "force": "f",
+    "fichier": "violoncelles_60_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 50,
+    "force": "p",
+    "fichier": "violoncelles_50_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 50,
+    "force": "f",
+    "fichier": "violoncelles_50_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 74,
+    "force": "p",
+    "fichier": "violoncelles_74_p.ogg",
+    "duree": 7.99
+   },
+   {
+    "midi": 74,
+    "force": "f",
+    "fichier": "violoncelles_74_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 40,
+    "force": "p",
+    "fichier": "violoncelles_40_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 40,
+    "force": "f",
+    "fichier": "violoncelles_40_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 64,
+    "force": "p",
+    "fichier": "violoncelles_64_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 64,
+    "force": "f",
+    "fichier": "violoncelles_64_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 53,
+    "force": "p",
+    "fichier": "violoncelles_53_p.ogg",
+    "duree": 8.22
+   },
+   {
+    "midi": 53,
+    "force": "f",
+    "fichier": "violoncelles_53_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 77,
+    "force": "p",
+    "fichier": "violoncelles_77_p.ogg",
+    "duree": 7.24
+   },
+   {
+    "midi": 77,
+    "force": "f",
+    "fichier": "violoncelles_77_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 43,
+    "force": "p",
+    "fichier": "violoncelles_43_p.ogg",
+    "duree": 8.07
+   },
+   {
+    "midi": 43,
+    "force": "f",
+    "fichier": "violoncelles_43_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 67,
+    "force": "p",
+    "fichier": "violoncelles_67_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 67,
+    "force": "f",
+    "fichier": "violoncelles_67_f.ogg",
+    "duree": 9.0
+   }
+  ],
+  "contrebasse": [
+   {
+    "midi": 34,
+    "force": "p",
+    "fichier": "contrebasse_34_p.ogg",
+    "duree": 7.58
+   },
+   {
+    "midi": 34,
+    "force": "f",
+    "fichier": "contrebasse_34_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 45,
+    "force": "p",
+    "fichier": "contrebasse_45_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 45,
+    "force": "f",
+    "fichier": "contrebasse_45_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 59,
+    "force": "p",
+    "fichier": "contrebasse_59_p.ogg",
+    "duree": 7.06
+   },
+   {
+    "midi": 59,
+    "force": "f",
+    "fichier": "contrebasse_59_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 49,
+    "force": "p",
+    "fichier": "contrebasse_49_p.ogg",
+    "duree": 7.65
+   },
+   {
+    "midi": 49,
+    "force": "f",
+    "fichier": "contrebasse_49_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 36,
+    "force": "p",
+    "fichier": "contrebasse_36_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 36,
+    "force": "f",
+    "fichier": "contrebasse_36_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 38,
+    "force": "p",
+    "fichier": "contrebasse_38_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 38,
+    "force": "f",
+    "fichier": "contrebasse_38_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 40,
+    "force": "p",
+    "fichier": "contrebasse_40_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 40,
+    "force": "f",
+    "fichier": "contrebasse_40_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 52,
+    "force": "p",
+    "fichier": "contrebasse_52_p.ogg",
+    "duree": 8.69
+   },
+   {
+    "midi": 52,
+    "force": "f",
+    "fichier": "contrebasse_52_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 30,
+    "force": "p",
+    "fichier": "contrebasse_30_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 30,
+    "force": "f",
+    "fichier": "contrebasse_30_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 42,
+    "force": "p",
+    "fichier": "contrebasse_42_p.ogg",
+    "duree": 6.54
+   },
+   {
+    "midi": 42,
+    "force": "f",
+    "fichier": "contrebasse_42_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 44,
+    "force": "p",
+    "fichier": "contrebasse_44_p.ogg",
+    "duree": 7.12
+   },
+   {
+    "midi": 44,
+    "force": "f",
+    "fichier": "contrebasse_44_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 56,
+    "force": "p",
+    "fichier": "contrebasse_56_p.ogg",
+    "duree": 7.67
+   },
+   {
+    "midi": 56,
+    "force": "f",
+    "fichier": "contrebasse_56_f.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 31,
+    "force": "p",
+    "fichier": "contrebasse_31_p.ogg",
+    "duree": 8.98
+   },
+   {
+    "midi": 31,
+    "force": "f",
+    "fichier": "contrebasse_31_f.ogg",
+    "duree": 9.0
+   }
+  ],
+  "violons_trem": [
+   {
+    "midi": 57,
+    "force": "p",
+    "fichier": "violons_trem_57_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 57,
+    "force": "f",
+    "fichier": "violons_trem_57_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 69,
+    "force": "p",
+    "fichier": "violons_trem_69_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 69,
+    "force": "f",
+    "fichier": "violons_trem_69_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 59,
+    "force": "p",
+    "fichier": "violons_trem_59_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 59,
+    "force": "f",
+    "fichier": "violons_trem_59_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 83,
+    "force": "p",
+    "fichier": "violons_trem_83_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 83,
+    "force": "f",
+    "fichier": "violons_trem_83_f.ogg",
+    "duree": 7.57
+   },
+   {
+    "midi": 72,
+    "force": "p",
+    "fichier": "violons_trem_72_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 72,
+    "force": "f",
+    "fichier": "violons_trem_72_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 62,
+    "force": "p",
+    "fichier": "violons_trem_62_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 62,
+    "force": "f",
+    "fichier": "violons_trem_62_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 86,
+    "force": "p",
+    "fichier": "violons_trem_86_p.ogg",
+    "duree": 7.94
+   },
+   {
+    "midi": 86,
+    "force": "f",
+    "fichier": "violons_trem_86_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 76,
+    "force": "p",
+    "fichier": "violons_trem_76_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 76,
+    "force": "f",
+    "fichier": "violons_trem_76_f.ogg",
+    "duree": 7.94
+   },
+   {
+    "midi": 66,
+    "force": "p",
+    "fichier": "violons_trem_66_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 55,
+    "force": "p",
+    "fichier": "violons_trem_55_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 55,
+    "force": "f",
+    "fichier": "violons_trem_55_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 79,
+    "force": "p",
+    "fichier": "violons_trem_79_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 79,
+    "force": "f",
+    "fichier": "violons_trem_79_f.ogg",
+    "duree": 8.0
+   }
+  ],
+  "altos_trem": [
+   {
+    "midi": 69,
+    "force": "p",
+    "fichier": "altos_trem_69_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 69,
+    "force": "f",
+    "fichier": "altos_trem_69_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 59,
+    "force": "p",
+    "fichier": "altos_trem_59_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 59,
+    "force": "f",
+    "fichier": "altos_trem_59_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 83,
+    "force": "p",
+    "fichier": "altos_trem_83_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 83,
+    "force": "f",
+    "fichier": "altos_trem_83_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 48,
+    "force": "p",
+    "fichier": "altos_trem_48_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 48,
+    "force": "f",
+    "fichier": "altos_trem_48_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 72,
+    "force": "p",
+    "fichier": "altos_trem_72_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 72,
+    "force": "f",
+    "fichier": "altos_trem_72_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 62,
+    "force": "p",
+    "fichier": "altos_trem_62_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 62,
+    "force": "f",
+    "fichier": "altos_trem_62_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 86,
+    "force": "p",
+    "fichier": "altos_trem_86_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 86,
+    "force": "f",
+    "fichier": "altos_trem_86_f.ogg",
+    "duree": 7.37
+   },
+   {
+    "midi": 52,
+    "force": "p",
+    "fichier": "altos_trem_52_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 52,
+    "force": "f",
+    "fichier": "altos_trem_52_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 76,
+    "force": "p",
+    "fichier": "altos_trem_76_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 76,
+    "force": "f",
+    "fichier": "altos_trem_76_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 65,
+    "force": "p",
+    "fichier": "altos_trem_65_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 65,
+    "force": "f",
+    "fichier": "altos_trem_65_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 55,
+    "force": "p",
+    "fichier": "altos_trem_55_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 55,
+    "force": "f",
+    "fichier": "altos_trem_55_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 79,
+    "force": "p",
+    "fichier": "altos_trem_79_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 79,
+    "force": "f",
+    "fichier": "altos_trem_79_f.ogg",
+    "duree": 7.99
+   }
+  ],
+  "violoncelles_trem": [
+   {
+    "midi": 57,
+    "force": "p",
+    "fichier": "violoncelles_trem_57_p.ogg",
+    "duree": 7.56
+   },
+   {
+    "midi": 57,
+    "force": "f",
+    "fichier": "violoncelles_trem_57_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 47,
+    "force": "p",
+    "fichier": "violoncelles_trem_47_p.ogg",
+    "duree": 7.78
+   },
+   {
+    "midi": 59,
+    "force": "f",
+    "fichier": "violoncelles_trem_59_f.ogg",
+    "duree": 6.87
+   },
+   {
+    "midi": 71,
+    "force": "p",
+    "fichier": "violoncelles_trem_71_p.ogg",
+    "duree": 7.87
+   },
+   {
+    "midi": 71,
+    "force": "f",
+    "fichier": "violoncelles_trem_71_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 36,
+    "force": "f",
+    "fichier": "violoncelles_trem_36_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 60,
+    "force": "p",
+    "fichier": "violoncelles_trem_60_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 60,
+    "force": "f",
+    "fichier": "violoncelles_trem_60_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 50,
+    "force": "p",
+    "fichier": "violoncelles_trem_50_p.ogg",
+    "duree": 6.92
+   },
+   {
+    "midi": 50,
+    "force": "f",
+    "fichier": "violoncelles_trem_50_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 74,
+    "force": "p",
+    "fichier": "violoncelles_trem_74_p.ogg",
+    "duree": 6.61
+   },
+   {
+    "midi": 74,
+    "force": "f",
+    "fichier": "violoncelles_trem_74_f.ogg",
+    "duree": 7.09
+   },
+   {
+    "midi": 40,
+    "force": "p",
+    "fichier": "violoncelles_trem_40_p.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 40,
+    "force": "f",
+    "fichier": "violoncelles_trem_40_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 64,
+    "force": "p",
+    "fichier": "violoncelles_trem_64_p.ogg",
+    "duree": 6.76
+   },
+   {
+    "midi": 64,
+    "force": "f",
+    "fichier": "violoncelles_trem_64_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 53,
+    "force": "p",
+    "fichier": "violoncelles_trem_53_p.ogg",
+    "duree": 7.01
+   },
+   {
+    "midi": 53,
+    "force": "f",
+    "fichier": "violoncelles_trem_53_f.ogg",
+    "duree": 6.82
+   },
+   {
+    "midi": 77,
+    "force": "p",
+    "fichier": "violoncelles_trem_77_p.ogg",
+    "duree": 7.47
+   },
+   {
+    "midi": 77,
+    "force": "f",
+    "fichier": "violoncelles_trem_77_f.ogg",
+    "duree": 7.27
+   },
+   {
+    "midi": 43,
+    "force": "p",
+    "fichier": "violoncelles_trem_43_p.ogg",
+    "duree": 7.5
+   },
+   {
+    "midi": 43,
+    "force": "f",
+    "fichier": "violoncelles_trem_43_f.ogg",
+    "duree": 8.0
+   },
+   {
+    "midi": 67,
+    "force": "p",
+    "fichier": "violoncelles_trem_67_p.ogg",
+    "duree": 7.27
+   },
+   {
+    "midi": 67,
+    "force": "f",
+    "fichier": "violoncelles_trem_67_f.ogg",
+    "duree": 7.59
+   }
+  ],
+  "harpe": [
+   {
+    "midi": 45,
+    "force": "f",
+    "fichier": "harpe_45_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 69,
+    "force": "f",
+    "fichier": "harpe_69_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 93,
+    "force": "f",
+    "fichier": "harpe_93_f.ogg",
+    "duree": 3.59
+   },
+   {
+    "midi": 35,
+    "force": "f",
+    "fichier": "harpe_35_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 59,
+    "force": "f",
+    "fichier": "harpe_59_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 83,
+    "force": "f",
+    "fichier": "harpe_83_f.ogg",
+    "duree": 4.41
+   },
+   {
+    "midi": 95,
+    "force": "f",
+    "fichier": "harpe_95_f.ogg",
+    "duree": 2.73
+   },
+   {
+    "midi": 48,
+    "force": "f",
+    "fichier": "harpe_48_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 72,
+    "force": "f",
+    "fichier": "harpe_72_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 38,
+    "force": "f",
+    "fichier": "harpe_38_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 62,
+    "force": "f",
+    "fichier": "harpe_62_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 86,
+    "force": "f",
+    "fichier": "harpe_86_f.ogg",
+    "duree": 3.89
+   },
+   {
+    "midi": 98,
+    "force": "f",
+    "fichier": "harpe_98_f.ogg",
+    "duree": 2.21
+   },
+   {
+    "midi": 28,
+    "force": "f",
+    "fichier": "harpe_28_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 52,
+    "force": "f",
+    "fichier": "harpe_52_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 76,
+    "force": "f",
+    "fichier": "harpe_76_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 41,
+    "force": "f",
+    "fichier": "harpe_41_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 65,
+    "force": "f",
+    "fichier": "harpe_65_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 89,
+    "force": "f",
+    "fichier": "harpe_89_f.ogg",
+    "duree": 2.34
+   },
+   {
+    "midi": 101,
+    "force": "f",
+    "fichier": "harpe_101_f.ogg",
+    "duree": 1.86
+   },
+   {
+    "midi": 31,
+    "force": "f",
+    "fichier": "harpe_31_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 55,
+    "force": "f",
+    "fichier": "harpe_55_f.ogg",
+    "duree": 6.0
+   },
+   {
+    "midi": 79,
+    "force": "f",
+    "fichier": "harpe_79_f.ogg",
+    "duree": 5.94
+   }
+  ],
+  "flute": [
+   {
+    "midi": 69,
+    "force": "p",
+    "fichier": "flute_69_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 81,
+    "force": "p",
+    "fichier": "flute_81_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 93,
+    "force": "p",
+    "fichier": "flute_93_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 60,
+    "force": "p",
+    "fichier": "flute_60_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 72,
+    "force": "p",
+    "fichier": "flute_72_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 84,
+    "force": "p",
+    "fichier": "flute_84_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 96,
+    "force": "p",
+    "fichier": "flute_96_p.ogg",
+    "duree": 4.1
+   },
+   {
+    "midi": 64,
+    "force": "p",
+    "fichier": "flute_64_p.ogg",
+    "duree": 8.07
+   },
+   {
+    "midi": 76,
+    "force": "p",
+    "fichier": "flute_76_p.ogg",
+    "duree": 9.0
+   },
+   {
+    "midi": 88,
+    "force": "p",
+    "fichier": "flute_88_p.ogg",
+    "duree": 9.0
+   }
+  ],
+  "grosse_caisse": [
+   {
+    "midi": null,
+    "force": "f",
+    "fichier": "grosse_caisse_x_f.ogg",
+    "duree": 1.6
+   }
+  ],
+  "grosse_caisse_forte": [
+   {
+    "midi": null,
+    "force": "f",
+    "fichier": "grosse_caisse_forte_x_f.ogg",
+    "duree": 3.06
+   }
+  ]
+ }
+}

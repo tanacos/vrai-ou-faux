@@ -44,10 +44,10 @@ corrige le programme. Un livre sans parallèle net se traite comme tel.
 
 ## 3. Script : un voyage de 4 à 5 minutes
 
-`series/textes/epNN/` sur le modèle de `ep01` : `narration.txt` (32 à 42 blocs d'une à trois phrases, 620 à 760 mots, sans point de suspension ni balise)
+`series/textes/epNN/` sur le modèle de `ep01` : `narration.txt` (32 à 42 blocs d'une à trois phrases, 620 à 780 mots, sans point de suspension ni balise)
 et `episode.json` (`"theme": "textes"`, `livre_biblique`, `passages`, `blocs`, `voix_libre` et `voix` recopiés de `ep01`, `sources`, `images`, `prochain`).
 
-1. **On avance, on ne résume pas.** Le spectateur est le voyageur : « on lève la lanterne », « on ressort dans le désert », « deuxième porte ». Présent, phrases courtes,
+1. **On avance, on ne résume pas, et on parle à quelqu'un.** Le spectateur est le voyageur, on lui dit « tu » : « Regarde », « Attends. Souffle-la. », « Compte avec moi », « Tu viens ? ». Relis à voix haute : si ça sonne lu, réécris. Présent, phrases courtes,
    des lieux et des gestes. Une étape à la fois, dans l'ordre du texte ; **aucune étape sautée** (la version de 90 s avait sauté 3 jours sur 7).
 2. **Parcours** : départ et question ; un lieu réel et un objet daté (grotte, fragment, codex), avec sa source ; le récit biblique étape par étape ; une traversée ;
    un second objet daté ; le Coran, une sourate = une **porte** ; les deux livres côte à côte ; une nuance sur un mot ou un verset ; l'étape suivante.
@@ -60,7 +60,7 @@ et `episode.json` (`"theme": "textes"`, `livre_biblique`, `passages`, `blocs`, `
 5. Temps de parole équilibré entre les deux textes, même verbe pour le même fait (« Dieu crée les cieux et la terre » des deux côtés).
 
 Légende (Nathan, 30/12/2026 : « trop longue, fait juste les # et une phrase courte ») : **une phrase courte, puis 5 mots-dièse au plus** (limite de TikTok), dont `#unrecitdeuxtextes`
-(indispensable au comptage). Ni liste de sources, ni traductions, ni crédit de voix : ils sont dans la vidéo (références au fil du voyage, dernière image) et dans `sources`.
+(indispensable au comptage). Ni liste de sources, ni traductions : elles sont dans la vidéo (références au fil du voyage, dernière image) et dans `sources`.
 Mets `"credit_dans_la_video": true` dans `publication`. Lance ensuite `python3 moteur/publier.py journal series/textes/epNN --statut écrit`, commit, push.
 
 ## 4. Film : le documentaire animé (le cœur du travail)
@@ -80,7 +80,9 @@ python3 series/textes/fabriquer.py apercu     series/textes/epNN          # plan
 4. Regarde (`Read`) `sortie/planche.jpg`, **les planches d'une image par seconde** (`fabriquer.py planches` : les premières images d'un plan cachent souvent un défaut que
    son milieu ne montre pas) et au moins 20 images en grand. Reprends tout plan vide, immobile, illisible ou qui ressemble à son
    voisin : **au moins un tour de corrections**, toujours. Vérifie la 1re image : c'est la miniature. **Aucune représentation humaine ou divine.**
-5. Commit et push de `film.py` (statut `écrit`) : une coupure ne fait rien perdre.
+5. **Bande-son**, une fois les images justes : `BANDE_SON`, `MIXAGE` et `MUSIQUE` à la fin de `film.py` (`FILM.md`, « Son »). Pour chaque plan : qu'est-ce qui, à l'image, fait vraiment du bruit, et dans quel
+   silence l'entend-on ? Puis, voix faite : `python3 moteur/film/controle_son.py series/textes/epNN --oreille`, et reprends tout son qui couvre un mot ou que le modèle prend pour autre chose.
+6. Commit et push de `film.py` (statut `écrit`) : une coupure ne fait rien perdre.
 
 Temps ou outils insuffisants pour finir : pousse l'état, garde le statut, rapporte-le. Un épisode en retard vaut mieux qu'un épisode sans animation.
 **L'ancien rendu (pictogrammes sur fond noir) ne sert plus jamais pour cette série.**
@@ -100,16 +102,16 @@ juif, chrétien ou musulman jugerait partiale ou irrespectueuse ; tout déséqui
 Rends la liste des écarts avec une correction, ou « aucun écart ». » Zéro écart exigé, 2 tours au maximum. Au moindre doute non
 résolu, **ne publie pas** et signale-le.
 
-## 6. Voix (lectrice CML-TTS 12977, Kyutai TTS 1.6B)
+## 6. Voix (créée sur mesure, Qwen3-TTS)
 
-Identique à ROUTINE_REPORTAGE.md, étape 6, avec `series/textes/epNN` :
+Réglages recopiés de `ep01` (`voix_libre` et `voix`), voir la dernière section de `moteur/VOIX.md` :
 ```bash
-python3 moteur/voix_libre.py diagnostic            # sinon : python3 moteur/voix_libre.py installer
+python3 moteur/voix_libre.py installer qwen3-tts   # ≈ 3 min, une fois par session
 setsid nohup python3 moteur/voix_libre.py generer series/textes/epNN --declarer --refaire auto \
   > /tmp/voix_epNN.log 2>&1 < /dev/null & disown
 sleep 480; tail -3 /tmp/voix_epNN.log
 ```
-Compte 1 h à 1 h 45 (40 blocs, plusieurs prises chacun) : lance-la dès que l'étape 5 est passée et écris les plans pendant ce temps. Exigé : une dernière ligne avec `"tout_verifie": true` et `"declare": true`. Voix impossible (réseau) : statut
+Compte 35 à 50 min (40 blocs) : lance-la dès que l'étape 5 est passée et écris les plans pendant ce temps. Relis ensuite toute la prise avec Whisper large-v3 (`moteur/vf/seconde_oreille.py`) : un mot trébuché se refait (`--refaire bloc`). Exigé : une dernière ligne avec `"tout_verifie": true` et `"declare": true`. Voix impossible (réseau) : statut
 `en attente de voix` (`python3 moteur/publier.py journal series/textes/epNN --statut "en attente de voix"`), push,
 rapport. Point de
 sauvegarde : `python3 moteur/publier.py journal series/textes/epNN --statut "voix faite"`, commit, push.

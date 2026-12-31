@@ -44,7 +44,7 @@ les livres ». Chaque épisode a son `film.py` : 36 à 46 plans plein écran en 
 **Presque aucun texte à l'écran.** Nathan, le 30/12/2026 : « enlève le texte inutile et fixe […] on a pas besoin voir le plan ou de voir les paroles de la fille ». Donc ni bandeau
 de série, ni plan ou carte du voyage, ni sous-titres, ni grands titres, ni phrase que la voix dit déjà (`TEXTE_FIXE = False` dans `film.py`). Restent : le titre d'ouverture (miniature), une
 référence, un lieu ou un auteur en petit en bas à gauche (`reference(…)`, 3 à 5 s, un seul à la fois), les chiffres d'une énigme sous leurs objets, un mot hébreu ou arabe quand c'est
-lui le sujet, l'annonce de l'épisode suivant avec les traductions et le crédit de la voix. **Ce que la voix dit, on le montre** : trois points communs = trois fils de lumière entre les
+lui le sujet, l'annonce de l'épisode suivant avec les traductions. **Ce que la voix dit, on le montre** : trois points communs = trois fils de lumière entre les
 deux livres ; « 6, et non 8 » = deux lampes qui baissent ; « le soleil la porte » = un disque éteint qui se pose sur la lumière.
 
 **Jamais Dieu, un prophète, un ange, ni aucune silhouette humaine**, même de dos : lieux, objets, animaux, traces, lumière. Ne pas dessiner le Trône.
@@ -55,10 +55,16 @@ Finir par un point de méthode ou une nuance (sens critique) quand une source so
 
 ## Voix et étiquette
 
-Voix : la lectrice CML-TTS 12977, la même que LA SCIENCE DANS L'ASSIETTE (choisie par Nathan à l'écoute le 13/12/2026 ; Estelle, utilisée jusqu'au 29/12/2026, n'était « pas la bonne »).
-Son crédit de licence, « Voix : CML-TTS (CC BY 4.0) », s'affiche en petit sur la dernière image, pas dans la légende (`publication.credit_dans_la_video`: true).
+**La voix de quelqu'un qui raconte, pas d'un professionnel qui lit.** Estelle n'était « pas la bonne » (30/12/2026) ; la lectrice de la cuisine, essayée ensuite, est « trop professionnelle pour ce genre de vidéo »
+(31/12/2026). Depuis : une voix créée sur mesure, `amie` (`moteur/VOIX.md`, « Voix créée sur mesure »), **choix à confirmer par Nathan** parmi 1 `amie`, 2 `conteuse`, 3 `guide`, 4 `conteur`. Aucun crédit à afficher.
+**Le texte parle à une seule personne**, au présent : « Regarde ce petit morceau », « Attends. Souffle-la. », « Compte avec moi », « Tu viens ? ». Le tutoiement s'adresse au voyageur, jamais au croyant : aucun « tu crois »,
+« ta foi », aucun conseil. Les faits et les verbes attribués aux textes restent ceux des traductions.
 `isAigc: true` : étiquette « contenu généré par IA » voulue par Nathan (30/12/2026) et exigée par TikTok pour les sons réalistes générés par IA.
-Elle ne remplace pas le crédit de la voix : l'une est une règle de TikTok, l'autre la licence de l'enregistrement.
+
+## Sons et musique
+
+De vrais enregistrements, peu à la fois, posés dans les silences ; un vrai orchestre de chambre (`moteur/film/FILM.md`, « Son »). Décision de Nathan, 31/12/2026 : « les effets sonores ne sont pas correctement adaptés ».
+**Un son affirme, comme une image** : aucun animal ni insecte avant le cinquième jour, rien qui suggère une présence, une voix ou un pas de Dieu, et les deux textes reçoivent les mêmes sons aux mêmes endroits.
 
 ## Programme : toute la Bible (à suivre dans l'ordre ; références à relire dans le texte avant d'écrire)
 

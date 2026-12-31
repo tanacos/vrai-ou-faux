@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Épisode 1, version documentaire (29/12/2026) : « Voyage au début du monde ». Un voyage dans les livres, plan par plan, calé sur le récit.
+"""Épisode 1, version documentaire (29 au 31/12/2026) : « Voyage au début du monde ». Un voyage dans les livres, plan par plan, calé sur le récit.
 
 Demande de Nathan : « beaucoup trop rapide et pas assez dans le détail […] une vidéo documentaire, comme un voyage à travers les livres, une
 expérience vivante et d'aventure ». Donc : une étape à la fois, des plans de 5 à 11 secondes, de vrais silences, peu de titres.
@@ -15,6 +15,7 @@ import cv2
 import numpy as np
 
 from film import decors as D
+from film import echantillons as E
 from film import faune as F
 from film import nature as V
 from film import noyau as N
@@ -91,7 +92,7 @@ class LivreMonde(Plan):
 
     def preparer(self):
         v = self.v
-        self.tv = v("hook:voyage")
+        self.tv = v("hook:entrer")
         self.carton(-.9, self.t1 + .1, ["Voyage au début", "du *monde*"], etiquette="LA BIBLE ET LE CORAN", taille=104, voile=.36)
         self.fd = fond([(0, "050817"), (.34, "101B48"), (.60, "33285A"), (.74, "6A3E52"), (1, "120C16")])
         n = N.bruit(W // 4, H // 4, 2, 5, .010, .010, .3, 5, .55, 0, 1.2)
@@ -111,7 +112,7 @@ class LivreMonde(Plan):
 
     def camera(self, t):
         a = sortie(t / 4.6, 2.0)
-        e = pas(self.tv - .1, self.t1 + .5, t) ** 1.5                                 # « on voyage à l'intérieur » : la caméra avance entre les deux livres
+        e = pas(self.tv - .1, self.t1 + .5, t) ** 1.5                                 # « on va entrer dedans » : la caméra avance entre les deux livres
         return T.Cam3D((.03 * math.sin(t * .42), mix(2.05, 1.40, a) - .30 * e, mix(5.70, 4.66, a) - 1.30 * e), (0, mix(.56, .74, a) + .12 * e, 0), 1500, 540, mix(1180, 1130, a) - 60 * e, 0.0)
 
     def image(self, t):
@@ -399,7 +400,8 @@ class Souffle(Plan):
     voile_st = "060608"
 
     def preparer(self):
-        self.ts, self.tc = self.v("souffle:souffler"), self.v("souffle:car")
+        self.ts, self.tc = self.v("souffle:soufflela"), self.v("souffle:ici") - .28      # la flamme s'éteint dans le silence, juste avant « ici »
+        self.tb = max(self.tc - .62, self.ts + .10)                                  # le souffle part un peu avant
         d = Dessin(1400, 2300)                                                       # les lettres du fragment, géantes, comme des murs d'encre
         del d
         from PIL import Image, ImageDraw
@@ -423,14 +425,14 @@ class Souffle(Plan):
 
     def image(self, t):
         v = t - self.t0
-        g = pas(self.ts - .05, self.ts + .35, t)                                      # le souffle arrive
+        g = pas(self.tb - .05, self.tb + .35, t)                                      # le souffle arrive
         x_ = self.tc + .02
         a = 1 - pas(x_ - .10, x_ + .16, t)                                            # la flamme s'éteint
         z = 1.02 + .045 * v
         img = self.fd.copy()
         poser_libre(img, self.let, 560, 1010, .92 * z, -.03)
         x, y = 540 + 5 * math.sin(t * .8), 470
-        ang = .035 * math.sin(t * 1.4) + .13 * g * math.exp(-max(t - self.ts, 0) * 1.3) * math.cos(max(t - self.ts, 0) * 4)
+        ang = .035 * math.sin(t * 1.4) + .13 * g * math.exp(-max(t - self.tb, 0) * 1.3) * math.cos(max(t - self.tb, 0) * 4)
         fx, fy = self.la.flamme(x, y, 1.02, ang)
         f = G.vacille(t) * (1 - .35 * g * a)
         G.eclairer(img, [(fx, fy, 640, "FFC078", 1.35 * a * f), (fx, fy, 1300, "FF8A40", .30 * a * f)], (.030 * a + .066 * (1 - a), .028 * a + .088 * (1 - a), .038 * a + .195 * (1 - a)))      # flamme éteinte : l'œil devine encore les lettres
@@ -454,8 +456,8 @@ class Souffle(Plan):
                 if 0 < w < 1:
                     X = fx + (k[2] - .5) * 260 * w + 26 * math.sin(6 * w + 9 * k[3])
                     halo(img, X, fy + 50 - (180 + 420 * k[3]) * w, 13, "FFB060", 1.5 * (1 - w) ** 1.4)
-        if g > 0 and a > 0 or 0 < t - self.ts < .8:                                     # filets d'air
-            w = sat((t - self.ts + .1) / .75)
+        if g > 0 and a > 0 or 0 < t - self.tb < .8:                                     # filets d'air
+            w = sat((t - self.tb + .1) / .75)
             d = Dessin(W // 2, H // 2)
             for q in self.r[:34]:
                 X = -300 + (w * 1.7 + q[0] * .5 - .25) * 1500
@@ -469,10 +471,10 @@ class Souffle(Plan):
         return img
 
     def moments(self):
-        return [self.t0 + .8, self.ts + .30, self.tc + .7, self.t1 - .4]
+        return [self.t0 + .8, self.tb + .30, self.tc + .7, self.t1 - .4]
 
     def sons(self):
-        return [(self.t0 - .2, "feu", dict(d=self.tc - self.t0 + .2)), (self.ts - .10, "souffle", {})]
+        return [(self.t0 - .2, "feu", dict(d=self.tc - self.t0 + .2)), (self.tb - .10, "souffle", {})]
 
 
 # ================================================================ LA GENÈSE, JOUR 1
@@ -1331,12 +1333,12 @@ class Plongee(Jour):
     """On passe sous la surface : bulles, bancs de poissons, jardins de corail ; un très grand poisson passe tout près."""
     debut = "jour5:debut-0.50"
     transition = ("lumiere", .90, dict(cx=540, cy=880, c=(1, .95, .80)))              # la clarté emplit l'écran : jamais deux soleils superposés
-    ref, quand = "Genèse 1, 20-23", "jour5:plonge+0.30"
+    ref, quand = "Genèse 1, 20-23", "jour5:plonge>+0.90"
     voile_st = "06304E"
 
     def preparer(self):
         v = self.v
-        self.tp, self.te, self.tg = v("jour5:plonge"), v("jour5:remplissent"), v("jour5:grands")
+        self.tp, self.te, self.tg = v("jour5:plonge>"), v("jour5:remplissent"), v("jour5:grands")      # on passe sous la surface juste après le mot, dans le silence
         self.annonce()
         self.air = fond([(0, "3E90CC"), (.35, "A8DCEE"), (.52, "FFF2CC"), (1, "8AC4D4")])
         self.eau_ = fond([(0, "C4F6F2"), (.10, "7ADAE0"), (.34, "2C9CB8"), (.66, "14608C"), (1, "082C5A")])
@@ -1606,10 +1608,10 @@ class Empreintes(Plan):
         self.pas_ = []
         for k in range(17):
             z = 1.75 - .50 * k
-            tk = self.th - .10 + .235 * k
+            tk = self.th - .10 + .40 * k                                              # un pas de marche ; les deux personnes n'avancent pas du même pied
             for c, x in ((0, -.46), (1, .46)):
                 g = (k + c) % 2
-                self.pas_.append((tk + .04 * c, x + (-.13 if g == 0 else .13) + .03 * math.sin(k * 1.7 + c), z + .05 * c, g, c))
+                self.pas_.append((tk + .15 * c, x + (-.13 if g == 0 else .13) + .03 * math.sin(k * 1.7 + c), z + .05 * c, g, c))
         self.po = Poussieres(140, 14, (1, .85, .6), 2.2, 700, 1800, (22, -5))
         r = np.random.default_rng(3)
         self.gr = r.normal(0, 1, (len(self.pas_), 14, 3))
@@ -2116,7 +2118,7 @@ class PorteSept(G.PorteMonde):
     """La porte 7 s'ouvre sur un monde : une voûte de cieux se déploie, la terre se lève, six lampes s'allument ensemble."""
     debut = "coran7:debut-0.40"
     transition = ("traversee", .90, dict(cx=540, cy=905, fort=.8))
-    numero, quand_numero, quand_ouvre, duree_ouverture = 7, "coran7:7-0.05", "coran7:7+0.22", 1.25
+    numero, quand_numero, quand_ouvre, duree_ouverture = 7, "coran7:7-0.05", "coran7:7>+0.05", 1.25
 
     def decor(self):
         self.t6 = self.v("coran7:6")
@@ -2560,7 +2562,7 @@ class PorteQuaranteEtUn(G.PorteMonde):
     """La porte 41 s'ouvre : la terre se fait couche par couche, les montagnes s'ancrent d'un coup sourd, l'eau, le blé et les palmiers prennent place."""
     debut = "coran41:debut-0.45"
     transition = ("etoile", .90, dict(cy=905))
-    numero, quand_numero, quand_ouvre, duree_ouverture = 41, "coran41:41-0.05", "coran41:on-0.90", 1.35
+    numero, quand_numero, quand_ouvre, duree_ouverture = 41, "coran41:41-0.05", "coran41:41>+0.10", 1.35
     lueur_porte = "FFD9A0"
 
     def decor(self):
@@ -3141,7 +3143,7 @@ class PorteVingtEtUn(G.PorteMonde):
     """La porte 21 s'ouvre sur une masse compacte ; elle se fend : le ciel monte, la terre descend. Puis vient l'eau, et de l'eau la vie."""
     debut = "coran21:debut-0.45"
     transition = ("etoile", .90, dict(cy=905))
-    numero, quand_numero, quand_ouvre, duree_ouverture = 21, "coran21:21-0.05", "coran21:les-0.45", 1.35
+    numero, quand_numero, quand_ouvre, duree_ouverture = 21, "coran21:21-0.05", "coran21:21>+0.10", 1.35
 
     def decor(self):
         v = self.v
@@ -3277,7 +3279,7 @@ class PorteCinquante(G.PorteMonde):
     """« Aucune lassitude » : derrière la porte 50, une porte après l'autre, toujours à la même vitesse, sans jamais ralentir."""
     debut = "coran50:debut-0.45"
     transition = ("etoile", .90, dict(cy=905))
-    numero, quand_numero, quand_ouvre, duree_ouverture = 50, "coran50:50-0.05", "coran50:encore-0.45", 1.30
+    numero, quand_numero, quand_ouvre, duree_ouverture = 50, "coran50:50-0.05", "coran50:50>+0.10", 1.30
     lueur_porte = "C8F4FF"
     DZ, VIT = .30, .40                                                        # une porte toutes les 0,75 s ; vitesse constante
 
@@ -4083,6 +4085,7 @@ class Jardin(Plan):
         v = self.v
         self.ta, self.ti, self.ts = v("outro:arbre"), v("outro:interdit"), v("outro:arbre") + .25
         self.tl = v("outro:rallume") + .15
+        self.dv = max(self.t1 - self.t0, 1)                                            # la caméra avance jusqu'à la dernière image
         self.carton("outro:jardin-0.10", self.t1 + 1, ["Adam et l'arbre", "*interdit*"], etiquette="ÉPISODE 2", taille=104, voile=.40, c_voile="081024")
         self.la = G.Lanterne()
         self.fd = fond([(0, "070C2C"), (.28, "1E2A6A"), (.48, "6A4A9A"), (.60, "E0808A"), (.68, "FFC89A"), (1, "2A2046")])
@@ -4124,7 +4127,7 @@ class Jardin(Plan):
             V.feuille(g.c, 35, 62, 54, -math.pi / 2, .52)
             g.c.fill()
             self.pet.append(decoupe(g.alpha(), c0, c1, bord=("FFFFFF", .5, 2.5), ombre=None, relief=.25))
-        m = self.m = 46
+        m = self.m = 66
         self.px, self.py, self.pp, self.pz = r.uniform(-60, W + 60, m), r.uniform(-200, H, m), r.uniform(0, TAU, m), r.uniform(1.1, 3.2, m)
         n = self.n = 70
         self.lx, self.ly, self.lp, self.lz = r.uniform(0, W, n), r.uniform(760, 1640, n), r.uniform(0, TAU, n), r.uniform(1.0, 4, n)
@@ -4132,7 +4135,7 @@ class Jardin(Plan):
     def image(self, t):
         v = t - self.t0
         img = self.fd.copy()
-        cam = Camera(z=mix(-.20, .20, doux(v / 8.0)), x=mix(-40, 14, doux(v / 8.0)), y=-9 * v, cy=1010)
+        cam = Camera(z=mix(-.20, .22, doux(v / self.dv)), x=mix(-44, 18, doux(v / self.dv)), y=-9 * v, cy=1010)
         self.et.poser(img, cam, t, .9)
         halo(img, 600, 1140, 620, "FFB090", .60)
         for i, b in enumerate(self.b):
@@ -4191,7 +4194,7 @@ class Jardin(Plan):
         return img
 
     def textes(self, img, t):
-        Y.legende(img, t, self.ts - .1, self.t1 + 1, "Traductions : Segond 1910, Hamidullah", "Voix : CML-TTS (CC BY 4.0)", y=1196, voile=.36, taille=32)
+        Y.legende(img, t, self.ts - .1, self.t1 + 1, "Traductions : Segond 1910, Hamidullah", "", y=1196, voile=.36, taille=32)
     def moments(self):
         return [self.t0 + .5, self.tl + .7, self.ta + .2, self.ti + .6, self.t1 - .3]
 
@@ -4204,24 +4207,143 @@ PLANS = [LivreMonde, Envol, Grotte, Fragment, Souffle, Commencement, Abime, Jour
          Desert, Feuillets, Couloir, PorteSept, Trone, NuitPoursuit, AstresSoumis, PorteQuaranteEtUn, Fumee, Reponse, SeptCieux, Enigme2, EtudeDamas, Calcul, PorteVingtEtUn, PorteCinquante,
          CoteACote, Paroles, CheminGenese, CheminCoran, Doute, Hebreu, Isaie, Jardin]
 
-# musique : (début, fin, accords, genre, niveau). Mêmes harmonies pour les deux textes ; les trous sont voulus : le noir avant la lumière, le septième jour.
-MUSIQUE = [("0", "question:debut-0.2", ["Dm", "Bb"], "ample", 1.0), ("question:debut-0.2", "grotte:debut-0.4", ["Gm", "A7"], "corde", .95),
-           ("grotte:debut-0.4", "fragment:debut-0.4", ["Dm", "Gm"], "tension", .85), ("fragment:debut-0.4", "fragment:leve", ["Bb", "F"], "calme", .95), ("fragment:leve", "souffle:souffler-0.1", ["Gm", "A7"], "corde", .85),
-           ("abime:la-0.2", "abime:fin+1.4", ["Dm", "Dsus"], "calme", .55),
-           ("jour1:debut-0.75", "jour1:et#2", ["D", "G"], "ample", 1.05), ("jour1:et#2", "jour2:debut-0.4", ["Bm", "A7"], "corde", .85),
-           ("jour2:debut-0.4", "jour2:unes", ["Em", "G"], "tension", .85), ("jour2:unes", "jour3:debut-0.4", ["D", "Bm", "G"], "ample", 1.0),
-           ("jour3:debut-0.4", "jour3:verdure-0.2", ["Em", "A7"], "corde", .9), ("jour3:verdure-0.2", "jour4:debut-0.4", ["D", "G", "Bm", "A7"], "elan", .95),
-           ("jour4:debut-0.4", "jour4:nuit-0.3", ["G", "D"], "ample", 1.0), ("jour4:nuit-0.3", "enigme1:debut-0.4", ["Bm", "Em"], "calme", .95),
-           ("enigme1:debut-0.4", "lampe:debut-0.4", ["Dm", "Bb", "A7"], "tension", .95), ("lampe:debut-0.4", "lampe:pour-0.3", ["Gm", "Dm"], "calme", .95), ("lampe:pour-0.3", "jour5:debut-0.4", ["Bb", "D"], "ample", .95),
-           ("jour5:debut-0.4", "jour5:lahaut-0.3", ["Em", "G", "Bm"], "corde", 1.0), ("jour5:lahaut-0.3", "jour6:debut-0.4", ["D", "A7"], "elan", 1.0),
-           ("jour6:debut-0.4", "humain:debut-0.3", ["G", "Bm", "Em"], "elan", .95), ("humain:debut-0.3", "ecoute:debut-0.6", ["D", "G"], "calme", .95),
-           ("repos:dieu-0.2", "repos:cette-0.3", ["D", "G"], "calme", .70), ("repos:cette-0.3", "desert:debut-0.6", ["Bm", "D"], "calme", .85),
-           ("desert:debut-0.6", "feuillets:debut-0.4", ["Gm", "Dm"], "tension", 1.0), ("feuillets:debut-0.4", "portes:debut-0.4", ["Bb", "F"], "calme", .95), ("portes:debut-0.4", "coran7:debut-0.4", ["Dm", "Gm", "A7"], "corde", 1.0),
-           ("coran7:debut-0.4", "coran7:dieu-0.3", ["Dm"], "tension", .9), ("coran7:dieu-0.3", "astres:debut-0.4", ["F", "C", "Dsus"], "ample", 1.0), ("astres:debut-0.4", "coran41:debut-0.4", ["Bb", "C", "Dm"], "corde", 1.0),
-           ("coran41:debut-0.4", "coran41:on-0.4", ["Gm"], "tension", .9), ("coran41:on-0.4", "fumee:debut-0.4", ["Dm", "Bb"], "elan", .95), ("fumee:debut-0.4", "appel:venez-0.1", ["Gm", "Dm"], "calme", .9),
-           ("appel:venez-0.1", "reponse:nous-0.2", ["Bb", "C"], "ample", .95), ("reponse:nous-0.2", "cieux:debut-0.4", ["F"], "ample", 1.0), ("cieux:debut-0.4", "enigme2:debut-0.4", ["Bb", "C", "D"], "ample", 1.0),
-           ("enigme2:debut-0.4", "calcul:debut-0.4", ["Dm", "Bb", "A7"], "tension", .95), ("calcul:debut-0.4", "calcul:pour-0.3", ["Gm", "Dm"], "calme", .95), ("calcul:pour-0.3", "coran21:debut-0.4", ["Bb", "D"], "ample", .95),
-           ("coran21:debut-0.4", "coran21:separe-0.3", ["Dm", "Gm"], "tension", .9), ("coran21:separe-0.3", "coran50:debut-0.4", ["F", "C", "Dm"], "elan", .95), ("coran50:debut-0.4", "compare:debut-0.4", ["Bb", "C", "Gm", "F"], "corde", 1.0),
-           ("compare:debut-0.4", "soit:debut-0.3", ["Dm", "F", "G"], "calme", 1.0), ("soit:debut-0.3", "chemin:debut-0.4", ["D", "G"], "ample", 1.0), ("chemin:debut-0.4", "chemin:le#3-0.2", ["Bm", "G"], "corde", .95),
-           ("chemin:le#3-0.2", "doute:debut-0.4", ["Bb", "C"], "corde", .95), ("doute:debut-0.4", "hebreu:debut-0.4", ["Gm", "A7"], "tension", .85), ("hebreu:debut-0.4", "hebreu:et-0.2", ["Dsus"], "calme", .9), ("hebreu:et-0.2", "outro:debut-0.6", ["Gm", "Dm"], "calme", .95),
-           ("outro:rallume+0.1", "outro:jardin-0.1", ["Bb", "C"], "ample", .95), ("outro:jardin-0.1", "fin", ["Gm", "Dm"], "corde", 1.0)]
+
+# ================================================================ BANDE-SON
+# Demande de Nathan (31/12/2026) : « les effets sonores ne sont pas correctement adaptés ». Donc : de vrais enregistrements, peu à la fois, et chaque son montre ce
+# que l'image montre au même instant. Aucun animal avant le cinquième jour, ni cri, ni grillon ; le moment du souffle et le septième jour sont presque nus.
+# Le même geste pour les deux textes : mêmes sons pour les deux manuscrits, même signal au début des deux énigmes, même ponctuation, à gauche puis à droite, pour les deux paroles.
+_bruit, _lieu = E.bruit, E.lieu
+_PAS = (.14, .72, 1.32, 1.96, 2.56, 3.84, 5.66, 6.22)                               # huit pas nets dans l'enregistrement « gravier » ; adoucis, ils sonnent comme du sable
+
+
+def _porte(p, k, monde=()):
+    """Un battant ancien qui s'ouvre ; le monde qui est derrière s'entend dès l'ouverture."""
+    cle, deb, v = (("porte", 1.0, .92), ("porte2", .5, 1.0), ("porte", 2.0, .86), ("porte2", 2.2, .94))[k]
+    return [_lieu(p, "vent_fort", -18, b=p.to + .8, aigu=700), _bruit(p.to - .10, cle, -7, debut=deb, d=1.30, v=v, att=.06, rel=.5, rev=.30)] + list(monde)
+
+
+def _pas_dans_le_sable(p):
+    out = []
+    for i, (tk, x, z, g, c) in enumerate(p.pas_):
+        if tk < p.t1 - .15:
+            out.append(_bruit(tk - .05, "gravier", -2.0 - .5 * (i // 2), debut=_PAS[(i // 2 * 3 + c) % 8], d=.42, v=(.94, 1.06)[c], aigu=3000, att=.02, rel=.20, largeur=0, pan=(-.35, .35)[c]))
+    return out
+
+
+def _tunnel(p):
+    out, k = [], 1
+    while p.t0 + k * p.DZ / p.VIT < p.t1 - .3:
+        q = p.t0 + (k * p.DZ + .02) / p.VIT
+        if q > p.to + .9 and k % 2 == 0:
+            out.append(_bruit(q - .55, "passage", -16, v=.80, pan=.45 * (-1) ** (k // 2), rev=.3))
+        k += 1
+    return out
+
+
+def _ecoute(p):
+    """« Et le septième jour… écoute. » La voix se tait : un pinson chante sa phrase, puis la reprend plus loin."""
+    t = p.v("ecoute:fin") + .55                                                       # la phrase a été redite plus lentement (voix.retouches) : elle finit 0,55 s après le repère
+    return [_bruit(t + .22, "pinson", -5, pan=-.25, rev=.22), _bruit(p.v("repos:acheve>") - .05, "pinson2", -13, pan=.55, rev=.40)]
+
+
+MIXAGE = dict(sons=-11.5, effacement_sons=.8)                                     # les sons s'ouvrent dans les silences et s'effacent sous la voix
+BANDE_SON = {
+    # ---- le départ
+    "LivreMonde": lambda p: [_lieu(p, "vent_fort", -10, v=1.08, aigu=3200), _bruit(.05, "page2", -9, d=1.25, pan=-.25), _bruit(p.v("hook:dedans>") - .55, "passage", -9, v=.8, rev=.2)],
+    "Envol": lambda p: [_lieu(p, "vent_fort", -5, aigu=3500), _lieu(p, "mer", -13, grave=160), _bruit(p.v("question:fin") + .05, "vent_fort", -3, d=2.2, va=(-.7, .7), att=.8, rel=.9, aigu=3500)],
+    "Grotte": lambda p: [_lieu(p, "vent_fort", -13, aigu=700, rev=.3), _bruit(p.t0 - .7, "gravier", -8, debut=.1, d=2.3, largeur=0, rev=.25, att=.2, rel=.7), _lieu(p, "feu", -14, a=p.t0 + 1.5),
+                         _bruit(p.v("grotte:morte>") - .85, "goutte2", -12, rev=.6, pan=.55), _bruit(p.v("grotte:ans>") - .25, "goutte", -12, rev=.6, pan=-.55)],
+    "Fragment": lambda p: [_lieu(p, "vent_fort", -18, aigu=600, rev=.3), _lieu(p, "feu", -11), _bruit(p.t0 + .15, "parchemin2", -7, debut=.2, d=1.2, rev=.2), _bruit(p.th + 1.6, "goutte2", -16, rev=.6, pan=.6),
+                           _bruit(p.v("fragment:entre>") - .45, "passage", -12, v=.75, rev=.25)],
+    # ---- on souffle la flamme : le souffle seul, puis presque rien
+    "Souffle": lambda p: [_lieu(p, "feu", -9, b=p.tc + .10, rel=.15), _bruit(p.tc - .90, "souffle_bougie", -3, rev=.12), _lieu(p, "vent_fort", -20, a=p.tc + .3, aigu=450, att=1.4, rev=.3)],
+    "Commencement": lambda p: [_lieu(p, "vent_fort", -8, aigu=1800, v=.85), _bruit(p.tt - .4, "grondement", -12, d=5.0, rel=2.0, rev=.2)],
+    "Abime": lambda p: [_lieu(p, "mer", -7, aigu=1500, v=.85), _lieu(p, "vent_fort", -13, v=.85, aigu=1800), _bruit(p.te - .5, "vent_fort", -2, d=3.8, va=(-.8, .8), att=1.4, rel=1.6, aigu=3500)],
+    # ---- la lumière : la mer se tait, un temps vide, puis l'air s'ouvre
+    "JourUn": lambda p: [_lieu(p, "mer", -10, b=p.tl - .05, aigu=1500, v=.85, rel=1.3), _bruit(p.tp - .42, "goutte", -9, rev=.65), _bruit(p.tl - .12, "vent_fort", -5, d=4.0, att=.30, rel=3.0), _lieu(p, "clapotis", -9, a=p.tl + .1, att=1.2)],
+    "SoirMatin": lambda p: [_lieu(p, "clapotis", -9), _lieu(p, "vent_fort", -16), _bruit(p.v("jour1:soir>") - .75, "bois", -17, v=.55, rev=.25), _bruit(p.v("jour1:matin>") - .60, "bois", -17, v=.62, rev=.25)],
+    "JourDeux": lambda p: [_lieu(p, "mer", -8, b=p.tb, aigu=2500), _bruit(p.v("jour2:separent>") - .6, "cascade", -6, d=3.4, att=.6, rel=2.2), _bruit(p.v("jour2:separent>") - .3, "grosse_mer", -10, d=3.2, att=.6, rel=1.9), _lieu(p, "clapotis", -10, a=p.tb), _lieu(p, "vent_fort", -12, a=p.tc - .6, att=1.4)],
+    "JourTrois": lambda p: [_lieu(p, "ressac", -6, b=p.te + 1.8, rel=1.8), _bruit(p.te - .9, "grondement", -9, debut=1.0, d=4.0, rel=1.6), _bruit(p.te - .25, "eboulis", -10, v=.85, d=2.4, rel=1.4),
+                            _bruit(p.tv - .3, "feuillage_monte", -12, debut=1.2, d=3.4, att=.6, rel=1.0), _lieu(p, "vent_feuilles", -10, a=p.tv, att=1.5), _bruit(p.v("jour3:semence>") - .75, "buisson", -12, pan=-.35),
+                            _bruit(p.ta - .5, "bois", -14, v=.7, pan=.3), _bruit(p.ta + .3, "feuillage_monte", -7, debut=2.6, d=2.8, att=.6, rel=1.1, pan=.35), _bruit(p.v("jour3:fruits>") - .55, "buisson", -9, v=1.2, pan=-.2)],
+    "JourQuatre": lambda p: [_lieu(p, "vent_feuilles", -8), _lieu(p, "clapotis", -13)],                      # ni grillon, ni oiseau : les animaux viennent au cinquième jour
+    # ---- première énigme : une lampe
+    "Enigme1": lambda p: [_lieu(p, "vent_fort", -20, aigu=800), _bruit(p.td - .5, "passage", -13, v=.8, rev=.3)],
+    "LampeBasile": lambda p: [_lieu(p, "vent_fort", -20, aigu=700), _bruit(p.tl - .15, "allumette", -7, rev=.15, grave=250), _lieu(p, "feu", -9, a=p.tl + .05, att=.6)],
+    "SoleilPorte": lambda p: [_lieu(p, "vent_fort", -12), _lieu(p, "feu", -17, v=.7), _bruit(p.tp - .5, "passage", -11, v=.7, rev=.3)],
+    # ---- la vie
+    "Plongee": lambda p: [_lieu(p, "clapotis", -7, b=p.tp + .25, rel=.3), _bruit(p.tp - .50, "plouf", -1, d=2.0, rel=1.2), _lieu(p, "eau_profonde", -7, a=p.tp + .25, att=.6), _lieu(p, "bulles", -12, a=p.tp + .6), _bruit(p.v("jour5:toi>") - .75, "passage", -5, v=.42, aigu=650, rev=.3, va=(.6, -.6))],
+    "Oiseaux": lambda p: [_bruit(p.t0 - .55, "envol", -11, pan=-.2), _bruit(p.v("jour5:ciel>") - .35, "ailes", -7, pan=.45, d=2.0), _lieu(p, "mouettes", -7, debut=(5.9 - (p.v("jour5:ciel>") + .3 - p.t0 + .5)) % 11.0), _lieu(p, "mer", -9), _lieu(p, "vent_fort", -16)],
+    "JourSix": lambda p: [_lieu(p, "cigales", -17), _lieu(p, "vent_fort", -16), _lieu(p, "sabots", -11), _bruit(p.v("jour6:betail>") - .12, "moutons2", -9, d=1.25, rel=.45, pan=-.35), _bruit(p.v("jour6:reptiles>") - .35, "buisson", -6, v=1.25, pan=.45),
+                          _bruit(p.v("jour6:terrestres>") - .50, "sabots", -3, v=.55, aigu=600, d=2.2, largeur=.3)],
+    "Empreintes": lambda p: [_lieu(p, "vent_fort", -15, aigu=2500)] + _pas_dans_le_sable(p),
+    "JourSept": lambda p: [_lieu(p, "clapotis", -14), _lieu(p, "vent_feuilles", -17), _lieu(p, "oiseaux", -12, debut=9.0, largeur=.35)] + _ecoute(p),
+    "RefrainAbsent": lambda p: [_lieu(p, "clapotis", -14), _lieu(p, "vent_feuilles", -17), _lieu(p, "oiseaux", -12, debut=15.0, largeur=.35), _bruit(p.v("repos:pas>") + .25, "pinson", -10, pan=.35, rev=.35), _bruit(p.ts - .5, "bois", -18, v=.55, rev=.25)],
+    # ---- la traversée
+    "Desert": lambda p: [_lieu(p, "vent_fort", -4), _lieu(p, "clochettes", -11, va=(.5, -.5)), _lieu(p, "gravier", -13, aigu=2200)],
+    "Feuillets": lambda p: [_lieu(p, "vent_fort", -20, aigu=700), _bruit(p.td - .30, "parchemin", -12, d=1.7, rev=.2), _bruit(p.v("feuillets:parchemin>") - .10, "parchemin2", -9, debut=2.05, d=.9, rev=.2)],
+    "Couloir": lambda p: [_lieu(p, "clapotis", -8, aigu=4000), _lieu(p, "vent_fort", -17, aigu=900), _bruit(p.v("portes:porte#2>") - .30, "passage", -9, v=.7, rev=.3)],
+    # ---- sourate 7
+    "PorteSept": lambda p: _porte(p, 0, [_lieu(p, "vent_fort", -9, a=p.to + .1), _lieu(p, "vent_feuilles", -14, a=p.to + .7)]),
+    "Trone": lambda p: [_lieu(p, "vent_fort", -9, v=1.1, aigu=3500)],
+    "NuitPoursuit": lambda p: [_lieu(p, "vent_fort", -9), _bruit(p.t0 + .05, "vent_fort", -3, d=2.5, va=(-1, 1), att=.8, rel=1.0), _bruit(p.v("astres:sarreter>") - .5, "passage", -9, v=.75, va=(-.8, .8))],
+    "AstresSoumis": lambda p: [_lieu(p, "vent_fort", -18, aigu=900), _lieu(p, "horloge", -14, largeur=.2)],
+    # ---- sourate 41
+    "PorteQuaranteEtUn": lambda p: _porte(p, 1, [_lieu(p, "vent_fort", -9, a=p.to + .1, aigu=2500), _bruit(p.tt - .4, "grondement", -10, debut=1.0, d=4.2, rel=1.6), _bruit(p.tm - .05, "eboulis", -9, v=.9, d=2.8, rel=1.4),
+                                                 _lieu(p, "ruisseau", -8, a=p.tr - .1, att=1.0), _bruit(p.v("coran41:place>") - .9, "feuillage_monte", -9, debut=2.4, d=2.4, att=.6, rel=1.0, pan=.3)]),
+    "Fumee": lambda p: [_lieu(p, "vent_fort", -5, v=.85, aigu=2500), _bruit(p.v("appel:gre#2>") - 1.3, "vent_fort", -5, d=3.2, va=(-.6, .6), att=1.2, rel=1.4, aigu=3000)],
+    "Reponse": lambda p: [_lieu(p, "vent_fort", -11, v=.85, aigu=2500), _lieu(p, "ruisseau", -12), _bruit(p.v("reponse:obeissants>") - .7, "vent_fort", -6, d=3.4, att=.8, rel=2.2), _lieu(p, "vent_feuilles", -13, a=p.tn, att=1.2)],
+    "SeptCieux": lambda p: [_lieu(p, "vent_fort", -14), _lieu(p, "ruisseau", -15)] + [_bruit(p.t7 - .12 + .13 * i, "page", -16, debut=.22, d=.26, v=.78 + .07 * i, att=.02, rel=.12, pan=.4 * (-1) ** i, rev=.25) for i in range(7)]
+    + [_bruit(p.v("cieux:lampes>") - .45 + .26 * i, "allumette", -11, grave=300, d=1.0, pan=(-.5, .5, 0)[i], rev=.3) for i in range(3)],
+    # ---- seconde énigme : des lampes (même signal que la première)
+    "Enigme2": lambda p: [_lieu(p, "clapotis", -14, aigu=3000)] + [_bruit(tk - .12, "allumette", -12, grave=300, d=1.2, pan=q, rev=.25) for tk, q in zip(p.tk, (-.5, 0, .5))],
+    "EtudeDamas": lambda p: [_lieu(p, "feu", -17), _bruit(p.t0 + .05, "parchemin2", -12, debut=.2, d=.9), _lieu(p, "plume", -5, a=p.t0 + .5, att=.2, rel=.5, largeur=0)],
+    "Calcul": lambda p: [_lieu(p, "clapotis", -12, aigu=3000), _bruit(p.tp - .3, "passage", -13, v=.8, rev=.3)],
+    # ---- sourate 21
+    "PorteVingtEtUn": lambda p: _porte(p, 2, [_lieu(p, "vent_fort", -12, a=p.to + .1, aigu=1200), _bruit(p.ts - .5, "grondement", -10, debut=1.0, d=4.4, rel=1.8), _bruit(p.ts + .1, "eboulis", -9, v=.85, d=3.0, rel=1.6),
+                                              _lieu(p, "pluie", -9, a=p.te - .3, att=1.0), _lieu(p, "ruisseau", -13, a=p.te), _bruit(p.v("coran21:vivante>") - .8, "feuillage_monte", -9, debut=2.4, d=2.4, att=.6, rel=1.0), _lieu(p, "oiseaux", -8, a=p.tv - .1, debut=(5.45 - (p.v("coran21:vivante>") + .1 - p.tv + .1)) % 21.0, largeur=.35)]),
+    # ---- sourate 50
+    "PorteCinquante": lambda p: _porte(p, 3, [_lieu(p, "vent_fort", -10, a=p.to + .1, aigu=2500)] + _tunnel(p)),
+    # ---- les deux livres
+    "CoteACote": lambda p: [_lieu(p, "vent_fort", -15, aigu=2500), _bruit(p.t0 + .15, "page", -8, pan=-.45), _bruit(p.t0 + .60, "page", -8, v=.93, pan=.45), _bruit(p.v("compare:cote#2>") - .15, "page", -7, v=1.05, d=.8, pan=-.45), _bruit(p.v("compare:suffit>") + .02, "page", -8, v=.98, pan=.45)],
+    "Paroles": lambda p: [_lieu(p, "vent_fort", -20, aigu=800), _bruit(p.v("soit:soit>") - .45, "passage", -14, v=.75, pan=-.6, rev=.35), _bruit(p.v("soit:sois>") - .45, "passage", -14, v=.75, pan=.6, rev=.35)],
+    # la Genèse avance comme un calendrier : on tourne six feuilles, puis l'eau calme du repos
+    "CheminGenese": lambda p: [_bruit(p.quand(k) - .15, "page", -11, debut=.10, d=.55, v=.95 + .03 * k, att=.03, rel=.25, pan=(-.4, 0, .4)[k % 3]) for k in range(6)] + [_lieu(p, "clapotis", -11, a=p.tr - .3, att=.7)],
+    # le Coran revient et ajoute : chaque porte rend un son de son monde, et les sons s'additionnent
+    "CheminCoran": lambda p: [_lieu(p, "vent_fort", -11, a=p.tk[0] - .3, att=.6), _bruit(p.tk[1] - .2, "eboulis", -13, v=.9, d=2.2, rel=1.2, pan=.3), _lieu(p, "ruisseau", -12, a=p.tk[2] - .2, att=.5), _bruit(p.v("chemin:detail>") - .5, "passage", -11, v=.8, pan=.3, rev=.3)],
+    "Doute": lambda p: [_lieu(p, "clapotis", -7, pan=-.75), _lieu(p, "vent_fort", -8, pan=.75, aigu=2500)],
+    "Hebreu": lambda p: [_lieu(p, "vent_feuilles", -17), _bruit(p.t0 + .45, "goutte", -14, rev=.2)] + [_bruit(a - .03, "plume", -4, debut=(1.24, 3.04, 4.28, 6.88)[i % 4], d=b + .10, att=.03, rel=.12, largeur=0, pan=.2) for i, (a, b) in enumerate(zip(p.deb, p.dur))],
+    "Isaie": lambda p: [_lieu(p, "feu", -15), _lieu(p, "vent_fort", -20, aigu=700), _bruit(p.t0 + .05, "parchemin", -4, d=2.2, rev=.2)],
+    # ---- on rallume la lanterne : le jardin s'éveille
+    "Jardin": lambda p: [_bruit(p.tl - .15, "allumette", -3, rev=.12, grave=200), _lieu(p, "feu", -13, a=p.tl + .05, b=p.t1, att=.6), _lieu(p, "grillons", -11, a=p.tl + .6, b=p.t1, att=1.8), _lieu(p, "vent_feuilles", -13, a=p.tl + .8, b=p.t1, att=1.5),
+                         _bruit(p.tl + 1.9, "grince", -17, v=1.2, pan=-.3)],
+}
+
+# ================================================================ MUSIQUE
+# Un vrai orchestre de chambre (film/orchestre.py), des accords longs. Mêmes harmonies et mêmes instruments pour les scènes jumelles : les deux manuscrits, les deux énigmes, les deux réponses.
+# Le refrain du soir et du matin a son air (flûte et harpe) : il revient à la fin de chaque jour, et le septième jour il manque, au moment où la voix le fait remarquer.
+ORCHESTRE = True
+_FIN_JOUR = [("%s:fin-0.05" % b, "%s:fin+1.70" % b, ["D"], "refrain", 1.0) for b in ("jour2", "jour3", "jour4", "jour5", "humain")]
+_ENIGMES = [("%s:debut-0.55" % b, "%s:debut+2.5" % b, ["Dm"], "question", 1.0) for b in ("enigme1", "enigme2")]           # le même signal pour les deux énigmes
+_PAROLES = [("soit:%s>-0.10" % m, "soit:%s>+2.5" % m, ["D"], "signal", .9) for m in ("soit", "sois")]                          # la même ponctuation pour les deux paroles
+MUSIQUE = [("0", "question:debut-0.3", ["Dm", "Bb"], "ample", 1.0), ("question:debut-0.3", "grotte:debut-0.4", ["F", "C"], "elan", .95),
+           ("grotte:debut-0.4", "fragment:debut-0.4", ["Dm", "Gm"], "tension", .80), ("fragment:debut-0.4", "souffle:soufflela-0.1", ["Bb", "F", "Gm", "A7"], "calme", .95, dict(fin=.5)),
+           ("abime:des-0.3", "abime:fin+0.5", ["Dm", "Dsus"], "tension", .55, dict(fin=.8)),
+           ("parole:soit+0.50", "jour1:et#2-0.2", ["D", "G"], "ample", 1.10), ("jour1:et#2-0.2", "jour1:soir-0.25", ["Bm", "G"], "calme", .85), ("jour1:soir-0.25", "jour2:debut-0.4", ["D"], "calme", .85), ("jour1:soir-0.15", "jour1:matin+1.2", ["D"], "refrain", 1.0, dict(matin="jour1:matin-0.10")),
+           ("jour2:debut-0.4", "jour2:autres-0.2", ["Em", "Bm"], "tension", .80), ("jour2:autres-0.2", "jour3:debut-0.3", ["G", "D"], "ample", .95),
+           ("jour3:debut-0.3", "jour3:verdure-0.3", ["Em", "G"], "calme", .90), ("jour3:verdure-0.3", "jour4:debut-0.3", ["G", "Bm", "D"], "elan", .95),
+           ("jour4:debut-0.3", "jour4:nuit-0.3", ["G", "Bm"], "ample", 1.0), ("jour4:nuit-0.3", "enigme1:debut-0.5", ["Em", "D"], "calme", .95),
+           ("enigme1:debut-0.5", "lampe:debut-0.4", ["Dm", "Bb", "Gm", "A7"], "corde", .90), ("lampe:debut-0.4", "lampe:pour-0.3", ["Gm", "Dm"], "calme", .90), ("lampe:pour-0.3", "jour5:debut-0.4", ["Bb", "D"], "ample", .95),
+           ("jour5:debut-0.4", "jour5:lahaut-0.3", ["Em", "G", "Bm"], "corde", 1.0), ("jour5:lahaut-0.3", "jour6:debut-0.3", ["G", "D"], "elan", 1.0),
+           ("jour6:debut-0.3", "humain:debut-0.3", ["G", "Em"], "elan", .95), ("humain:debut-0.3", "humain:fin+1.2", ["Bm", "G", "D"], "calme", .95),
+           ("repos:debut-0.2", "repos:cette-0.3", ["G", "D"], "calme", .65),
+           ("desert:debut-0.5", "feuillets:debut-0.4", ["Dm", "Bb", "C"], "elan", 1.0), ("feuillets:debut-0.4", "portes:debut-0.4", ["Bb", "F", "Gm"], "calme", .95), ("portes:debut-0.4", "coran7:debut-0.4", ["Dm", "C", "Bb"], "corde", 1.0),
+           ("coran7:debut-0.4", "coran7:dieu-0.3", ["Dm"], "tension", .80), ("coran7:dieu-0.3", "astres:debut-0.4", ["F", "C", "Dsus"], "ample", 1.0), ("astres:debut-0.4", "coran41:debut-0.4", ["Bb", "C", "Dm"], "elan", .95),
+           ("coran41:debut-0.4", "coran41:la-0.3", ["Gm"], "tension", .80), ("coran41:la-0.3", "fumee:debut-0.4", ["Dm", "Bb", "F"], "ample", .95), ("fumee:debut-0.4", "appel:debut-0.3", ["Gm"], "tension", .75),
+           ("appel:debut-0.3", "reponse:debut-0.3", ["Gm", "A7"], "calme", .90), ("reponse:debut-0.3", "cieux:debut-0.4", ["Bb", "F"], "ample", 1.0), ("cieux:debut-0.4", "enigme2:debut-0.5", ["Bb", "C", "D"], "ample", 1.0),
+           ("enigme2:debut-0.5", "calcul:debut-0.4", ["Dm", "Bb", "Gm", "A7"], "corde", .90), ("calcul:debut-0.4", "calcul:pour-0.3", ["Gm", "Dm"], "calme", .90), ("calcul:pour-0.3", "coran21:debut-0.4", ["Bb", "D"], "ample", .95),
+           ("coran21:debut-0.4", "coran21:dieu-0.3", ["Gm", "Dm"], "tension", .80), ("coran21:dieu-0.3", "coran50:debut-0.4", ["F", "C", "D"], "elan", .95), ("coran50:debut-0.4", "compare:debut-0.4", ["Bb", "C", "F"], "corde", 1.0),
+           ("compare:debut-0.4", "soit:debut-0.3", ["Dm", "Bb", "F", "C"], "calme", 1.0), ("soit:debut-0.3", "chemin:debut-0.4", ["D", "G"], "calme", .80),
+           ("chemin:debut-0.4", "chemin:le#3-0.3", ["Bm", "G", "D"], "corde", .95), ("chemin:le#3-0.3", "doute:debut-0.4", ["Bb", "C", "Dm"], "corde", .95),
+           ("doute:debut-0.4", "hebreu:debut-0.4", ["Gm", "A7"], "tension", .75), ("hebreu:debut-0.4", "outro:debut-0.5", ["Dsus", "Gm", "Dm"], "calme", .90),
+           ("outro:rallume+0.1", "outro:et-0.2", ["Bb", "C"], "ample", 1.0), ("outro:et-0.2", "fin", ["Gm", "Dm"], "calme", 1.0)] + _FIN_JOUR + _ENIGMES + _PAROLES

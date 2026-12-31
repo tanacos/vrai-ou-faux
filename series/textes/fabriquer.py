@@ -14,7 +14,8 @@ rendu, pictogrammes sur fond noir, est retiré à la demande de Nathan : « beau
   python3 series/textes/fabriquer.py planches   DOSSIER [pas]     une image par seconde (sortie/planche_00.jpg…), pour la contre-vérification des images (≈ 2 min)
   python3 series/textes/fabriquer.py clarte     DOSSIER S1 S2 …   luminance de l'image et de ses deux moitiés : même lumière pour les deux textes
   python3 series/textes/fabriquer.py apercu     DOSSIER   planche (3 images par plan), audit des textes, mesures d'animation (≈ 5 min)
-  python3 series/textes/fabriquer.py tout       DOSSIER   vidéo finale + contrôles (≈ 20 min)
+  python3 series/textes/fabriquer.py tout       DOSSIER   vidéo finale + contrôles (≈ 1 h pour 5 minutes de film ; les plans inchangés sont repris)
+  python3 series/textes/fabriquer.py son        DOSSIER   refait seulement la bande-son de la vidéo finale + contrôles (≈ 5 min)
 
 Sortie : <épisode>/sortie/ (video.mp4, audio.wav, planche.jpg, rapport.json). Codes : 0 conforme, 1 erreur de
 préparation, 2 contrôle qualité en échec."""
@@ -101,6 +102,9 @@ def cmd_voix(ep_dir):
         log(f"diction : {m['syllabes_s']} syllabes/s, {m['mots_min_avec_silences']} mots/min silences compris, {round(m['part_silence'] * 100)} % de silence ; plus rapide {m['plus_rapide']}, "
             f"plus lent {m['plus_lent']}, plus longue pause dans une phrase {m['pause_max_s']} s ({m['pause_max_bloc']})")
     json.dump(ch, open(os.path.join(ep_dir, "chrono.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for b, fichier in (v.get("retouches") or {}).items():           # {bloc: fichier} : phrase redite après coup, chronologie et images inchangées (VOIX.md)
+        M.voix = V.retoucher(M.voix, ch["blocs"], b, V.lire_audio(os.path.join(ep_dir, fichier)), v.get("tempo", 1.0))
+        log(f"retouche : « {b} » remplacé par {fichier}")
     np.save(os.path.join(sortie(ep_dir), "voix.npy"), M.voix.astype(np.float32))
     log(f"voix : prise {ch['duree_prise']:.2f} s -> montée {ch['duree']:.2f} s, {len(ch['coupes'])} silences "
         f"raccourcis, alignement {ch['taux_alignement'] * 100:.0f} %, {len(ch['sous_titres'])} sous-titres")
@@ -156,6 +160,31 @@ def cmd_tout_film(ep_dir):
     return 0 if ok else 2
 
 
+def cmd_son(ep_dir):
+    """Refait seulement la bande-son de la vidéo déjà fabriquée (BANDE_SON, MIXAGE ou MUSIQUE changés) : l'image est recopiée telle quelle, puis tous les contrôles sont refaits (≈ 5 min)."""
+    FB = exiger_film(ep_dir)
+    from film import montage as MO
+    from film import son as SO
+    t0 = time.time()
+    c, out = conf(ep_dir), sortie(ep_dir)
+    f, mp4, npy, wav = MO.Film(ep_dir), os.path.join(out, "video.mp4"), os.path.join(out, "voix.npy"), os.path.join(out, "audio.wav")
+    son = SO.rendre(f, npy, wav)
+    FB.remplacer_son(mp4, wav)
+    m = FB.mesurer_video(mp4, f)
+    q = son["clarte"]
+    m.append(dict(controle="voix claire", ok=q["mediane_db"] >= 10 and q["centile10_db"] >= 3, detail=f"voix au-dessus de la musique et des bruitages : {q['mediane_db']} dB en médiane, {q['centile10_db']} dB au 10e centile (minimum 10 et 3)"))
+    checks = QC.run_narre(mp4, f.DUR, f.NF, {}, voix=np.load(npy).astype(np.float64), t0=c["voix"].get("avance_image_s", 0.3), size_max_mb=95.0) + m
+    for x in checks:
+        log(("OK   " if x["ok"] else "ÉCHEC"), f"{x['controle']} : {x['detail']}")
+    ok = all(x["ok"] for x in checks)
+    p = os.path.join(out, "rapport.json")
+    r = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    r.update(statut="conforme" if ok else "contrôle qualité en échec", controles=checks, bande_son=son, son_refait=time.strftime("%Y-%m-%d %H:%M:%S"))
+    json.dump(r, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=float)
+    log(f"son refait en {time.time() - t0:.0f} s : {r['statut']}")
+    return 0 if ok else 2
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         print(__doc__)
@@ -194,6 +223,8 @@ if __name__ == "__main__":
         sys.exit(cmd_tout_film(ep))
     elif cmd == "voix":
         cmd_voix(ep)
+    elif cmd == "son":
+        sys.exit(cmd_son(ep))
     else:
         print(__doc__)
         sys.exit(1)

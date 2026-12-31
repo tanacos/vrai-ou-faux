@@ -1,0 +1,1010 @@
+{
+ "vent_fort": {
+  "fichier": "vent_fort.ogg",
+  "type": "ambiance",
+  "entend": "vent fort dans un désert",
+  "duree": 19.6,
+  "source": "https://freesound.org/s/344887/",
+  "titre": "Sound Of Strong Wind.mp3",
+  "auteur": "thearxx08",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   19.6
+  ],
+  "coupe": [
+   55,
+   0
+  ]
+ },
+ "vent_creux": {
+  "fichier": "vent_creux.ogg",
+  "type": "ambiance",
+  "entend": "vent qui hurle dans un lieu vide (tonal : pris pour un synthétiseur, à éviter ou très bas)",
+  "duree": 11.1,
+  "source": "https://freesound.org/s/113173/",
+  "titre": "wind_howling_01.wav",
+  "auteur": "Fasolt",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   11.1
+  ],
+  "coupe": [
+   45,
+   0
+  ]
+ },
+ "roseaux": {
+  "fichier": "roseaux.ogg",
+  "type": "ambiance",
+  "entend": "vent dans des roseaux (sonne comme la pluie : préférer vent_feuilles)",
+  "duree": 9.5,
+  "source": "https://freesound.org/s/411846/",
+  "titre": "WIND CROSSING REEDS - 2",
+  "auteur": "SamuelGremaud",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.5,
+   10
+  ],
+  "coupe": [
+   250,
+   0
+  ]
+ },
+ "feuilles": {
+  "fichier": "feuilles.ogg",
+  "type": "ambiance",
+  "entend": "feuillage remué (sonne comme la pluie : préférer vent_feuilles)",
+  "duree": 18.8,
+  "source": "https://freesound.org/s/347557/",
+  "titre": "Rustling leaves",
+  "auteur": "Kinoton",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   18.8
+  ],
+  "coupe": [
+   180,
+   0
+  ]
+ },
+ "mer": {
+  "fichier": "mer.ogg",
+  "type": "ambiance",
+  "entend": "mer calme, vagues régulières",
+  "duree": 28.0,
+  "source": "https://freesound.org/s/404684/",
+  "titre": "Ocean Crete .wav",
+  "auteur": "johnderekbishop",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   1.5,
+   29.5
+  ],
+  "coupe": [
+   70,
+   0
+  ]
+ },
+ "ressac": {
+  "fichier": "ressac.ogg",
+  "type": "ambiance",
+  "entend": "vagues qui montent sur le sable et se retirent",
+  "duree": 20.5,
+  "source": "https://freesound.org/s/388408/",
+  "titre": "Waves",
+  "auteur": "amccoy711",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   20.5
+  ],
+  "coupe": [
+   60,
+   0
+  ]
+ },
+ "clapotis": {
+  "fichier": "clapotis.ogg",
+  "type": "ambiance",
+  "entend": "eau d'un lac contre des rochers",
+  "duree": 21.5,
+  "source": "https://freesound.org/s/364694/",
+  "titre": "Water Waves",
+  "auteur": "alegemaate",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   21.5
+  ],
+  "coupe": [
+   90,
+   0
+  ]
+ },
+ "grosse_mer": {
+  "fichier": "grosse_mer.ogg",
+  "type": "ambiance",
+  "entend": "grosse mer contre la côte",
+  "duree": 14.6,
+  "source": "https://freesound.org/s/222468/",
+  "titre": "Furious sea-waves hit coast's rocks",
+  "auteur": "theodoros_mix",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   14.6
+  ],
+  "coupe": [
+   40,
+   0
+  ]
+ },
+ "cascade": {
+  "fichier": "cascade.ogg",
+  "type": "ambiance",
+  "entend": "grande chute d'eau",
+  "duree": 21.4,
+  "source": "https://freesound.org/s/352902/",
+  "titre": "At the Top of a Large Waterfall",
+  "auteur": "ProductionNow",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   21.4
+  ],
+  "coupe": [
+   40,
+   0
+  ]
+ },
+ "ruisseau": {
+  "fichier": "ruisseau.ogg",
+  "type": "ambiance",
+  "entend": "petit ruisseau",
+  "duree": 20.0,
+  "source": "https://freesound.org/s/238506/",
+  "titre": "Big Sur Pfeiffer Beach Park Stream",
+  "auteur": "magnesium1",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   20
+  ],
+  "coupe": [
+   120,
+   0
+  ]
+ },
+ "feu": {
+  "fichier": "feu.ogg",
+  "type": "ambiance",
+  "entend": "petit feu de bois qui crépite",
+  "duree": 25.0,
+  "source": "https://freesound.org/s/400900/",
+  "titre": "Campfire 2_01.aif",
+  "auteur": "bobv2",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.5,
+   25.5
+  ],
+  "coupe": [
+   110,
+   0
+  ]
+ },
+ "eau_profonde": {
+  "fichier": "eau_profonde.ogg",
+  "type": "ambiance",
+  "entend": "eau entendue par un hydrophone",
+  "duree": 18.8,
+  "source": "https://freesound.org/s/190918/",
+  "titre": "sink_washbasin_faucet_hydrophone05.wav",
+  "auteur": "SwampCommand",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   18.8
+  ],
+  "coupe": [
+   60,
+   1100
+  ]
+ },
+ "bulles": {
+  "fichier": "bulles.ogg",
+  "type": "ambiance",
+  "entend": "bulles et gargouillis",
+  "duree": 15.8,
+  "source": "https://freesound.org/s/213566/",
+  "titre": "Gurgling",
+  "auteur": "Woodylein",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   15.8
+  ],
+  "coupe": [
+   90,
+   0
+  ]
+ },
+ "mouettes": {
+  "fichier": "mouettes.ogg",
+  "type": "ambiance",
+  "entend": "mouettes",
+  "duree": 11.5,
+  "source": "https://freesound.org/s/174903/",
+  "titre": "110728_01 (2) seagull.wav",
+  "auteur": "toiletrolltube",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   5.5,
+   17
+  ],
+  "coupe": [
+   700,
+   0
+  ]
+ },
+ "oiseaux": {
+  "fichier": "oiseaux.ogg",
+  "type": "ambiance",
+  "entend": "petits oiseaux qui chantent",
+  "duree": 21.6,
+  "source": "https://freesound.org/s/254081/",
+  "titre": "Birds_Chirping.wav",
+  "auteur": "CapsLok",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   21.6
+  ],
+  "coupe": [
+   1300,
+   0
+  ]
+ },
+ "cigales": {
+  "fichier": "cigales.ogg",
+  "type": "ambiance",
+  "entend": "insectes d'un soir chaud",
+  "duree": 16.5,
+  "source": "https://freesound.org/s/243044/",
+  "titre": "evening cicadas.MP3",
+  "auteur": "Phinster",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   16.5
+  ],
+  "coupe": [
+   400,
+   0
+  ]
+ },
+ "grillons": {
+  "fichier": "grillons.ogg",
+  "type": "ambiance",
+  "entend": "grillons, la nuit",
+  "duree": 16.0,
+  "source": "https://freesound.org/s/202749/",
+  "titre": "Soft, Chilled Crickets Field Recording",
+  "auteur": "rayjensen",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   16
+  ],
+  "coupe": [
+   1500,
+   0
+  ]
+ },
+ "clochettes": {
+  "fichier": "clochettes.ogg",
+  "type": "ambiance",
+  "entend": "cloches d'un troupeau en marche",
+  "duree": 22.3,
+  "source": "https://freesound.org/s/184477/",
+  "titre": "cowbell mountain pastures",
+  "auteur": "nawerwohl02",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   22.3
+  ],
+  "coupe": [
+   250,
+   0
+  ]
+ },
+ "sabots": {
+  "fichier": "sabots.ogg",
+  "type": "ambiance",
+  "entend": "deux bêtes qui marchent sur un chemin de terre",
+  "duree": 7.9,
+  "source": "https://freesound.org/s/159498/",
+  "titre": "sfx-horse-steps-1.wav",
+  "auteur": "davilca",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.5,
+   8.4
+  ],
+  "coupe": [
+   60,
+   0
+  ]
+ },
+ "pluie": {
+  "fichier": "pluie.ogg",
+  "type": "ambiance",
+  "entend": "pluie régulière",
+  "duree": 13.3,
+  "source": "https://freesound.org/s/101676/",
+  "titre": "rain, sm57.wav",
+  "auteur": "nialldoran",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   13.3
+  ],
+  "coupe": [
+   150,
+   0
+  ]
+ },
+ "horloge": {
+  "fichier": "horloge.ogg",
+  "type": "ambiance",
+  "entend": "mécanisme d'horloge",
+  "duree": 8.8,
+  "source": "https://freesound.org/s/209535/",
+  "titre": "clock.wav",
+  "auteur": "jackjames_tomknevitt",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   8.8
+  ],
+  "coupe": [
+   140,
+   0
+  ]
+ },
+ "plume": {
+  "fichier": "plume.ogg",
+  "type": "ambiance",
+  "entend": "plume ou stylo sur du papier",
+  "duree": 7.7,
+  "source": "https://freesound.org/s/138081/",
+  "titre": "writing_on_notepad_offscreen_with_pen.wav",
+  "auteur": "daboy291",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   7.7
+  ],
+  "coupe": [
+   150,
+   0
+  ]
+ },
+ "gravier": {
+  "fichier": "gravier.ogg",
+  "type": "ambiance",
+  "entend": "pas sur du gravier",
+  "duree": 8.6,
+  "source": "https://freesound.org/s/267499/",
+  "titre": "Footsteps_On_Rough_Gravel.wav",
+  "auteur": "purplewalrus23",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.3,
+   8.9
+  ],
+  "coupe": [
+   70,
+   0
+  ]
+ },
+ "sable": {
+  "fichier": "sable.ogg",
+  "type": "ambiance",
+  "entend": "pas sur une plage (peu reconnaissable : préférer gravier, aigu=3000)",
+  "duree": 6.7,
+  "source": "https://freesound.org/s/74924/",
+  "titre": "Steps sand beach.wav",
+  "auteur": "epsilon24",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.2,
+   6.9
+  ],
+  "coupe": [
+   110,
+   0
+  ]
+ },
+ "souffle_bougie": {
+  "fichier": "souffle_bougie.ogg",
+  "type": "coup",
+  "entend": "quelqu'un souffle une bougie",
+  "duree": 1.2,
+  "source": "https://freesound.org/s/406645/",
+  "titre": "Blowing Out Candle_bigger breath.wav",
+  "auteur": "tlcolbe",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   2.2,
+   3.4
+  ],
+  "coupe": [
+   110,
+   0
+  ]
+ },
+ "allumette": {
+  "fichier": "allumette.ogg",
+  "type": "coup",
+  "entend": "allumette qu'on craque",
+  "duree": 2.4,
+  "source": "https://freesound.org/s/160485/",
+  "titre": "light_match.wav",
+  "auteur": "jonesen",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   2.4
+  ],
+  "coupe": [
+   90,
+   0
+  ]
+ },
+ "grince": {
+  "fichier": "grince.ogg",
+  "type": "coup",
+  "entend": "petit grincement de charnière",
+  "duree": 1.85,
+  "source": "https://freesound.org/s/104097/",
+  "titre": "Wooden Door Squeaking Short 2.aif",
+  "auteur": "RutgerMuller",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.15,
+   2.0
+  ],
+  "coupe": [
+   150,
+   0
+  ]
+ },
+ "page": {
+  "fichier": "page.ogg",
+  "type": "coup",
+  "entend": "feuille qu'on tourne",
+  "duree": 1.4,
+  "source": "https://freesound.org/s/211246/",
+  "titre": "PageRustle",
+  "auteur": "Tomoyo Ichijouji",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.3,
+   1.7
+  ],
+  "coupe": [
+   160,
+   0
+  ]
+ },
+ "page2": {
+  "fichier": "page2.ogg",
+  "type": "coup",
+  "entend": "pages qu'on fait défiler",
+  "duree": 2.0,
+  "source": "https://freesound.org/s/382654/",
+  "titre": "Paper Fluttering.wav",
+  "auteur": "bbrocer",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   14.9,
+   16.9
+  ],
+  "coupe": [
+   200,
+   0
+  ]
+ },
+ "parchemin": {
+  "fichier": "parchemin.ogg",
+  "type": "coup",
+  "entend": "vieille feuille épaisse qu'on déplie",
+  "duree": 2.4,
+  "source": "https://freesound.org/s/112579/",
+  "titre": "Old Heavy Parchment.wav",
+  "auteur": "Dredile",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   2.4
+  ],
+  "coupe": [
+   120,
+   0
+  ]
+ },
+ "parchemin2": {
+  "fichier": "parchemin2.ogg",
+  "type": "coup",
+  "entend": "vieille feuille épaisse qu'on déplie",
+  "duree": 3.0,
+  "source": "https://freesound.org/s/112579/",
+  "titre": "Old Heavy Parchment.wav",
+  "auteur": "Dredile",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   4.9,
+   7.9
+  ],
+  "coupe": [
+   120,
+   0
+  ]
+ },
+ "goutte": {
+  "fichier": "goutte.ogg",
+  "type": "coup",
+  "entend": "goutte d'eau dans une grotte",
+  "duree": 1.4,
+  "source": "https://freesound.org/s/249806/",
+  "titre": "Dripping Water.wav",
+  "auteur": "spookymodem",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.1,
+   1.5
+  ],
+  "coupe": [
+   200,
+   0
+  ]
+ },
+ "goutte2": {
+  "fichier": "goutte2.ogg",
+  "type": "coup",
+  "entend": "goutte d'eau dans une grotte",
+  "duree": 1.7,
+  "source": "https://freesound.org/s/249806/",
+  "titre": "Dripping Water.wav",
+  "auteur": "spookymodem",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   1.9,
+   3.6
+  ],
+  "coupe": [
+   200,
+   0
+  ]
+ },
+ "rocher_eau": {
+  "fichier": "rocher_eau.ogg",
+  "type": "coup",
+  "entend": "gros rocher dans une rivière",
+  "duree": 2.5,
+  "source": "https://freesound.org/s/378262/",
+  "titre": "rock splash.wav",
+  "auteur": "13GPanska_Kubinova_Karolina",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.8,
+   3.3
+  ],
+  "coupe": [
+   60,
+   0
+  ]
+ },
+ "eboulis": {
+  "fichier": "eboulis.ogg",
+  "type": "coup",
+  "entend": "gravats qui roulent",
+  "duree": 6.4,
+  "source": "https://freesound.org/s/132929/",
+  "titre": "Explosion and Rubble/Debris",
+  "auteur": "CkSned",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   1.0,
+   7.4
+  ],
+  "coupe": [
+   45,
+   0
+  ]
+ },
+ "grondement": {
+  "fichier": "grondement.ogg",
+  "type": "coup",
+  "entend": "fin de tonnerre, très grave",
+  "duree": 8.6,
+  "source": "https://freesound.org/s/234736/",
+  "titre": "thunder rumble 1.wav",
+  "auteur": "FenrirFangs",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   1.2,
+   9.8
+  ],
+  "coupe": [
+   28,
+   400
+  ]
+ },
+ "tonnerre": {
+  "fichier": "tonnerre.ogg",
+  "type": "coup",
+  "entend": "tonnerre au loin",
+  "duree": 12.5,
+  "source": "https://freesound.org/s/187772/",
+  "titre": "6th May 2013 distant thunder",
+  "auteur": "csengeri",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   5.5,
+   18
+  ],
+  "coupe": [
+   35,
+   0
+  ]
+ },
+ "buisson": {
+  "fichier": "buisson.ogg",
+  "type": "coup",
+  "entend": "branches et feuilles qu'on écarte",
+  "duree": 1.7,
+  "source": "https://freesound.org/s/168423/",
+  "titre": "bushes-03.mp3",
+  "auteur": "gurek",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.2,
+   1.9
+  ],
+  "coupe": [
+   180,
+   0
+  ]
+ },
+ "feuillage_monte": {
+  "fichier": "feuillage_monte.ogg",
+  "type": "coup",
+  "entend": "feuilles de plus en plus agitées",
+  "duree": 5.9,
+  "source": "https://freesound.org/s/368453/",
+  "titre": "LeavesRustling.mp3",
+  "auteur": "SierraHWills",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   2.6,
+   8.5
+  ],
+  "coupe": [
+   200,
+   0
+  ]
+ },
+ "bois": {
+  "fichier": "bois.ogg",
+  "type": "coup",
+  "entend": "bois qui craque",
+  "duree": 1.9,
+  "source": "https://freesound.org/s/159645/",
+  "titre": "CHAIR,_WOODEN_SQUEAKS2.wav",
+  "auteur": "rightpurdy",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.3,
+   2.2
+  ],
+  "coupe": [
+   120,
+   0
+  ]
+ },
+ "plouf": {
+  "fichier": "plouf.ogg",
+  "type": "coup",
+  "entend": "quelqu'un saute dans l'eau",
+  "duree": 3.85,
+  "source": "https://freesound.org/s/320330/",
+  "titre": "jump into water splash sound.wav",
+  "auteur": "NIkhill Kumar",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   1.95,
+   5.8
+  ],
+  "coupe": [
+   55,
+   0
+  ]
+ },
+ "envol": {
+  "fichier": "envol.ogg",
+  "type": "coup",
+  "entend": "battements d'ailes",
+  "duree": 2.2,
+  "source": "https://freesound.org/s/146328/",
+  "titre": "Birds flap.mp3",
+  "auteur": "Kamyarbb",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   2.2
+  ],
+  "coupe": [
+   160,
+   0
+  ]
+ },
+ "ailes": {
+  "fichier": "ailes.ogg",
+  "type": "coup",
+  "entend": "ailes d'un pigeon, de près",
+  "duree": 2.7,
+  "source": "https://freesound.org/s/120107/",
+  "titre": "Bird Wings.aif",
+  "auteur": "TOC1",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.9,
+   3.6
+  ],
+  "coupe": [
+   140,
+   0
+  ]
+ },
+ "passage": {
+  "fichier": "passage.ogg",
+  "type": "coup",
+  "entend": "souffle d'air qui passe",
+  "duree": 1.4,
+  "source": "https://freesound.org/s/423792/",
+  "titre": "Little Whoosh 1",
+  "auteur": "ch_ase",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.3,
+   1.7
+  ],
+  "coupe": [
+   80,
+   0
+  ]
+ },
+ "bol": {
+  "fichier": "bol.ogg",
+  "type": "coup",
+  "entend": "bol chantant",
+  "duree": 12.0,
+  "source": "https://freesound.org/s/202003/",
+  "titre": "singing bowl hit 3.wav",
+  "auteur": "ryancacophony",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   12
+  ],
+  "coupe": [
+   90,
+   0
+  ]
+ },
+ "bol_doux": {
+  "fichier": "bol_doux.ogg",
+  "type": "coup",
+  "entend": "bol chantant aigu, très doux (seul, pris pour un bip)",
+  "duree": 11.0,
+  "source": "https://freesound.org/s/170669/",
+  "titre": "Singing bowl, high and very quiet",
+  "auteur": "eliasheuninck",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   11
+  ],
+  "coupe": [
+   200,
+   0
+  ]
+ },
+ "gong": {
+  "fichier": "gong.ogg",
+  "type": "coup",
+  "entend": "gong",
+  "duree": 14.0,
+  "source": "https://freesound.org/s/194432/",
+  "titre": "Gong_96Khz24bit.wav",
+  "auteur": "psuess",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   14
+  ],
+  "coupe": [
+   40,
+   0
+  ]
+ },
+ "porte": {
+  "fichier": "porte.ogg",
+  "type": "coup",
+  "entend": "grande porte de bois qui s'ouvre",
+  "duree": 4.5,
+  "source": "https://freesound.org/s/273466/",
+  "titre": "Big door creak.wav",
+  "auteur": "jemburyturner",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.2,
+   4.7
+  ],
+  "coupe": [
+   60,
+   0
+  ]
+ },
+ "porte2": {
+  "fichier": "porte2.ogg",
+  "type": "coup",
+  "entend": "porte qui grince longuement",
+  "duree": 4.6,
+  "source": "https://freesound.org/s/125956/",
+  "titre": "Door creak 2.wav",
+  "auteur": "Ryding",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.2,
+   4.8
+  ],
+  "coupe": [
+   70,
+   0
+  ]
+ },
+ "verre": {
+  "fichier": "verre.ogg",
+  "type": "coup",
+  "entend": "verre qu'on fait tinter",
+  "duree": 1.0,
+  "source": "https://freesound.org/s/104815/",
+  "titre": "clinking glass.aiff",
+  "auteur": "TheWah",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   1.0
+  ],
+  "coupe": [
+   400,
+   0
+  ]
+ },
+ "moutons": {
+  "fichier": "moutons.ogg",
+  "type": "coup",
+  "entend": "moutons",
+  "duree": 5.0,
+  "source": "https://freesound.org/s/428103/",
+  "titre": "sheep bleat sound",
+  "auteur": "Garuda1982",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.4,
+   5.4
+  ],
+  "coupe": [
+   160,
+   0
+  ]
+ },
+ "moutons2": {
+  "fichier": "moutons2.ogg",
+  "type": "coup",
+  "entend": "moutons",
+  "duree": 2.9,
+  "source": "https://freesound.org/s/428103/",
+  "titre": "sheep bleat sound",
+  "auteur": "Garuda1982",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   10.3,
+   13.2
+  ],
+  "coupe": [
+   160,
+   0
+  ]
+ },
+ "vache": {
+  "fichier": "vache.ogg",
+  "type": "coup",
+  "entend": "vache",
+  "duree": 3.0,
+  "source": "https://freesound.org/s/233130/",
+  "titre": "Cow - Moo 1 - 96kHz.wav",
+  "auteur": "JarredGibb",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.2,
+   3.2
+  ],
+  "coupe": [
+   90,
+   0
+  ]
+ },
+ "vent_feuilles": {
+  "fichier": "vent_feuilles.ogg",
+  "type": "ambiance",
+  "entend": "vent dans des feuilles",
+  "duree": 10.2,
+  "source": "https://freesound.org/s/336652/",
+  "titre": "Wind blowing through leaves",
+  "auteur": "chrillz3r",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   10.2
+  ],
+  "coupe": [
+   300,
+   9000
+  ]
+ },
+ "pinson": {
+  "fichier": "pinson.ogg",
+  "type": "coup",
+  "entend": "un pinson chante sa phrase",
+  "duree": 1.45,
+  "source": "https://freesound.org/s/122618/",
+  "titre": "Chaffinch (ziablik)",
+  "auteur": "urupin",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   2.3,
+   3.75
+  ],
+  "coupe": [
+   900,
+   0
+  ]
+ },
+ "pinson2": {
+  "fichier": "pinson2.ogg",
+  "type": "coup",
+  "entend": "le pinson recommence",
+  "duree": 1.5,
+  "source": "https://freesound.org/s/122618/",
+  "titre": "Chaffinch (ziablik)",
+  "auteur": "urupin",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   9.6,
+   11.1
+  ],
+  "coupe": [
+   900,
+   0
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "nom": "la conteuse douce",
+ "texte": "Ce soir, la Bible et le Coran, on ne va pas les lire. On va entrer dedans. Attends… souffle la lanterne. Ici, la lumière n'existe pas encore. Cinquième jour : on plonge ! Regarde, les grands poissons passent juste à côté de toi.",
+ "description": "Woman in her early thirties, native French speaker from France. Soft, intimate storyteller voice, gentle and slightly husky, speaking close to the microphone, full of mystery and wonder, almost whispering at times. Natural breathing, very human and tender. Not an announcer, not a commercial voice-over.",
+ "modele": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "reglages": {
+  "graine": 7,
+  "temperature": 0.9,
+  "top_k": 50,
+  "top_p": 1.0
+ },
+ "date": "2026-12-31",
+ "licence": "modèle Apache 2.0 ; voix créée d'après une description, sans personne réelle : aucun crédit exigé"
+}

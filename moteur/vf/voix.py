@@ -706,8 +706,8 @@ def activite(voix, sr=SR, seuil_db=-42.0, att=0.06, rel=0.38):
     return np.interp(np.arange(len(voix)) / sr, t_env, out)
 
 
-def mixer(voix, lit, sfx=None, ducking_db=-9.0, voix_gain_db=0.0, cible=-14.5, plafond=-3.0):
-    """voix (N,) mono ; lit (N,2) musique+ambiance ; sfx (N,2) bruitages (moins effacés). Renvoie (mix, infos)."""
+def mixer(voix, lit, sfx=None, ducking_db=-9.0, voix_gain_db=0.0, cible=-14.5, plafond=-3.0, part_sfx=.45):
+    """voix (N,) mono ; lit (N,2) musique+ambiance ; sfx (N,2) bruitages (moins effacés sous la voix : part_sfx de ducking_db). Renvoie (mix, infos)."""
     n = max(len(voix), len(lit), len(sfx) if sfx is not None else 0)
 
     def pad(a, ch):
@@ -720,11 +720,31 @@ def mixer(voix, lit, sfx=None, ducking_db=-9.0, voix_gain_db=0.0, cible=-14.5, p
     v = pad(voix, 1)[:, 0] * 10 ** (voix_gain_db / 20)
     act = activite(v)
     g_lit = 10 ** (ducking_db * act / 20)
-    g_sfx = 10 ** (0.45 * ducking_db * act / 20)
+    g_sfx = 10 ** (part_sfx * ducking_db * act / 20)
     mix = np.stack([v, v], 1) + pad(lit, 2) * g_lit[:, None] + pad(sfx, 2) * g_sfx[:, None]
     out, info = LN.master(mix, cible, plafond)
     info["ducking_db"] = ducking_db
     return out, info
+
+
+def retoucher(voix, blocs, bloc, x, tempo=1.0, marge=.60):
+    """Remplace un bloc de la voix montée par une nouvelle prise, sans toucher à la chronologie : les images déjà calculées restent bonnes.
+    La prise doit tenir dans le bloc et le silence qui le suit (marge : silence gardé avant le bloc suivant). Même traitement et même niveau que le bloc remplacé."""
+    s, e = blocs[bloc]
+    suite = min([a for a, _ in blocs.values() if a > e - 1e-6], default=len(voix) / SR + marge)
+    y = traiter_naturel(atempo(x, tempo) if abs(tempo - 1) > 1e-3 else x)
+    if s + len(y) / SR > suite - marge:
+        raise ValueError(f"retouche de « {bloc} » : {len(y) / SR:.2f} s, il y a {suite - marge - s:.2f} s de place")
+    a, b = int((s - .08) * SR), int((suite - .12) * SR)
+    fort = lambda z: np.sqrt((z[np.abs(z) > .02 * np.abs(z).max()] ** 2).mean())
+    y = y * fort(voix[int(s * SR):int(e * SR)]) / fort(y)
+    v = voix.copy()
+    f = int(.02 * SR)
+    v[a:a + f] *= np.linspace(1, 0, f)
+    v[a + f:b] = 0
+    i = int((s - .06) * SR)
+    v[i:i + len(y)] += y
+    return v
 
 
 def ecrire_wav(path, stereo):

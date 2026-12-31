@@ -1,7 +1,7 @@
 {
  "serie": "UN RÉCIT, DEUX TEXTES",
  "numero": 1,
- "debut": "2026-12-31 00:14:26",
+ "debut": "2026-12-31 04:33:01",
  "rendu": "film",
  "statut": "conforme",
  "controles": [
@@ -18,12 +18,12 @@
   {
    "controle": "durée",
    "ok": true,
-   "detail": "285.20 s (prévu 285.20 s, minimum 61 s)"
+   "detail": "296.70 s (prévu 296.70 s, minimum 61 s)"
   },
   {
    "controle": "poids",
    "ok": true,
-   "detail": "93.0 Mio"
+   "detail": "93.4 Mio"
   },
   {
    "controle": "lecture immédiate (faststart)",
@@ -33,17 +33,17 @@
   {
    "controle": "sonie intégrée",
    "ok": true,
-   "detail": "-14.6 LUFS (cible -14,5 ± 1)"
+   "detail": "-14.7 LUFS (cible -14,5 ± 1)"
   },
   {
    "controle": "crête vraie",
    "ok": true,
-   "detail": "-2.8 dBTP (maximum -1)"
+   "detail": "-2.0 dBTP (maximum -1)"
   },
   {
    "controle": "nombre d'images",
    "ok": true,
-   "detail": "8556 images (prévu 8556)"
+   "detail": "8901 images (prévu 8901)"
   },
   {
    "controle": "miniature (1re image)",
@@ -88,47 +88,48 @@
   {
    "controle": "image vivante",
    "ok": true,
-   "detail": "23 % de l'écran bouge en 0,1 s (minimum 18 %)"
+   "detail": "22 % de l'écran bouge en 0,1 s (minimum 18 %)"
   },
   {
    "controle": "rythme des plans",
    "ok": true,
-   "detail": "45 plans, 6.3 s en moyenne (maximum 9 s)"
+   "detail": "45 plans, 6.6 s en moyenne (maximum 9 s)"
   },
   {
    "controle": "aucun passage figé",
    "ok": true,
-   "detail": "plus long passage presque immobile : 2.3 s (maximum 3.0 s)"
+   "detail": "plus long passage presque immobile : 1.8 s (maximum 3.0 s)"
   },
   {
    "controle": "voix claire",
    "ok": true,
-   "detail": "voix au-dessus de la musique et des bruitages : 20.3 dB en médiane, 11.3 dB au 10e centile (minimum 10 et 3)"
+   "detail": "voix au-dessus de la musique et des bruitages : 19.0 dB en médiane, 11.2 dB au 10e centile (minimum 10 et 3)"
   }
  ],
- "duree_video": 285.2,
+ "duree_video": 296.7,
  "plans": 45,
  "bande_son": {
-  "lufs": -14.601315431163103,
-  "true_peak": -3.049999999999928,
-  "gain_db": 2.5203983497733216,
-  "max_gr_db": 4.03644315603426,
+  "lufs": -14.659202363660226,
+  "true_peak": -3.0499999999999305,
+  "gain_db": 2.2888426059226106,
+  "max_gr_db": 3.755408535154569,
   "ducking_db": -8.0,
-  "lufs_voix_seule": -16.5,
-  "duree": 285.2,
+  "lufs_voix_seule": -16.51,
+  "duree": 296.7,
   "clarte": {
-   "mediane_db": 20.3,
-   "centile10_db": 11.3,
-   "pire_db": 0.1,
-   "pire_a": 132.8
+   "mediane_db": 19.0,
+   "centile10_db": 11.2,
+   "pire_db": -7.4,
+   "pire_a": 105.2
   }
  },
  "voix": {
-  "duree_prise": 228.062,
-  "duree_montee": 282.65,
-  "alignement": 0.962,
-  "tempo": 1.0
+  "duree_prise": 282.4,
+  "duree_montee": 294.163,
+  "alignement": 0.971,
+  "tempo": 1.04
  },
- "fin": "2026-12-31 01:20:16",
- "duree_fabrication_s": 3950
+ "fin": "2026-12-31 05:01:47",
+ "duree_fabrication_s": 1725,
+ "son_refait": "2026-12-31 05:16:44"
 }

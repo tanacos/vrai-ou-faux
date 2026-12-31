@@ -114,10 +114,33 @@ proportionnelle à `t` absolu (utiliser `t - self.t0`) ; épis ou troncs isolés
 
 ### Son
 
-Bruitages (`son.py`, `BRUITS`) : pour la cuisine, bouillon, sous_eau, plouf, gresille, pschit, embrase, tic, couteau, coupe, grains, butee, presse, morceau, chute, vapeur, brume, larme, frigo, nerf ; pour tous, ouverture, nuit, vent, mer_nuit, lac, savane, jardin, pluie, tonnerre, feu, fumee, terre, effondrement, vide, montee, lumiere, accord,
-accord_doux, impact_doux, souffle, souffle_doux, pages, parchemin, calame, goutte, fil, trace, perle, pierre, medaillon, lampes, etoile, etoiles, carillon, cloche, porte, arcs,
-elevation, passage, fracture, roue, mecanique, pousse, pas_lourds, pas_sable, marteau, trompe, serpent. Les modèles posent déjà les leurs.
-`MUSIQUE` : suite de sections sans trou (sauf silence voulu du documentaire long). Accords : Dm D Dsus Bb Bb7 F C Gm G Bm A7 Em Am B7. Genres : tension, elan, ample, calme, corde. Mêmes harmonies pour les deux textes.
+**De vrais enregistrements, écrits à part, un par un.** Nathan, le 31/12/2026, sur une version à 222 bruitages de synthèse dont une soixantaine de tintements : « les effets sonores ne sont pas
+correctement adaptés ». Il avait raison, et il y avait pire que le timbre : des pépiements d'oiseaux aux jours 2 et 3 et des grillons au jour 3, alors que les animaux arrivent au cinquième jour.
+
+```python
+ORCHESTRE = True                                                     # musique jouée avec les notes d'un vrai orchestre de chambre (orchestre.py), pas de cordes de synthèse
+MIXAGE = dict(sons=-11.5, effacement_sons=.8)                        # les sons s'ouvrent dans les silences et s'effacent sous la voix
+BANDE_SON = {                                                        # toute la bande-son au même endroit, avant MUSIQUE ; elle remplace Plan.sons()
+    "Plongee": lambda p: [E.lieu(p, "clapotis", -7, b=p.tp + .25), E.bruit(p.tp - .27, "plouf", -1), E.lieu(p, "eau_profonde", -7, a=p.tp + .25)],
+}
+```
+- `E.lieu(plan, clé, dB, …)` : l'ambiance d'un plan, en fondu avec la suivante. `E.bruit(instant, clé, dB, …)` : un son ponctuel. Options (`v`, `aigu`, `grave`, `pan`, `va`, `rev`, `debut`, `d`…) : `echantillons.py`.
+  Les clés, leur origine et leur licence (domaine public, CC0) : `sons/fiches.json`. Un son manque : une ligne dans `sons/preparer.py` (numéro freesound d'un clip CC0 de FSD50K).
+- **Un son montre ce que l'image montre au même instant.** Trois couches au plus. **Rien avant son heure** : aucun cri, chant ni insecte avant les animaux ; pas de grillons la nuit du quatrième jour.
+- **Le bruit va dans le silence qui suit le mot**, pas dessus : repère `"bloc:mot>"` = fin du mot. « Le bétail, » puis le mouton ; « on plonge ! » puis l'éclaboussure ; « Souffle-la. » puis le souffle.
+- **Peu de sons, reconnaissables.** Pas de tintement, de carillon ni de nappe pour souligner une idée. Le calme se prépare : le souffle de la bougie est seul, le septième jour n'a que l'eau et un pinson.
+- **Même geste pour les deux textes** : mêmes sons pour les deux manuscrits, même signal au début des deux énigmes, même ponctuation, à gauche puis à droite, pour les deux paroles.
+- Contrôle obligatoire avant le rendu : `python3 moteur/film/controle_son.py DOSSIER --oreille` (niveaux, mots couverts, et ce qu'un modèle d'écoute reconnaît). Il a montré qu'un « vent » sonnait
+  comme un synthétiseur, des roseaux et un feuillage comme de la pluie, un bol chantant comme un bip.
+
+`MUSIQUE` : sections `(début, fin, accords, genre, niveau[, options])`, accords de 3 à 5 s. Accords : Dm D Dsus Bb Bb7 F C Gm G Bm A7 Em Am B7. Genres : tension, elan, ample, calme, corde ; avec l'orchestre aussi
+**`refrain`** (un petit air de flûte et de harpe qui revient : dans `ep01`, il ponctue la fin de chaque jour et il manque le septième, quand la voix le fait remarquer), `question` (arpège qui ne se résout pas :
+le signal des énigmes) et `signal`. `dict(fin=.5)` : la musique s'arrête net. Mêmes harmonies pour les deux textes, et de vrais trous : le noir, le septième jour.
+Changer `BANDE_SON`, `MIXAGE` ou `MUSIQUE` ne fait pas refaire les images : `fabriquer.py son DOSSIER` refait la bande-son de la vidéo déjà fabriquée et tous les contrôles (≈ 5 min).
+
+Bruitages de synthèse (`son.py`, `BRUITS`), pour les autres séries : cuisine : bouillon, sous_eau, plouf, gresille, pschit, embrase, tic, couteau, coupe, grains, butee, presse, morceau, chute, vapeur, brume, larme, frigo, nerf ; pour tous : ouverture,
+nuit, vent, mer_nuit, lac (contient des oiseaux), savane, jardin (grillons), pluie, tonnerre, feu, fumee, terre, effondrement, vide, montee, lumiere, accord, accord_doux, impact_doux, souffle, souffle_doux, pages, parchemin, calame, goutte, fil, trace,
+perle, pierre, medaillon, lampes, etoile, etoiles, carillon, cloche, porte, arcs, elevation, passage, fracture, roue, mecanique, pousse, pas_lourds, pas_sable, marteau, trompe, serpent. Sans `BANDE_SON`, `sons()` de chaque plan s'applique.
 
 ## Contrôles (bloquants)
 

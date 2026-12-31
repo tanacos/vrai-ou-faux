@@ -56,7 +56,7 @@ def _sig_moteur(source):
     if {"plans.py", "plans_cuisine.py"} & noms:                                     # la cuisine ne compte que pour les films qui l'utilisent
         noms |= {f for f in os.listdir(ICI) if f.endswith(".py")} - (set() if "plans_cuisine.py" in noms else {"cuisine.py", "plans_cuisine.py"})
     h = hashlib.sha1()
-    for f in sorted((coeur | noms) - {"son.py", "fabrication.py"}):
+    for f in sorted((coeur | noms) - {"son.py", "fabrication.py", "echantillons.py", "orchestre.py", "controle_son.py"}):
         h.update(open(os.path.join(ICI, f), "rb").read())
     return h.hexdigest()
 
@@ -69,7 +69,7 @@ def signatures(film):
     for c in P:
         commun = commun.replace(c, "")
     P = [c + "".join(inspect.getsource(q) for q in type(p).dependances()) for c, p in zip(P, film.plans)]
-    commun = commun.split("\nMUSIQUE")[0]
+    commun = re.split(r"\n(?:MUSIQUE|# =+ BANDE-SON)", commun)[0]                       # changer la musique ou les bruitages ne fait pas refaire les images
     base = " ".join(X264L if est_long(film) else X264) + _sig_moteur(src) + commun + json.dumps(film.chrono, sort_keys=True) + json.dumps(film.ep.get("numero"))
     n = len(P)
     return [hashlib.sha1((base + "".join(P[j] for j in (k - 1, k, k + 1) if 0 <= j < n)).encode()).hexdigest() for k in range(n)]
@@ -206,7 +206,7 @@ def assembler(fichiers, wav, mp4, duree=None, poids_mio=93.0):
 
 def remplacer_son(mp4, wav):
     tmp = mp4[:-4] + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp4, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp4, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
                     "-movflags", "+faststart", "-shortest", tmp], check=True)
     os.replace(tmp, mp4)
 
@@ -224,9 +224,13 @@ def valider(ep):
         ici = f"plan {k + 1} « {p.nom} » ({p.t0:.1f} à {p.t1:.1f} s)"
         try:
             f.prets(k)
-            for t, nom, _ in p.sons():
+            for t, nom, par in f.sons_du_plan(k):
                 if nom not in SO.BRUITS:
                     err.append(f"{ici} : bruitage inconnu {nom!r}")
+                elif nom == "reel" and par.get("cle") not in SO.E.fiches():
+                    err.append(f"{ici} : enregistrement inconnu {par.get('cle')!r} (moteur/film/sons/fiches.json)")
+                elif not p.t0 - 2 <= t <= p.t1 + 1:
+                    err.append(f"{ici} : son {par.get('cle', nom)!r} posé à {t:.1f} s, hors du plan")
             im = p.image(mix_(p.t0, p.t1, .55))
             if im.shape != (H, W, 3) or not np.isfinite(im).all():
                 err.append(f"{ici} : image invalide {im.shape}")
@@ -244,10 +248,13 @@ def valider(ep):
             warn.append(f"{ici} : très court ({p.t1 - p.t0:.1f} s)")
         if not (type(p).__doc__ or "").strip():
             err.append(f"{ici} : pas de description (docstring) : elle sert à la contre-vérification")
-    for a, b, suite, genre, _ in getattr(f.m, "MUSIQUE", []):
+    for nom in set(getattr(f.m, "BANDE_SON", None) or {}) - {p.nom for p in f.plans}:
+        err.append(f"BANDE_SON : plan inconnu {nom!r}")
+    genres = ("tension", "ample", "calme", "corde", "elan") + (("refrain", "question", "signal") if getattr(f.m, "ORCHESTRE", False) else ())
+    for a, b, suite, genre, _, *_opt in getattr(f.m, "MUSIQUE", []):
         try:
             x, y = 0.0 if a == "0" else f.v(a), f.DUR if b == "fin" else f.v(b)
-            if y <= x or not suite or any(n not in SO.A for n in suite) or genre not in ("tension", "ample", "calme", "corde", "elan"):
+            if y <= x or not suite or any(n not in SO.A for n in suite) or genre not in genres:
                 err.append(f"musique {a} -> {b} : durée, accord ou genre invalide")
         except KeyError as e:
             err.append(f"musique : {e}")

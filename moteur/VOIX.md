@@ -1,6 +1,6 @@
 # Couche voix
 
-Deux voix possibles ; tout le reste (montage, sous-titres, mixage, contrôles) se fait ici, de façon reproductible.
+Deux voix possibles pour « Vrai ou faux ? » (tableau) ; **UN RÉCIT, DEUX TEXTES a une voix créée sur mesure, voir la dernière section** ; tout le reste (montage, sous-titres, mixage, contrôles) se fait ici, de façon reproductible.
 
 | | **Estelle (Kyutai TTS 1.6B)**, par défaut | Célian (ElevenLabs), facultative |
 |---|---|---|
@@ -191,3 +191,24 @@ le mot ressemble : avant le rendu, **relire la voix montée avec une deuxième o
 ```
 Un mot transcrit autrement mais qui se prononce pareil (« qu'ils piquent » / « qu'il pique », « composés soufrés » / « décomposé sous frais ») est bon ; une syllabe en trop, en moins ou un autre
 mot : ajouter la prononciation, puis `generer DOSSIER --declarer --refaire bloc` (2 à 3 min par bloc).
+
+## Voix créée sur mesure : Qwen3-TTS (31/12/2026)
+
+Nathan, sur UN RÉCIT, DEUX TEXTES dit par la lectrice CML-TTS (celle de la cuisine) : « la voix est trop professionnelle pour ce genre de vidéo ». Une voix de livre audio raconte bien une recette, pas une aventure
+à la deuxième personne. D'où un troisième moteur, qui **crée** une voix à partir d'une description, puis la garde d'un épisode à l'autre.
+
+- **Moteur** : Qwen3-TTS 1.7B, licence Apache 2.0, aucune voix réelle copiée : **aucun crédit à afficher** (l'étiquette IA de TikTok reste obligatoire). ≈ 5 fois le temps réel sur 2 cœurs, 5,9 Gio de mémoire.
+- **Installer** : `python3 moteur/voix_libre.py installer qwen3-tts` (environnement à part, `/opt/voix-qwen3`, puis 2 × 4,3 Go depuis Hugging Face). Mêmes domaines réseau que Kyutai.
+- **Créer une voix** : `python3 moteur/voix_libre.py creer-voix NOM "description en anglais"` écrit `voix_creees/NOM.wav` et sa fiche (texte, description, graine). Ce qui a marché : décrire une personne et une situation
+  (« like a friend sharing an incredible true story across the table »), et dire ce qu'on ne veut pas (« not an announcer, not a commercial voice-over »).
+- **S'en servir** : `voix_libre` = `{"moteur": "qwen3-tts", "voix_creee": "amie", "temperature_qwen": 0.9, "prises": 1, "tentatives": 4, "debit": [4.0, 6.6], "mots_exacts": […]}`, puis `generer` comme d'habitude.
+- **Voix prêtes** : 1 `amie`, 2 `conteuse`, 3 `guide`, 4 `conteur` (envoyées à Nathan le 31/12/2026 ; `ep01` est dit par la n° 1, en attendant son choix).
+- **Montage** : `traitement` `"naturel"`, `tempo` 1.04, `pauses` 1.0, `pause_max_s` 0.40. Cette voix marque de longs blancs aux virgules (0,25 à 0,5 s) : resserrés, elle parle ; laissés, elle lit. Les vrais silences
+  se placent à la main (`respirations`). Résultat sur `ep01` : 5,1 syllabes/s, 154 mots/min, 34 % de silence.
+- **Elle bute parfois sur un mot** : « à traverser » dit « à se rap-traverser », « obéissants » incertain. Whisper medium l'avait écrit et la règle avait laissé passer : ajouter les mots sensibles à `mots_exacts`, et
+  **relire toute la prise avec Whisper large-v3** avant le rendu (`vf/seconde_oreille.py`), puis `--refaire bloc`.
+- **Un bloc peut sortir trop haut** : « Et le septième jour, écoute. » à 316 Hz pour une voix à 213. `seconde_oreille.py` signale maintenant tout bloc à plus de 5 demi-tons du reste.
+- **Redire une phrase après le rendu, sans refaire les images** : ranger la nouvelle prise dans `voix/` et déclarer `voix.retouches` = `{"ecoute": "voix/ecoute.wav"}`. Elle prend la place du bloc, chronologie inchangée ; elle doit
+  tenir dans le bloc et le silence qui le suit. Décaler à la main, dans `BANDE_SON`, le son qui répondait à la fin de cette phrase.
+- **Écrire pour elle** : du français parlé, à une seule personne (« Regarde », « Attends », « Tu viens ? »), des questions, des phrases qu'on dirait à table. C'est la moitié du naturel.
+
