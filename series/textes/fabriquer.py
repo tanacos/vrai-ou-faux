@@ -188,46 +188,52 @@ def cmd_son(ep_dir):
     return 0 if ok else 2
 
 
-if __name__ == "__main__":
-    if len(sys.argv) < 3:
-        print(__doc__)
-        sys.exit(1)
-    cmd, ep = sys.argv[1], os.path.abspath(sys.argv[2])
+def principal(a, aide=None):
+    """Commandes communes aux séries en film (les fabriquer.py des autres séries l'appellent après avoir remplacé cmd_voix et exiger_film)."""
+    if len(a) < 2:
+        print(aide or __doc__)
+        return 1
+    cmd, ep = a[0], os.path.abspath(a[1])
     if cmd == "provisoire":
         from rp import provisoire as PV
         PV.main(ep)
     elif cmd == "valider":
         r = exiger_film(ep).valider(ep)
         print(json.dumps(r, ensure_ascii=False, indent=1))
-        sys.exit(0 if r["ok"] else 2)
+        return 0 if r["ok"] else 2
     elif cmd == "images":
         exiger_film(ep)
         from film import montage as MO
-        ts = [float(x) for x in sys.argv[3:]]
+        ts = [float(x) for x in a[2:]]
         print(MO.Film(ep).planche(os.path.join(sortie(ep), "images.jpg"), ts, cols=min(len(ts), 4), tw=540 if len(ts) < 5 else 420))
     elif cmd == "planches":
         exiger_film(ep)
         from film import montage as MO
         f = MO.Film(ep)
-        ts = [float(x) for x in np.arange(0, f.DUR - .02, float(sys.argv[3]) if len(sys.argv) > 3 else 1.0)]
+        ts = [float(x) for x in np.arange(0, f.DUR - .02, float(a[2]) if len(a) > 2 else 1.0)]
         for k in range(0, len(ts), 50):
             print(f.planche(os.path.join(sortie(ep), f"planche_{k // 50:02d}.jpg"), ts[k:k + 50], cols=10, tw=200), flush=True)
     elif cmd == "clarte":
         exiger_film(ep)
         from film import montage as MO
         f = MO.Film(ep)
-        for t in map(float, sys.argv[3:]):
+        for t in map(float, a[2:]):
             l = (f.frame(int(round(t * 30))).astype(np.float32) / 255) @ np.float32((.2126, .7152, .0722))
             print(f"{t:6.1f} s  {f.plans[f.index(t)].nom:18s} image {l[:1500].mean():.2f}   moitié gauche {l[:1030, :530].mean():.2f}   moitié droite {l[:1030, 550:].mean():.2f}", flush=True)
     elif cmd == "apercu":
         bad, m = exiger_film(ep).apercu(ep, sortie(ep))
-        sys.exit(0 if not bad and all(x["ok"] for x in m) else 1)
+        return 0 if not bad and all(x["ok"] for x in m) else 1
     elif cmd == "tout":
-        sys.exit(cmd_tout_film(ep))
+        return cmd_tout_film(ep)
     elif cmd == "voix":
         cmd_voix(ep)
     elif cmd == "son":
-        sys.exit(cmd_son(ep))
+        return cmd_son(ep)
     else:
-        print(__doc__)
-        sys.exit(1)
+        print(aide or __doc__)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(principal(sys.argv[1:]))

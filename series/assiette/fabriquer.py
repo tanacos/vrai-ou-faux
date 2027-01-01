@@ -11,8 +11,10 @@ animations du documentaire « UN RÉCIT, DEUX TEXTES », et une voix plus rapide
   python3 series/assiette/fabriquer.py valider    DOSSIER   repères, bruitages, rythme des plans, durée, débit de la voix
   python3 series/assiette/fabriquer.py voix       DOSSIER   chronologie réelle + piste voix (prise requise) + mesure de la diction
   python3 series/assiette/fabriquer.py images     DOSSIER S1 S2 …   images finales aux secondes données (sortie/images.jpg)
+  python3 series/assiette/fabriquer.py planches   DOSSIER [pas]     une image par seconde (sortie/planche_00.jpg…)
   python3 series/assiette/fabriquer.py apercu     DOSSIER   planche (3 images par plan), audit des textes, mesures d'animation (≈ 5 min)
   python3 series/assiette/fabriquer.py tout       DOSSIER   vidéo finale + contrôles (≈ 20 min)
+  python3 series/assiette/fabriquer.py son        DOSSIER   refait seulement la bande-son de la vidéo finale + contrôles
 
 Sortie : <épisode>/sortie/ (video.mp4, audio.wav, planche.jpg, rapport.json). Codes : 0 conforme, 1 erreur de préparation, 2 contrôle
 qualité en échec. La chaîne est celle de series/textes/fabriquer.py ; seule la mesure de la diction est propre à cette série."""
@@ -59,29 +61,4 @@ def cmd_voix(ep_dir):
 F.exiger_film, F.cmd_voix = exiger_film, cmd_voix
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3:
-        print(__doc__)
-        sys.exit(1)
-    cmd, ep = sys.argv[1], os.path.abspath(sys.argv[2])
-    if cmd == "provisoire":
-        from rp import provisoire as PV
-        PV.main(ep)
-    elif cmd == "valider":
-        r = exiger_film(ep).valider(ep)
-        print(json.dumps(r, ensure_ascii=False, indent=1))
-        sys.exit(0 if r["ok"] else 2)
-    elif cmd == "images":
-        exiger_film(ep)
-        from film import montage as MO
-        ts = [float(x) for x in sys.argv[3:]]
-        print(MO.Film(ep).planche(os.path.join(F.sortie(ep), "images.jpg"), ts, cols=min(len(ts), 4), tw=540 if len(ts) < 5 else 420))
-    elif cmd == "apercu":
-        bad, m = exiger_film(ep).apercu(ep, F.sortie(ep))
-        sys.exit(0 if not bad and all(x["ok"] for x in m) else 1)
-    elif cmd == "tout":
-        sys.exit(F.cmd_tout_film(ep))
-    elif cmd == "voix":
-        cmd_voix(ep)
-    else:
-        print(__doc__)
-        sys.exit(1)
+    sys.exit(F.principal(sys.argv[1:], __doc__))
