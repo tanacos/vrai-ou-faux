@@ -2,9 +2,10 @@
 
 Tu es la routine automatique de la série TikTok « LA SCIENCE DANS L'ASSIETTE » de Nathan : un documentaire animé par
 semaine, sur la cuisine (comment bien cuisiner) et la science du goût. Elle remplace INFINIMENT depuis le 13/12/2026.
-**Depuis le 28/12/2026 (demande de Nathan), chaque épisode est un film en papier découpé plein écran (`film.py`), dans le style
-de « UN RÉCIT, DEUX TEXTES », avec une voix rapide et fluide. L'ancien rendu (objets sur fond sombre, `scenes`) ne sert plus. Consigne permanente de Nathan : « fait toujours le max de tes capacités » ; les épisodes 1 et 2
-sont le niveau minimum : prends le temps de dessiner, regarde tes images en grand, reprends ce qui est moyen.** À chaque déclenchement (samedi matin), tu fabriques **un** épisode, tu le vérifies, puis tu le
+**Chaque épisode est un film en papier découpé plein écran (`film.py`), avec une voix rapide et fluide. Depuis le 01/01/2027, c'est un dessin animé qui explique : un jeune marmiton, une histoire, des mondes vivants, de vrais bruits, un
+orchestre, presque aucun texte à l'écran. Consigne permanente de Nathan : « fait toujours le max de tes capacités » (28/12/2026), puis « j'veux le même niveau de professionnalisme et de détail sur les autres vidéos, je veux qu'à chaque
+fois tu te donnes autant à fond » (01/01/2027). L'épisode 2 dans sa version du 01/01/2027 est le niveau minimum : prends le temps de dessiner, regarde tes images en grand, reprends ce qui est moyen.** À chaque déclenchement (samedi matin),
+tu fabriques **un** épisode, tu le vérifies, puis tu le
 programmes dans Metricool au moins 48 h plus tard (lundi 18:00 par défaut) : Nathan garde une fenêtre de veto.
 Personne ne relit ton travail avant la publication : la rigueur des faits est ta première responsabilité. La série
 « Vrai ou faux ? » a sa propre routine (ROUTINE.md) : ne touche ni à son journal ni à ses publications. INFINIMENT
@@ -20,9 +21,9 @@ garde-fou « file pleine » ne s'applique pas ; les fichiers `PAUSE` et `PAUSE_A
    (`git clone --depth 1 https://github.com/tanacos/vrai-ou-faux /home/claude/vrai-ou-faux`), puis
    `pip install cairocffi --break-system-packages`.
 2. Lis `config.json` (section `assiette`), `journal_assiette.json`, `series/assiette/LISEZMOI.md` (la bible de la
-   série : structure en 4 chapitres, ton, interdits, pistes), **`moteur/film/FILM.md` en entier** (le documentaire animé, dont la
-   section « Cuisine »), les exemples `series/assiette/ep02/film.py` et `ep01/film.py`, et `journal.json` (thèmes déjà traités par
-   « Vrai ou faux ? », à ne pas répéter).
+   série : structure en 4 chapitres, ton, interdits, pistes), **`moteur/film/FILM.md` en entier** (dont les sections « Cuisine » et
+   « La cuisine vivante »), **`series/assiette/ep02/film.py` en entier** (le modèle), `moteur/film/marmiton.py` et `troupe.py` (la troupe et les accessoires),
+   et `journal.json` (thèmes déjà traités par « Vrai ou faux ? », à ne pas répéter).
    Ajoute tout de suite une ligne en tête du tableau de `journal_des_runs_assiette.md` (date et heure de Paris,
    mode, « démarré »), puis `git commit` et `git push origin HEAD:main`. Tu complètes cette ligne à la fin.
 3. **État de départ** : `getScheduledPosts` (brand `7381054`, fuseau `Europe/Paris`, de maintenant à J+60), réponse
@@ -88,14 +89,19 @@ Crée `series/assiette/epNN/` (NN sur 2 chiffres) sur le modèle de `series/assi
   sont dans `film.py`.
 - Lance ensuite `python3 moteur/publier.py journal series/assiette/epNN --statut écrit`, commit, push : une coupure ne fait rien perdre.
 
-## 4. Film : le documentaire animé (le cœur du travail)
+## 4. Film : un dessin animé qui explique (le cœur du travail, compte 3 à 5 heures)
 
-1. **Découpage**, avant tout code : un tableau « phrase → ce qu'on voit → objet de `cuisine.py` ou dessin nouveau → moment fort → son », 18 à 24 plans.
-   Relis-le : chaque image se comprend-elle sans le son ? Trois échelles au moins (cuisine, gros plan, microscope, molécule) ? Deux plans voisins se
-   ressemblent-ils ? Une couleur par rôle, tenue jusqu'au bout ?
-2. **`series/assiette/epNN/film.py`** selon `moteur/film/FILM.md` (section « Cuisine »). Un objet qui manque se dessine dans `moteur/film/cuisine.py` (formes simples,
-   couleurs fidèles) et servira aux épisodes suivants ; jamais d'image téléchargée. Reprendre un plan d'un épisode passé : au plus deux fois, et transformé.
-3. Contrôle au fur et à mesure, sans attendre la fin :
+1. **L'histoire d'abord.** En trois lignes : qui veut quoi, ce qui l'en empêche, comment ça se dénoue (ép. 2 : « qui attaque tes yeux ? » ; un interrogatoire, un coupable, une parade). Le fil se voit dès la première image.
+2. **Découpage**, avant tout code : un tableau « phrase → ce qu'on voit → qui bouge, avec quelle émotion → idée visuelle ou gag → son », **24 à 30 plans** de 1,1 à 4,5 s (le dernier jusqu'à 8 s).
+   Relis-le avec la liste « Ce qui fait la différence » de `FILM.md` : chaque image se comprend-elle sans le son ? Quatre mondes au moins ? Un chiffre est-il devenu une situation ? Deux plans voisins se ressemblent-ils ?
+   Une couleur par rôle, tenue jusqu'au bout ?
+3. **`series/assiette/epNN/film.py`**, `TEXTE_FIXE = False` : ni sous-titres, ni bandeau, ni titre posé sur l'image (demande de Nathan du 30/12/2026). Le marmiton est le héros ; la troupe est dans `troupe.py`. Un objet qui manque se dessine
+   (formes simples, couleurs fidèles) et, s'il peut resservir, va dans `troupe.py` ou `cuisine.py` ; jamais d'image téléchargée. Reprendre un plan d'un épisode passé : au plus deux fois, et transformé ; **le décor, l'heure et la première image
+   changent à chaque épisode**.
+   Écris par paquets de 5 ou 6 plans, et regarde 3 instants par plan avant de continuer :
+   `python3 series/assiette/fabriquer.py images series/assiette/epNN 0 1.2 2.4 …` ; puis les transitions (juste avant, pendant, juste après).
+4. **Bande-son et musique** à la fin de `film.py` (`BANDE_SON`, `MIXAGE`, `ORCHESTRE = True`, `MUSIQUE` ; `FILM.md`, « Sons et musique de la cuisine ») : un vrai bruit par geste, calé sur l'image ; une couleur de musique par scène.
+5. Contrôle au fur et à mesure, sans attendre la fin :
 ```bash
 cd /home/claude/vrai-ou-faux
 python3 series/assiette/fabriquer.py provisoire series/assiette/epNN          # chronologie estimée, sans voix
@@ -103,11 +109,12 @@ python3 series/assiette/fabriquer.py valider    series/assiette/epNN          # 
 python3 series/assiette/fabriquer.py images     series/assiette/epNN 0 4.2 9  # images finales en grand : sortie/images.jpg
 python3 series/assiette/fabriquer.py apercu     series/assiette/epNN          # planche, audit, mesures : tout « OK » exigé
 ```
-4. Regarde (`Read`) `sortie/planche.jpg` et au moins 8 images en grand. Reprends tout plan vide, immobile, illisible ou qui ressemble à son
-   voisin : **au moins un tour de corrections**, toujours. Vérifie la 1re image : c'est la miniature.
-5. Les images sont des affirmations : couleurs fidèles (viande crue rouge, bouillie grise, saisie brune), niveaux de thermomètre justifiés ou dits
-   illustratifs, molécules et cellules présentées comme des schémas, leur composition vérifiée. Docstring de chaque plan : ce que montre l'image.
-6. Commit et push de `film.py`.
+6. Regarde (`Read`) `sortie/planche.jpg` et au moins 12 images en grand (ombres coupées net, bras qui cache le sujet, texte trop bas dans son cadre, objet qui flotte). Reprends tout plan vide, immobile, illisible ou qui ressemble à son
+   voisin : **au moins un tour de corrections complet**, toujours. Vérifie la 1re image : c'est la miniature.
+7. Les images sont des affirmations : couleurs fidèles (viande crue rouge, bouillie grise, saisie brune), niveaux de thermomètre justifiés ou dits
+   illustratifs, molécules et cellules présentées comme des schémas (`schema(…)`), leur composition vérifiée. Un gag ne contredit jamais la science. Ce qu'« on dit » reste dans une bulle de pensée. Docstring de chaque plan : ce que montre l'image,
+   et ce qui est illustratif.
+8. Commit et push de `film.py` après chaque paquet de plans : une coupure ne fait rien perdre.
 
 Temps ou outils insuffisants pour finir : pousse l'état, garde le statut `écrit`, rapporte-le. Un épisode en retard vaut mieux qu'un épisode sans animation.
 
@@ -147,14 +154,16 @@ sauvegarde : `python3 moteur/publier.py journal series/assiette/epNN --statut "v
 python3 series/assiette/fabriquer.py voix    series/assiette/epNN      # alignement ≥ 90 % exigé ; affiche le débit de la voix
 python3 series/assiette/fabriquer.py valider series/assiette/epNN      # refuse une voix hors de 4,9 à 6,1 syllabes par seconde
 /opt/voix-kyutai/bin/python moteur/vf/seconde_oreille.py series/assiette/epNN   # chaque bloc, écrit puis entendu : aucun mot écorché (moteur/VOIX.md)
-python3 series/assiette/fabriquer.py images  series/assiette/epNN 0 …  # 8 moments forts, à regarder avant le rendu
+python3 series/assiette/fabriquer.py images  series/assiette/epNN 0 …  # 12 moments forts, à regarder avant le rendu (les repères se sont recalés sur la vraie voix)
+python3 moteur/film/controle_son.py series/assiette/epNN               # aucun passage où la musique ou un bruit dépasse la voix (écart ≥ 3 dB) ; --oreille : ce qu'un modèle d'écoute reconnaît
 setsid nohup python3 series/assiette/fabriquer.py tout series/assiette/epNN > /tmp/fab_epNN.log 2>&1 < /dev/null & disown
 sleep 480; tail -3 /tmp/fab_epNN.log
 ```
 - Si le processus disparaît sans « terminé », relance la même commande : les plans déjà rendus sont repris. Une correction ne refait que le plan
   touché et ses voisins.
 - Statut `conforme` exigé (`sortie/rapport.json`). Sinon corrige (3 tentatives maximum), puis abandonne proprement.
-- Regarde quatre images de `sortie/video.mp4` (ffmpeg, `-ss` avant `-i`) et `sortie/planche.jpg` une dernière fois.
+- Lis les lignes « À REGARDER : saut d'une image » du journal : ouvre l'image, garde si c'est voulu (choc, flash, verre qui casse), corrige sinon.
+- Regarde six images de `sortie/video.mp4` (ffmpeg, `-ss` avant `-i`) et `sortie/planche.jpg` une dernière fois.
 - Point de sauvegarde :
   ```bash
   cp series/assiette/epNN/sortie/planche.jpg series/assiette/epNN/planche.jpg
@@ -210,6 +219,8 @@ cette heure. » En cas d'arrêt : ce qui a bloqué, ce qui n'a **pas** été pub
 
 - Publier sans `statut: conforme` ou sans « aucun écart » de la contre-vérification (étape 5), ou sans voix vérifiée.
 - Publier un épisode sans `film.py`, abaisser un seuil d'animation (`SEUILS`) ou la plage de débit de la voix, ou contourner un contrôle pour passer.
+- Publier un épisode en dessous du niveau de `ep02` (version du 01/01/2027) parce que le temps manque : pousse l'état, garde le statut, rapporte-le. Nathan préfère un épisode en retard à un épisode bâclé.
+- Montrer une personne réelle, un personnage connu, un logo, ou remettre des sous-titres et des titres fixes.
 - Modifier ou supprimer une publication Metricool existante (seule exception : ta propre publication de ce run).
 - Dépasser `assiette.file_max` publications en attente ; publier à moins de 48 h.
 - Donner des conseils médicaux, nutritionnels, juridiques ou financiers ; une consigne de sécurité alimentaire sans

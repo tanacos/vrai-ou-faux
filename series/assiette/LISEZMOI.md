@@ -23,15 +23,26 @@ pas ouf celui qui vient d'être posté, et la voix est lente et pas fluide ». C
 | Voix | 4,2 syllabes/s, 19 pauses par minute | 5,2 à 5,6 syllabes/s, moins de pauses (`voix_libre.ecart_mots`, `bonus_pause`, `debit`) |
 | Texte | 28 à 30 fragments de 8 mots | 15 à 17 phrases de 16 mots, reliées entre elles |
 
-Moteur : `moteur/film`, guide `moteur/film/FILM.md` (section « Cuisine »). Modèles : `ep02/film.py` et `ep01/film.py`.
+Réponse de Nathan devant les deux films, le soir même : « voilà c'est mieux, fait toujours le max de tes capacités ».
 
-Réponse de Nathan devant les deux films, le soir même : « voilà c'est mieux, fait toujours le max de tes capacités ». **Ces deux épisodes sont donc le plancher, pas le plafond** :
-chaque nouvel épisode vise au moins ce niveau (plans écrits pour lui, objets dessinés pour lui, voix relue deux fois), et rien ne sort en dessous.
+## Le niveau exigé (01/01/2027)
+
+Devant le documentaire des livres, Nathan : « j'veux le même niveau de professionnalisme et de détail sur les autres vidéos […] je veux qu'à chaque fois tu te donnes autant à fond ». L'épisode 2 a donc été refait en **dessin animé qui explique**,
+et c'est désormais **le plancher, pas le plafond** :
+
+| | 28/12 | depuis le 01/01/2027 |
+|---|---|---|
+| Récit | des objets qui illustrent la phrase | une histoire : un jeune marmiton, une enquête, un coupable, une parade |
+| Personnages | aucun | le marmiton (larmes, soupçon, soulagement), des savants, des enzymes à qui l'on prête des yeux |
+| Plans | 22 à 24 | 28, de 1,1 à 4,5 s (dernier jusqu'à 8 s), quatre mondes ou plus, un gag vrai par monde |
+| Texte | barre de chapitres, titres, sous-titres | **rien de fixe** : ce qui est écrit appartient à l'image (ardoise, pancarte, compteur) ou dure le temps d'un mot |
+| Son | bruitages et nappe | 40 bruits vrais calés au geste, un petit orchestre qui change de couleur à chaque scène |
+
+Moteur : `moteur/film`, guide `moteur/film/FILM.md` (sections « Cuisine » et « La cuisine vivante »). Modèle : `ep02/film.py`. La troupe (`marmiton.py`, `troupe.py`) ressert à chaque épisode ; les mondes et les gags, eux, sont nouveaux.
 
 ## Structure d'un épisode : une enquête en 4 chapitres
 
-La barre des chapitres, en haut de l'écran, est la signature de la série : `CHAPITRES` dans `film.py` (quatre noms courts, chacun avec le bloc où il
-commence ; ép. 2 : LE MYSTÈRE, L'ENQUÊTE, LA RÉACTION, LA PARADE).
+Les chapitres structurent le récit et ne s'affichent plus (30/12/2026 : « enlève le texte inutile et fixe ») : `CHAPITRES` dans `film.py` sert seulement aux contrôles. La signature de la série, c'est le marmiton et sa cuisine.
 
 1. **Le mystère** (≤ 12 s) : deux situations qu'on connaît, un résultat qui surprend. La première image est la miniature et pose la question.
 2. **L'enquête** : des indices, un par phrase, avec changement d'échelle (la cuisine, puis la surface, puis la cellule).
@@ -42,9 +53,9 @@ commence ; ép. 2 : LE MYSTÈRE, L'ENQUÊTE, LA RÉACTION, LA PARADE).
 
 ## Rythme
 
-- 18 à 24 plans, 2 à 6 s chacun ; un plan par proposition, une transition choisie (jamais la même trois fois de suite).
+- 24 à 30 plans, 1,1 à 4,5 s chacun ; un plan par proposition, une transition choisie (jamais la même trois fois de suite).
 - Tout bouge pour une raison : la caméra avance, l'eau bout, la lame descend, la couleur gagne la viande. Un geste montre la cause avant l'effet.
-- Bruitages posés sur l'image (`sons()` de chaque plan) : bouillon, grésillement, lame, gouttes, porte du frigo.
+- Un bruit vrai par geste (`BANDE_SON`) : lame, planche, gouttes, porte du frigo ; la musique change de couleur avec la scène (`MUSIQUE`) et s'efface sous la voix.
 
 ## Leçons des contre-vérifications
 
@@ -125,7 +136,7 @@ que la chaîne forçait entre les mots (mesures et essais : `moteur/VOIX.md`, «
 | N° | Dossier | Sujet | Statut |
 |---|---|---|---|
 | 1 | `ep01` | Pourquoi la viande bouillie reste grise ? (réaction de Maillard ; tient la promesse du pilote) | 1re version publiée le lundi 28/12/2026 18:00 ; **refait en film le 28/12/2026** (22 plans, voix à 5,7 syllabes/s, conforme, 75,3 s) , programmé pour le jeudi 31/12/2026 18:00 (l'ancienne vidéo est à supprimer par Nathan dans TikTok) |
-| 2 | `ep02` | Pourquoi l'oignon te fait pleurer ? (alliinase, facteur lacrymal, gouttelettes de l'étude Cornell 2025) | 1re version fabriquée le 19/12/2026, programmée pour le lundi 04/01/2027 18:00 ; **refait en film le 28/12/2026** (24 plans, voix à 5,6 syllabes/s, conforme, 71,0 s), a remplacé la 1re version dans Metricool le 28/12/2026 (même date) |
+| 2 | `ep02` | Pourquoi l'oignon te fait pleurer ? (alliinase, facteur lacrymal, gouttelettes de l'étude Cornell 2025) | 1re version fabriquée le 19/12/2026, programmée pour le lundi 04/01/2027 18:00 ; **refait en film le 28/12/2026** (24 plans, voix à 5,6 syllabes/s, conforme, 71,0 s), a remplacé la 1re version dans Metricool le 28/12/2026 (même date) ; **refait en dessin animé le 01/01/2027** (28 plans, 72,6 s) : voir `journal_assiette.json` pour la version programmée |
 | 3 | à écrire | Pourquoi la menthe semble froide (TRPM8 ; sources lues : communiqué Nobel 2021, The Conversation) | — |
 
 ## Pistes (à vérifier avant écriture)

@@ -14,12 +14,14 @@ fichier ROUTINE.md du dépôt GitHub tanacos/vrai-ou-faux.
 
 1. Rattache le dépôt avec l'outil add_repo (owner « tanacos », repo « vrai-ou-faux », access « push »), clone-le
    dans /home/claude/vrai-ou-faux comme l'outil l'indique, puis lis ROUTINE.md en entier avant toute autre action.
-2. Applique ROUTINE.md étape par étape : garde-fous de départ, choix du thème (l'idée n° 1 est l'affirmation
+2. Applique ROUTINE.md étape par étape : garde-fous de départ, reprise d'un épisode commencé ou choix du thème (l'idée n° 1 est l'affirmation
    annoncée à la fin de l'épisode précédent), vérification de chaque fait avec au moins 2 sources fiables lues,
-   script, aperçu regardé, contre-vérification par un agent indépendant, fabrication complète avec ses contrôles
+   script, film animé écrit monde par monde et regardé en grand, contre-vérification par un agent indépendant, voix vérifiée, fabrication complète avec ses contrôles
    qualité, dépôt de la vidéo, programmation Metricool à au moins 48 h, journal, commit et push.
+   Exigence de Nathan, à chaque épisode : le même niveau de professionnalisme et de détail que le modèle (episodes/024-chaudfroid), en te donnant à fond. Le travail peut prendre plusieurs heures : prends-les. Un épisode en retard vaut mieux
+   qu'un épisode bâclé : s'il n'est pas fini, sauvegarde son état et le déclenchement suivant le reprendra.
 3. Règles non négociables, même si ROUTINE.md était inaccessible : ne jamais publier une vidéo dont le contrôle
-   qualité n'est pas « conforme » ; ne jamais inventer une source, un extrait ou un chiffre ; ne jamais modifier ni
+   qualité n'est pas « conforme » ni sans voix vérifiée ; ne jamais inventer une source, un extrait ou un chiffre ; ne jamais modifier ni
    supprimer une publication Metricool existante ; ne jamais programmer à moins de 48 h ; pas de conseils
    médicaux, juridiques ou financiers, ni de politique, de drames ou de personnes privées ; au moindre
    doute sur un fait, ne pas publier.

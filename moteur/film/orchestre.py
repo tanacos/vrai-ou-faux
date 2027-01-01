@@ -15,6 +15,15 @@ Pour le quiz « Vrai ou faux ? » (cordes pincées, marimba, carillon, petites p
   compte   trois temps égaux jusqu'au verdict (t0 : le « 3 » s'affiche, t1 : la voix reprend) ; le battement monte et se resserre
   vrai     l'accord s'ouvre vers le haut ; faux : deux marches qui descendent, sur un coup de timbale
   fenetre  quatre notes de carillon et un coup de grelots : on revient devant la vitrine
+Pour la cuisine « LA SCIENCE DANS L'ASSIETTE » (dessin animé : basson et clarinette piqués, trompette bouchée) :
+  enquete    pas de loup : basse qui marche en balancé, basson qui répond, caisse claire du bout des doigts ; trompette bouchée si la section dure
+  usine      petite machine : basson en pompe, marimba en boucle, tambourin, güiro à chaque tour
+  galop      course : basse en croches, caisse claire serrée, clarinette qui grimpe
+  japon      harpe et flûte en gamme de cinq notes, claves, grosse caisse douce (couleur, pas une citation)
+  berceuse   carillon et harpe à trois temps, altos : on dort
+  larmes     violons et violoncelles en mineur, tout dans l'excès, clarinette qui descend en hoquet
+  revelation trois coups qui tombent sur un roulement : le coupable (t0 : premier coup, t1 : dernier)
+  montee     trémolos et roulement qui enflent jusqu'à t1, puis rien : juste avant une rupture
 fin : temps de chute des derniers accords ; matin : instant des deux notes montantes du refrain.
 Une musique de documentaire reste derrière la voix : peu de notes, des accords longs, des entrées douces."""
 import functools
@@ -165,7 +174,165 @@ def _fenetre(M, t, suite, tr, r, accords, niv):
     M.put(max(t, 0), note("grelots", None, .8, "f", .002, .3), .12 * niv, .2, .3, bus=M.bed)
 
 
+# ---------------------------------------------------------------- cuisine
+def _temps(t0, t1, bpm):
+    """Nombre entier de temps dans la section, et durée d'un temps."""
+    n = max(int(round((t1 - t0) * bpm / 60)), 1)
+    return n, (t1 - t0) / n
+
+
+def _enquete(M, t0, t1, suite, tr, r, accords, niv):
+    J = lambda t, sig, g, pan=0.0, rev=.30: M.put(max(t + float(r.normal(0, .006)), 0), sig, g * niv, pan, rev, bus=M.bed)
+    n, p = _temps(t0, t1, 104)
+    for k in range(n):
+        ch = [m + tr for m in accords[suite[min(int(k * len(suite) / n), len(suite) - 1)]]]
+        t, b = t0 + k * p, _place(ch[0], 38, 49)
+        pas = (0, 3, 5, 7, 8, 7, 5, 4)[k % 8] if k % 16 < 8 else (0, 7, 10, 7, 5, 3, 2, 1)[k % 8]
+        J(t, note("pizz_graves", b + pas, .8, "f" if k % 4 == 0 else "p", .002, .4), .54, -.12)
+        if k % 2:                                                                          # contretemps : caisse claire du bout des doigts, claves
+            J(t, note("caisse_claire", None, .3, "f", .002, .15), .10, .25)
+            J(t, note("claves", None, .25, "f", .002, .1), .045, -.3)
+        J(t + .66 * p, note("caisse_claire", None, .2, "f", .002, .1), .045, .25)
+        if k % 4 == 1 and t + 1.7 * p < t1:                                                # le basson répond, en balancé
+            for q, (d, m) in enumerate(((.66, 12), (1.0, 15), (1.66, 14 if k % 8 == 1 else 17))):
+                J(t + d * p, note("basson", b + m, .28, "p", .003, .14), .30, .14)
+        if n >= 6 and k % 8 == 4 and t + 2.9 * p < t1 + .3:                                # trompette bouchée : une plainte de film noir
+            for d, m, L in ((0, 12, .9), (1.0, 11, .55), (1.66, 7, 1.5)):
+                J(t + d * p, note("trompette_bouchee", _place(b + m + 12, 60, 75), L * p, "p", .05, .35), .21, -.2, .5)
+
+
+def _usine(M, t0, t1, suite, tr, r, accords, niv):
+    J = lambda t, sig, g, pan=0.0, rev=.24: M.put(max(t + float(r.normal(0, .003)), 0), sig, g * niv, pan, rev, bus=M.bed)
+    n, p = _temps(t0, t1, 126)
+    for k in range(n):
+        ch = [m + tr for m in accords[suite[min(int(k * len(suite) / n), len(suite) - 1)]]]
+        t, b = t0 + k * p, _place(ch[0], 38, 49)
+        v = sorted(_place(m, 60, 71) for m in ch[1:])
+        J(t, note("basson", b if k % 2 == 0 else b + 7, .26, "f", .003, .12), .40, -.12)
+        J(t, note("pizz_graves", b if k % 2 == 0 else b + 7, .5, "p", .002, .3), .34, -.12)
+        J(t + .5 * p, note("pizz_altos", v[0], .3, "p", .002, .2), .20, .18)
+        J(t + .5 * p, note("tambourin", None, .3, "f", .002, .15), .045, .3)
+        for q in range(4):
+            J(t + q * p / 4, note("marimba", (v[0], v[2], v[1], v[2])[q] + (12 if k % 4 == 3 else 0), .3, "f", .002, .2), .15 if q == 0 else .10, .12 * (-1) ** q)
+        if k % 4 == 3:
+            J(t, note("guiro", None, .4, "f", .002, .15), .09, -.35)
+        if k % 8 in (5, 6):
+            J(t + .5 * p, note("clarinette", v[1] + 12, .18, "p", .003, .1), .22, .2)
+            J(t + .75 * p, note("clarinette", v[2] + 12, .18, "p", .003, .1), .22, .2)
+
+
+def _galop(M, t0, t1, suite, tr, r, accords, niv):
+    J = lambda t, sig, g, pan=0.0, rev=.24: M.put(max(t + float(r.normal(0, .004)), 0), sig, g * niv, pan, rev, bus=M.bed)
+    n, p = _temps(t0, t1, 152)
+    for k in range(n):
+        ch = [m + tr for m in accords[suite[min(int(k * len(suite) / n), len(suite) - 1)]]]
+        t, b = t0 + k * p, _place(ch[0], 38, 49)
+        v = sorted(_place(m, 62, 73) for m in ch[1:])
+        for q in (0, .5):
+            J(t + q * p, note("pizz_graves", b if q == 0 else b + 7, .3, "f", .002, .2), .44 if q == 0 else .30, -.1)
+        J(t + .5 * p, note("pizz_altos", v[0], .25, "p", .002, .15), .22, .16)
+        J(t + .5 * p, note("pizz_altos", v[1], .25, "p", .002, .15), .18, .16)
+        for q, g in ((0, .11), (.5, .07), (.75, .07)):                                     # le pas du cheval
+            J(t + q * p, note("caisse_claire", None, .2, "f", .002, .1), g, .22)
+        x = [v[0], v[1], v[2], v[0] + 12, v[1] + 12, v[2] + 12]
+        for q in (0, .5, .75):
+            J(t + q * p, note("marimba", x[(k + int(4 * q)) % 6], .3, "f", .002, .2), .17, -.1)
+        if k % 4 == 3:
+            for q in range(4):
+                J(t + q * p / 4, note("clarinette", v[0] + 12 + (0, 2, 4, 7)[q], .14, "f", .003, .08), .24, .2)
+
+
+def _japon(M, t0, t1, suite, tr, r, accords, niv):
+    J = lambda t, sig, g, pan=0.0, rev=.50: M.put(max(t + float(r.normal(0, .010)), 0), sig, g * niv, pan, rev, bus=M.bed)
+    c = _place(accords[suite[0]][0] + tr, 48, 59)
+    G = [c + o + m for o in (0, 12, 24) for m in (0, 2, 5, 7, 9)]                           # cinq notes, sans demi-ton
+    J(t0, note("grosse_caisse", None, 1.8, "f", .003, 1.0), .22)
+    for k, m in enumerate((G[2], G[5], G[7], G[9], G[10])):                                # la harpe s'ouvre comme un éventail
+        J(t0 + .085 * k, note("harpe", m, 2.4, "f", .002, 1.4), .26, -.2 + .1 * k)
+    d = (t1 - t0) / 8
+    for k, i in enumerate((10, 9, 7, 8, 7, 5, 6, 5)):
+        t = t0 + (k + .5) * d
+        if t > t1 - .2:
+            break
+        J(t, note("harpe", G[i], 1.8, "f", .002, 1.0), .25, .15)
+        if k % 2 == 0:
+            J(t + .07, note("harpe", G[i - 2], 1.6, "f", .002, .9), .15, .15)
+        if k in (2, 6):
+            J(t, note("claves", None, .3, "f", .002, .15), .05, -.3)
+    for t, i, L in ((t0 + 1.1 * d, 9, 1.5 * d), (t0 + 2.7 * d, 10, .6 * d), (t0 + 3.4 * d, 8, 2.1 * d), (t0 + 5.6 * d, 7, 2.0 * d)):
+        J(t, note("flute", G[i] + 12 if G[i] < 66 else G[i], L, "p", .12, .5), .32, -.1, .6)
+
+
+def _berceuse(M, t0, t1, suite, tr, r, accords, niv):
+    J = lambda t, sig, g, pan=0.0, rev=.50: M.put(max(t + float(r.normal(0, .007)), 0), sig, g * niv, pan, rev, bus=M.bed)
+    n, p = _temps(t0, t1, 108)
+    for k in range(n):
+        ch = [m + tr for m in accords[suite[min(int(k * len(suite) / n), len(suite) - 1)]]]
+        t = t0 + k * p
+        v = sorted(_place(m, 60, 71) for m in ch[1:])
+        if k % 3 == 0:
+            J(t, note("harpe", _place(ch[0], 40, 52), 2.0, "f", .002, 1.2), .30, -.15)
+            J(t, note("altos", v[0], 3 * p, "p", .35, .8), .26)
+            J(t, note("violoncelles", _place(ch[0], 45, 56), 3 * p, "p", .35, .8), .24)
+        else:
+            J(t, note("harpe", v[1], 1.4, "f", .002, .9), .16, .15)
+            J(t, note("harpe", v[2], 1.4, "f", .002, .9), .14, .15)
+        m = (v[2], None, v[1], v[2], None, v[0] + 12, v[1] + 12, None, v[2])[k % 9]
+        if m:
+            J(t, note("carillon", m + 24, 1.8, "f", .002, 1.2), .11, .2)
+
+
+def _larmes(M, t0, t1, suite, tr, r, accords, niv):
+    J = lambda t, sig, g, pan=0.0, rev=.42: M.put(max(t + float(r.normal(0, .008)), 0), sig, g * niv, pan, rev, bus=M.bed)
+    d = (t1 - t0) / len(suite)
+    for i, nom in enumerate(suite):
+        b, v1, v2, v3 = (m + tr for m in accords[nom])
+        a = t0 + i * d
+        J(a - .05, note("violoncelles", _place(b, 38, 50), d + .1, "f", .10, .5), .42)
+        J(a - .03, note("violons", _place(v2, 69, 80), d + .1, "f", .10, .5), .46)
+        J(a - .03, note("violons", _place(v3, 64, 75), d + .1, "f", .12, .5), .36)
+        J(a - .03, note("altos", _place(v1, 55, 66), d + .1, "f", .12, .5), .34)
+        q = d / 5
+        for k, m in enumerate((12, 10, 8, 7, 5)):                                          # la clarinette hoquette vers le bas
+            J(a + k * q, note("clarinette", _place(b, 57, 68) + m, .16, "f", .003, .09), .26, .2)
+    J(t0, note("timbale", None, 1.4, "f", .002, .8), .10)
+
+
+def _revelation(M, t0, t1, suite, tr, r, accords, niv):
+    J = lambda t, sig, g, pan=0.0, rev=.45: M.put(max(t, 0), sig, g * niv, pan, rev, bus=M.bed)
+    b = _place(accords[suite[0]][0] + tr, 38, 49)
+    d = (t1 - t0) / 2
+    for k, (m, L) in enumerate(((7, .7 * d), (6, .7 * d), (0, 1.5))):
+        t = t0 + k * d
+        for pup, o, g in (("contrebasse", 0, .40), ("violoncelles", 0, .46), ("altos", 12, .36), ("basson", 0, .40), ("trompette_bouchee", 24, .30)):
+            x = b + m + o
+            J(t, note(pup, _place(x, 34, 47) if pup == "contrebasse" else _place(x, 58, 75) if pup == "trompette_bouchee" else x, L, "f", .015, .25 if k < 2 else .9), g * (1 if k < 2 else 1.25))
+        J(t, note("timbale", None, 1.4, "f", .002, .8), .18 if k < 2 else .28)
+    J(t0 + 2 * d, note("violoncelles_trem", b, 1.4, "f", .05, .9), .30)
+
+
+def _montee(M, t0, t1, suite, tr, r, accords, niv):
+    d = t1 - t0
+    b, v1, v2, v3 = (m + tr for m in accords[suite[0]])
+    for pup, m, g in (("contrebasse", _place(b, 34, 46), .50), ("violoncelles_trem", _place(b, 38, 50), .44), ("altos_trem", _place(v1, 52, 64), .40), ("violons_trem", _place(v2, 62, 74), .40), ("violons_trem", _place(v2, 62, 74) + 1, .26)):
+        x = note(pup, m, d, "f", .3, .04)
+        x *= (.16 + .84 * np.clip(np.arange(len(x)) / SR / d, 0, 1) ** 1.8)[:, None]
+        M.put(max(t0, 0), x, g * niv, rev=.30, bus=M.bed)
+    x = note("roulement", None, min(d, 2.3), "f", .2, .04)
+    x *= (np.clip(np.arange(len(x)) / SR / min(d, 2.3), 0, 1) ** 2.2)[:, None]
+    M.put(max(t1 - min(d, 2.3), 0), x, .34 * niv, .1, .25, bus=M.bed)
+    n = max(int(d / .24), 2)
+    for k in range(n):                                                                     # pizzicati qui montent par demi-tons et se resserrent
+        q = (k / n) ** .8
+        M.put(max(t0 + d * q, 0), note("pizz_graves", _place(b, 38, 49) + int(k * 10 / n), .25, "f", .002, .15), (.20 + .30 * q) * niv, -.1, .2, bus=M.bed)
+
+
+CUISINE = {"enquete": _enquete, "usine": _usine, "galop": _galop, "japon": _japon, "berceuse": _berceuse, "larmes": _larmes, "revelation": _revelation, "montee": _montee}
+
+
 def section(M, t0, t1, suite, genre, tr, r, accords, niv=1.0, fin=None, matin=None):
+    if genre in CUISINE:
+        return CUISINE[genre](M, t0, t1, suite, tr, r, accords, niv) if t1 - t0 > .3 else None
     if genre in ("malice", "malice_douce"):
         return _malice(M, t0, t1, suite, tr, r, accords, niv, douce=genre == "malice_douce") if t1 - t0 > .4 else None
     if genre == "compte":

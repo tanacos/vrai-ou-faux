@@ -52,9 +52,18 @@ def log(*a):
 def _sig_moteur(source):
     """Empreinte des modules du moteur dont dépend un film.py : le cœur, plus ceux qu'il importe."""
     coeur = {"base.py", "noyau.py", "noyau.c", "montage.py", "typo.py"}
-    noms = {f for f in os.listdir(ICI) if f.endswith(".py") and re.search(r"\bimport\s+" + f[:-3] + r"\b|film\." + f[:-3] + r"\b", source)}
-    if {"plans.py", "plans_cuisine.py"} & noms:                                     # la cuisine ne compte que pour les films qui l'utilisent
-        noms |= {f for f in os.listdir(ICI) if f.endswith(".py")} - (set() if "plans_cuisine.py" in noms else {"cuisine.py", "plans_cuisine.py"})
+    M = {f[:-3] for f in os.listdir(ICI) if f.endswith(".py")}
+
+    def importe(s):
+        """Modules du moteur importés par un source : « from film import a, b », « from film.a import … », « from . import a », « from .a import … »."""
+        return {m for m in M if re.search(rf"^\s*(?:from\s+(?:film)?\.{m}\s+import\b|from\s+(?:film|\.)\s+import\s+[^#\n]*\b{m}\b|import\s+film\.{m}\b)", s, re.M)}
+    vus, file = set(), importe(source)
+    while file:                                                                     # de proche en proche : un film qui n'emploie ni la cuisine ni le quiz ne se refait pas quand ils changent
+        m = file.pop()
+        if m not in vus:
+            vus.add(m)
+            file |= importe(open(os.path.join(ICI, m + ".py"), encoding="utf-8").read()) - vus
+    noms = {m + ".py" for m in vus}
     h = hashlib.sha1()
     for f in sorted((coeur | noms) - {"son.py", "fabrication.py", "echantillons.py", "orchestre.py", "controle_son.py"}):
         h.update(open(os.path.join(ICI, f), "rb").read())
@@ -250,7 +259,8 @@ def valider(ep):
             err.append(f"{ici} : pas de description (docstring) : elle sert à la contre-vérification")
     for nom in set(getattr(f.m, "BANDE_SON", None) or {}) - {p.nom for p in f.plans}:
         err.append(f"BANDE_SON : plan inconnu {nom!r}")
-    genres = ("tension", "ample", "calme", "corde", "elan") + (("refrain", "question", "signal", "malice", "malice_douce", "compte", "vrai", "faux", "fenetre") if getattr(f.m, "ORCHESTRE", False) else ())
+    genres = ("tension", "ample", "calme", "corde", "elan") + (("refrain", "question", "signal", "malice", "malice_douce", "compte", "vrai", "faux", "fenetre",
+                                                                     "enquete", "usine", "galop", "japon", "berceuse", "larmes", "revelation", "montee") if getattr(f.m, "ORCHESTRE", False) else ())
     for a, b, suite, genre, _, *_opt in getattr(f.m, "MUSIQUE", []):
         try:
             x, y = 0.0 if a == "0" else f.v(a), f.DUR if b == "fin" else f.v(b)

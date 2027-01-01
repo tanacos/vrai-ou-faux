@@ -24,11 +24,14 @@ PUPITRES = {"violons": ("Strings/Violin Section/susVib", 12, 9.0), "altos": ("St
             "violoncelles_trem": ("Strings/Cello Section/trem", 12, 8.0), "harpe": ("Strings/Harp", 0, 6.0), "flute": ("Woodwinds/Flute/expvib", 12, 9.0),
             # quiz « Vrai ou faux ? » : cordes pincées, lames et petites percussions
             "pizz_graves": ("Strings/Cello Section/pizzT", 12, 2.2), "pizz_altos": ("Strings/Viola Section/pizz", 12, 1.6), "pizz_violons": ("Strings/Violin Section/Pizz", 12, 1.4),
-            "marimba": ("Percussion/Marimba", 12, 2.4), "carillon": ("Percussion/Glock", 12, 3.2)}
-PINCES = ("harpe", "pizz_graves", "pizz_altos", "pizz_violons", "marimba", "carillon")                     # notes qui s'éteignent seules : niveau réglé sur l'attaque
+            "marimba": ("Percussion/Marimba", 12, 2.4), "carillon": ("Percussion/Glock", 12, 3.2),
+            # cuisine : vents comiques (piqués) et trompette bouchée du détective
+            "basson": ("Woodwinds/Bassoon/stac", 12, .9), "clarinette": ("Woodwinds/Clarinet/stac", 12, .9), "trompette_bouchee": ("Brass/Trumpet/harmonM-sus", 12, 4.0)}
+PINCES = ("harpe", "pizz_graves", "pizz_altos", "pizz_violons", "marimba", "carillon", "basson", "clarinette")   # notes qui s'éteignent seules : niveau réglé sur l'attaque
 PERCU = {"grosse_caisse": ("Percussion/BDrumNewhit_v2_rr1_Sum.wav", 4.0), "grosse_caisse_forte": ("Percussion/BDrumNewhit_v4_rr1_Sum.wav", 5.0),
          "tambourin": ("Percussion/Tamb1-Hit_v1_rr1_Sum.wav", .7), "grelots": ("Percussion/Sleighbells_Hit_v1_rr1_Mid.wav", .9), "claves": ("Percussion/Claves1_Hit_v2_rr1_Sum.wav", .5),
-         "timbale": ("Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav", 3.0)}
+         "timbale": ("Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav", 3.0), "guiro": ("Percussion/Guiro-Hit_v1_rr1_Sum.wav", .6), "guiro_vif": ("Percussion/Guiro-Fast_v1_Sum.wav", 1.2),
+         "caisse_claire": ("Percussion/Snare2-taps_v2_rr1_Sum.wav", .5), "roulement": ("Percussion/Snare2-rollNS_v3_rr1_Sum.wav", 2.4), "triangle": ("Percussion/Triangle6-HitFM_v1_rr1_Sum.wav", 2.0)}
 
 
 def main(src, seuls=()):

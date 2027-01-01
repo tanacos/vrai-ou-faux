@@ -17,8 +17,8 @@ lit dans son episode.json ; pour « etat » et « creneau », --serie assiette (
       -> légende finale = légende du script, sans rien y ajouter (légende simple depuis le 28/10/2026 : ni
          mention de la voix, ni crédit ; le crédit des pictogrammes sous licence est affiché dans la vidéo).
   python3 moteur/publier.py etat [--serie assiette] [JSON_DES_POSTS_METRICOOL]
-      -> point de départ de la routine : pause ?, file pleine ?, épisode à reprendre (statut « fabriqué » ou
-         « hébergé » après un run interrompu) ou nouveau numéro, publications Metricool absentes du journal.
+      -> point de départ de la routine : pause ?, file pleine ?, épisode à reprendre (statut « écrit », « voix faite »,
+         « fabriqué » ou « hébergé » après un run interrompu) ou nouveau numéro, publications Metricool absentes du journal.
          Chaque série ne compte que ses propres publications (son mot-dièse : #vraioufaux, #sciencedanslassiette…).
 """
 import datetime as dt
@@ -190,8 +190,9 @@ def etat(posts_json=None, serie="vraioufaux"):
     J = lire_journal(serie)
     eps = sorted(J.get("episodes", []), key=lambda e: e["numero"])
     out = dict(serie=serie, pause=any(os.path.exists(os.path.join(ROOT, f)) for f in cfg["pauses"]))
-    reprises = ("fabriqué", "hébergé") + (("en attente de voix", "voix faite") if serie in REPORTAGES else ()) \
-        + (("écrit",) if serie in ("textes", "assiette") else ())
+    reprises = ("fabriqué", "hébergé", "en attente de voix", "voix faite")
+    if serie in ("textes", "assiette", "vraioufaux"):                                                     # séries en film animé : le script est écrit avant les images
+        reprises += ("écrit",)
     en_cours = [e for e in eps if e.get("statut") in reprises]
     if en_cours:
         e = en_cours[0]

@@ -1686,6 +1686,412 @@
     "fichier": "timbale_x_f.ogg",
     "duree": 3.0
    }
+  ],
+  "basson": [
+   {
+    "midi": 34,
+    "force": "f",
+    "fichier": "basson_34_f.ogg",
+    "duree": 0.69
+   },
+   {
+    "midi": 45,
+    "force": "p",
+    "fichier": "basson_45_p.ogg",
+    "duree": 0.61
+   },
+   {
+    "midi": 45,
+    "force": "f",
+    "fichier": "basson_45_f.ogg",
+    "duree": 0.68
+   },
+   {
+    "midi": 57,
+    "force": "p",
+    "fichier": "basson_57_p.ogg",
+    "duree": 0.58
+   },
+   {
+    "midi": 57,
+    "force": "f",
+    "fichier": "basson_57_f.ogg",
+    "duree": 0.75
+   },
+   {
+    "midi": 48,
+    "force": "p",
+    "fichier": "basson_48_p.ogg",
+    "duree": 0.66
+   },
+   {
+    "midi": 48,
+    "force": "f",
+    "fichier": "basson_48_f.ogg",
+    "duree": 0.71
+   },
+   {
+    "midi": 60,
+    "force": "p",
+    "fichier": "basson_60_p.ogg",
+    "duree": 0.66
+   },
+   {
+    "midi": 60,
+    "force": "f",
+    "fichier": "basson_60_f.ogg",
+    "duree": 0.72
+   },
+   {
+    "midi": 72,
+    "force": "p",
+    "fichier": "basson_72_p.ogg",
+    "duree": 0.66
+   },
+   {
+    "midi": 72,
+    "force": "f",
+    "fichier": "basson_72_f.ogg",
+    "duree": 0.71
+   },
+   {
+    "midi": 51,
+    "force": "f",
+    "fichier": "basson_51_f.ogg",
+    "duree": 0.75
+   },
+   {
+    "midi": 38,
+    "force": "f",
+    "fichier": "basson_38_f.ogg",
+    "duree": 0.7
+   },
+   {
+    "midi": 52,
+    "force": "p",
+    "fichier": "basson_52_p.ogg",
+    "duree": 0.75
+   },
+   {
+    "midi": 52,
+    "force": "f",
+    "fichier": "basson_52_f.ogg",
+    "duree": 0.78
+   },
+   {
+    "midi": 64,
+    "force": "p",
+    "fichier": "basson_64_p.ogg",
+    "duree": 0.72
+   },
+   {
+    "midi": 64,
+    "force": "f",
+    "fichier": "basson_64_f.ogg",
+    "duree": 0.71
+   },
+   {
+    "midi": 41,
+    "force": "p",
+    "fichier": "basson_41_p.ogg",
+    "duree": 0.68
+   },
+   {
+    "midi": 41,
+    "force": "f",
+    "fichier": "basson_41_f.ogg",
+    "duree": 0.75
+   },
+   {
+    "midi": 55,
+    "force": "p",
+    "fichier": "basson_55_p.ogg",
+    "duree": 0.65
+   },
+   {
+    "midi": 55,
+    "force": "f",
+    "fichier": "basson_55_f.ogg",
+    "duree": 0.76
+   },
+   {
+    "midi": 67,
+    "force": "p",
+    "fichier": "basson_67_p.ogg",
+    "duree": 0.7
+   },
+   {
+    "midi": 67,
+    "force": "f",
+    "fichier": "basson_67_f.ogg",
+    "duree": 0.75
+   }
+  ],
+  "clarinette": [
+   {
+    "midi": 58,
+    "force": "p",
+    "fichier": "clarinette_58_p.ogg",
+    "duree": 0.56
+   },
+   {
+    "midi": 58,
+    "force": "f",
+    "fichier": "clarinette_58_f.ogg",
+    "duree": 0.59
+   },
+   {
+    "midi": 70,
+    "force": "p",
+    "fichier": "clarinette_70_p.ogg",
+    "duree": 0.51
+   },
+   {
+    "midi": 70,
+    "force": "f",
+    "fichier": "clarinette_70_f.ogg",
+    "duree": 0.66
+   },
+   {
+    "midi": 82,
+    "force": "p",
+    "fichier": "clarinette_82_p.ogg",
+    "duree": 0.6
+   },
+   {
+    "midi": 82,
+    "force": "f",
+    "fichier": "clarinette_82_f.ogg",
+    "duree": 0.64
+   },
+   {
+    "midi": 50,
+    "force": "p",
+    "fichier": "clarinette_50_p.ogg",
+    "duree": 0.53
+   },
+   {
+    "midi": 50,
+    "force": "f",
+    "fichier": "clarinette_50_f.ogg",
+    "duree": 0.58
+   },
+   {
+    "midi": 62,
+    "force": "p",
+    "fichier": "clarinette_62_p.ogg",
+    "duree": 0.52
+   },
+   {
+    "midi": 62,
+    "force": "f",
+    "fichier": "clarinette_62_f.ogg",
+    "duree": 0.57
+   },
+   {
+    "midi": 74,
+    "force": "p",
+    "fichier": "clarinette_74_p.ogg",
+    "duree": 0.69
+   },
+   {
+    "midi": 74,
+    "force": "f",
+    "fichier": "clarinette_74_f.ogg",
+    "duree": 0.66
+   },
+   {
+    "midi": 86,
+    "force": "f",
+    "fichier": "clarinette_86_f.ogg",
+    "duree": 0.58
+   },
+   {
+    "midi": 53,
+    "force": "p",
+    "fichier": "clarinette_53_p.ogg",
+    "duree": 0.46
+   },
+   {
+    "midi": 53,
+    "force": "f",
+    "fichier": "clarinette_53_f.ogg",
+    "duree": 0.52
+   },
+   {
+    "midi": 65,
+    "force": "p",
+    "fichier": "clarinette_65_p.ogg",
+    "duree": 0.53
+   },
+   {
+    "midi": 65,
+    "force": "f",
+    "fichier": "clarinette_65_f.ogg",
+    "duree": 0.56
+   },
+   {
+    "midi": 77,
+    "force": "p",
+    "fichier": "clarinette_77_p.ogg",
+    "duree": 0.7
+   },
+   {
+    "midi": 77,
+    "force": "f",
+    "fichier": "clarinette_77_f.ogg",
+    "duree": 0.6
+   },
+   {
+    "midi": 89,
+    "force": "p",
+    "fichier": "clarinette_89_p.ogg",
+    "duree": 0.56
+   },
+   {
+    "midi": 89,
+    "force": "f",
+    "fichier": "clarinette_89_f.ogg",
+    "duree": 0.57
+   }
+  ],
+  "trompette_bouchee": [
+   {
+    "midi": 58,
+    "force": "p",
+    "fichier": "trompette_bouchee_58_p.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 58,
+    "force": "f",
+    "fichier": "trompette_bouchee_58_f.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 70,
+    "force": "p",
+    "fichier": "trompette_bouchee_70_p.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 70,
+    "force": "f",
+    "fichier": "trompette_bouchee_70_f.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 81,
+    "force": "p",
+    "fichier": "trompette_bouchee_81_p.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 81,
+    "force": "f",
+    "fichier": "trompette_bouchee_81_f.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 60,
+    "force": "p",
+    "fichier": "trompette_bouchee_60_p.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 60,
+    "force": "f",
+    "fichier": "trompette_bouchee_60_f.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 63,
+    "force": "p",
+    "fichier": "trompette_bouchee_63_p.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 63,
+    "force": "f",
+    "fichier": "trompette_bouchee_63_f.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 74,
+    "force": "p",
+    "fichier": "trompette_bouchee_74_p.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 74,
+    "force": "f",
+    "fichier": "trompette_bouchee_74_f.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 77,
+    "force": "p",
+    "fichier": "trompette_bouchee_77_p.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 77,
+    "force": "f",
+    "fichier": "trompette_bouchee_77_f.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 68,
+    "force": "p",
+    "fichier": "trompette_bouchee_68_p.ogg",
+    "duree": 4.0
+   },
+   {
+    "midi": 68,
+    "force": "f",
+    "fichier": "trompette_bouchee_68_f.ogg",
+    "duree": 4.0
+   }
+  ],
+  "guiro": [
+   {
+    "midi": null,
+    "force": "f",
+    "fichier": "guiro_x_f.ogg",
+    "duree": 0.6
+   }
+  ],
+  "guiro_vif": [
+   {
+    "midi": null,
+    "force": "f",
+    "fichier": "guiro_vif_x_f.ogg",
+    "duree": 1.2
+   }
+  ],
+  "caisse_claire": [
+   {
+    "midi": null,
+    "force": "f",
+    "fichier": "caisse_claire_x_f.ogg",
+    "duree": 0.5
+   }
+  ],
+  "roulement": [
+   {
+    "midi": null,
+    "force": "f",
+    "fichier": "roulement_x_f.ogg",
+    "duree": 2.4
+   }
+  ],
+  "triangle": [
+   {
+    "midi": null,
+    "force": "f",
+    "fichier": "triangle_x_f.ogg",
+    "duree": 1.64
+   }
   ]
  }
 }

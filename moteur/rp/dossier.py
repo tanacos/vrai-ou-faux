@@ -3,7 +3,8 @@
 """Dossier de contre-vérification d'un reportage : narration, tous les textes affichés, ce que les images affirment,
 calcul, sources (URL + extraits) et légende, en texte simple, pour un vérificateur qui n'a pas vu la recherche.
 
-    python3 moteur/rp/dossier.py series/infiniment/epNN > /tmp/dossier_epNN.txt
+    python3 moteur/rp/dossier.py series/assiette/epNN  > /tmp/dossier_epNN.txt
+    python3 moteur/rp/dossier.py episodes/NNN-slug     > /tmp/dossier_NNN.txt      (quiz : les sources sont rangées idée par idée)
 """
 import json
 import math
@@ -129,7 +130,12 @@ def dossier(d):
             o += ["  - " + x for x in lignes_scene(p)]
     o += ["", "=== IMAGES (ce que les dessins affirment) ===", c.get("images", "(non renseigné)"),
           "", "=== CALCUL ===", c.get("calcul", "(non renseigné)"), "", "=== SOURCES ==="]
-    for s in c.get("sources", []):
+    rangees = [(None, s) for s in c.get("sources", [])]
+    for k, i in enumerate(c.get("idees", []), 1):                                             # « Vrai ou faux ? » : verdict et sources de chaque idée
+        rangees += [((f"IDÉE {k} : {i['affirmation']} -> verdict annoncé : {i['verdict']}") if j == 0 else None, s) for j, s in enumerate(i.get("sources", []))]
+    for tete, s in rangees:
+        if tete:
+            o += ["", tete]
         o.append(f"- {s.get('editeur')} — {s.get('titre', '')} — {s.get('url')}")
         for e in s.get("extraits") or ([s["extrait"]] if s.get("extrait") else []):
             o.append(f"    extrait : « {e} »")

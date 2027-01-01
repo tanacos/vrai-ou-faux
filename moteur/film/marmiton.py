@@ -78,6 +78,8 @@ class Marmiton:
         q = sur(q, u(lambda d: [d.courbe(P_([(x, -312), (x * 1.25, -370), (x * 1.5, -420 - abs(x) * .1)])).trait(5 * k) for x in (-78, -34, 12, 56, 92)], "A8B4CC", **{**SEC, "opaque": .5}))
         q = sur(q, u(lambda d: d.courbe(P_([(-136, -322), (0, -346), (136, -322), (142, -254), (0, -278), (-142, -254)]), True, .35).plein(), "FFFFFF", "DCE4F0", bord=("FFFFFF", .9, 4), ombre=(0, 7, 9, .45)))
         self.toque = q
+        # cheveux en bataille, visibles quand la toque s'envole
+        self.epis = u(lambda d: d.courbe(P_([(-138, -250), (-150, -300), (-176, -336), (-128, -330), (-112, -378), (-82, -340), (-44, -404), (-18, -346), (26, -412), (40, -350), (88, -386), (92, -338), (144, -352), (128, -306), (152, -262), (120, -240), (0, -262), (-120, -240)]), True, .35).plein(), *chev, bord=("E0B088", .6, 3), ombre=(0, 5, 7, .4))
         # yeux
         self.EX, self.EY = 62, -154
         bl = lambda d: [d.courbe(P_([(s * self.EX - 46, self.EY + 4), (s * self.EX - 30, self.EY - 44), (s * self.EX, self.EY - 56), (s * self.EX + 30, self.EY - 44), (s * self.EX + 46, self.EY + 4), (s * self.EX + 28, self.EY + 42), (s * self.EX, self.EY + 50), (s * self.EX - 28, self.EY + 42)]), True, .9).plein() for s in (-1, 1)]
@@ -211,7 +213,8 @@ class Marmiton:
             objet(img)
         poser_libre(img, self.main, xm, ym, ech, t2 - math.pi / 2, 1, teinte=teinte, ay=.42)
 
-    def poser(self, img, x, y, t, ech=1.0, ouvert=1.0, regard=(0, 0), rouge=0.0, eau=0.0, sourcil=0.0, bouche="sourire", lunettes=None, rot=0.0, teinte=(1, 1, 1), buste=True, saut=0.0, clin=True, larmes=0.0):
+    def poser(self, img, x, y, t, ech=1.0, ouvert=1.0, regard=(0, 0), rouge=0.0, eau=0.0, sourcil=0.0, bouche="sourire", lunettes=None, rot=0.0, teinte=(1, 1, 1), buste=True, saut=0.0, clin=True, larmes=0.0, toque=(0, 0, 0)):
+        """toque : (dx, dy, rotation) en pixels d'écran quand elle s'envole ; None : sans toque."""
         k = self.k * ech
         y -= saut
         ax, ay = self.an
@@ -220,6 +223,8 @@ class Marmiton:
         en = lambda px, py: (x + C_ * px - S_ * py, y + S_ * px + C_ * py)
         if buste:
             poser_libre(img, self.buste, x, y + .25 * saut, ech, rot * .25, 1, teinte=teinte, ax=ax, ay=ay)
+        if toque is None or abs(toque[0]) + abs(toque[1]) > 4:
+            poser_libre(img, self.epis, x, y, ech, rot + .02 * math.sin(19 * t), 1, teinte=teinte, ax=ax, ay=ay)
         poser_libre(img, self.tete, x, y, **kw)
         poser_libre(img, self.blanc, x, y, **kw)
         if rouge > .01:
@@ -257,8 +262,9 @@ class Marmiton:
         if lunettes is not None:
             X, Y_ = en(0, 118 * lunettes)
             poser_libre(img, self.lun, X, Y_, ech * (1 + .06 * abs(lunettes)), rot, 1, teinte=teinte, ax=ax, ay=ay)
-        X, Y_ = en(0, 0)
-        poser_libre(img, self.toque, X, Y_, ech, rot + .012 * math.sin(1.7 * t), 1, teinte=teinte, ax=ax, ay=ay)
+        if toque is not None:                                                                        # elle tourne autour de son propre centre quand elle s'envole
+            X, Y_ = en(0, -420)
+            poser_libre(img, self.toque, X + toque[0], Y_ + toque[1], ech, rot + toque[2] + .012 * math.sin(1.7 * t), 1, teinte=teinte, ax=ax, ay=(self.HAUT - 420) / (self.HAUT + self.BAS))
         return en
 
 

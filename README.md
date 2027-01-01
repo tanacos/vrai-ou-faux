@@ -10,16 +10,17 @@ humaine, avec une fenêtre de veto d'au moins 48 h.
 lundi et jeudi, 6 h 07 (Paris) ── routine Claude planifiée
    1. choisit le thème (l'idée n° 1 est celle annoncée à la fin de l'épisode précédent)
    2. vérifie chaque fait : 2 sources fiables minimum, extraits recopiés, chiffres sourcés
-   3. écrit le script  episodes/NNN-theme/episode.json
-   4. fait recontrôler les faits par un agent indépendant, puis fabrique la vidéo (moteur/) : images, bande-son,
-      encodage, 15 contrôles qualité (dont textes hors zone sûre et textes superposés)
+   3. écrit le script (episode.json, narration.txt), puis le film animé : episodes/NNN-theme/film.py
+   4. fait recontrôler les faits et les images par un agent indépendant, puis fabrique la voix et la vidéo (moteur/film) : images, bande-son,
+      encodage, 20 contrôles qualité (dont textes hors zone sûre, textes superposés, passages figés)
    5. dépose la vidéo dans la branche « videos » de ce dépôt (lien direct public)
    6. programme la publication TikTok dans Metricool, mercredi ou samedi vers 18 h, au moins 48 h plus tard
    7. met à jour journal.json et envoie un rapport
 ```
 La procédure complète suivie par la routine est dans [`ROUTINE.md`](ROUTINE.md). Les épisodes sont lus par la voix
-de synthèse « Estelle » (modèle libre Kyutai TTS) quand l'environnement de la tâche le permet, sans voix sinon
-(voir [`moteur/VOIX.md`](moteur/VOIX.md)).
+de synthèse « Estelle » (modèle libre Kyutai TTS, voir [`moteur/VOIX.md`](moteur/VOIX.md)) ; sans voix vérifiée, l'épisode attend.
+
+**Le niveau, depuis le 01/01/2027** (demande de Nathan) : les trois séries sont des films animés en papier découpé, chacune avec un modèle qui sert de plancher (`moteur/film/FILM.md`) : `series/textes/ep01`, `series/assiette/ep02`, `episodes/024-chaudfroid`.
 
 ## LA SCIENCE DANS L'ASSIETTE : un reportage cuisine par semaine
 
@@ -27,8 +28,7 @@ Depuis le 13/12/2026, la routine du samedi (5 h 54, Paris) fabrique un reportage
 science du goût, en 4 chapitres (le mystère, l'enquête, la révélation, l'astuce), publié le lundi vers 18 h :
 procédure dans [`ROUTINE_ASSIETTE.md`](ROUTINE_ASSIETTE.md), bible de la série dans
 [`series/assiette/LISEZMOI.md`](series/assiette/LISEZMOI.md), texte exact de la tâche dans
-[`TACHE_PLANIFIEE_ASSIETTE.md`](TACHE_PLANIFIEE_ASSIETTE.md). Même moteur que l'ancien reportage (`moteur/rp`, thème
-« cuisine »), même voix, mêmes contrôles (sources, contre-vérification indépendante, qualité).
+[`TACHE_PLANIFIEE_ASSIETTE.md`](TACHE_PLANIFIEE_ASSIETTE.md). Depuis le 01/01/2027 : un dessin animé qui explique, avec un jeune marmiton (`moteur/film/marmiton.py`, `troupe.py`).
 
 ## UN RÉCIT, DEUX TEXTES (tâche hebdomadaire, depuis le 22/12/2026)
 
@@ -76,17 +76,18 @@ Procédure : [`ROUTINE_REPORTAGE.md`](ROUTINE_REPORTAGE.md) ; bible de la série
 | `journal_des_runs.md` | une ligne par déclenchement de la tâche planifiée : résultat, ou raison de l'arrêt |
 | `series/infiniment/`, `journal_reportages.json`, `journal_des_runs_reportage.md` | série INFINIMENT : épisodes, journal, déclenchements |
 | `moteur/rp/` | moteur générique des reportages (scènes, objets dessinés, sous-titres, bande-son) |
-| `moteur/film/` | documentaire animé (papier découpé, caméra, météo, bande-son) : « UN RÉCIT, DEUX TEXTES », voir `FILM.md` |
+| `moteur/film/` | moteur des films animés (papier découpé, caméra, personnages, bruitages, orchestre) des trois séries, guide `FILM.md` |
 | `moteur/voix_libre.py`, `moteur/vf/nombres.py` | voix Estelle (Kyutai TTS), vérifiée par une transcription indépendante |
 
 ## Fabriquer un épisode à la main
 
 ```bash
-cd moteur
-python3 fabriquer.py valider ../episodes/003-espace/episode.json
-python3 fabriquer.py apercu  ../episodes/003-espace/episode.json /tmp/ep3
-python3 fabriquer.py tout    ../episodes/003-espace/episode.json /tmp/ep3
+pip install cairocffi --break-system-packages
+python3 episodes/fabriquer.py valider episodes/024-chaudfroid
+python3 episodes/fabriquer.py apercu  episodes/024-chaudfroid
+python3 episodes/fabriquer.py tout    episodes/024-chaudfroid          # vidéo dans episodes/024-chaudfroid/sortie/
 ```
+(Épisodes 1 à 23 : ancien rendu, `moteur/fabriquer.py`.)
 
 ## Licences des éléments embarqués
 

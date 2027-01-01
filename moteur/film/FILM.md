@@ -4,8 +4,17 @@ Demande de Nathan (26/12/2026) : « beaucoup plus visuel, de l'animation, du mot
 la série sur les livres religieux. Avant : des pictogrammes posés sur du noir (69 % de l'écran vide, 1,5 % en mouvement). Depuis : un film
 plein écran, en papier découpé éclairé de l'intérieur, dont chaque plan raconte la phrase qu'on entend.
 
-**Modèle à lire en entier avant d'écrire : `series/textes/ep01/film.py`** (43 plans, documentaire long) puis `moteur/film/voyage.py` et `plans.py`.
-Pour la cuisine : `series/assiette/ep02/film.py` et `ep01/film.py` (24 et 22 plans), puis la section « Cuisine » ci-dessous.
+**Le niveau exigé à chaque fois** (Nathan, 01/01/2027) : « j'veux le même niveau de professionnalisme et de détail sur les autres vidéos […] je veux qu'à chaque fois tu te donnes autant à fond ».
+Trois modèles, un par série, **à lire en entier avant d'écrire** : ils sont le plancher, pas le plafond.
+
+| Série | Modèle | Ses outils | Sa section ici |
+|---|---|---|---|
+| UN RÉCIT, DEUX TEXTES | `series/textes/ep01/film.py` (43 plans, 5 min) | `voyage.py`, `plans.py`, `vie.py` | « Documentaire long » |
+| LA SCIENCE DANS L'ASSIETTE | `series/assiette/ep02/film.py` (28 plans, 73 s) | `marmiton.py`, `troupe.py`, `cuisine.py`, `plans_cuisine.py`, `vie.py` | « Cuisine », puis « La cuisine vivante » |
+| Vrai ou faux ? | `episodes/024-chaudfroid/film.py` (20 plans, 86 s) | `quiz.py`, `menagerie.py`, `vie.py`, `faune.py`, `nature.py` | « Quiz » |
+
+Méthode commune, celle qui a donné ces trois films : découper d'abord, sur papier ; écrire **par paquets de 5 ou 6 plans**, regarder 3 images par plan, corriger, passer au paquet suivant ; regarder les **transitions**
+(une image avant, une pendant, une après) ; puis les sons, un geste après l'autre ; puis l'aperçu, et **au moins un tour complet de corrections** avant le rendu.
 
 ## Dépendances (à chaque nouvelle machine)
 
@@ -253,5 +262,63 @@ Règles propres à la cuisine :
   jaune = les composés soufrés, vert acide = l'irritant, bleu = les larmes). Couleurs fidèles : viande crue rouge, bouillie grise, saisie brune ;
 - **alterner les échelles** : la cuisine, l'objet en gros plan, le microscope, la molécule. Au moins trois échelles par épisode, jamais deux schémas de molécules à la suite sans décor (`Tissu` de l'ép. 2) ;
 - **montrer la cause avant l'effet** : la lame enfonce la peau, *puis* le brouillard jaillit ;
-- pas de visage ni de main : un œil, une paire de lunettes, un couteau qui descend suffisent ;
+- depuis le 01/01/2027, **la cuisine a des personnages** (le marmiton, des savants, des enzymes à qui l'on prête des yeux) : voir « La cuisine vivante » ; jamais une personne réelle, jamais un personnage connu, jamais d'animal
+  cuisinier (personnage protégé) ni de chat près d'un oignon (toxique pour lui) ;
 - `encre` et ses bords froids pour l'eau et le froid ; `lumiere` pour une réaction ; `traversee` pour changer d'échelle.
+
+## La cuisine vivante (depuis le 01/01/2027, modèle : `series/assiette/ep02/film.py`)
+
+Un dessin animé de papier qui explique une vraie science. `from film.troupe import *` donne la troupe ; `from film import marmiton as MM` les classes `Marmiton` et `CuisineVivante`.
+
+| Outil | Ce qu'il sait faire |
+|---|---|
+| `marmiton()`, `grand_marmiton()` | le jeune cuisinier, en buste : `.poser(img, x, y, t, ech, ouvert, regard, rouge, eau, sourcil, bouche, lunettes, rot, toque)` renvoie `en(x, y)`, la place d'un point du visage à l'écran ; bouches sourire, rire, o, grimace, pleurs, moue, applique ; `.bras(img, épaule, main, ech, sens, objet=…)` tient n'importe quoi |
+| `PlanCuisine` | base d'un plan dans la cuisine (`nuance` matin, soir, nuit) : `self.cu`, `self.pb`, `self.ma` et une **ardoise** où s'écrit `ecrit = ((début, fin, ["Pourquoi l'oignon", "te fait *pleurer* ?"], 78),)` |
+| `Savant(k, longs, cravate)` | chercheuse ou chercheur en blouse, mêmes gestes que le marmiton |
+| `Enzyme`, `Vilain`, `membrane`, `superellipse`, `Tapis`, `engrenage` | le monde des molécules : une enzyme a une poche, des paupières, une bouche ; le « coupable » fait la grimace |
+| `loupe`, `Manometre`, `microscope`, `Frigo`, `voiture`, `vagues`, `escargot`, `papillon`, `fontaine`, `perle`, `gerbe`, `etoile_choc`, `tenue_hiver` | accessoires animés ; `volume(rendu)` photographie un objet 3D de `cuisine.py` pour l'animer comme un papier |
+| `mot(img, t, a, b, "l'alliinase", x, y)`, `schema(img, t, a, b)` | un mot le temps que la voix le dise ; la mention « schéma simplifié » |
+
+Un objet nouveau qui resservira va dans `troupe.py` ; un monde propre à l'épisode reste dans son `film.py`.
+
+**Ce qui fait la différence** (à cocher avant d'écrire la première ligne de code) :
+1. **Une histoire, pas un exposé** : quelqu'un veut quelque chose. Épisode 2 : une enquête (« qui attaque tes yeux ? »), un interrogatoire sous la lampe, un coupable photographié, une parade. Autres fils : un procès, une course,
+   un sauvetage, un voyage dans le corps, une recette qui rate. Le fil se voit à la première image et se dénoue à la fin.
+2. **24 à 30 plans pour 72 s**, de 1,1 à 4,5 s ; quatre mondes au moins (ép. 2 : cuisine, cellule, autoroute, Japon, laboratoire, intérieur du frigo).
+3. **Chaque proposition de la voix a son image, et l'image se comprend sans le son.** Un chiffre devient une situation : 40 m/s, ce sont des gouttelettes qui doublent une voiture roulant à 130, au compteur.
+4. **Une émotion par gros plan** : tranquille, étonné, en larmes, soupçonneux, soulagé. Ses yeux suivent toujours quelque chose.
+5. **Un gag par monde**, qui dit vrai : l'escargot qui traverse la planche quand la coupe est lente, l'oignon en bonnet qui grelotte, la toque qui s'envole. Jamais un gag qui contredit la science ou se moque des gens.
+6. **Une idée reçue reste une idée** : ce que « on dit » va dans une bulle de pensée ; ce que l'étude a vu se montre pour de vrai.
+7. **La cause avant l'effet**, sur le mot : la lame casse la paroi, le sac éclate, alors seulement ils se rencontrent.
+8. **Presque aucun texte** (`TEXTE_FIXE = False`) : ce qui est écrit appartient à l'image (ardoise, pancarte, cadran, fanion) ou dure le temps d'un mot. Un texte **gravé dans un objet** se dessine dans `image()`, avec l'objet
+   (il suit la caméra et les transitions) ; `textes()` ne le répète que pour l'audit : `if Y.A_SEC[0]: self.gravure(img, t)`.
+
+Pièges rencontrés le 01/01/2027 : une ombre coupée net (marge de 60 à 100 px autour de tout objet posé sur un mur clair) ; un bras qui cache le visage ou l'objet dont on parle (changer `sens`, ou passer le bras derrière et ne poser que la
+main devant) ; une lame vue de profil ne sépare pas un oignon en moitié gauche et moitié droite : elle passe dans le plan de l'image, et la moitié de devant tourne comme une page ; des gouttelettes trop vertes et trop pointues se lisent
+comme des feuilles (`perle()` : translucides, rondes, étirées par la vitesse) ; un éclair blanc qui cache le geste (force de `halo` ≤ .5) ; un fond vide sous la table (descendre la scène, ou meubler) ; jaune translucide sur violet = marron
+(opacité ≥ .9) ; une couche lointaine dessinée petite devient floue quand on s'en approche (la dessiner grande, `ech` < 1).
+
+### Sons et musique de la cuisine
+
+Chaque geste a son bruit vrai (`BANDE_SON`, clés dans `sons/fiches.json`) : `tchac`, `oignon_coupe`, `hachage`, `affute`, `lame_air`, `pose`, `croque`, `gloup`, `splat`, `vitre`, `pschitt`, `extincteur` (jet), `cocotte` (pression), `mijote`,
+`poele`, `evier`, `fontaine`, `couic` (canard), `elastique` et `elastique2` (rebonds), `caoutchouc`, `ballon`, `ronfle`, `frigo_ouvre`, `frigo_ferme`, `frigo_ronron`, `hochet` (dents qui claquent), `flash`, `polaroid`, `machine`, `engrenages`, `arc`
+(petites décharges), `voiture`, `rire_mechant`, `gloussement`, `hourra`, `tissu`, `glace_craque`, `gel`… Un son qui manque : une ligne dans `sons/preparer.py` (clip CC0 de FSD50K), puis `python preparer.py clé`.
+Une fonction écrit les sons qui se répètent à partir des **mêmes formules que l'image** (`_chocs_sac`, `_tours` dans `ep02/film.py`) : ils tombent juste, même si la voix change.
+
+Musique (`ORCHESTRE = True`) : `malice`, `enquete`, `usine`, `galop`, `japon`, `berceuse`, `larmes`, `revelation`, `montee`, `vrai`, `faux`, `ample`. Une couleur par scène, 1,5 à 4 s, et des trous au moment des chocs. `larmes` et `revelation` sont puissants :
+niveau .5 à .6 sous la voix. `controle_son.py` dit quel passage couvre la voix : au pire −3 dB, en médiane 15 dB au moins au-dessus.
+
+## Quiz (série « Vrai ou faux ? », depuis le 01/01/2027, modèle : `episodes/024-chaudfroid/film.py`)
+
+`from film import quiz as Q`. Le jeu est toujours le même, les mondes changent à chaque épisode.
+
+- **`Q.Vitrine`** ouvre, relie et ferme l'épisode : une vitrine où quatre mondes miniatures attendent (boules à neige en janvier). `scenes` : les quatre classes de question ; `vers` : la boule où l'on entre ; `depuis` : celle
+  qu'on quitte, sous laquelle l'étiquette du verdict se pose ; `verdicts` : ceux déjà donnés. Chaque épisode **change l'objet et la saison** (bocaux d'apothicaire, hublots, théâtre de papier, vieilles télévisions, tableaux d'un musée…) : hériter de `Vitrine` et redessiner le contenant, pas seulement le décor.
+- **`Q.Question`** : `bloc`, `numero`, `lignes` (l'énoncé, mot à mot avec la voix), `verdict`, `cadre` (centre de la scène dans sa boule), `voile` (couleur et force sous le texte) ; écrire `monter()` et `decor(t)`. Le `Jeu` fait le reste : deux pancartes sur une
+  corde, 3, 2, 1, la mauvaise tombe, la bonne vole vers l'écran, et reste en petit pendant l'explication.
+- **`Q.Reponse`** : `verdict`, `titre` court (`["Le métal *emporte*", "ta chaleur"]`), `monter()` et `decor(t)`. Deux plans de réponse par idée au moins : **l'un montre ce qu'on croit, l'autre ce qui se passe vraiment**, à une autre échelle.
+- **`from film.menagerie import *`** : manchot, lézard, baleine, phoque, crocodile, dinosaure, ancêtre, glace et roche en facettes, neige sur les arêtes, thermomètre, ascenseur, afficheur de gare… (liste en tête du fichier). Un dessin repris
+  d'un épisode passé se transforme ; **chaque monde a au moins un animal ou un personnage à lui, dessiné pour l'épisode**, qui réagit à ce qui se passe.
+- 18 à 22 plans, 75 à 92 s. Textes : l'énoncé, le verdict, un titre court par réponse, les nombres clés, les sources à la fin (`Q.sources`). Rien d'autre.
+- Musique : `malice` (réponses), `malice_douce` (énoncé), `compte` (compte à rebours), `vrai` ou `faux` (verdict), `fenetre` (retour à la vitrine), `tension`, `calme`, `ample`. Sons : `p.jeu.sons()` pour le jeu, puis ceux de la scène ; les coups tombent **dans les silences** de la voix.
+- Une scène de question ne doit **pas donner la réponse** avant le verdict, et une réponse ne montre que ce que dit la source (positions, couleurs, niveaux de thermomètre compris).
