@@ -1006,5 +1006,383 @@
    900,
    0
   ]
+ },
+ "grelots": {
+  "fichier": "grelots.ogg",
+  "type": "coup",
+  "entend": "grelots de traîneau, un coup",
+  "duree": 0.84,
+  "source": "https://freesound.org/s/369506/",
+  "titre": "Sleigh bells hit",
+  "auteur": "Selector",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.04,
+   0.9
+  ],
+  "coupe": [
+   300,
+   0
+  ]
+ },
+ "grelots_trot": {
+  "fichier": "grelots_trot.ogg",
+  "type": "ambiance",
+  "entend": "grelots au trot",
+  "duree": 8.12,
+  "source": "https://freesound.org/s/235465/",
+  "titre": "Sleigh_Bells_fast.wav",
+  "auteur": "jcdecha",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.08,
+   8.2
+  ],
+  "coupe": [
+   300,
+   0
+  ]
+ },
+ "glace_craque": {
+  "fichier": "glace_craque.ogg",
+  "type": "coup",
+  "entend": "glace qui craque",
+  "duree": 1.35,
+  "source": "https://freesound.org/s/177214/",
+  "titre": "Ice Crack 8.wav",
+  "auteur": "ecfike",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   1.0,
+   2.35
+  ],
+  "coupe": [
+   120,
+   0
+  ]
+ },
+ "glace_clac": {
+  "fichier": "glace_clac.ogg",
+  "type": "coup",
+  "entend": "un craquement sec de glace",
+  "duree": 0.65,
+  "source": "https://freesound.org/s/262635/",
+  "titre": "Ice Crack 1",
+  "auteur": "j_p_higgins",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.1,
+   0.75
+  ],
+  "coupe": [
+   200,
+   0
+  ]
+ },
+ "gel": {
+  "fichier": "gel.ogg",
+  "type": "ambiance",
+  "entend": "petits craquements dans un bloc de glace",
+  "duree": 10.0,
+  "source": "https://freesound.org/s/262632/",
+  "titre": "Ice Crack 4",
+  "auteur": "j_p_higgins",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   10
+  ],
+  "coupe": [
+   150,
+   0
+  ]
+ },
+ "glacon": {
+  "fichier": "glacon.ogg",
+  "type": "coup",
+  "entend": "glaçons qui tombent dans un verre",
+  "duree": 1.46,
+  "source": "https://freesound.org/s/119917/",
+  "titre": "Ice Cubes Dropped in a Glass.aif",
+  "auteur": "ftpalad",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   1.34,
+   2.8
+  ],
+  "coupe": [
+   120,
+   0
+  ]
+ },
+ "glacons_verre": {
+  "fichier": "glacons_verre.ogg",
+  "type": "ambiance",
+  "entend": "glaçons remués dans un verre d'eau",
+  "duree": 4.55,
+  "source": "https://freesound.org/s/406249/",
+  "titre": "water - ice - glass cup - shaking ice (low cut at 196hz) 03.wav",
+  "auteur": "Anthousai",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.15,
+   4.7
+  ],
+  "coupe": [
+   200,
+   0
+  ]
+ },
+ "ascenseur": {
+  "fichier": "ascenseur.ogg",
+  "type": "ambiance",
+  "entend": "vieil ascenseur en marche",
+  "duree": 14.2,
+  "source": "https://freesound.org/s/263829/",
+  "titre": "Elevator goes up",
+  "auteur": "edhutschek",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   5.6,
+   19.8
+  ],
+  "coupe": [
+   40,
+   0
+  ]
+ },
+ "ding": {
+  "fichier": "ding.ogg",
+  "type": "coup",
+  "entend": "un « ding »",
+  "duree": 1.16,
+  "source": "https://freesound.org/s/394795/",
+  "titre": "Ding.wav",
+  "auteur": "LanooskiProductions",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.04,
+   1.2
+  ],
+  "coupe": [
+   200,
+   0
+  ]
+ },
+ "impact": {
+  "fichier": "impact.ogg",
+  "type": "coup",
+  "entend": "gros choc sourd",
+  "duree": 2.5,
+  "source": "https://freesound.org/s/430977/",
+  "titre": "Big impact.wav",
+  "auteur": "AudioPapkin",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   2.5
+  ],
+  "coupe": [
+   30,
+   1200
+  ]
+ },
+ "planche": {
+  "fichier": "planche.ogg",
+  "type": "coup",
+  "entend": "planche qui tombe dans une grande salle",
+  "duree": 1.56,
+  "source": "https://freesound.org/s/104003/",
+  "titre": "Wood_Metal_Chain_Smash_Hall.aif",
+  "auteur": "RutgerMuller",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.24,
+   1.8
+  ],
+  "coupe": [
+   60,
+   0
+  ]
+ },
+ "volet": {
+  "fichier": "volet.ogg",
+  "type": "coup",
+  "entend": "un clac de volet mécanique",
+  "duree": 0.2,
+  "source": "https://freesound.org/s/270879/",
+  "titre": "Nikon D800 Shutter 1_8000_continuous Sec with Lens.mp3",
+  "auteur": "spy15",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.3,
+   0.5
+  ],
+  "coupe": [
+   200,
+   0
+  ]
+ },
+ "treuil": {
+  "fichier": "treuil.ogg",
+  "type": "ambiance",
+  "entend": "manivelle d'une vieille machine",
+  "duree": 6.7,
+  "source": "https://freesound.org/s/395042/",
+  "titre": "Turn crank_Old_Metal_Machine_Loop.wav",
+  "auteur": "AslakHostaker",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   6.7
+  ],
+  "coupe": [
+   90,
+   0
+  ]
+ },
+ "enclume": {
+  "fichier": "enclume.ogg",
+  "type": "coup",
+  "entend": "marteau sur une enclume, très clair",
+  "duree": 1.6,
+  "source": "https://freesound.org/s/386102/",
+  "titre": "Anvil - Lokomo A 100 kg - Hammer on horn 1 time",
+  "auteur": "ldezem",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   1.6
+  ],
+  "coupe": [
+   400,
+   0
+  ]
+ },
+ "pop": {
+  "fichier": "pop.ogg",
+  "type": "coup",
+  "entend": "un « pop »",
+  "duree": 0.3,
+  "source": "https://freesound.org/s/212974/",
+  "titre": "Pop.wav",
+  "auteur": "AnthonyRox",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   1.82,
+   2.12
+  ],
+  "coupe": [
+   120,
+   0
+  ]
+ },
+ "tic": {
+  "fichier": "tic.ogg",
+  "type": "coup",
+  "entend": "un tic d'horloge",
+  "duree": 0.4,
+  "source": "https://freesound.org/s/417593/",
+  "titre": "Clock ticking.wav",
+  "auteur": "ZoeVixen",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   0.4
+  ],
+  "coupe": [
+   300,
+   0
+  ]
+ },
+ "claves": {
+  "fichier": "claves.ogg",
+  "type": "coup",
+  "entend": "deux bouts de bois qu'on cogne",
+  "duree": 0.35,
+  "source": "https://freesound.org/s/368522/",
+  "titre": "Claves_Oneshot_Smartphone_Recording_03",
+  "auteur": "cabled_mess",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   0.35
+  ],
+  "coupe": [
+   200,
+   0
+  ]
+ },
+ "corde_air": {
+  "fichier": "corde_air.ogg",
+  "type": "coup",
+  "entend": "corde qui fouette l'air",
+  "duree": 0.65,
+  "source": "https://freesound.org/s/389771/",
+  "titre": "swishes.wav",
+  "auteur": "buzbe20",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0.3,
+   0.95
+  ],
+  "coupe": [
+   80,
+   0
+  ]
+ },
+ "neige_pas": {
+  "fichier": "neige_pas.ogg",
+  "type": "ambiance",
+  "entend": "pas dans la neige profonde",
+  "duree": 5.0,
+  "source": "https://freesound.org/s/379212/",
+  "titre": "walking in the deep snow",
+  "auteur": "13F_Panska_Petruzelova_Anna",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   1.4,
+   6.4
+  ],
+  "coupe": [
+   80,
+   0
+  ]
+ },
+ "grenouilles": {
+  "fichier": "grenouilles.ogg",
+  "type": "ambiance",
+  "entend": "grenouilles d'un étang",
+  "duree": 25.0,
+  "source": "https://freesound.org/s/103049/",
+  "titre": "Frogs_talking.wav",
+  "auteur": "Department64",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   0,
+   25
+  ],
+  "coupe": [
+   150,
+   0
+  ]
+ },
+ "lion": {
+  "fichier": "lion.ogg",
+  "type": "coup",
+  "entend": "lion qui gronde",
+  "duree": 2.1,
+  "source": "https://freesound.org/s/223978/",
+  "titre": "Lion lament",
+  "auteur": "roman_cgr",
+  "licence": "CC0 1.0 (domaine public)",
+  "extrait": [
+   7.1,
+   9.2
+  ],
+  "coupe": [
+   40,
+   0
+  ]
  }
 }

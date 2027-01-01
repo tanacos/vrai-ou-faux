@@ -1,6 +1,8 @@
 {
- "script": "/home/claude/vrai-ou-faux/episodes/024-chaudfroid/episode.json",
- "debut": "2026-12-28 06:46:05",
+ "serie": "VRAI OU FAUX ?",
+ "numero": 24,
+ "debut": "2027-01-01 08:58:24",
+ "rendu": "film",
  "statut": "conforme",
  "controles": [
   {
@@ -16,12 +18,12 @@
   {
    "controle": "durée",
    "ok": true,
-   "detail": "92.07 s (prévu 92.07 s, minimum 61 s)"
+   "detail": "86.40 s (prévu 86.40 s, minimum 61 s)"
   },
   {
    "controle": "poids",
    "ok": true,
-   "detail": "38.5 Mio"
+   "detail": "67.5 Mio"
   },
   {
    "controle": "lecture immédiate (faststart)",
@@ -41,12 +43,12 @@
   {
    "controle": "nombre d'images",
    "ok": true,
-   "detail": "2762 images (prévu 2762)"
+   "detail": "2592 images (prévu 2592)"
   },
   {
    "controle": "miniature (1re image)",
    "ok": true,
-   "detail": "luminosité moyenne de la 1re image : 49/255 (TikTok s'en sert de miniature : ni noire ni délavée)"
+   "detail": "luminosité moyenne de la 1re image : 70/255"
   },
   {
    "controle": "pas d'image noire",
@@ -64,29 +66,9 @@
    "detail": "aucun trou de 2 s sous -60 dBFS"
   },
   {
-   "controle": "synchro son/image",
-   "ok": true,
-   "detail": "écarts aux transitions : +10 ms, +20 ms, +17 ms, +20 ms"
-  },
-  {
    "controle": "synchro voix",
    "ok": true,
-   "detail": "décalage +0 ms, corrélation 0.82"
-  },
-  {
-   "controle": "voix alignée sur le script",
-   "ok": true,
-   "detail": "94 % des mots retrouvés"
-  },
-  {
-   "controle": "phrases découpées dans les silences",
-   "ok": true,
-   "detail": "aucune coupe dans la parole"
-  },
-  {
-   "controle": "phrases sans chevauchement",
-   "ok": true,
-   "detail": "au moins 0,15 s entre deux phrases"
+   "detail": "décalage +0 ms, corrélation 0.71 (voix montée / vidéo)"
   },
   {
    "controle": "zones sûres TikTok",
@@ -97,28 +79,76 @@
    "controle": "textes sans chevauchement",
    "ok": true,
    "detail": "aucun texte superposé à un autre"
+  },
+  {
+   "controle": "écran jamais vide",
+   "ok": true,
+   "detail": "1 % de l'écran quasi noir en moyenne (maximum 25 %)"
+  },
+  {
+   "controle": "image vivante",
+   "ok": true,
+   "detail": "29 % de l'écran bouge en 0,1 s (minimum 18 %)"
+  },
+  {
+   "controle": "rythme des plans",
+   "ok": true,
+   "detail": "20 plans, 4.3 s en moyenne (maximum 6 s)"
+  },
+  {
+   "controle": "aucun passage figé",
+   "ok": true,
+   "detail": "plus long passage presque immobile : 0.7 s (maximum 1.6 s)"
+  },
+  {
+   "controle": "voix claire",
+   "ok": true,
+   "detail": "voix au-dessus de la musique et des bruitages : 19.9 dB en médiane, 9.1 dB au 10e centile (minimum 10 et 3)"
   }
  ],
- "duree_video": 92.06666666666666,
+ "duree_video": 86.4,
+ "plans": 20,
  "bande_son": {
-  "lufs": -14.591153674033128,
-  "true_peak": -3.0499999999999323,
-  "gain_db": 2.217134620406352,
-  "max_gr_db": 3.0566769895991963,
-  "ducking_db": -7.0,
-  "voix": true,
-  "duree": 92.06666666666666
+  "lufs": -14.602949394399594,
+  "true_peak": -3.049999999999924,
+  "gain_db": 2.7579814325045824,
+  "max_gr_db": 3.3903864497875844,
+  "ducking_db": -8.5,
+  "lufs_voix_seule": -16.51,
+  "duree": 86.4,
+  "clarte": {
+   "mediane_db": 19.9,
+   "centile10_db": 9.1,
+   "pire_db": -1.9,
+   "pire_a": 46.8
+  }
  },
- "credits_pictogrammes": [
-  "Pictogrammes : game-icons.net (CC BY 3.0)"
+ "sauts_a_regarder": [
+  [
+   10.67,
+   "Banc",
+   19.4,
+   4.9
+  ],
+  [
+   28.63,
+   "Banquise",
+   21.9,
+   3.6
+  ],
+  [
+   65.77,
+   "Rocher",
+   25.3,
+   4.1
+  ]
  ],
- "fin": "2026-12-28 06:58:38",
- "duree_fabrication_s": 790,
  "voix": {
-  "fournisseur": "Kyutai",
-  "modele": "kyutai/tts-1.6b-en_fr",
-  "nom": "Estelle",
-  "alignement": 0.944,
-  "licence": "poids CC BY 4.0 : mention « Voix : Kyutai TTS (CC BY 4.0) » dans la légende ; voix Estelle cédée en CC0"
- }
+  "duree_prise": 85.34,
+  "duree_montee": 83.565,
+  "alignement": 0.943,
+  "tempo": 1.04
+ },
+ "fin": "2027-01-01 09:16:29",
+ "duree_fabrication_s": 1085
 }

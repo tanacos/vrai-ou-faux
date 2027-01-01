@@ -179,7 +179,7 @@ def _cadran():
 
 class Jeu:
     """Pancartes, compte à rebours et verdict d'une question. Instants : tq la corde tombe (fin de l'énoncé), tc le compte part, tv la voix répond,
-    ti la bonne pancarte frappe l'écran (sur le mot « vrai » ou « faux »)."""
+    ti la bonne pancarte frappe l'écran (à la fin du mot « vrai » ou « faux »)."""
     XV, XF, XC, YR = 246, 654, 450, 1034                                                            # tout tient à gauche des boutons de TikTok
     GRAND, PETIT = (462, 880, 1.0), (246, 308, .42)
 
@@ -188,13 +188,13 @@ class Jeu:
         self.tq = v(f"{bloc}_affirmation:fin") + .02
         self.tc = self.tq + .42
         self.tv = v(f"{bloc}_verdict:debut")
-        self.ti = v(f"{bloc}_verdict:{verdict.lower()}")
+        self.ti = v(f"{bloc}_verdict:{verdict.lower()}>") + .03                                       # elle frappe juste après le mot : on l'entend, puis on la voit claquer
         self.pas = (self.tv - .10 - self.tc) / 3
         self.tr = self.ti + .95                                                                     # elle part se ranger en haut à gauche
         self.cf = Confettis((COUL[verdict][0], "FFE2A0", "FFFFFF", COUL[verdict][1]), 70, 7 if verdict == "VRAI" else 11)
 
     def corde_y(self, x, t):
-        y = mix(-190, self.YR, ressort((t - self.tq) / .95, 2.0, 5.2))
+        y = mix(-190, self.YR, ressort((t - self.tq) / .62, 1.2, 6.5))
         y -= 1500 * pas(self.ti - .10, self.ti + .45, t)
         return y + 34 * (1 - ((x - self.XC) / 620) ** 2) + 3 * math.sin(1.7 * t + x * .011)
 
@@ -312,10 +312,14 @@ class Jeu:
         return recadrer(img, 1 + .045 * math.exp(-6.5 * w) * abs(math.cos(13 * w)), *self.GRAND[:2]) if 0 <= w < .7 else img
 
     def sons(self):
-        L = [E.bruit(self.tq - .05, "passage", -5), E.bruit(self.tq + .30, "bois", -13, v=1.25, d=.5)]
-        L += [E.bruit(self.tc + k * self.pas, "verre", -9 - (2 - k), v=.80 + .10 * k, d=.5) for k in range(3)]
-        L += [E.bruit(self.tv + .08, "grince", -12, v=1.5, d=.5), E.bruit(max(self.ti - .34, self.tv), "passage", -2, v=1.15), E.bruit(self.ti, "parchemin", -6, d=.6, v=.9),
-              E.bruit(self.ti + .04, "page2", -9, d=1.3), E.bruit(self.tr, "passage", -11, v=1.3)]
+        """La corde tombe, les pancartes s'entrechoquent ; un coup de bois par seconde du compte, le tic entre deux ; la mauvaise pancarte lâche ; la bonne claque."""
+        b = E.bruit
+        L = [b(self.tq - .06, "corde_air", -7), b(self.tq + .26, "claves", -15, v=.72, pan=-.3), b(self.tq + .33, "claves", -17, v=.80, pan=.25)]
+        for k in range(3):
+            L += [b(self.tc + k * self.pas, "claves", -9 + k, v=.88 + .10 * k), b(self.tc + (k + .5) * self.pas, "tic", -15 + k)]
+        L += [b(self.tv + .06, "claves", -14, v=1.35), b(self.tv + .12, "corde_air", -12, v=.8, pan=.3 if self.verdict == "VRAI" else -.3),
+              b(max(self.ti - .36, self.tv), "passage", -3, v=1.1), b(self.ti, "planche", -4, d=1.1, rel=.6), b(self.ti, "impact", -11, d=.9, rel=.5),
+              b(self.ti + .05, "page2", -13, d=1.3), b(self.tr + .02, "passage", -13, v=1.35)]
         return L
 
 
@@ -323,6 +327,7 @@ class Question(Plan):
     """Une idée reçue : la scène vit, l'énoncé s'écrit avec la voix, la corde tombe, on compte, le verdict frappe. À écrire : monter(), decor(t)."""
     n, bloc, lignes, verdict = 1, "i1", (), "FAUX"
     taille = 82
+    cadre = 900                                                                                     # ordonnée du centre de la scène vue dans sa boule (Vitrine)
     voile = ("060D22", .46)                                                                         # voile derrière l'énoncé : couleur sombre de la scène, force
 
     def preparer(self):
@@ -418,11 +423,14 @@ def _pied():
     return sur(t, decoupe(d.alpha(), "3A1B0C", ombre=None, relief=0, grain=0, opaque=.55))
 
 
-@functools.lru_cache(maxsize=1)
-def _plaque():
+@functools.lru_cache(maxsize=8)
+def _plaque(n):
+    """Petite plaque de laiton, le numéro gravé dedans."""
     d = Dessin(150, 90)
     d.courbe([(18, 16), (132, 16), (138, 45), (132, 74), (18, 74), (12, 45)], True, .3).plein()
-    return decoupe(d.alpha(), "FFE2A0", "B9822E", bord=("FFFFFF", .8, 3), ombre=(0, 4, 7, .55), relief=.2)
+    t = decoupe(d.alpha(), "FFE2A0", "B9822E", bord=("FFFFFF", .8, 3), ombre=(0, 4, 7, .55), relief=.2)
+    x, L, m, b = papier_mot(str(n), "titre", 62, "5A320E", 0, 0)
+    return coller(t, x, 75 - L / 2 - m, 64 - b)
 
 
 @functools.lru_cache(maxsize=1)
@@ -476,7 +484,7 @@ class Vitrine(Plan):
         for c in self.scenes:
             p0 = next((q for q in getattr(self, "toutes", ()) if q[0] is c), None)
             a = self.v(c.debut)
-            self.mi.append(miniature(c, self.v, a, a + 9, a + .55) if p0 is None else None)
+            self.mi.append(miniature(c, self.v, a, a + 9, a + .55, cy=getattr(c, "cadre", 900)) if p0 is None else None)
         self.ciel = fond([(0, "0A1534"), (.35, "16306A"), (.62, "3B5E9E"), (.80, "8FA8CC"), (1, "5A7098")])
         self.et = Etoiles(420, 5, 0, 900)
         self.lune = D.lune(74)
@@ -489,7 +497,7 @@ class Vitrine(Plan):
         r = np.random.default_rng(8)
         self.fl = [(float(r.uniform(0, TAU)), float(r.uniform(.15, .97)), float(r.uniform(.3, 1.1)), float(r.uniform(-1, 1)), float(r.uniform(.5, 1.3))) for _ in range(46)]
         self.am = [(40 + 1040 * (k + .5) / 15, float(r.uniform(-8, 8)), float(r.uniform(0, TAU)), ("FFD27A", "FF9A6A", "FFE9B8", "9CE4FF")[k % 4]) for k in range(15)]
-        self.ta = [self.t0 + .25 + .22 * k for k in range(4)]                                        # instants où les verdicts apparaissent (Score les change)
+        self.ta = [self.t0 + .25 if k + 1 == self.depuis else self.t0 - 1 for k in range(4)]         # le verdict de la boule que l'on quitte tombe ; les autres sont déjà là
         self.regler()
 
     def regler(self):
@@ -554,7 +562,7 @@ class Vitrine(Plan):
         img = self.ciel.copy()
         k = Camera(x=(cx - 540) * .25, y=(cy - 960) * .25, zoom=1 + (s - 1) * .18)
         self.et.poser(img, k, t, .8)
-        X, Y_, e = E_(742, 470, 7)
+        X, Y_, e = E_(872, 545, 7)
         halo(img, X, Y_, 330, "CFE2FF", .55)
         poser_libre(img, self.lune, X, Y_, e)
         for i, c in enumerate(self.fo):
@@ -574,6 +582,11 @@ class Vitrine(Plan):
         for i, y in enumerate((820, 1336)):
             X, Y_, e = E_(540, y + 300, .94)
             poser_libre(img, self.gu, X, Y_, e, 0, 1, ay=.5)
+        for i, mot in enumerate(self.verdicts):                                                      # verdicts, devant la guirlande
+            a = pas(self.ta[i], self.ta[i] + .18, t) if mot else 0
+            if a > 0:
+                X, Y_, e = E_(*self.P[i])
+                self._etiquette(img, t, i, mot, X, Y_ + 1.20 * self.R * e, e, a)
         eclat(img, .74, .40, (1, .93, .84))
         return img
 
@@ -615,24 +628,13 @@ class Vitrine(Plan):
         if q:
             N.semer(img, np.float32(q), 0)
         poser_libre(img, _verre(), X, Y_, 2 * R / 760)
-        if a > 0:
-            self._etiquette(img, t, i, mot, X, Y_ + 1.26 * R, e, a)
-        elif self.numeros:
-            poser_libre(img, _plaque(), X, Y_ + 1.22 * R, .62 * e)
+        if self.numeros and a <= 0:
+            poser_libre(img, _plaque(i + 1), X, Y_ + 1.22 * R, .62 * e)
 
     numeros = True
 
     def _etiquette(self, img, t, i, mot, X, Y_, e, a):
         poser_libre(img, pancarte(mot), X, Y_ + 14 * e, .34 * e * ressort((t - self.ta[i]) / .5, 2.2, 6), .05 * math.sin(2 * t + i) * (1 if i % 2 else -1), a)
-
-    def textes(self, img, t):
-        """Numéros gravés sur les plaques."""
-        cx, cy, s = self.cam(t)
-        for i, (x, y) in enumerate(self.P):
-            if self.numeros and not self.verdicts[i]:
-                X, Y_ = 540 + (x - cx) * s, 960 + (y - cy) * s + 1.22 * self.R * s
-                if 130 < X < 950 and Y_ < 1240 * max(s, 1) and .9 < s < 2.4:
-                    Y.ecrire(img, str(i + 1), X, Y_ + 13 * s, "titre", int(38 * s), "4A2A0E", 1, 0, 0, align=0, note=False)
 
 
 def fougere_givre(d, x, y, L, a, r, n=9):

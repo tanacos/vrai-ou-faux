@@ -1254,6 +1254,438 @@
     "fichier": "grosse_caisse_forte_x_f.ogg",
     "duree": 3.06
    }
+  ],
+  "pizz_graves": [
+   {
+    "midi": 57,
+    "force": "p",
+    "fichier": "pizz_graves_57_p.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 57,
+    "force": "f",
+    "fichier": "pizz_graves_57_f.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 47,
+    "force": "p",
+    "fichier": "pizz_graves_47_p.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 47,
+    "force": "f",
+    "fichier": "pizz_graves_47_f.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 71,
+    "force": "p",
+    "fichier": "pizz_graves_71_p.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 71,
+    "force": "f",
+    "fichier": "pizz_graves_71_f.ogg",
+    "duree": 2.0
+   },
+   {
+    "midi": 36,
+    "force": "p",
+    "fichier": "pizz_graves_36_p.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 36,
+    "force": "f",
+    "fichier": "pizz_graves_36_f.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 60,
+    "force": "p",
+    "fichier": "pizz_graves_60_p.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 60,
+    "force": "f",
+    "fichier": "pizz_graves_60_f.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 50,
+    "force": "p",
+    "fichier": "pizz_graves_50_p.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 50,
+    "force": "f",
+    "fichier": "pizz_graves_50_f.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 74,
+    "force": "p",
+    "fichier": "pizz_graves_74_p.ogg",
+    "duree": 0.93
+   },
+   {
+    "midi": 74,
+    "force": "f",
+    "fichier": "pizz_graves_74_f.ogg",
+    "duree": 1.31
+   },
+   {
+    "midi": 40,
+    "force": "p",
+    "fichier": "pizz_graves_40_p.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 40,
+    "force": "f",
+    "fichier": "pizz_graves_40_f.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 64,
+    "force": "p",
+    "fichier": "pizz_graves_64_p.ogg",
+    "duree": 1.94
+   },
+   {
+    "midi": 64,
+    "force": "f",
+    "fichier": "pizz_graves_64_f.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 53,
+    "force": "p",
+    "fichier": "pizz_graves_53_p.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 53,
+    "force": "f",
+    "fichier": "pizz_graves_53_f.ogg",
+    "duree": 1.81
+   },
+   {
+    "midi": 77,
+    "force": "p",
+    "fichier": "pizz_graves_77_p.ogg",
+    "duree": 0.87
+   },
+   {
+    "midi": 77,
+    "force": "f",
+    "fichier": "pizz_graves_77_f.ogg",
+    "duree": 1.01
+   },
+   {
+    "midi": 43,
+    "force": "p",
+    "fichier": "pizz_graves_43_p.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 43,
+    "force": "f",
+    "fichier": "pizz_graves_43_f.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 67,
+    "force": "p",
+    "fichier": "pizz_graves_67_p.ogg",
+    "duree": 2.2
+   },
+   {
+    "midi": 67,
+    "force": "f",
+    "fichier": "pizz_graves_67_f.ogg",
+    "duree": 2.2
+   }
+  ],
+  "pizz_altos": [
+   {
+    "midi": 69,
+    "force": "p",
+    "fichier": "pizz_altos_69_p.ogg",
+    "duree": 0.68
+   },
+   {
+    "midi": 59,
+    "force": "p",
+    "fichier": "pizz_altos_59_p.ogg",
+    "duree": 1.6
+   },
+   {
+    "midi": 83,
+    "force": "p",
+    "fichier": "pizz_altos_83_p.ogg",
+    "duree": 0.28
+   },
+   {
+    "midi": 48,
+    "force": "p",
+    "fichier": "pizz_altos_48_p.ogg",
+    "duree": 1.6
+   },
+   {
+    "midi": 72,
+    "force": "p",
+    "fichier": "pizz_altos_72_p.ogg",
+    "duree": 0.87
+   },
+   {
+    "midi": 62,
+    "force": "p",
+    "fichier": "pizz_altos_62_p.ogg",
+    "duree": 1.6
+   },
+   {
+    "midi": 86,
+    "force": "p",
+    "fichier": "pizz_altos_86_p.ogg",
+    "duree": 0.4
+   },
+   {
+    "midi": 52,
+    "force": "p",
+    "fichier": "pizz_altos_52_p.ogg",
+    "duree": 0.46
+   },
+   {
+    "midi": 76,
+    "force": "p",
+    "fichier": "pizz_altos_76_p.ogg",
+    "duree": 0.67
+   },
+   {
+    "midi": 65,
+    "force": "p",
+    "fichier": "pizz_altos_65_p.ogg",
+    "duree": 1.13
+   },
+   {
+    "midi": 55,
+    "force": "p",
+    "fichier": "pizz_altos_55_p.ogg",
+    "duree": 0.91
+   },
+   {
+    "midi": 79,
+    "force": "p",
+    "fichier": "pizz_altos_79_p.ogg",
+    "duree": 0.47
+   }
+  ],
+  "pizz_violons": [
+   {
+    "midi": 57,
+    "force": "p",
+    "fichier": "pizz_violons_57_p.ogg",
+    "duree": 1.25
+   },
+   {
+    "midi": 69,
+    "force": "p",
+    "fichier": "pizz_violons_69_p.ogg",
+    "duree": 0.93
+   },
+   {
+    "midi": 59,
+    "force": "p",
+    "fichier": "pizz_violons_59_p.ogg",
+    "duree": 0.71
+   },
+   {
+    "midi": 83,
+    "force": "p",
+    "fichier": "pizz_violons_83_p.ogg",
+    "duree": 0.5
+   },
+   {
+    "midi": 72,
+    "force": "p",
+    "fichier": "pizz_violons_72_p.ogg",
+    "duree": 0.6
+   },
+   {
+    "midi": 62,
+    "force": "p",
+    "fichier": "pizz_violons_62_p.ogg",
+    "duree": 1.4
+   },
+   {
+    "midi": 86,
+    "force": "p",
+    "fichier": "pizz_violons_86_p.ogg",
+    "duree": 0.7
+   },
+   {
+    "midi": 76,
+    "force": "p",
+    "fichier": "pizz_violons_76_p.ogg",
+    "duree": 0.62
+   },
+   {
+    "midi": 66,
+    "force": "p",
+    "fichier": "pizz_violons_66_p.ogg",
+    "duree": 1.12
+   },
+   {
+    "midi": 55,
+    "force": "p",
+    "fichier": "pizz_violons_55_p.ogg",
+    "duree": 1.4
+   },
+   {
+    "midi": 79,
+    "force": "p",
+    "fichier": "pizz_violons_79_p.ogg",
+    "duree": 0.84
+   }
+  ],
+  "marimba": [
+   {
+    "midi": 59,
+    "force": "f",
+    "fichier": "marimba_59_f.ogg",
+    "duree": 2.4
+   },
+   {
+    "midi": 83,
+    "force": "f",
+    "fichier": "marimba_83_f.ogg",
+    "duree": 2.4
+   },
+   {
+    "midi": 48,
+    "force": "f",
+    "fichier": "marimba_48_f.ogg",
+    "duree": 2.4
+   },
+   {
+    "midi": 72,
+    "force": "f",
+    "fichier": "marimba_72_f.ogg",
+    "duree": 2.4
+   },
+   {
+    "midi": 96,
+    "force": "f",
+    "fichier": "marimba_96_f.ogg",
+    "duree": 1.78
+   },
+   {
+    "midi": 41,
+    "force": "f",
+    "fichier": "marimba_41_f.ogg",
+    "duree": 2.4
+   },
+   {
+    "midi": 65,
+    "force": "f",
+    "fichier": "marimba_65_f.ogg",
+    "duree": 2.4
+   },
+   {
+    "midi": 89,
+    "force": "f",
+    "fichier": "marimba_89_f.ogg",
+    "duree": 2.08
+   },
+   {
+    "midi": 55,
+    "force": "f",
+    "fichier": "marimba_55_f.ogg",
+    "duree": 2.4
+   },
+   {
+    "midi": 79,
+    "force": "f",
+    "fichier": "marimba_79_f.ogg",
+    "duree": 2.4
+   }
+  ],
+  "carillon": [
+   {
+    "midi": 84,
+    "force": "f",
+    "fichier": "carillon_84_f.ogg",
+    "duree": 3.2
+   },
+   {
+    "midi": 96,
+    "force": "f",
+    "fichier": "carillon_96_f.ogg",
+    "duree": 3.2
+   },
+   {
+    "midi": 108,
+    "force": "f",
+    "fichier": "carillon_108_f.ogg",
+    "duree": 2.79
+   },
+   {
+    "midi": 79,
+    "force": "f",
+    "fichier": "carillon_79_f.ogg",
+    "duree": 3.2
+   },
+   {
+    "midi": 91,
+    "force": "f",
+    "fichier": "carillon_91_f.ogg",
+    "duree": 3.2
+   },
+   {
+    "midi": 103,
+    "force": "f",
+    "fichier": "carillon_103_f.ogg",
+    "duree": 3.2
+   }
+  ],
+  "tambourin": [
+   {
+    "midi": null,
+    "force": "f",
+    "fichier": "tambourin_x_f.ogg",
+    "duree": 0.7
+   }
+  ],
+  "grelots": [
+   {
+    "midi": null,
+    "force": "f",
+    "fichier": "grelots_x_f.ogg",
+    "duree": 0.9
+   }
+  ],
+  "claves": [
+   {
+    "midi": null,
+    "force": "f",
+    "fichier": "claves_x_f.ogg",
+    "duree": 0.5
+   }
+  ],
+  "timbale": [
+   {
+    "midi": null,
+    "force": "f",
+    "fichier": "timbale_x_f.ogg",
+    "duree": 3.0
+   }
   ]
  }
 }

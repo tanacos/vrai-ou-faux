@@ -152,14 +152,14 @@ def t_lumiere(a, b, u, c=(1, .90, .70), cx=W / 2, cy=H * .45, **k):
     return im
 
 
-def t_traversee(a, b, u, cx=W / 2, cy=H / 2, fort=1.0, **k):
-    """La caméra traverse l'image a pour arriver dans b."""
+def t_traversee(a, b, u, cx=W / 2, cy=H / 2, fort=1.0, flash=.35, **k):
+    """La caméra traverse l'image a pour arriver dans b. flash : éclair blanc au passage (plus faible si l'image a est déjà claire)."""
     v = doux(u)
     A = _flou_zoom(_agrandir(a, 1 + 1.6 * fort * v ** 2, cx, cy), .16 * v, cx, cy, 4) if u < .98 else a
     B = _agrandir(b, 1 + .35 * fort * (1 - v) ** 2, cx, cy) if u > .02 else b
     w = pas(.30, .78, u)
     im = cv2.addWeighted(A, 1 - w, B, w, 0)
-    im += .35 * math.sin(math.pi * u) ** 3 * np.float32((1, .92, .75))
+    im += flash * math.sin(math.pi * u) ** 3 * np.float32((1, .92, .75))
     return im
 
 

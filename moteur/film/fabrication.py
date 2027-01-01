@@ -250,7 +250,7 @@ def valider(ep):
             err.append(f"{ici} : pas de description (docstring) : elle sert à la contre-vérification")
     for nom in set(getattr(f.m, "BANDE_SON", None) or {}) - {p.nom for p in f.plans}:
         err.append(f"BANDE_SON : plan inconnu {nom!r}")
-    genres = ("tension", "ample", "calme", "corde", "elan") + (("refrain", "question", "signal") if getattr(f.m, "ORCHESTRE", False) else ())
+    genres = ("tension", "ample", "calme", "corde", "elan") + (("refrain", "question", "signal", "malice", "malice_douce", "compte", "vrai", "faux", "fenetre") if getattr(f.m, "ORCHESTRE", False) else ())
     for a, b, suite, genre, _, *_opt in getattr(f.m, "MUSIQUE", []):
         try:
             x, y = 0.0 if a == "0" else f.v(a), f.DUR if b == "fin" else f.v(b)

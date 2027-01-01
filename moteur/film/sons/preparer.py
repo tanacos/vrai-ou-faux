@@ -75,6 +75,28 @@ SONS = {
     "moutons": ("428103", "coup", .4, 5.4, 160, 0, "moutons"),
     "moutons2": ("428103", "coup", 10.3, 13.2, 160, 0, "moutons"),
     "vache": ("233130", "coup", .2, 3.2, 90, 0, "vache"),
+    # froid, verre, mécanique (quiz et cuisine, depuis le 01/01/2027)
+    "grelots": ("369506", "coup", .04, .9, 300, 0, "grelots de traîneau, un coup"),
+    "grelots_trot": ("235465", "ambiance", .08, 8.2, 300, 0, "grelots au trot"),
+    "glace_craque": ("177214", "coup", 1.0, 2.35, 120, 0, "glace qui craque"),
+    "glace_clac": ("262635", "coup", .10, .75, 200, 0, "un craquement sec de glace"),
+    "gel": ("262632", "ambiance", 0, 10, 150, 0, "petits craquements dans un bloc de glace"),
+    "glacon": ("119917", "coup", 1.34, 2.8, 120, 0, "glaçons qui tombent dans un verre"),
+    "glacons_verre": ("406249", "ambiance", .15, 4.7, 200, 0, "glaçons remués dans un verre d'eau"),
+    "ascenseur": ("263829", "ambiance", 5.6, 19.8, 40, 0, "vieil ascenseur en marche"),
+    "ding": ("394795", "coup", .04, 1.2, 200, 0, "un « ding »"),
+    "impact": ("430977", "coup", 0, 2.5, 30, 1200, "gros choc sourd"),
+    "planche": ("104003", "coup", .24, 1.8, 60, 0, "planche qui tombe dans une grande salle"),
+    "volet": ("270879", "coup", .30, .50, 200, 0, "un clac de volet mécanique"),
+    "treuil": ("395042", "ambiance", 0, 6.7, 90, 0, "manivelle d'une vieille machine"),
+    "enclume": ("386102", "coup", 0, 1.6, 400, 0, "marteau sur une enclume, très clair"),
+    "pop": ("212974", "coup", 1.82, 2.12, 120, 0, "un « pop »"),
+    "tic": ("417593", "coup", 0, .40, 300, 0, "un tic d'horloge"),
+    "claves": ("368522", "coup", 0, .35, 200, 0, "deux bouts de bois qu'on cogne"),
+    "corde_air": ("389771", "coup", .30, .95, 80, 0, "corde qui fouette l'air"),
+    "neige_pas": ("379212", "ambiance", 1.4, 6.4, 80, 0, "pas dans la neige profonde"),
+    "grenouilles": ("103049", "ambiance", 0, 25, 150, 0, "grenouilles d'un étang"),
+    "lion": ("223978", "coup", 7.1, 9.2, 40, 0, "lion qui gronde"),
 }
 
 
