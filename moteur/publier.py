@@ -175,6 +175,13 @@ def heberger(ep_dir, mp4):
 TAILLE_ALERTE_KIO = 2 * 1024 * 1024        # 2 Gio : GitHub recommande de rester sous 5 Gio par dépôt
 
 
+def anciennes(e):
+    """Publications passées d'un même épisode, qui ne sont donc pas orphelines : versions refaites (« ancienne_version », une ou plusieurs)
+    et essai en privé (« essai_prive »)."""
+    a = e.get("ancienne_version") or []
+    return (a if isinstance(a, list) else [a]) + [x for x in [e.get("essai_prive")] if x]
+
+
 def etat(posts_json=None, serie="vraioufaux"):
     """Point de départ de la routine : pause, file d'attente, épisode à reprendre ou nouvel épisode, publications
     Metricool absentes du journal (run précédent interrompu après la programmation). Seules les publications de la
@@ -208,7 +215,7 @@ def etat(posts_json=None, serie="vraioufaux"):
         out["file_max"] = cfg["file_max"]
         out["file_pleine"] = len(a_venir) >= out["file_max"]
         dates = {str(e.get("publication", ""))[:16] for e in eps}
-        dates |= {str((e.get("ancienne_version") or {}).get("publication", ""))[:16] for e in eps}      # épisode refait
+        dates |= {str(v.get("publication", ""))[:16] for e in eps for v in anciennes(e)}                # épisode refait, essai privé
         orph = []
         for p in mien:
             d = (p.get("publicationDate") or {}).get("dateTime", "")[:16]

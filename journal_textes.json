@@ -5,34 +5,63 @@
   {
    "numero": 1,
    "slug": "creation",
-   "titre": "La création en 6 jours : la Genèse et le Coran",
+   "titre": "Voyage au début du monde : la création dans la Genèse et dans le Coran",
    "dossier": "series/textes/ep01",
    "sources": [
-    "https://www.bibleserver.com/BDS.LSG/Gen%C3%A8se1",
-    "https://www.blueletterbible.org/ls/gen/2",
+    "https://lueur.org/bible/genese1/segond-1910?p=0",
+    "https://www.blueletterbible.org/ls/gen/1",
+    "https://www.biblestudytools.com/lsg/genese/1-21.html",
+    "https://biblia.com/books/lsg/Ge1",
+    "https://www.lueur.org/bible/genese2",
+    "https://bkv.unifr.ch/works/cpl-251/compare/aug-conf-moreau/290/the-confessions-of-st-augustin-in-thirteen-books",
+    "https://www.deadseascrolls.org.il/featured-scrolls",
+    "https://dssenglishbible.com/scroll4Q7.htm",
+    "https://www.newadvent.org/fathers/32016.htm",
+    "https://www.sefaria.org.il/Chagigah.12a.7",
+    "https://www.birmingham.ac.uk/news-archive/2015/birmingham-quran-manuscript-dated-among-the-oldest-in-the-world",
     "https://qurano.com/fr/7-al-a-raf/verse-54/",
-    "https://qurano.com/fr/50-qaf/verse-38/",
-    "https://qurano.com/fr/41-fussilat/verse-9/",
-    "https://qurano.com/fr/41-fussilat/verse-10/",
-    "https://qurano.com/fr/41-fussilat/verse-11/",
-    "https://qurano.com/fr/41-fussilat/verse-12/",
+    "https://quran.ksu.edu.sa/translations/french/477.html",
+    "https://qurano.com/fr/41-fussilat/2/",
+    "https://quran.com/41:11/tafsirs/en-tafisr-ibn-kathir",
+    "https://islhornafr.tors.ku.dk/backend/people/1650",
+    "https://quran.com/fr/21:30/tafsirs/en-tafsir-maarif-ul-quran",
+    "https://surahquran.com/Surah-50-ayah-38-lang-en.html",
+    "https://surahquran.com/french-aya-117-sora-2.html",
     "https://dar-alifta.org/en/fatwa/details/8031/in-how-many-days-the-heavens-and-the-earth-were-created",
     "https://biblia.com/bible/gs-netbible/Gen%202.2",
-    "https://tips.translation.bible/story/translation-commentary-on-genesis-22/"
+    "https://tips.translation.bible/story/translation-commentary-on-genesis-22/",
+    "https://www.lueur.org/bible/esaie40?p=0"
    ],
    "prochain": "Adam et l'arbre interdit (Genèse 2,4 à 3,24 ; Coran 2:30-39, 7:11-27, 20:115-123)",
    "statut": "programmé",
-   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/af69cf45a84d17823127694fef04a7ae4f9ed38b/textes_01_creation.mp4",
-   "publication": "2026-12-29T18:00:00+01:00",
-   "metricool_id": "486900247",
-   "metricool_uuid": "-8597755885879802960",
-   "ancienne_version": {
-    "publication": "2026-12-25T18:00:00+01:00",
-    "metricool_id": "481672739",
-    "metricool_uuid": "-5447706284195165124",
-    "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/61e4d6cc09529c02e54fcc9fd61f449e968dab62/textes_01_creation.mp4",
-    "tiktok": "https://www.tiktok.com/@tanacos34/video/7723289448468761878",
-    "raison": "images refaites en documentaire animé à la demande de Nathan (26/12/2026) ; à supprimer par lui dans TikTok"
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/fe6304715e82dfe8cd48475648f05f81e9841572/textes_01_creation.mp4",
+   "publication": "2027-01-01T18:00:00+01:00",
+   "metricool_id": "497342274",
+   "metricool_uuid": "4318725102896695998",
+   "ancienne_version": [
+    {
+     "publication": "2026-12-25T18:00:00+01:00",
+     "metricool_id": "481672739",
+     "metricool_uuid": "-5447706284195165124",
+     "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/61e4d6cc09529c02e54fcc9fd61f449e968dab62/textes_01_creation.mp4",
+     "tiktok": "https://www.tiktok.com/@tanacos34/video/7723289448468761878",
+     "raison": "images refaites en documentaire animé à la demande de Nathan (26/12/2026) ; à supprimer par lui dans TikTok"
+    },
+    {
+     "publication": "2026-12-29T18:00:00+01:00",
+     "metricool_id": "486900247",
+     "metricool_uuid": "-8597755885879802960",
+     "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/af69cf45a84d17823127694fef04a7ae4f9ed38b/textes_01_creation.mp4",
+     "tiktok": "https://www.tiktok.com/@tanacos34/video/7724773060859120899",
+     "raison": "format de 90 s jugé « beaucoup trop rapide et pas assez dans le détail » (Nathan, 29/12/2026) ; refait en documentaire de 5 minutes ; à supprimer par lui dans TikTok"
+    }
+   ],
+   "essai_prive": {
+    "publication": "2027-01-01T07:46:00+01:00",
+    "metricool_id": "497335710",
+    "metricool_uuid": "-7158990987041486805",
+    "tiktok_id": "7725726629347117078",
+    "resultat": "publié en « moi uniquement » : TikTok accepte 4 min 57 en publication automatique sur ce compte"
    }
   }
  ],
