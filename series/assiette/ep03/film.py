@@ -215,6 +215,8 @@ class Croque(PlanCuisine):
         else:
             self.ma.bras(img, x - 150 * k, y + 108 * k, hx, hy, .96 * k, sens=1)
         self.ma.bras(img, x + 150 * k, y + 112 * k, 850 + 4 * math.sin(1.9 * t), 1218, .96 * k, sens=-1)
+        coins_sombres(img, .30)
+        img *= .93
         eclat(img, .87, .30)
         return img
 
@@ -728,15 +730,15 @@ class Seuil(Plan):
         self.th = grand_thermo_()
         self.fl = flocons_()
         T = np.linspace(self.t0, self.t1, 800)
-        self.to_ = float(T[np.argmax([mix(34, 22, doux(pas(self.td - .3, self.ts + .5, x))) < 25.1 for x in T])])   # la porte s'ouvre
+        self.to_ = float(T[np.argmax([mix(34, 22, doux(pas(self.td - .6, self.ts + 1.6, x))) < 26.4 for x in T])])   # la porte commence à s'ouvrir
 
     def image(self, t):
         u = self.u(t)
         img = self.fd.copy()
         N.poser(img, self.mb, [[1.3, 0, -300], [0, 1.3, 1380 - 195]], 1)
-        f = pas(self.td - .3, self.ts + .5, t)
+        f = pas(self.td - .6, self.ts + 1.6, t)
         v = mix(34, 22, doux(f))                                                                     # de « tiède » à un peu moins de 25 : illustratif, sauf la bande
-        ouv = pas(25.6, 24.6, v)
+        ouv = pas(26.6, 22.6, v)
         X, Y0 = 280, 1440
         poser_porte(img, X, Y0, ouv, 1.30, lueur=GLACE)
         if ouv > .01:                                                                                 # des perles dorées (les ions) passent la porte
@@ -1215,7 +1217,7 @@ class Medaille(Plan):
         bx = 540 + 380 * math.sin(1.4 * t)                                                           # un projecteur qui balaie le mur
         D.faisceau(img, bx, -40, bx + 120 * math.sin(1.4 * t), 1600, 40, 260, "FFF0D0", .28, t, 8)
         halo(img, 540, 760, 520, "FFD890", .25)
-        for X, tq in ((270, self.tj), (810, self.tp)):                                              # deux plaques encadrées au mur
+        for X, tq in (((270, self.tj), (810, self.tp)) if not self.zoom else ()):                  # deux plaques encadrées au mur (hors du cadre quand on s'approche)
             q = pas(tq - .5, tq - .1, t) if not self.zoom else 1
             halo(img, X, 700, 240, "FFE0A0", .35 * q)
             poser_libre(img, self.pu, X, 700, .8, 0, 1)
@@ -1257,7 +1259,7 @@ class Medaille(Plan):
 
 
 class Remise(Medaille):
-    """La médaille d'or de papier finit de descendre entre les deux plaques et s'immobilise dans la lumière, au-dessus d'une petite plaque « Prix Nobel 2021 » ; la caméra s'approche (illustration : ni la vraie médaille ni une cérémonie)."""
+    """Plus près : la médaille d'or de papier finit de descendre et s'immobilise dans la lumière, au-dessus d'une petite plaque « Prix Nobel 2021 » (illustration : ni la vraie médaille ni une cérémonie)."""
     debut, transition = "nobel:ont-0.35", ("fondu", .26)
 
     def preparer(self):
@@ -1764,7 +1766,7 @@ def _chute_thermo(p):
     L = []
     for i, v in enumerate(range(33, 24, -1)):
         T = np.linspace(p.t0, p.t1, 600)
-        k = np.argmax([mix(34, 22, doux(pas(p.td - .3, p.ts + .5, x))) < v for x in T])
+        k = np.argmax([mix(34, 22, doux(pas(p.td - .6, p.ts + 1.6, x))) < v for x in T])
         if k:
             L.append(_b(float(T[k]), "tic", -19 + .6 * i, v=1.0 + .04 * i, pan=.5))
     return L
@@ -1812,7 +1814,7 @@ MUSIQUE = [("0", "hook:pourtant-0.10", ["G", "D", "Em", "A7"], "malice", 1.0), (
            ("indice1:debut-0.05", "indice1:mais-0.15", ["D", "G", "A7"], "malice_douce", 1.0), ("indice1:mais-0.10", "indice2:debut-0.15", ["Dm", "Gm", "A7"], "enquete", .95),
            ("indice2:debut-0.05", "indice2:elles-0.15", ["Bm", "G"], "berceuse", 1.0), ("indice2:elles-0.10", "indice2:et-0.15", ["Em", "B7"], "montee", .9), ("indice2:et-0.05", "revelation:debut-0.15", ["D", "A7", "D"], "galop", 1.0),
            ("revelation:debut-0.05", "revelation:il-0.15", ["Dm"], "revelation", .6), ("revelation:il-0.10", "revelation:et#2-0.15", ["Dm", "Gm", "A7"], "malice", 1.0), ("revelation:et#2-0.05", "nobel:debut-0.15", ["Dm", "A7"], "galop", .9),
-           ("nobel:debut-0.05", "nobel:en-0.15", ["Em", "Am", "B7"], "usine", .9), ("nobel:en-0.10", "astuce:debut-0.15", ["G", "D", "C", "D"], "ample", .85),
+           ("nobel:debut-0.05", "nobel:en#2-0.15", ["Em", "Am", "B7"], "usine", .9), ("nobel:en#2-0.10", "astuce:debut-0.15", ["G", "D", "C", "D"], "ample", .62),
            ("astuce:debut-0.05", "astuce:fais-0.15", ["Em", "Bm"], "berceuse", .95), ("astuce:fais-0.10", "astuce:et#2-0.15", ["G", "D", "A7"], "malice", 1.0), ("astuce:et#2-0.05", "piment:debut-0.15", ["Bm", "Em"], "montee", .85),
            ("piment:debut-0.05", "piment:et-0.15", ["Dm", "A7"], "galop", 1.0), ("piment:et-0.10", "outro:debut-0.15", ["Dm", "Bb", "A7"], "faux", .9),
            ("outro:debut-0.05", "outro:les-0.10", ["D", "G", "A7"], "malice_douce", 1.0), ("outro:les-0.05", "outro:les+0.95", ["G", "A7"], "malice_douce", 1.0), ("outro:les+1.03", "fin", ["D"], "vrai", 1.1)]
