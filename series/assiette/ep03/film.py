@@ -79,11 +79,14 @@ def _pupille():
     return piece(30, 30, lambda d: d.rond(15, 15, 6.5).plein(), "1C1428", **SEC)
 
 
-def schema_(img, t, a, b, y=300):
-    """Mention « schéma simplifié », en haut à gauche (les sujets occupent le bas)."""
+def schema_(img, t, a, b, y=300, txt="schéma simplifié"):
+    """Mention « schéma simplifié » (ou « couleurs symboliques »), en haut à gauche (les sujets occupent le bas)."""
     op = pas(a, a + .3, t) * (1 - pas(b - .3, b, t)) * .80
     if op > .01:
-        Y.ecrire(img, "schéma simplifié", 130, y, "moyen", 32, "FFF8EA", op, 0, .9)
+        Y.ecrire(img, txt, 130, y, "moyen", 32, "FFF8EA", op, 0, .9)
+
+
+SYMB = "schéma simplifié, couleurs symboliques"
 
 
 @functools.lru_cache(maxsize=2)
@@ -117,6 +120,26 @@ def givre_():
     return cv2.resize(m, (W, H)), cv2.resize(q, (W, H))
 
 
+@functools.lru_cache(maxsize=1)
+def _festons():
+    """Bord festonné d'une bulle de pensée qui fait le tour de l'image (masque de l'extérieur, au quart)."""
+    yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32) * 4
+    a = np.arctan2(yy - H / 2, xx - W / 2)
+    rx, ry = W / 2 - 70, H / 2 - 90
+    r = np.hypot((xx - W / 2) / rx, (yy - H / 2) / ry)
+    f = 1 + .035 * np.abs(np.sin(a * 11))
+    return cv2.resize(np.clip((r - f) * 30, 0, 1), (W, H))
+
+
+def reve(img, f, t):
+    """La sensation, montrée comme une rêverie : le givre reste dans un cadre festonné de bulle de pensée, autour de l'image."""
+    if f <= .01:
+        return
+    m = _festons()
+    N.voile(img, (m * min(f * 1.5, 1)).astype(np.float32), col("DCF2FF"), .80)
+    givrer(img, f * .9)
+
+
 def givrer(img, f):
     """Le givre gagne depuis les bords : f de 0 à 1."""
     if f <= .01:
@@ -148,7 +171,7 @@ class Croque(PlanCuisine):
     ecrit = ((0.0, None, ["Pourquoi la menthe", "semble *froide* ?"], 78),)
 
     def monter(self):
-        self.tc = self.v("hook:croque") + .30                                                        # il croque
+        self.tc = self.v("hook:menthe") + .05                                                         # il croque
         self.tf = self.v("hook:fraîche")
         self.fe = feuille_()
         self.pot = pot_menthe()
@@ -163,7 +186,7 @@ class Croque(PlanCuisine):
         x, y, k = cam.point(690, 1010, 3.2)
         mc = pas(self.tc, self.tc + .10, t)
         fr = pas(self.tf - .1, self.tf + .4, t)
-        bo = "sourire" if t < self.tc - .25 else "o" if t < self.tc else "applique" if t < self.tc + .35 else "rire"
+        bo = "o" if t < self.tc else "applique" if t < self.tc + .35 else "rire"
         en = self.ma.poser(img, x, y + 3 * math.sin(2 * t), t, .96 * k, ouvert=1.0 + .1 * fr, regard=(-.6 + .6 * pas(self.tc - .4, self.tc, t), .45 - .3 * mc), sourcil=.2 + .6 * fr, bouche=bo,
                            rot=-.03 + .02 * math.sin(1.3 * t), clin=False, teinte=(mix(1, .9, fr), mix(1, .97, fr), mix(1, 1.08, fr)))
         self.poser_ardoise(img, cam, t)
@@ -172,7 +195,7 @@ class Croque(PlanCuisine):
         halo(img, Xp, Yp - 260, 380, "D8FFD0", .20)
         poser_libre(img, self.pot, Xp, Yp + 20, .96 * q, .012 * math.sin(1.4 * t), 1, ay=.97)
         mx, my = en(0, -30)
-        p = pas(self.t0 + .2, self.tc - .05, t)
+        p = 1.0                                                                                      # la feuille est déjà à ses lèvres (miniature)
         hx, hy = mix(Xp + 90, mx - 46, p), mix(Yp - 190, my + 34, p)
         r = pas(self.tc + .25, self.tc + .85, t)
         hx, hy = mix(hx, 470, r), mix(hy, 1440, r)
@@ -182,9 +205,6 @@ class Croque(PlanCuisine):
         else:
             self.ma.bras(img, x - 150 * k, y + 108 * k, hx, hy, .96 * k, sens=1)
         self.ma.bras(img, x + 150 * k, y + 112 * k, 850 + 4 * math.sin(1.9 * t), 1218, .96 * k, sens=-1)
-        if fr > .01:                                                                                  # premier souffle glacé
-            sx, sy = en(0, -34)
-            C.vapeur(img, sx - 200, sy + 140, 260, 360, t, .55 * fr, 4, 4, "E0F8FF", 40, .6)
         eclat(img, .87, .30)
         return img
 
@@ -218,7 +238,7 @@ def pot_menthe():
 
 
 class Givre(Plan):
-    """Gros plan : un souffle glacé sort de sa bouche, le givre gagne les bords, des glaçons pendent à sa toque et il grelotte ; sur « hiver », une écharpe de laine s'enroule d'un coup autour de son cou."""
+    """Gros plan : la sensation de fraîcheur. Il ouvre de grands yeux ; un cadre de givre imaginaire, festonné comme une bulle de pensée, gagne les bords de l'image (ce qu'il ressent, pas un vrai froid : rien ne gèle sur lui) ; sur « hiver », une écharpe de laine s'enroule d'un coup autour de son cou (gag)."""
     debut, transition = "hook:et-0.10", ("traversee", .40, dict(cx=690, cy=900, flash=.05))
 
     def preparer(self):
@@ -234,26 +254,15 @@ class Givre(Plan):
         fr = pas(self.tf - .15, self.tf + .35, t)
         hv = pas(self.th - .25, self.th + .15, t)
         img = recadrer(self.bg, 1.04 + .10 * u, 540, 900)
-        N.voile(img, plein(), col("6A9AD8"), .22 * fr)
-        tr = 5 * math.sin(48 * t) * fr
-        x, y = 540 + tr, 1400 + 4 * math.sin(3 * t)
-        te = (mix(1, .84, fr), mix(1, .95, fr), mix(1, 1.16, fr))
-        en = self.m.poser(img, x, y, t, 1.22 + .06 * u, ouvert=1.05 + .1 * fr, regard=(.15 * math.sin(2 * t), .2), sourcil=mix(.3, 1.0, fr), bouche="o" if fr < .3 else "grimace", rot=.02 * math.sin(1.5 * t), teinte=te, clin=False)
+        x, y = 540, 1400 + 4 * math.sin(3 * t)
+        te = (1, 1, 1)
+        en = self.m.poser(img, x, y, t, 1.22 + .06 * u, ouvert=1.05 + .15 * fr, regard=(.5 * math.sin(2 * t), -.5 * fr), sourcil=mix(.3, 1.0, fr), bouche="o" if fr < .5 else "rire", rot=.02 * math.sin(1.5 * t), teinte=te, clin=False)
         # écharpe et bonnet, posés d'un coup (« pouf ») sur « hiver »
         if hv > .01:
             ex, ey = en(0, 236)
             s = ressort(max(t - self.th + .25, 0) / .4, 1.4, 6) if t > self.th - .25 else 0
             poser_libre(img, self.ec, ex, ey, 1.22 * 1.9 * .62 * min(s, 1.08) + .01, .03 * math.sin(2 * t), hv)
-        for i, dx in enumerate((-150, -90, -30, 30, 90, 150)):                                       # glaçons au bord de la toque
-            X, Yy = en(dx, -250 + abs(dx) * .05)
-            poser_libre(img, self.gla[i % 2], X, Yy, (.30, .44, .36, .46, .32, .40)[i] * fr + .001, 0, fr, ay=.02)
-        sx, sy = en(0, 40)
-        C.vapeur(img, sx - 300, sy + 160, 600, 700, t, .70 * fr, 5, 4, "E8FAFF", 60, .6)
-        for f, a, v_, d0, ph in self.fl:
-            c = (t - self.tf - .05 - d0 * .9)
-            if 0 < c < 1.6:
-                z = (1 - math.exp(-1.7 * c)) / 1.7
-                poser_libre(img, f, sx + v_ * 1.6 * math.cos(a) * z, sy + v_ * 1.1 * math.sin(a) * z + 140 * c * c, .5 + .9 * min(c * 2, 1), ph + 2 * t, min(c * 6, 1) * (1 - pas(1.1, 1.6, c)) * fr)
+        reve(img, fr, t)
         givrer(img, fr * .9)
         eclat(img, .87, .30)
         return img
@@ -530,7 +539,7 @@ def nerf_(seed, x0, y0, x1, y1, n=3):
 
 
 class Nerfs(Plan):
-    """Sous la surface de la langue (en coupe) : des terminaisons nerveuses dorées montent jusque sous la surface et guettent, comme des sentinelles aux yeux grands ouverts ; sur « interroger », une lampe d'interrogatoire descend et les éclaire (schéma simplifié)."""
+    """Sous la surface de la langue (en coupe) : des terminaisons nerveuses dorées montent jusque sous la surface et guettent, comme des sentinelles aux yeux qui s'ouvrent (schéma simplifié)."""
     debut, transition = "indice1:mais-0.10", ("traversee", .45, dict(cx=540, cy=700, flash=.05))
 
     def preparer(self):
@@ -823,7 +832,7 @@ def cle_():
 
 
 class Coupable(Plan):
-    """Retour au tribunal : le juge pointe la feuille ; elle s'ouvre comme un manteau et le menthol en sort, bulle vert menthe au sourire de filou, qui cache une clé dans son dos. Le juge en reste bouche bée."""
+    """Retour au tribunal : le juge pointe la feuille ; elle s'ouvre comme un manteau et le menthol en sort, bulle vert menthe au sourire de filou, qui cache une clé dans son dos ; le mot « le menthol » s'écrit le temps que la voix le dise. Le juge en reste bouche bée."""
     debut, transition = "revelation:debut-0.12", ("lumiere", .45, dict(cx=830, cy=1300, c=MENTHE))
 
     def preparer(self):
@@ -855,6 +864,7 @@ class Coupable(Plan):
 
     def textes(self, img, t):
         mot(img, t, self.tm - .05, self.t1 - .05, "le menthol", 700, 560, 88, "E8FFF0", voile="0A2A1A")
+        schema_(img, t, self.tm - .2, self.t1, txt="couleurs symboliques")
 
     def moments(self):
         return [self.tc + .1, self.tm + .2, self.t1 - .1]
@@ -885,7 +895,7 @@ class Cle(Plan):
         self.me.poser(img, mx, my, t, .85, .05 * math.sin(2 * t), regard=(-1, .3), face=1)
         poser_libre(img, self.cl, kx, ky, .75, math.pi, 1, ax=.90, sx=1 - .6 * math.sin(math.pi * tour / 2) ** 2 * 0 + 0 * tour)
         halo(img, sx, sy, 90, MENTHE, .6 * tour)
-        schema_(img, t, self.t0 + .2, self.t1)
+        schema_(img, t, self.t0 + .2, self.t1, txt=SYMB)
         eclat(img, .84, .34)
         return img
 
@@ -921,7 +931,7 @@ class Ouvre(Plan):
         self._yb = (y25 + y26) / 2
         g = pas(self.tm - .2, self.tm + .3, t)
         halo(img, 880, yv(33), 120, "FF8A5A", .5 * g)
-        schema_(img, t, self.t0 + .1, self.t1)
+        schema_(img, t, self.t0 + .1, self.t1, txt=SYMB)
         eclat(img, .84, .34)
         return img
 
@@ -932,7 +942,7 @@ class Ouvre(Plan):
 
 
 class Alarme(Plan):
-    """Le cerveau reçoit le même message : l'étincelle dorée arrive, la cloche sonne, le flocon s'allume ; en bas, le marmiton grelotte, claque des dents, et le givre revient (schéma)."""
+    """Le cerveau reçoit le même message : l'étincelle dorée arrive, la cloche sonne, le flocon s'allume ; en bas, le marmiton ouvre de grands yeux, et un flocon apparaît dans sa bulle de pensée : il croit avoir froid (schéma)."""
     debut, transition = "revelation:et#2-0.10", ("glisse", .42, dict(sens=-1))
 
     def preparer(self):
@@ -955,9 +965,12 @@ class Alarme(Plan):
         f = pas(self.t0, tc, t)
         halo(img, 540, mix(1100, 560, f), 80, OR_, .9 * (1 - g))
         fr = pas(tc, tc + .5, t)
-        tr = 5 * math.sin(50 * t) * fr
-        self.m.poser(img, 540 + tr, 1650, t, .95, ouvert=1.05, regard=(0, -.8), sourcil=.3 + .7 * fr, bouche="grimace" if fr > .3 else "o", teinte=(mix(1, .85, fr), mix(1, .95, fr), mix(1, 1.15, fr)), clin=False)
-        givrer(img, .8 * fr)
+        en = self.m.poser(img, 540, 1650, t, .95, ouvert=1.05 + .15 * fr, regard=(0, -.8), sourcil=.3 + .7 * fr, bouche="o", clin=False)
+        if fr > .01:                                                                                  # il croit avoir froid : un flocon dans une bulle de pensée
+            for i, (x, y, r_) in enumerate(((760, 1180, 20), (820, 1110, 30))):
+                poser_libre(img, piece(120, 120, lambda d: d.rond(60, 60, r_).plein(), "FFFFFF", "DCE8F8", ombre=(0, 6, 8, .3)), x, y, pas(i * .2, i * .2 + .3, fr))
+            poser_libre(img, piece(300, 240, lambda d: d.courbe([(150 + 130 * math.cos(a) * (1 + .08 * math.sin(7 * a)), 120 + 100 * math.sin(a) * (1 + .08 * math.sin(7 * a))) for a in np.linspace(0, TAU, 30)[:-1]], True, .8).plein(), "FFFFFF", "DCE8F8", ombre=(0, 8, 10, .35)), 870, 960, fr, 0, 1)
+            poser_libre(img, self.fl, 870, 960, .45 * fr + .01, .5 * t, fr)
         eclat(img, .84, .34)
         return img
 
@@ -980,8 +993,35 @@ def labo_(teinte):
     return fd, t
 
 
+@functools.lru_cache(maxsize=2)
+def neurone_(allume=False):
+    """Une cellule nerveuse en culture, vue au microscope : corps rond et prolongements ; allumée, elle brille d'or (schéma de l'essai au menthol)."""
+    w = 700
+    c = w / 2
+    r = np.random.default_rng(12)
+    def f(d):
+        d.rond(c, c, 70).plein()
+        for k in range(7):
+            a = TAU * k / 7 + float(r.uniform(-.2, .2))
+            P = [(c + 60 * math.cos(a), c + 60 * math.sin(a))]
+            for j in range(4):
+                a += float(r.uniform(-.4, .4))
+                P.append((P[-1][0] + 62 * math.cos(a), P[-1][1] + 62 * math.sin(a)))
+            d.courbe(P).trait(16 - 3 * 1)
+    c0, c1 = ("FFE890", "E0A020") if allume else ("8AA0B8", "4A5A70")
+    return piece(w, w, f, c0, c1, bord=("FFFFFF", .6, 3), ombre=(0, 6, 9, .4), relief=.35)
+
+
+def poser_neurone(img, x, y, ech, allume, op=1.0):
+    """allume : 0 éteinte, 1 allumée (elle réagit au menthol)."""
+    poser_libre(img, neurone_(False), x, y, ech, 0, op * (1 - allume))
+    if allume > .01:
+        halo(img, x, y, 220 * ech, OR_, .6 * allume * op)
+        poser_libre(img, neurone_(True), x, y, ech, 0, op * allume)
+
+
 class Annee(Plan):
-    """Vue dans l'oculaire d'un microscope : la petite porte bleue au flocon apparaît au centre du cercle de lumière ; derrière, les feuilles d'un calendrier tournent jusqu'à « 2002 » (schéma)."""
+    """Vue dans l'oculaire d'un microscope : une cellule nerveuse, grise ; une goutte de menthol (verte, couleur symbolique) tombe, et la cellule s'allume d'or : elle réagit au menthol (schéma de l'essai ; le canal lui-même ne se voit pas au microscope). Au-dessus, les feuilles d'un calendrier tournent (1996, 1997…) jusqu'à « 2002 »."""
     debut, transition = "nobel:debut-0.12", ("page", .50)
 
     def preparer(self):
@@ -1010,10 +1050,11 @@ class Annee(Plan):
         fd = fond([(0, "2A4A6A"), (1, "0E1A2A")]).astype(np.float32)
         lum = fd.copy()
         halo(lum, 540, 1180, 420, "BFE8FF", .35)
-        N.poser(lum, membrane_()[1], [[.8, 0, -300], [0, .8, 1290 - 120]], .9)
-        a = pas(self.ti - .3, self.ti + .3, t)
-        poser_porte(lum, 540, 1290, 0, 1.0 * a + .01, op=a)
-        halo(lum, 540, 1120, 160, GLACE, .4 * a)
+        a = pas(self.ti - .1, self.ti + .4, t)
+        gt = pas(self.ti - .7, self.ti - .1, t)
+        if gt < 1:
+            poser_libre(lum, goutte(), 540, mix(800, 1150, gt), .9, 0, 1, teinte=(.6, 1.0, .7))
+        poser_neurone(lum, 540, 1180, .95, a)
         img = img * (1 - cercle) + lum * cercle
         d = Dessin(W, H)
         d.rond(540, 1180, 400).trait(26)
@@ -1031,7 +1072,7 @@ class Annee(Plan):
 
 
 class Labos(Plan):
-    """Deux laboratoires séparés par un mur, chacun de son côté, « 2002 » aux deux calendriers : sur chaque paillasse, un microscope et un flacon de menthol ; les deux lampes s'allument, et sous les deux lentilles apparaît la même petite porte bleue (aucune personne dessinée)."""
+    """Deux laboratoires séparés par un mur, chacun de son côté, « 2002 » aux deux calendriers : sur chaque paillasse, un microscope et un flacon de menthol ; les deux lampes s'allument, et dans les deux bulles au-dessus des lentilles, la même cellule nerveuse s'allume au menthol (aucune personne dessinée ; schéma)."""
     debut, transition = "nobel:par-0.10", ("fondu", .30)
 
     def preparer(self):
@@ -1061,11 +1102,11 @@ class Labos(Plan):
             p = pas(self.tc - .5 + .15 * k, self.tc + .05 + .15 * k, t)
             if p > .01:
                 bx, by = x0 + 330, 760 - 20 * p
-                halo(img, bx, by, 140, GLACE, .4 * p)
+                halo(img, bx, by, 140, OR_, .3 * p)
                 d = Dessin(300, 300)
                 d.rond(150, 150, 120).plein()
                 poser_libre(img, decoupe(d.alpha(), "1A2A48", "0E1830", bord=("FFFFFF", .9, 5), ombre=(0, 6, 9, .5), relief=.2), bx, by, p, 0, 1)
-                poser_porte(img, bx, by + 85, 0, .42 * p, op=p)
+                poser_neurone(img, bx, by, .30 * p + .01, pas(.5, 1, p), p)
         poser_libre(img, self.mur, 540, 960, 1.0, 0, 1)
         eclat(img, .84, .30)
         return img
@@ -1095,16 +1136,17 @@ def medaille_():
 
 
 class Medaille(Plan):
-    """2021, sur une scène : deux pupitres vides portent deux plaques, « David Julius » et « Ardem Patapoutian » ; une médaille d'or de papier descend entre eux sous les confettis (aucune personne dessinée)."""
+    """2021 : sur un mur lambrissé, deux plaques encadrées, « David Julius » et « Ardem Patapoutian », s'éclairent l'une après l'autre ; entre elles, une médaille d'or de papier descend dans un rai de lumière (illustration : ni la vraie médaille ni une cérémonie ; aucune personne dessinée)."""
     debut, transition = "nobel:en#2-0.10", ("lumiere", .45, dict(cx=540, cy=700, c="FFE08A"))
 
     def preparer(self):
         v = self.v
         self.tj, self.tp, self.tn = v("nobel:julius"), v("nobel:patapoutian"), v("nobel:nobel")
         self.zoom = 0
-        self.fd = fond([(0, "2A0E1A"), (.5, "5A1A2A"), (1, "1A0810")]).astype(np.float32)
+        self.fd = tribunal_()[0][..., :3].astype(np.float32) / 255 if tribunal_()[0].dtype == np.uint8 else tribunal_()[0].copy()
+        self.fd = self.fd * np.float32((.55, .5, .55))
         self.me, self.ru = medaille_()
-        self.pu = piece(360, 520, lambda d: d.ligne([(60, 40), (300, 40), (270, 500), (90, 500)], True).plein(), "8A5230", "4A2614", bord=("E8B47A", .8, 4), ombre=(0, 14, 20, .55), relief=.3)
+        self.pu = piece(480, 300, lambda d: d.ligne([(20, 20), (460, 20), (460, 280), (20, 280)], True).plein(), "8A5230", "4A2614", bord=("E8B47A", .8, 5), ombre=(0, 14, 20, .55), relief=.35)
         self.pl = piece(380, 120, lambda d: d.ligne([(10, 10), (370, 10), (370, 110), (10, 110)], True).plein(), "F4D28A", "9A6A2A", bord=("FFF6D0", .9, 4), ombre=(0, 6, 9, .5), relief=.35)
         r = np.random.default_rng(6)
         self.cf = [(piece(40, 24, lambda d: d.ligne([(2, 2), (38, 2), (38, 22), (2, 22)], True).plein(), c, melange(c, "000000", .3), ombre=(0, 2, 3, .3)), float(r.uniform(0, W)), float(r.uniform(0, 1)), float(r.uniform(.6, 1.3)), float(r.uniform(0, TAU)))
@@ -1113,28 +1155,20 @@ class Medaille(Plan):
     def image(self, t):
         u, w = self.u(t), t - self.t0
         img = self.fd.copy()
-        for X in (230, 850):
-            D.faisceau(img, X, -40, X, 1500, 50, 300, "FFE8C0", .35, t, 7)
-        halo(img, 540, 760, 520, "FFD890", .30)
-        # rideaux
-        for s in (-1, 1):
-            d = Dessin(W, H)
-            x0 = 540 + s * 540
-            d.courbe([(x0, 0), (x0 - s * 170, 0), (x0 - s * 130, 700), (x0 - s * 190, 1500), (x0, 1500)], True, .7).plein()
-            N.poser(img, decoupe(d.alpha(), "C8283A", "6A0E1A", bord=("FF8A9A", .6, 4), ombre=(0, 0, 18, .5), relief=.3), [[1, 0, 0], [0, 1, 0]], 1)
-        for X in (230, 850):
-            poser_libre(img, self.pu, X, 1560, 1.0, 0, 1, ay=1)
-            poser_libre(img, self.pl, X, 1160, .85, 0, 1)
-        f = pas(self.tp - .6, self.tp + .3, t) * .3 if not self.zoom else .3 + .7 * pas(self.t0, self.tn + .1, t)
-        y = mix(-300, 720, f ** .8 if f < 1 else 1)
+        D.faisceau(img, 540, -40, 540, 1400, 60, 360, "FFE8C0", .40, t, 7)
+        halo(img, 540, 760, 520, "FFD890", .25)
+        for X, tq in ((230, self.tj), (850, self.tp)):                                              # deux plaques encadrées au mur
+            q = pas(tq - .5, tq - .1, t) if not self.zoom else 1
+            halo(img, X, 1180, 240, "FFE0A0", .35 * q)
+            poser_libre(img, self.pu, X, 1180, .8, 0, 1)
+            poser_libre(img, self.pl, X, 1180, .85, 0, .55 + .45 * q)
+        poser_libre(img, self.pl, 540, 1080, .62, 0, 1)
+        f = pas(self.t0, self.tp + .3, t) * .5 if not self.zoom else .5 + .5 * pas(self.t0 - .2, self.tn + .1, t)
+        y = mix(-300, 740, doux(f))
         self._ym = y
         poser_libre(img, self.ru, 540, y - 480, .8, .02 * math.sin(2 * t), 1, ay=0)
         poser_libre(img, self.me, 540, y, .8, .03 * math.sin(1.7 * t), 1)
         halo(img, 540, y, 260, "FFE8A0", .35 * pas(self.tn - .1, self.tn + .3, t))
-        c = pas(self.tn - .1, self.tn + .2, t)
-        for tx, x, ph, z, a in self.cf:
-            q = (ph + .25 * w * z) % 1
-            poser_libre(img, tx, x + 40 * math.sin(5 * q + a), -50 + 1500 * q, z, a + 3 * w * z, c * .95)
         if self.zoom:
             img = recadrer(img, 1.0 + .35 * doux(u), 540, 900)
         else:
@@ -1147,25 +1181,23 @@ class Medaille(Plan):
 
     def textes(self, img, t):
         """Les noms, gravés sur les plaques des pupitres, et « 2021 » sur la médaille (ils appartiennent à l'image)."""
-        y = getattr(self, "_ym", -400)
+        u = self.u(t)
+        z = 1.0 + (.35 * doux(u) if self.zoom else .05 * u)
+        Y.ecrire(img, "Prix Nobel 2021", 540, 900 + z * (1092 - 900), "titre", int(27 * z), "3A2410", 1, 0, .2, align=0)
         if self.zoom:
-            u = self.u(t)
-            z = 1.0 + .35 * doux(u)
-            Y.ecrire(img, "2021", 540, 900 + z * (y + 24 - 900), "titre", int(70 * z), "8A5A1A", 1, 0, .2, align=0)
             return
-        z = 1.0 + .05 * self.u(t)
-        Y.ecrire(img, "2021", 540, 900 + z * (y + 24 - 900), "titre", 70, "8A5A1A", 1, 0, .2, align=0)
         for X, (a, b), tq in (((230, ("David", "Julius"), self.tj), (850, ("Ardem", "Patapoutian"), self.tp)) if not self.zoom else ()):
             op = pas(tq - .4, tq - .1, t)
-            Y.ecrire(img, a, X, 1150, "titre", 34, "3A2410", op, 0, .2, align=0)
-            Y.ecrire(img, b, X, 1190, "titre", 34 if len(b) < 9 else 30, "3A2410", op, 0, .2, align=0)
+            z = 1.0 + .05 * u
+            Y.ecrire(img, a, 540 + z * (X - 540), 900 + z * (1170 - 900), "titre", 34, "3A2410", .55 + .45 * op, 0, .2, align=0)
+            Y.ecrire(img, b, 540 + z * (X - 540), 900 + z * (1210 - 900), "titre", 34 if len(b) < 9 else 30, "3A2410", .55 + .45 * op, 0, .2, align=0)
 
     def moments(self):
         return [self.tj, self.tp + .2, self.tn + .3]
 
 
 class Remise(Medaille):
-    """La médaille d'or de papier finit de descendre entre les deux pupitres et se pose sous les confettis ; la caméra s'approche (aucune personne dessinée)."""
+    """La médaille d'or de papier finit de descendre entre les deux plaques et s'immobilise dans la lumière, au-dessus d'une petite plaque « Prix Nobel 2021 » ; la caméra s'approche (illustration : ni la vraie médaille ni une cérémonie)."""
     debut, transition = "nobel:ont-0.35", ("fondu", .26)
 
     def preparer(self):
@@ -1178,7 +1210,7 @@ class Remise(Medaille):
 
 
 class Capteurs(Plan):
-    """La médaille, au centre ; autour d'elle tournent trois emblèmes de papier : un flocon et une flamme (la température), une plume (le toucher)."""
+    """La médaille, au centre ; autour d'elle tournent trois emblèmes de papier : un flocon et une flamme (la température), une plume (le toucher) ; dessous, écrit : « Prix Nobel 2021 » (médaille de papier illustrative)."""
     debut, transition = "nobel:pour-0.10", ("fondu", .30)
 
     def preparer(self):
@@ -1205,7 +1237,7 @@ class Capteurs(Plan):
         return img
 
     def textes(self, img, t):
-        Y.ecrire(img, "2021", 540, 824, "titre", 84, "8A5A1A", 1, 0, .2, align=0)
+        Y.ecrire(img, "Prix Nobel 2021", 540, 1130, "titre", 40, "FFE8B0", 1, 0, .5, align=0)
 
     def moments(self):
         return [self.t0 + .3, self.tt + .3, self.to + .3]
@@ -1240,7 +1272,7 @@ class Pretes(Plan):
                 self.sa.poser(img, 880, 560, w / max(self.t1 - self.t0, 1), t, .5)
             except TypeError:
                 pass
-        schema_(img, t, self.t0 + .2, self.t1)
+        schema_(img, t, self.t0 + .2, self.t1, txt=SYMB)
         eclat(img, .84, .34)
         return img
 
@@ -1350,7 +1382,7 @@ class Eau(PlanCuisine):
 
 
 class Banquise(Plan):
-    """Gros plan : il boit et frissonne ; dans sa bulle de pensée, il se voit sur la banquise avec un manchot ; dans le vrai verre, l'eau n'a pas changé et le thermomètre non plus (niveau illustratif)."""
+    """Gros plan : il a bu et ouvre de grands yeux ; dans sa bulle de pensée, il se voit sur la banquise avec un manchot ; dans le vrai verre, l'eau n'a pas changé et le thermomètre non plus (niveau illustratif)."""
     debut, transition = "astuce:et#2-0.10", ("encre", .45, dict(sens="centre", c="BFEAFF"))
 
     def preparer(self):
@@ -1367,8 +1399,7 @@ class Banquise(Plan):
         u, w = self.u(t), t - self.t0
         img = recadrer(self.bg, 1.06 + .06 * u, 540, 900)
         fr = pas(self.ts - .2, self.ts + .3, t)
-        tr = 4 * math.sin(46 * t) * fr
-        self.m.poser(img, 380 + tr, 1500, t, .95, ouvert=1.05, regard=(.6, -.7), sourcil=.3 + .7 * fr, bouche="grimace" if fr > .3 else "sourire", teinte=(mix(1, .88, fr), mix(1, .96, fr), mix(1, 1.12, fr)), clin=False)
+        self.m.poser(img, 380, 1500, t, .95, ouvert=1.05 + .15 * fr, regard=(.6, -.7), sourcil=.3 + .7 * fr, bouche="o" if fr > .3 else "sourire", clin=False)
         # le vrai verre, posé à droite, et le thermomètre, inchangés
         tv = self.ve
         poser_libre(img, tv, 820, 1480, .95, 0, 1, ay=.96)
@@ -1419,7 +1450,7 @@ def cle_rouge_():
 
 
 class Piment(PlanCuisine):
-    """Sur la planche, le soir : un piment rouge glisse vers nous, l'œil en coin ; de lui sort la capsaïcine, une bulle rouge braise qui fait la même grimace de filou que le menthol."""
+    """Sur la planche, le soir : un piment rouge glisse vers nous, l'œil en coin ; de lui sort la capsaïcine, une bulle rouge braise qui fait la même grimace de filou que le menthol ; le mot « la capsaïcine » s'écrit le temps que la voix le dise."""
     debut, transition = "piment:debut-0.12", ("glisse", .42, dict(sens=-1))
     nuance = "nuit"
 
@@ -1451,6 +1482,7 @@ class Piment(PlanCuisine):
 
     def textes(self, img, t):
         mot(img, t, self.tc - .05, self.t1 - .05, "la capsaïcine", 420, 560, 86, "FFE8E0", voile="2A0A06")
+        schema_(img, t, self.tc - .2, self.t1, y=700, txt="couleurs symboliques")
 
     def moments(self):
         return [self.t0 + .4, self.tc + .3, self.t1 - .1]
@@ -1485,7 +1517,7 @@ class PorteRouge(Plan):
         kx, ky = mix(mx - 60, sx, doux(k)), mix(my + 80, sy, doux(k))
         poser_libre(img, self.cl, kx, ky, .70, math.pi, 1, ax=.90, sx=max(c, .3))
         halo(img, X, Y0 - 300, 360, "FF5A2A", .45 * o)
-        schema_(img, t, self.t0 + .2, self.t1)
+        schema_(img, t, self.t0 + .2, self.t1, txt=SYMB)
         eclat(img, .84, .34)
         return img
 
@@ -1551,7 +1583,7 @@ def citron_():
 
 
 class Pomme(Plan):
-    """Gros plan sur la planche, au matin : une moitié de pomme fraîchement coupée brunit à vue d'œil (accéléré, illustratif)."""
+    """Gros plan sur la planche, au matin : une moitié de pomme fraîchement coupée brunit à vue d'œil (accéléré, illustratif) ; au-dessus, l'ardoise : « Prochain épisode »."""
     debut, transition = "outro:debut-0.12", ("fondu", .42)
 
     def preparer(self):
@@ -1586,7 +1618,7 @@ class Pomme(Plan):
 
 
 class Citron(PlanCuisine):
-    """Au matin, dans la cuisine : sur la planche, deux moitiés de pomme ; l'une a bruni (accéléré), l'autre reçoit quelques gouttes de citron et reste claire (illustratif). Clin d'œil du marmiton, et la cuisine se referme en iris."""
+    """Au matin, dans la cuisine : sur la planche, deux moitiés de pomme ; l'une a bruni (accéléré), l'autre reçoit quelques gouttes de citron et brunit beaucoup moins (illustratif : le citron freine, il n'empêche pas). L'ardoise : « La pomme et le citron ». Clin d'œil du marmiton, et la cuisine se referme en iris."""
     debut, transition = "outro:et-0.10", ("glisse", .40, dict(sens=1))
     nuance = "matin"
     ecrit = ((0.0, None, ["La pomme", "et le *citron*"], 88),)
@@ -1612,7 +1644,7 @@ class Citron(PlanCuisine):
         X, Y_, q = cam.point(270, 1206, 2.3)
         poser_libre(img, self.pl, X, Y_ + 60 * q, q, 0, 1)
         b = pas(self.tp, self.tp + 2.2, t)                                                           # la moitié de gauche brunit (accéléré)
-        for dx, br in ((-105, b), (105, .1 * b)):
+        for dx, br in ((-105, b), (105, .35 * b)):
             poser_libre(img, self.P[int(round(br / .85 * 7)) if br <= .85 else 7], X + dx * q, Y_ + 20 * q, .58 * q, .05 * (dx > 0), 1)
         c = pas(self.tc - .4, self.tc + .1, t) * (1 - pas(self.tc + 1.2, self.tc + 1.6, t))         # le citron vient presser quelques gouttes sur l'autre
         if c > .01:
@@ -1657,7 +1689,7 @@ def _chute_thermo(p):
 
 BANDE_SON = {
     "Croque": lambda p: [_lieu(p, "vent_creux", -24), _lieu(p, "mijote", -24), _b(p.t0 + .25, "buisson", -15, d=.5, pan=-.5), _b(p.tc, "croque", -3)],
-    "Givre": lambda p: [_b(p.t0 - .2, "passage", -12, v=1.1), _lieu(p, "vent_fort", -12, a=p.tf - .1, att=.2), _b(p.tf + .02, "glace_craque", -6), _lieu(p, "gel", -11, a=p.tf), _lieu(p, "hochet", -15, a=p.tf + .2, v=1.15),
+    "Givre": lambda p: [_b(p.t0 - .2, "passage", -12, v=1.1), _lieu(p, "vent_fort", -12, a=p.tf - .1, att=.2), _b(p.tf + .02, "glace_craque", -6), _lieu(p, "gel", -14, a=p.tf),
                         _b(p.th - .22, "tissu", -6, v=1.2), _b(p.th - .05, "pop", -12, v=.8)],
     "Thermo": lambda p: [_lieu(p, "vent_creux", -26), _b(p.tt + .18, "pose", -5, pan=.1), _b(p.tr + .05, "verre", -11, v=1.6, d=.3), _b(p.tr + .45, "verre", -11, v=1.7, d=.3), _b(p.tr + .7, "tic", -18, v=.9)],
     "QuiMent": lambda p: [_lieu(p, "horloge", -15), _b(p.t0 + .05, "flash", -12, v=.7), _b(p.t0 + .30, "flash", -14, v=.8), _b(p.tm - .25, "corde_air", -12, v=.8)],
@@ -1672,16 +1704,16 @@ BANDE_SON = {
     "Coupable": lambda p: [_lieu(p, "horloge", -20), _b(p.tc - .3, "flash", -10, v=.7), _b(p.tm - .45, "tissu", -6, v=1.1), _b(p.tm - .2, "pop", -8, v=.8), _b(p.tm + .25, "rire_mechant", -9, v=1.35, d=1.0)],
     "Cle": lambda p: [_b(p.t0 - .15, "passage", -9, v=.8), _lieu(p, "paille", -22), _b(p.tf, "corde_air", -14, v=1.1), _b(p.tk + .08, "claves", -6, v=1.0), _b(p.tk + .30, "tic", -8, v=.7)],
     "Ouvre": lambda p: [_b(p.to - .2, "porte", -6, v=.95), _b(p.tm + .1, "gloussement", -14, v=1.4, pan=.4)],
-    "Alarme": lambda p: [_lieu(p, "arc", -16, b=p.tc + .2, att=.05, rel=.1), _b(p.tc + .2, "ding", -7, v=.75, d=1.2), _b(p.tc + .22, "clochettes", -12), _b(p.tc + .35, "glace_craque", -8), _lieu(p, "hochet", -14, a=p.tc + .4, v=1.15)],
-    "Annee": lambda p: [_b(p.t0 - .25, "page2", -10)] + [_b(p.t0 + .1 + (p.ta - p.t0 - .1) * (k + .5) / 6, "page", -14, v=1.3 + .05 * k, d=.3) for k in range(6)] + [_b(p.ti + .1, "ding", -14, v=1.1)],
+    "Alarme": lambda p: [_lieu(p, "arc", -16, b=p.tc + .2, att=.05, rel=.1), _b(p.tc + .2, "ding", -7, v=.75, d=1.2), _b(p.tc + .22, "clochettes", -12), _b(p.tc + .45, "pop", -12, v=.9)],
+    "Annee": lambda p: [_b(p.t0 - .25, "page2", -10)] + [_b(p.t0 + .1 + (p.ta - p.t0 - .1) * (k + .5) / 6, "page", -14, v=1.3 + .05 * k, d=.3) for k in range(6)] + [_b(p.ti - .12, "goutte", -10), _b(p.ti + .1, "ding", -14, v=1.1)],
     "Labos": lambda p: [_lieu(p, "horloge", -19), _b(p.te - .3, "tic", -10, v=.8, pan=-.5), _b(p.te - .05, "tic", -10, v=.85, pan=.5), _b(p.tc - .3, "ding", -14, v=1.2, pan=-.5), _b(p.tc - .15, "ding", -14, v=1.2, pan=.5)],
-    "Medaille": lambda p: [_b(p.t0 - .1, "flash", -10, v=.8), _b(p.tj - .2, "tic", -14, v=.9, pan=-.5), _b(p.tp - .2, "tic", -14, v=.9, pan=.5), _lieu(p, "clochettes", -28)],
-    "Remise": lambda p: [_b(p.t0 + .1, "lame_air", -12, v=.8), _b(p.tn + .15, "gong", -14, v=1.2, d=1.2), _b(p.tn + .2, "hourra", -10, v=1.0)],
+    "Medaille": lambda p: [_b(p.tj - .4, "tic", -12, v=.9, pan=-.5), _b(p.tp - .4, "tic", -12, v=.9, pan=.5), _lieu(p, "clochettes", -28), _lieu(p, "horloge", -22)],
+    "Remise": lambda p: [_b(p.t0 + .1, "lame_air", -14, v=.8), _b(p.tn + .15, "ding", -10, v=.9, d=1.2), _lieu(p, "clochettes", -26)],
     "Capteurs": lambda p: [_b(p.tt, "glace_clac", -12), _b(p.tt + .2, "feu", -12, d=.8), _b(p.to, "plume", -8), _lieu(p, "clochettes", -26)],
     "Pretes": lambda p: [_b(p.t0 - .15, "passage", -9, v=.8), _lieu(p, "horloge", -14), _lieu(p, "grelots", -20, a=p.ta - .4, v=1.2)],
     "Bonbon": lambda p: [_lieu(p, "vent_creux", -26), _b(p.t0 + .1, "parchemin", -8, v=1.3), _b(p.tb - .2, "lame_air", -14, v=1.4), _b(p.tb + .55, "gloup", -5, v=1.1)],
     "Eau": lambda p: [_lieu(p, "fontaine", -11, a=p.tv - .3, b=p.tv + .3, att=.05, rel=.1), _b(p.tv + .3, "glacons_verre", -18, v=1.1), _b(p.tb + .1, "gloup", -6), _b(p.tb + .35, "gloup", -8, v=1.1)],
-    "Banquise": lambda p: [_lieu(p, "vent_fort", -17, a=p.ts - .1), _b(p.ts - .1, "glace_craque", -9), _lieu(p, "hochet", -15, a=p.ts + .1, v=1.15), _b(p.tf + .1, "couic", -14, pan=.3, d=.5)],
+    "Banquise": lambda p: [_lieu(p, "vent_fort", -19, a=p.ts - .1), _b(p.ts - .1, "pop", -12, v=.9), _b(p.tf + .1, "couic", -14, pan=.3, d=.5)],
     "Piment": lambda p: [_lieu(p, "vent_creux", -26), _b(p.t0 + .1, "passage", -10, v=1.1), _b(p.t0 + .65, "pose", -8), _b(p.tc, "pop", -6, v=.8), _b(p.tc + .35, "rire_mechant", -10, v=1.15, d=1.0)],
     "PorteRouge": lambda p: [_b(p.t0 - .15, "passage", -9, v=.8), _b(p.to + .45, "claves", -7, v=.9), _b(p.tb - .3, "porte", -6, v=.9), _lieu(p, "feu", -9, a=p.tb - .1, att=.2)],
     "Feu": lambda p: [_lieu(p, "feu", -7, a=p.t0 + .3, att=.3), _lieu(p, "cocotte", -14, a=p.tf - .3, att=.3), _b(p.tf + .1, "pschitt", -8)],
