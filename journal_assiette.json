@@ -80,7 +80,8 @@
     "https://news.wisc.edu/curiosities-why-do-apple-slices-turn-brown"
    ],
    "prochain": "Pourquoi une pomme coupée brunit, et comment le citron freine ce brunissement (épisode 4, technique de cuisine ; sources lues : Scientific American, L. McLandsborough (« polyphenol oxidase (PPO) enzymes in the chloroplasts rapidly oxidize phenolic compounds » ; « the lower pH that they bring about causes PPO to become less active. ») ; University of Wisconsin–Madison, 20/10/2008 (« As soon as you break the apple cells, you expose (the enzyme) to polyphenols and oxygen »))",
-   "statut": "fabriqué"
+   "statut": "hébergé",
+   "video": "https://raw.githubusercontent.com/tanacos/vrai-ou-faux/c024a66bf774a76fc0d102f8d3ac396f93afcc79/assiette_03_menthe-froid.mp4"
   }
  ]
 }
