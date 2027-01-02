@@ -717,7 +717,7 @@ def grand_thermo_():
 
 
 class Seuil(Plan):
-    """Une porte et un grand thermomètre : le liquide descend ; quand il passe la bande « 25 à 26 °C » (seuil, selon les sources), le battant s'ouvre et de petites perles dorées (des ions) entrent dans le nerf ; autour, l'air froid tombe en flocons (schéma)."""
+    """Une porte et un grand thermomètre : le liquide descend ; quand il passe la bande « 25 à 26 °C » (seuil, selon les sources), le battant s'ouvre et de petites perles dorées (des ions) entrent dans le nerf ; autour, des volutes bleu glacier figurent l'air plus frais ; sous la bande, « (mesuré en laboratoire) » (schéma)."""
     pres = 0
     debut, transition = "indice2:sous-0.35", ("fondu", .30)
 
@@ -737,7 +737,7 @@ class Seuil(Plan):
         f = pas(self.td - .3, self.ts + .5, t)
         v = mix(34, 22, doux(f))                                                                     # de « tiède » à un peu moins de 25 : illustratif, sauf la bande
         ouv = pas(25.6, 24.6, v)
-        X, Y0 = 300, 1440
+        X, Y0 = 280, 1440
         poser_porte(img, X, Y0, ouv, 1.30, lueur=GLACE)
         if ouv > .01:                                                                                 # des perles dorées (les ions) passent la porte
             perles_ions(img, X, Y0, t, ouv)
@@ -751,9 +751,9 @@ class Seuil(Plan):
         schema_(img, t, self.t0 + .2, self.t1)
         if not self.pres:
             Y.ecrire(img, "25 à 26 °C", 745, self._yb + 14, "titre", 46, "FFFFFF", pas(self.t0 + .1, self.t0 + .5, t), 0, .6, align=1)
-            for fl, px, py, z, ph in self.fl[26:40]:                                                  # l'air froid, tout autour
-                q = (t * .12 * z + py) % 1
-                poser_libre(img, fl, (px * W + 30 * math.sin(t + ph)) % W, -40 + 2000 * q, .4 * z, ph + t, .55 * ouv)
+            Y.ecrire(img, "(mesuré en laboratoire)", 750, self._yb + 56, "moyen", 24, "FFFFFF", .9 * pas(self.t0 + .1, self.t0 + .5, t), 0, .6, align=1)
+            for k in range(3):                                                                        # l'air frais, en volutes bleu glacier
+                C.vapeur(img, 200 + 340 * k, 900, 420, 900, t + 2 * k, .35 * ouv, 3, 31 + k, "BFE8FF", 50, .7)
             img = camera_(img, self.u(t), t, 1.0, 1.10, 540, 1100, 40)
         if self.pres:
             img = recadrer(img, 1.5 - .15 * u + .03 * math.sin(2 * t), 880, 1000 - 80 * u, 640 + 30 * math.sin(1.3 * t), 960)
@@ -768,6 +768,7 @@ class Seuil(Plan):
         op = pas(self.t0 + .1, self.t0 + .5, t)
         if op > .01:
             Y.ecrire(img, "25 à 26 °C", 745, getattr(self, "_yb", 900) + 14, "titre", 46, "FFFFFF", op, 0, .6, align=1)
+            Y.ecrire(img, "(mesuré en laboratoire)", 750, getattr(self, "_yb", 900) + 56, "moyen", 24, "FFFFFF", op, 0, .6, align=1)
 
     def moments(self):
         return [self.t0 + .3, self.ts + .1, self.ts + .6, self.tsel]
@@ -953,7 +954,7 @@ class Ouvre(Plan):
         img = self.fd.copy()
         N.poser(img, self.mb, [[1.3, 0, -300], [0, 1.3, 1380 - 195]], 1)
         o = pas(self.to - .2, self.to + .3, t)
-        X, Y0 = 300, 1440
+        X, Y0 = 280, 1440
         poser_porte(img, X, Y0, o, 1.30, lueur=GLACE)
         if o > .01:
             perles_ions(img, X, Y0, t, o)
@@ -970,6 +971,7 @@ class Ouvre(Plan):
         halo(img, 880, yv(33), 120, "FF8A5A", .5 * g)
         schema_(img, t, self.t0 + .1, self.t1, txt=SYMB)
         Y.ecrire(img, "25 à 26 °C", 745, self._yb + 14, "titre", 46, "FFFFFF", 1, 0, .6, align=1)
+        Y.ecrire(img, "(mesuré en laboratoire)", 750, self._yb + 56, "moyen", 24, "FFFFFF", .9, 0, .6, align=1)
         img = camera_(img, self.u(t), t, 1.0, 1.10, 360, 1150, 40)
         eclat(img, .84, .34)
         return img
@@ -1062,7 +1064,7 @@ def poser_neurone(img, x, y, ech, allume, op=1.0):
 
 
 class Annee(Plan):
-    """Vue dans l'oculaire d'un microscope : une cellule, grise ; une goutte de menthol (verte, couleur symbolique) tombe, et la cellule s'allume d'or : elle réagit au menthol (schéma simplifié de l'essai ; le canal lui-même ne se voit pas au microscope). Au-dessus, les feuilles d'un calendrier tournent (1996, 1997…) jusqu'à « 2002 »."""
+    """Vue dans l'oculaire d'un microscope : une cellule, grise ; une goutte de menthol (verte, couleur symbolique) tombe, et la cellule s'allume d'or : elle réagit au menthol (schéma simplifié de l'essai ; le canal lui-même ne se voit pas au microscope). Au-dessus, les feuilles d'un calendrier tournent (2000, 2001) jusqu'à « 2002 »."""
     debut, transition = "nobel:debut-0.12", ("page", .50)
 
     def preparer(self):
@@ -1077,13 +1079,13 @@ class Annee(Plan):
         halo(img, 540, 1180, 700, "8AB0E0", .30)
         # le calendrier, en haut, dont les feuilles tournent
         g = pas(self.t0 + .1, self.ta, t)
-        n = int(g * 6)
+        n = int(g * 2.999)
         for k in range(2):
             poser_libre(img, self.cal, 540, 420, .8, 0, 1)
-        ph = (g * 6) % 1 if g < 1 else 0
+        ph = (g * 3) % 1 if g < 1 else 0
         if g < 1:
             poser_libre(img, self.cal, 540, 420 - 100 * ph, .8, 0, 1, sx=1) if False else poser_libre(img, self.cal, 540, 420 - 208 * .8 * (1 - math.cos(math.pi * ph)) / 2, .8, 0, 1 - ph)
-        self._an = 1996 + n if g < 1 else 2002
+        self._an = 2000 + n if g < 1 else 2002
         # l'oculaire
         yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32) * 4
         r = np.hypot(xx - 540, yy - 1180)
@@ -1268,7 +1270,7 @@ class Remise(Medaille):
 
 
 class Capteurs(Plan):
-    """La médaille, au centre ; autour d'elle tournent trois emblèmes de papier : un flocon et une flamme (la température), une plume (le toucher) ; dessous, écrit : « Prix Nobel 2021 » (médaille de papier illustrative)."""
+    """La médaille, au centre ; autour d'elle tournent trois emblèmes de papier : un flocon et une flamme (la température), une plume (le toucher) ; dessous, écrit : « Prix Nobel 2021, physiologie ou médecine » (médaille de papier illustrative)."""
     debut, transition = "nobel:pour-0.10", ("fondu", .30)
 
     def preparer(self):
@@ -1299,14 +1301,16 @@ class Capteurs(Plan):
             halo(img, x, y, 120, (GLACE, BRAISE, "FFFFFF")[i], .35 * q)
             poser_libre(img, tx, x, y, e * ressort(q, 1.2, 5) + .01 if q < 1 else e, .3 * math.sin(2 * t + i), q)
         poussieres_(9).poser(img, Camera(), t, 1.0)
-        Y.ecrire(img, "Prix Nobel 2021", 540, 1130, "titre", 40, "FFE8B0", 1, 0, .5, align=0)
+        Y.ecrire(img, "Prix Nobel 2021", 540, 1120, "titre", 40, "FFE8B0", 1, 0, .5, align=0)
+        Y.ecrire(img, "physiologie ou médecine", 540, 1170, "moyen", 32, "FFE8B0", .95, 0, .5, align=0)
         img = camera_(img, u, t, 1.0, 1.08, 540, 900, 30)
         eclat(img, .84, .34)
         return img
 
     def textes(self, img, t):
         if Y.A_SEC[0]:
-            Y.ecrire(img, "Prix Nobel 2021", 540, 1130, "titre", 40, "FFE8B0", 1, 0, .5, align=0)
+            Y.ecrire(img, "Prix Nobel 2021", 540, 1120, "titre", 40, "FFE8B0", 1, 0, .5, align=0)
+            Y.ecrire(img, "physiologie ou médecine", 540, 1170, "moyen", 32, "FFE8B0", .95, 0, .5, align=0)
 
     def moments(self):
         return [self.t0 + .3, self.tt + .3, self.to + .3]
@@ -1337,6 +1341,9 @@ class Pretes(Plan):
             poser_libre(img, self.cl, X, 880, .5, sw, 1, ay=.1)
             halo(img, X, 960, 90, OR_, .4 * a)
         schema_(img, t, self.t0 + .2, self.t1, txt=SYMB)
+        halo(img, 540, 1100, 700, "8FD8FF", .18)
+        poussieres_(15, (1, .9, .7)).poser(img, Camera(), t, 1.0)
+        img = camera_(img, self.u(t), t, 1.0, 1.12, 540, 1200, 40)
         eclat(img, .84, .34)
         return img
 
@@ -1438,6 +1445,7 @@ class Eau(PlanCuisine):
         gx, gy = mix(x - 120 * k, mx + 40 * k, b), mix(y + 250 * k, my + 190 * k, b)
         tv = self.vv if v < .5 else self.vp
         self.ma.bras(img, x + 150 * k, y + 110 * k, gx + 60 * k, gy - 80 * k, .96 * k, sens=-1, objet=lambda im: poser_libre(im, tv, gx, gy, mix(.8, .6, b) * k, -.35 * b, 1, ay=.96))
+        img = camera_(img, self.u(t), t, 1.0, 1.08, 540, 1000, 30)
         eclat(img, .87, .30)
         return img
 
@@ -1780,7 +1788,7 @@ BANDE_SON = {
     "Cle": lambda p: [_b(p.t0 - .15, "passage", -9, v=.8), _lieu(p, "paille", -22), _b(p.tf, "corde_air", -14, v=1.1), _b(p.tk + .08, "claves", -6, v=1.0), _b(p.tk + .30, "tic", -8, v=.7)],
     "Ouvre": lambda p: [_b(p.to - .2, "porte", -6, v=.95), _b(p.tm + .1, "gloussement", -14, v=1.4, pan=.4)],
     "Alarme": lambda p: [_lieu(p, "arc", -16, b=p.tc + .2, att=.05, rel=.1), _b(p.tc + .2, "ding", -7, v=.75, d=1.2), _b(p.tc + .22, "clochettes", -12), _b(p.tc + .45, "pop", -12, v=.9)],
-    "Annee": lambda p: [_b(p.t0 - .25, "page2", -10)] + [_b(p.t0 + .1 + (p.ta - p.t0 - .1) * (k + .5) / 6, "page", -14, v=1.3 + .05 * k, d=.3) for k in range(6)] + [_b(p.ti - .12, "goutte", -10), _b(p.ti + .1, "ding", -14, v=1.1)],
+    "Annee": lambda p: [_b(p.t0 - .25, "page2", -10)] + [_b(p.t0 + .1 + (p.ta - p.t0 - .1) * (k + .5) / 3, "page", -14, v=1.3 + .05 * k, d=.3) for k in range(3)] + [_b(p.ti - .12, "goutte", -10), _b(p.ti + .1, "ding", -14, v=1.1)],
     "Labos": lambda p: [_lieu(p, "horloge", -19), _b(p.te - .3, "tic", -10, v=.8, pan=-.5), _b(p.te - .05, "tic", -10, v=.85, pan=.5), _b(p.tc - .3, "ding", -14, v=1.2, pan=-.5), _b(p.tc - .15, "ding", -14, v=1.2, pan=.5)],
     "Medaille": lambda p: [_b(p.tj - .4, "tic", -12, v=.9, pan=-.5), _b(p.tp - .4, "tic", -12, v=.9, pan=.5), _lieu(p, "clochettes", -28), _lieu(p, "horloge", -22)],
     "Remise": lambda p: [_b(p.t0 + .1, "lame_air", -14, v=.8), _b(p.tn + .15, "ding", -10, v=.9, d=1.2), _lieu(p, "clochettes", -26)],
