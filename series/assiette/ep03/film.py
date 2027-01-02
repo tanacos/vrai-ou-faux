@@ -79,6 +79,16 @@ def _pupille():
     return piece(30, 30, lambda d: d.rond(15, 15, 6.5).plein(), "1C1428", **SEC)
 
 
+def camera_(img, u, t, z0=1.0, z1=1.12, cx=540, cy=900, dx=40):
+    """Mouvement de caméra lent (approche et léger balancement) pour qu'aucun plan ne soit figé."""
+    return recadrer(img, mix(max(z0, 1.07), max(z1, 1.09), doux(u)), cx, cy, cx + dx * math.sin(.9 * t), cy + 14 * math.sin(.7 * t))
+
+
+@functools.lru_cache(maxsize=4)
+def poussieres_(graine=3, c=(1, .9, .7)):
+    return Poussieres(160, graine, c, 2.6, 0, H, (8, -12))
+
+
 def schema_(img, t, a, b, y=300, txt="schéma simplifié"):
     """Mention « schéma simplifié » (ou « couleurs symboliques »), en haut à gauche (les sujets occupent le bas)."""
     op = pas(a, a + .3, t) * (1 - pas(b - .3, b, t)) * .80
@@ -127,7 +137,7 @@ def _festons():
     a = np.arctan2(yy - H / 2, xx - W / 2)
     rx, ry = W / 2 - 70, H / 2 - 90
     r = np.hypot((xx - W / 2) / rx, (yy - H / 2) / ry)
-    f = 1 + .035 * np.abs(np.sin(a * 11))
+    f = .90 + .05 * np.abs(np.sin(a * 9))
     return cv2.resize(np.clip((r - f) * 30, 0, 1), (W, H))
 
 
@@ -136,8 +146,10 @@ def reve(img, f, t):
     if f <= .01:
         return
     m = _festons()
-    N.voile(img, (m * min(f * 1.5, 1)).astype(np.float32), col("DCF2FF"), .80)
     givrer(img, f * .9)
+    N.voile(img, (m * min(f * 1.5, 1)).astype(np.float32), col("F4FBFF"), .88)
+    for i, (x, y, r_) in enumerate(((880, 1560, 22), (930, 1490, 34))):                             # petites bulles de pensée qui y mènent
+        poser_libre(img, piece(120, 120, lambda d: d.rond(60, 60, r_).plein(), "FFFFFF", "DCE8F8", ombre=(0, 6, 8, .3)), x, y, min(f * 2, 1))
 
 
 def givrer(img, f):
@@ -308,6 +320,7 @@ class Thermo(Plan):
         hx, hy = mix(560, 640 - 20 * choc, g), mix(y - 650, 1000, g)
         self.m.bras(img, 790, 990, hx, hy, .80, sens=-1)
         halo(img, 560, 1000, 220, "FFB09A", .25 * pas(self.tr - .1, self.tr + .2, t))
+        img = camera_(img, self.u(t), t, 1.0, 1.10, 560, 1100, 40)
         eclat(img, .87, .30)
         return img
 
@@ -430,6 +443,7 @@ class Tribunal(Plan):
             poser_libre(img, _pupille(), 830 + 12 * b + q * 30 - 10, 1232, 1.0, 0, 1)
         poser_libre(img, self.bar, 830, 1660, 1.0, 0, 1)
         self.po.poser(img, Camera(), t, .8)
+        img = camera_(img, self.u(t), t, 1.0, 1.08, 540, 1000, 30)
         eclat(img, .86, .30)
         return img
 
@@ -724,14 +738,21 @@ class Seuil(Plan):
         self._yb = (y25 + y26) / 2
         halo(img, X, Y0 - 300, 340, GLACE, .25 * ouv)
         schema_(img, t, self.t0 + .2, self.t1)
+        if not self.pres:
+            Y.ecrire(img, "25 à 26 °C", 745, self._yb + 14, "titre", 46, "FFFFFF", pas(self.t0 + .1, self.t0 + .5, t), 0, .6, align=1)
+            for fl, px, py, z, ph in self.fl[26:40]:                                                  # l'air froid, tout autour
+                q = (t * .12 * z + py) % 1
+                poser_libre(img, fl, (px * W + 30 * math.sin(t + ph)) % W, -40 + 2000 * q, .4 * z, ph + t, .55 * ouv)
+            img = camera_(img, self.u(t), t, 1.0, 1.10, 540, 1100, 40)
         if self.pres:
-            img = recadrer(img, 1.5 - .1 * u, 880, 1000, 640, 960)
+            img = recadrer(img, 1.5 - .15 * u + .03 * math.sin(2 * t), 880, 1000 - 80 * u, 640 + 30 * math.sin(1.3 * t), 960)
+            poussieres_(13, (1, .85, .7)).poser(img, Camera(), t, 1.0)
         eclat(img, .86, .30)
         return img
 
     def textes(self, img, t):
         """La graduation du seuil appartient au thermomètre : écrite à sa gauche, elle suit l'image."""
-        if self.pres:
+        if self.pres or not Y.A_SEC[0]:
             return
         op = pas(self.t0 + .1, self.t0 + .5, t)
         if op > .01:
@@ -809,6 +830,7 @@ class Message(Plan):
                 j2 = min(int(f2 * n), n - 1)
                 q2 = f2 * n - j2
                 halo(img, mix(self.P[j2][0], self.P[j2 + 1][0], q2), mix(self.P[j2][1], self.P[j2 + 1][1], q2) - cam_y, 60 - 8 * k, OR_, .5 - .08 * k)
+        img = camera_(img, self.u(t), t, 1.0, 1.12, 600, 800, 40)
         eclat(img, .84, .34)
         return img
 
@@ -859,6 +881,7 @@ class Coupable(Plan):
             poser_libre(img, self.cl, X + 120, y + 40, .45, -.5, o)                                   # la clé, cachée dans son dos
             self.me.poser(img, X, y, t, .95 * min(o * 1.3, 1) + .01, .05 * math.sin(2 * t), regard=(-.8, -.2), op=min(o * 2, 1))
         poser_libre(img, self.bar, 830, 1660, 1.0, 0, 1)
+        img = camera_(img, self.u(t), t, 1.0, 1.08, 700, 1100, 40)
         eclat(img, .84, .34)
         return img
 
@@ -905,6 +928,7 @@ class Cle(Plan):
 
 class Ouvre(Plan):
     """La porte bleue s'ouvre grand, mais aucun flocon n'entre : à côté, le thermomètre reste au chaud, au-dessus de la bande du seuil (niveau illustratif ; schéma)."""
+    pres = 0
     debut, transition = "revelation:louvre-0.10", ("fondu", .30)
 
     def preparer(self):
@@ -932,6 +956,8 @@ class Ouvre(Plan):
         g = pas(self.tm - .2, self.tm + .3, t)
         halo(img, 880, yv(33), 120, "FF8A5A", .5 * g)
         schema_(img, t, self.t0 + .1, self.t1, txt=SYMB)
+        Y.ecrire(img, "25 à 26 °C", 745, self._yb + 14, "titre", 46, "FFFFFF", 1, 0, .6, align=1)
+        img = camera_(img, self.u(t), t, 1.0, 1.10, 360, 1150, 40)
         eclat(img, .84, .34)
         return img
 
@@ -955,6 +981,7 @@ class Alarme(Plan):
     def image(self, t):
         u, w = self.u(t), t - self.t0
         img = fond([(0, "0A0E24"), (.5, "1E2A50"), (1, "2A3A60")]).astype(np.float32)
+        poussieres_(11, (.8, .85, 1)).poser(img, Camera(), t, 1.0)
         tc = self.tc + .2
         poser_libre(img, self.ce, 540, 420, .62, 0, 1)
         sw = math.sin(18 * (t - tc)) * math.exp(-2.5 * max(t - tc, 0)) * (t > tc)
@@ -971,6 +998,7 @@ class Alarme(Plan):
                 poser_libre(img, piece(120, 120, lambda d: d.rond(60, 60, r_).plein(), "FFFFFF", "DCE8F8", ombre=(0, 6, 8, .3)), x, y, pas(i * .2, i * .2 + .3, fr))
             poser_libre(img, piece(300, 240, lambda d: d.courbe([(150 + 130 * math.cos(a) * (1 + .08 * math.sin(7 * a)), 120 + 100 * math.sin(a) * (1 + .08 * math.sin(7 * a))) for a in np.linspace(0, TAU, 30)[:-1]], True, .8).plein(), "FFFFFF", "DCE8F8", ombre=(0, 8, 10, .35)), 870, 960, fr, 0, 1)
             poser_libre(img, self.fl, 870, 960, .45 * fr + .01, .5 * t, fr)
+        img = camera_(img, u, t, 1.0, 1.14, 540, 1000, 40)
         eclat(img, .84, .34)
         return img
 
@@ -989,7 +1017,7 @@ def labo_(teinte):
     cal = piece(240, 300, lambda d: d.ligne([(20, 20), (220, 20), (220, 280), (20, 280)], True).plein(), "FFFBF0", "D8D0C0", bord=("FFFFFF", .8, 3), ombre=(0, 8, 10, .5))
     cal = sur(cal, piece(240, 300, lambda d: d.ligne([(20, 20), (220, 20), (220, 80), (20, 80)], True).plein(), "E8503E", "A02020", **SEC))
     cal = sur(cal, piece(240, 300, lambda d: [d.rond(50 + 35 * (i % 5), 120 + 34 * (i // 5), 6).plein() for i in range(20)], "8A94A8", **SEC))
-    t[560:860, 150:390] = sur(t[560:860, 150:390], cal)
+    t[330:630, 150:390] = sur(t[330:630, 150:390], cal)
     return fd, t
 
 
@@ -1032,7 +1060,8 @@ class Annee(Plan):
 
     def image(self, t):
         u, w = self.u(t), t - self.t0
-        img = fond([(0, "14101E"), (1, "08060C")]).astype(np.float32)
+        img = fond([(0, "3A4A66"), (.6, "26324A"), (1, "141A2A")]).astype(np.float32)
+        halo(img, 540, 1180, 700, "8AB0E0", .30)
         # le calendrier, en haut, dont les feuilles tournent
         g = pas(self.t0 + .1, self.ta, t)
         n = int(g * 6)
@@ -1054,18 +1083,25 @@ class Annee(Plan):
         gt = pas(self.ti - .7, self.ti - .1, t)
         if gt < 1:
             poser_libre(lum, goutte(), 540, mix(800, 1150, gt), .9, 0, 1, teinte=(.6, 1.0, .7))
-        poser_neurone(lum, 540, 1180, .95, a)
+        poser_neurone(lum, 540, 1180, .95 * (1 + .03 * math.sin(3 * t)), a * (.85 + .15 * math.sin(7 * t)))
+        for k in range(10):                                                                           # des particules flottent dans le champ
+            q = (w * .25 + k * .1) % 1
+            halo(lum, 540 + 330 * math.cos(k * 2.1 + .6 * w), 1180 + 330 * math.sin(k * 1.7 + .5 * w), 18, "E8F4FF", .5)
         img = img * (1 - cercle) + lum * cercle
         d = Dessin(W, H)
         d.rond(540, 1180, 400).trait(26)
         N.poser(img, decoupe(d.alpha(), "3A3E4A", "1A1C24", bord=("8A8E9A", .6, 4), ombre=(0, 8, 12, .5), relief=.35), [[1, 0, 0], [0, 1, 0]], 1)
+        poussieres_(5, (.8, .9, 1)).poser(img, Camera(), t, .8)
         schema_(img, t, self.t0 + .2, self.t1, y=1660)
+        Y.ecrire(img, str(self._an), 540, 470, "titre", 96, "3A2A24", 1, 0, .2, align=0)
+        img = camera_(img, u, t, 1.0, 1.10, 540, 900, 30)
         eclat(img, .84, .34)
         return img
 
     def textes(self, img, t):
         """L'année écrite sur la feuille du calendrier (elle appartient à l'image)."""
-        Y.ecrire(img, str(getattr(self, "_an", 2002)), 540, 470, "titre", 96, "3A2A24", 1, 0, .2, align=0)
+        if Y.A_SEC[0]:
+            Y.ecrire(img, str(getattr(self, "_an", 2002)), 540, 470, "titre", 96, "3A2A24", 1, 0, .2, align=0)
 
     def moments(self):
         return [self.t0 + .3, self.ti + .3, self.ta + .2]
@@ -1108,14 +1144,19 @@ class Labos(Plan):
                 poser_libre(img, decoupe(d.alpha(), "1A2A48", "0E1830", bord=("FFFFFF", .9, 5), ombre=(0, 6, 9, .5), relief=.2), bx, by, p, 0, 1)
                 poser_neurone(img, bx, by, .30 * p + .01, pas(.5, 1, p), p)
         poser_libre(img, self.mur, 540, 960, 1.0, 0, 1)
+        for k in range(2):
+            Y.ecrire(img, "2002", 540 * k + 270, 575, "titre", 64, "3A2A24", 1, 0, .2, align=0)
+        img = camera_(img, self.u(t), t, 1.0, 1.10, 540, 1000, 30)
         eclat(img, .84, .30)
         return img
 
     def textes(self, img, t):
         """« 2002 », écrit sur les deux calendriers (dessiné avec eux)."""
-        g = pas(self.ti - .25, self.ti + .15, t)
+        if not Y.A_SEC[0]:
+            return
+        g = 1
         for k in range(2):
-            Y.ecrire(img, "2002", 540 * k + 270, 805, "titre", 64, "3A2A24", g, 0, .2, align=0)
+            Y.ecrire(img, "2002", 540 * k + 270, 575, "titre", 64, "3A2A24", g, 0, .2, align=0)
 
     def moments(self):
         return [self.ti + .1, self.te + .3, self.tc + .3]
@@ -1146,7 +1187,7 @@ class Medaille(Plan):
         self.fd = tribunal_()[0][..., :3].astype(np.float32) / 255 if tribunal_()[0].dtype == np.uint8 else tribunal_()[0].copy()
         self.fd = self.fd * np.float32((.55, .5, .55))
         self.me, self.ru = medaille_()
-        self.pu = piece(480, 300, lambda d: d.ligne([(20, 20), (460, 20), (460, 280), (20, 280)], True).plein(), "8A5230", "4A2614", bord=("E8B47A", .8, 5), ombre=(0, 14, 20, .55), relief=.35)
+        self.pu = piece(440, 280, lambda d: d.ligne([(20, 20), (460, 20), (460, 280), (20, 280)], True).plein(), "8A5230", "4A2614", bord=("E8B47A", .8, 5), ombre=(0, 14, 20, .55), relief=.35)
         self.pl = piece(380, 120, lambda d: d.ligne([(10, 10), (370, 10), (370, 110), (10, 110)], True).plein(), "F4D28A", "9A6A2A", bord=("FFF6D0", .9, 4), ombre=(0, 6, 9, .5), relief=.35)
         r = np.random.default_rng(6)
         self.cf = [(piece(40, 24, lambda d: d.ligne([(2, 2), (38, 2), (38, 22), (2, 22)], True).plein(), c, melange(c, "000000", .3), ombre=(0, 2, 3, .3)), float(r.uniform(0, W)), float(r.uniform(0, 1)), float(r.uniform(.6, 1.3)), float(r.uniform(0, TAU)))
@@ -1155,22 +1196,25 @@ class Medaille(Plan):
     def image(self, t):
         u, w = self.u(t), t - self.t0
         img = self.fd.copy()
-        D.faisceau(img, 540, -40, 540, 1400, 60, 360, "FFE8C0", .40, t, 7)
+        D.faisceau(img, 540, -40, 540, 1500, 60, 360, "FFE8C0", .40, t, 7)
+        bx = 540 + 380 * math.sin(1.4 * t)                                                           # un projecteur qui balaie le mur
+        D.faisceau(img, bx, -40, bx + 120 * math.sin(1.4 * t), 1600, 40, 260, "FFF0D0", .28, t, 8)
         halo(img, 540, 760, 520, "FFD890", .25)
-        for X, tq in ((230, self.tj), (850, self.tp)):                                              # deux plaques encadrées au mur
+        for X, tq in ((270, self.tj), (810, self.tp)):                                              # deux plaques encadrées au mur
             q = pas(tq - .5, tq - .1, t) if not self.zoom else 1
-            halo(img, X, 1180, 240, "FFE0A0", .35 * q)
-            poser_libre(img, self.pu, X, 1180, .8, 0, 1)
-            poser_libre(img, self.pl, X, 1180, .85, 0, .55 + .45 * q)
-        poser_libre(img, self.pl, 540, 1080, .62, 0, 1)
+            halo(img, X, 700, 240, "FFE0A0", .35 * q)
+            poser_libre(img, self.pu, X, 700, .8, 0, 1)
+            poser_libre(img, self.pl, X, 700, .85, 0, .55 + .45 * q)
+        poser_libre(img, self.pl, 540, 1200, .62, 0, 1)
         f = pas(self.t0, self.tp + .3, t) * .5 if not self.zoom else .5 + .5 * pas(self.t0 - .2, self.tn + .1, t)
-        y = mix(-300, 740, doux(f))
+        y = mix(-200, 940, doux(f))
         self._ym = y
         poser_libre(img, self.ru, 540, y - 480, .8, .02 * math.sin(2 * t), 1, ay=0)
-        poser_libre(img, self.me, 540, y, .8, .03 * math.sin(1.7 * t), 1)
+        poser_libre(img, self.me, 540, y, .8, .08 * math.sin(2.2 * t), 1, sx=.75 + .25 * abs(math.cos(1.6 * t)))
+        poussieres_(7).poser(img, Camera(), t, 1.0)
         halo(img, 540, y, 260, "FFE8A0", .35 * pas(self.tn - .1, self.tn + .3, t))
         if self.zoom:
-            img = recadrer(img, 1.0 + .35 * doux(u), 540, 900)
+            img = recadrer(img, 1.0 + .25 * doux(u), 540, 1100)
         else:
             img = recadrer(img, 1.0 + .05 * u, 540, 900)
         eclat(img, .84, .34)
@@ -1182,15 +1226,16 @@ class Medaille(Plan):
     def textes(self, img, t):
         """Les noms, gravés sur les plaques des pupitres, et « 2021 » sur la médaille (ils appartiennent à l'image)."""
         u = self.u(t)
-        z = 1.0 + (.35 * doux(u) if self.zoom else .05 * u)
-        Y.ecrire(img, "Prix Nobel 2021", 540, 900 + z * (1092 - 900), "titre", int(27 * z), "3A2410", 1, 0, .2, align=0)
+        z = 1.0 + (.25 * doux(u) if self.zoom else .05 * u)
+        c = 1100 if self.zoom else 900
+        Y.ecrire(img, "Prix Nobel 2021", 540, c + z * (1212 - c), "titre", int(27 * z), "3A2410", 1, 0, .2, align=0)
         if self.zoom:
             return
-        for X, (a, b), tq in (((230, ("David", "Julius"), self.tj), (850, ("Ardem", "Patapoutian"), self.tp)) if not self.zoom else ()):
+        for X, (a, b), tq in (((270, ("David", "Julius"), self.tj), (810, ("Ardem", "Patapoutian"), self.tp)) if not self.zoom else ()):
             op = pas(tq - .4, tq - .1, t)
             z = 1.0 + .05 * u
-            Y.ecrire(img, a, 540 + z * (X - 540), 900 + z * (1170 - 900), "titre", 34, "3A2410", .55 + .45 * op, 0, .2, align=0)
-            Y.ecrire(img, b, 540 + z * (X - 540), 900 + z * (1210 - 900), "titre", 34 if len(b) < 9 else 30, "3A2410", .55 + .45 * op, 0, .2, align=0)
+            Y.ecrire(img, a, 540 + z * (X - 540), 900 + z * (690 - 900), "titre", 34, "3A2410", .55 + .45 * op, 0, .2, align=0)
+            Y.ecrire(img, b, 540 + z * (X - 540), 900 + z * (730 - 900), "titre", 34 if len(b) < 9 else 30, "3A2410", .55 + .45 * op, 0, .2, align=0)
 
     def moments(self):
         return [self.tj, self.tp + .2, self.tn + .3]
@@ -1218,7 +1263,9 @@ class Capteurs(Plan):
         self.tt, self.to = v("nobel:température"), v("nobel:toucher")
         self.me, _ = medaille_()
         self.fl = C.flocon(110, 1, "FFFFFF", GLACE)
-        self.fe = piece(140, 170, lambda d: d.courbe([(70, 8), (110, 70), (112, 120), (70, 162), (28, 120), (32, 70)], True, .8).plein(), "FFE08A", "FF5A2A", bord=("FFFFFF", .8, 3), ombre=(0, 4, 6, .4), relief=.4)
+        fl = [(70, 6), (84, 52), (104, 30), (112, 86), (122, 70), (120, 124), (96, 162), (44, 162), (20, 124), (18, 70), (30, 86), (40, 40), (56, 60)]
+        self.fe = piece(140, 170, lambda d: d.courbe(fl, True, .5).plein(), "FFC04A", "E8401E", bord=("FFF0A0", .9, 3), ombre=(0, 4, 6, .4), relief=.4)
+        self.fe = sur(self.fe, piece(140, 170, lambda d: d.courbe([(70, 70), (90, 118), (84, 150), (56, 150), (50, 118)], True, .6).plein(), "FFF6B0", "FFC04A", **SEC))
         self.pl = piece(120, 320, lambda d: d.courbe([(60, 10), (104, 90), (96, 220), (60, 300), (24, 220), (16, 90)], True, .8).plein(), "FFFFFF", "C8D4EC", bord=("FFFFFF", .9, 3), ombre=(0, 6, 8, .4), relief=.35)
         self.pl = sur(self.pl, piece(120, 320, lambda d: (d.ligne([(60, 20), (60, 316)]).trait(5), [d.ligne([(60, 60 + 24 * i), (60 + s * 36, 40 + 24 * i)]).trait(2) for i in range(9) for s in (-1, 1)]), "9AA8C8", **{**SEC, "opaque": .7}))
 
@@ -1226,18 +1273,27 @@ class Capteurs(Plan):
         u, w = self.u(t), t - self.t0
         img = fond([(0, "1A0A14"), (.5, "3A1424"), (1, "0E0508")]).astype(np.float32)
         halo(img, 540, 800, 520, "FFD890", .35)
-        poser_libre(img, self.me, 540, 800, .95 + .03 * math.sin(2 * t), .03 * math.sin(1.3 * t), 1)
+        d = Dessin(W // 2, H // 2)
+        for k in range(16):
+            a = .25 * w + TAU * k / 16
+            d.ligne([(270, 400), (270 + 900 * math.cos(a - .06), 400 + 900 * math.sin(a - .06)), (270 + 900 * math.cos(a + .06), 400 + 900 * math.sin(a + .06))], True).plein()
+        N.ajouter(img, cv2.resize(flou(d.alpha(), 6), (W, H))[..., None] * col("FFD890"), .16, True)
+        poser_libre(img, self.me, 540, 800, .95 + .03 * math.sin(2 * t), .03 * math.sin(1.3 * t), 1, sx=.8 + .2 * abs(math.cos(1.2 * t)))
         for i, (tx, tq, e) in enumerate(((self.fl, self.tt, 1.1), (self.fe, self.tt + .2, 1.5), (self.pl, self.to, .9))):
             a = .9 * w + TAU * i / 3 - math.pi / 2
             q = pas(tq - .3, tq + .1, t)
-            x, y = 540 + 380 * math.cos(a), 800 + 380 * math.sin(a) * .9
+            x, y = 540 + 400 * math.cos(a), 800 + 400 * math.sin(a) * .9
             halo(img, x, y, 120, (GLACE, BRAISE, "FFFFFF")[i], .35 * q)
             poser_libre(img, tx, x, y, e * ressort(q, 1.2, 5) + .01 if q < 1 else e, .3 * math.sin(2 * t + i), q)
+        poussieres_(9).poser(img, Camera(), t, 1.0)
+        Y.ecrire(img, "Prix Nobel 2021", 540, 1130, "titre", 40, "FFE8B0", 1, 0, .5, align=0)
+        img = camera_(img, u, t, 1.0, 1.08, 540, 900, 30)
         eclat(img, .84, .34)
         return img
 
     def textes(self, img, t):
-        Y.ecrire(img, "Prix Nobel 2021", 540, 1130, "titre", 40, "FFE8B0", 1, 0, .5, align=0)
+        if Y.A_SEC[0]:
+            Y.ecrire(img, "Prix Nobel 2021", 540, 1130, "titre", 40, "FFE8B0", 1, 0, .5, align=0)
 
     def moments(self):
         return [self.t0 + .3, self.tt + .3, self.to + .3]
@@ -1416,6 +1472,7 @@ class Banquise(Plan):
             poser_libre(img, self.fo, bx, by + 130 * a, .78 * a, .03 * math.sin(1.4 * t), 1)
             self.mc.poser(img, bx + 60 * a, by + 110 * a, t, .85 * a + .01, froid=1.0, ailes=(.3 + .2 * math.sin(3 * t), .3))
             neige(img, bx - 330 * a, by - 200 * a, 660 * a + 1, 420 * a + 1, t, a, .25, .6 * a, 14)
+        img = camera_(img, u, t, 1.0, 1.12, 540, 1000, 40)
         eclat(img, .87, .30)
         return img
 
@@ -1604,11 +1661,18 @@ class Pomme(Plan):
         poser_libre(img, self.P[min(int(b * 8), 7)], 540, 1180, e, .03 * math.sin(1.2 * t), 1)
         halo(img, 540, 1100, 380, "FFE8C0", .22)
         poser_libre(img, self.ar, 540, 520, .9, .012 * math.sin(1.1 * t), 1)
+        a = pas(self.t0 + .1, self.t0 + .4, t)
+        Y.ecrire(img, "Prochain", 540, 540, "titre", 80, "FFF8EA", a, 0, .35, align=0)
+        Y.ecrire(img, "épisode", 540, 630, "titre_it", 80, "FFE08A", a, 0, .35, align=0)
+        C.vapeur(img, 540, 1000, 300, 500, t, .25, 3, 21, "FFFFFF", 40, .5)
+        img = camera_(img, self.u(t), t, 1.0, 1.12, 540, 1100, 40)
         eclat(img, .87, .30)
         return img
 
     def textes(self, img, t):
-        """Écrit à la craie sur l'ardoise (elle appartient à l'image)."""
+        """Écrit à la craie sur l'ardoise (elle appartient à l'image) : répété ici pour l'audit seulement."""
+        if not Y.A_SEC[0]:
+            return
         a = pas(self.t0 + .1, self.t0 + .4, t)
         Y.ecrire(img, "Prochain", 540, 540, "titre", 80, "FFF8EA", a, 0, .35, align=0)
         Y.ecrire(img, "épisode", 540, 630, "titre_it", 80, "FFE08A", a, 0, .35, align=0)
@@ -1655,6 +1719,7 @@ class Citron(PlanCuisine):
                     poser_libre(img, goutte(), X + (105 + 14 * i) * q, Y_ + (-150 + 300 * g) * q, .45 * q, 0, 1 - g * 2)
         self.ma.bras(img, x + 150 * k, y + 112 * k, mix(850, 938, fi) + 26 * math.sin(10 * t) * fi, mix(1216, 830, fi), .96 * k, sens=-1)
         self.ma.bras(img, x - 150 * k, y + 108 * k, x - 60 * k, y + 330 * k, .96 * k, sens=1)
+        img = camera_(img, self.u(t), t, 1.0, 1.06, 540, 1000, 20)
         eclat(img, .87, .30)
         o = pas(self.t1 - 1.0, self.t1 - .30, t)                                                     # fermeture à l'iris
         if o > 0:
