@@ -1,0 +1,209 @@
+{
+ "serie": "LA SCIENCE DANS L'ASSIETTE",
+ "numero": 3,
+ "slug": "menthe-froid",
+ "theme": "cuisine",
+ "titre": "Pourquoi la menthe semble froide ?",
+ "chapitres": [
+  "LE MYSTÈRE",
+  "L'ENQUÊTE",
+  "LA RÉVÉLATION",
+  "L'ASTUCE"
+ ],
+ "narration": "narration.txt",
+ "blocs": [
+  "hook",
+  "indice1",
+  "indice2",
+  "revelation",
+  "nobel",
+  "astuce",
+  "piment",
+  "outro"
+ ],
+ "voix_libre": {
+  "moteur": "kyutai-1.6b",
+  "voix_16b": "cml-tts/fr/12977_10625_000037-0001_enhanced.wav",
+  "temperature_16b": 0.6,
+  "cfg": 3.0,
+  "prises": 2,
+  "tentatives": 3,
+  "ecart_mots": 0,
+  "bonus_pause": -0.5,
+  "debit": [
+   4.9,
+   6.1
+  ],
+  "nom_voix": "lectrice CML-TTS 12977 (livres audio LibriVox)",
+  "licence_voix": "CML-TTS (CC BY 4.0) : crédit « Voix : CML-TTS (CC BY 4.0) » en légende (accord de Nathan du 13/12/2026) ; modèle Kyutai TTS 1.6B (poids CC BY 4.0)",
+  "note_suffisante": -0.1,
+  "mots_exacts": [],
+  "prononciation": {}
+ },
+ "voix": {
+  "fournisseur": "Kyutai",
+  "modele": "kyutai/tts-1.6b-en_fr",
+  "nom": "lectrice CML-TTS 12977 (livres audio LibriVox)",
+  "voix_16b": "cml-tts/fr/12977_10625_000037-0001_enhanced.wav",
+  "tempo": 1.0,
+  "eclaircir": false,
+  "prise": "voix/prise.mp3",
+  "mots": "voix/prise_mots.json",
+  "horodatage": "faster-whisper medium (transcription indépendante)",
+  "licence": "CML-TTS (CC BY 4.0) : crédit « Voix : CML-TTS (CC BY 4.0) » en légende (accord de Nathan du 13/12/2026) ; modèle Kyutai TTS 1.6B (poids CC BY 4.0)",
+  "temperature": 0.6,
+  "cfg": 3.0,
+  "prises": 2,
+  "ecart_mots": 0,
+  "bonus_pause": -0.5,
+  "respirations": {
+   "hook": 0.48,
+   "indice1": 0.44,
+   "indice2": 0.46,
+   "revelation": 0.48,
+   "nobel": 0.44,
+   "astuce": 0.46,
+   "piment": 0.46
+  },
+  "pauses": 0.75,
+  "traitement": "naturel",
+  "pause_max_s": 0.3
+ },
+ "sources": [
+  {
+   "editeur": "The Conversation (Anwesha Ghosh, Université de Rochester ; 22/01/2015)",
+   "titre": "Why menthol chills your mouth when it’s not actually cold",
+   "url": "https://theconversation.com/why-menthol-chills-your-mouth-when-its-not-actually-cold-33115",
+   "extraits": [
+    "The mint itself is at room temperature, but your mouth instantly feels cold and numb.",
+    "The receptor protein that senses the change in temperature is called TRPM8",
+    "menthol, found in peppermint and other mint oils, can somehow bind to TRPM8 directly and activate it.",
+    "Menthol gives a sensation of cooling by activating TRPM8 without any actual fall in temperature in that area.",
+    "Peppermint drops fire up TRPM8 in cold-sensing nerves and make your mouth instantly feel cool.",
+    "This current carrying vital information warns the brain of the temperature fall.",
+    "Capsaicin, the chemical that gives hot peppers their zing, directly activates TRP-V1, giving that intense feeling of heat."
+   ],
+   "sert_a": "fait central (1er éditeur) : la menthe est à la température de la pièce mais la bouche se sent froide ; le menthol se fixe sur TRPM8 et l'active sans baisse réelle de la température ; nerfs du froid ; message au cerveau ; piment : la capsaïcine active TRPV1, sensation de chaleur intense"
+  },
+  {
+   "editeur": "The Conversation (Christopher Stevens, Southern Cross University ; 06/01/2026 ; reprise par ScienceAlert le 07/01/2026)",
+   "titre": "Why does mint make water taste so cold? A scientist explains",
+   "url": "https://theconversation.com/why-does-mint-make-water-taste-so-cold-a-scientist-explains-267550",
+   "extraits": [
+    "Menthol, a natural compound that comes from mint plants, is the ingredient in toothpaste that creates the feeling of cold",
+    "Menthol activates TRPM8 receptors on nerve endings in your mouth, which are the same receptors responsible for sensing cold",
+    "The receptors are now open and primed to sense cold, so any liquid or air that is somewhat cool will feel even colder than it really is",
+    "in the same way that chilli tricks your brain into sensing heat"
+   ],
+   "sert_a": "fait central (même éditeur que Ghosh : compté avec elle) : le menthol vient de la menthe ; récepteurs TRPM8 sur les terminaisons nerveuses de la bouche, les mêmes que pour le froid ; astuce : après la menthe, une boisson juste fraîche semble plus froide qu'elle ne l'est ; le piment fait pareil avec la chaleur"
+  },
+  {
+   "editeur": "Scientific American",
+   "titre": "That minty fresh feeling? Scientists now know how our bodies feel cold",
+   "url": "https://www.scientificamerican.com/article/that-minty-fresh-feeling-scientists-now-know-how-our-bodies-feel-cold/",
+   "extraits": [
+    "it acts as the body's primary receptor for sensing both menthol and cold temperatures.",
+    "It's a channel embedded in cell membranes that opens when triggered by dropping temperatures or cooling agents.",
+    "When the temperature exceeds 26 degrees Celsius (79 degrees Fahrenheit), the TRPM8 ion permeation channel",
+    "—the hole in the doughnut—is closed.",
+    "When opened, it lets in ions that trigger the nerves to send a \"cold\" signal to the brain."
+   ],
+   "sert_a": "fait central (2e éditeur) : TRPM8, récepteur du menthol et du froid ; une porte (canal) qui s'ouvre quand la température baisse ; fermée au-dessus de 26 °C ; ouverte, le nerf envoie au cerveau un signal « froid »"
+  },
+  {
+   "editeur": "Scripps Research Institute, News & Views (Jason Socrates Bardi ; mars 2002)",
+   "titre": "Cool-Temperature-Sensing Protein Found by TSRI Investigators",
+   "url": "https://www.scripps.edu/newsandviews/e_20020304/print-cool.html",
+   "extraits": [
+    "identified and isolated a protein that mediates the body's ability to sense cold through the skin",
+    "The channel becomes activated below 25° C and opens",
+    "the channels also respond to menthol, the 'cooling' flavoring and balm additive",
+    "appears in the March 8, 2002 issue of Cell"
+   ],
+   "sert_a": "fait central (3e éditeur) : capteur du froid ; s'ouvre sous 25 °C ; répond aussi au menthol ; découverte de l'équipe d'A. Patapoutian publiée en 2002"
+  },
+  {
+   "editeur": "University of California San Francisco, UCSF News (Jennifer O'Brien ; 30/05/2007)",
+   "titre": "Detecting cold, feeling pain: Study reveals why menthol feels fresh",
+   "url": "https://www.ucsf.edu/news/2007/05/5585/detecting-cold-feeling-pain-study-reveals-why-menthol-feels-fresh",
+   "extraits": [
+    "In 2002, the researchers discovered that the receptor was activated by chemical cooling agents such as menthol, a natural product of mint",
+    "capsaicin and noxious heat elicit the sensation of burning pain through activation of the same receptor on sensory neurons"
+   ],
+   "sert_a": "2002 (équipe de D. Julius) ; menthol, produit naturel de la menthe ; piment : la capsaïcine et la chaleur qui brûle passent par le même récepteur"
+  },
+  {
+   "editeur": "Duke University School of Medicine (Angela Spivey ; 03/09/2026)",
+   "titre": "The door to cold",
+   "url": "https://medschool.duke.edu/news/door-cold",
+   "extraits": [
+    "the opening of a molecular 'door' found in sensory nerve cells in your mouth",
+    "both cold and menthol ultimately open the same pore and trigger a cool sensation",
+    "menthol binds elsewhere on the protein and induces shape changes that eventually lead to the same result",
+    "TRPM8 channels are found in the skin and eyes as well as the mouth"
+   ],
+   "sert_a": "l'image de la porte ; froid et menthol ouvrent la même porte et donnent la même sensation ; le menthol se fixe sur la protéine (la « fausse clé » est une image)"
+  },
+  {
+   "editeur": "Nobel Assembly at Karolinska Institutet (communiqué du 04/10/2021)",
+   "titre": "Press release: The Nobel Prize in Physiology or Medicine 2021",
+   "url": "https://www.nobelprize.org/prizes/medicine/2021/press-release/",
+   "extraits": [
+    "for their discoveries of receptors for temperature and touch",
+    "Independently of one another, both David Julius and Ardem Patapoutian used the chemical substance menthol to identify TRPM8, a receptor that was shown to be activated by cold.",
+    "David Julius utilized capsaicin, a pungent compound from chili peppers that induces a burning sensation",
+    "he realized that he had discovered a heat-sensing receptor that is activated at temperatures perceived as painful"
+   ],
+   "sert_a": "découverte indépendante de TRPM8 par D. Julius et A. Patapoutian grâce au menthol (articles de 2002 dans la liste de références du communiqué) ; prix Nobel 2021 ; piment : capsaïcine, récepteur de la chaleur qui fait mal"
+  },
+  {
+   "editeur": "Science News (Tina Hesman Saey et Freda Kreier ; 04/10/2021)",
+   "titre": "Discovering how we sense temperature and touch wins the 2021 medicine Nobel Prize",
+   "url": "https://www.sciencenews.org/article/nobel-prize-2021-physiology-medicine-julius-patapoutian-temperature-touch",
+   "extraits": [
+    "Julius used the winter-fresh compound menthol to uncover TRPM8, a cold-sensing receptor protein",
+    "Working independently, Patapoutian, a neuroscientist and a Howard Hughes Medical Institute investigator, simultaneously discovered that receptor.",
+    "At the time, he didn't know that the receptor, TRPV1, also responds to heat"
+   ],
+   "sert_a": "découverte indépendante et simultanée (2e éditeur) ; TRPV1, récepteur de la capsaïcine et de la chaleur"
+  },
+  {
+   "editeur": "Scientific American (Lynne McLandsborough, UMass Amherst)",
+   "titre": "Why do cut apples turn brown?",
+   "url": "https://www.scientificamerican.com/article/experts-why-cut-apples-turn-brown/",
+   "extraits": [
+    "When an apple is cut (or bruised), oxygen is introduced into the injured plant tissue.",
+    "polyphenol oxidase (PPO) enzymes in the chloroplasts rapidly oxidize phenolic compounds",
+    "In addition, both fruit juices are acidic and the lower pH that they bring about causes PPO to become less active."
+   ],
+   "sert_a": "épisode suivant (pomme qui brunit ; le citron acide freine l'enzyme)"
+  },
+  {
+   "editeur": "University of Wisconsin–Madison News (20/10/2008 ; Rich Hartel)",
+   "titre": "Curiosities: Why do apple slices turn brown?",
+   "url": "https://news.wisc.edu/curiosities-why-do-apple-slices-turn-brown",
+   "extraits": [
+    "As soon as you break the apple cells, you expose (the enzyme) to polyphenols and oxygen",
+    "these brownish-colored chemicals belong to a family of pigments known as melanins"
+   ],
+   "sert_a": "épisode suivant (2e éditeur : cellules cassées, enzyme, oxygène, pigments bruns)"
+  }
+ ],
+ "calcul": "25 à 26 degrés : la porte du froid s'ouvre sous 25 °C (Scripps, « activated below 25° C ») et elle est fermée au-dessus de 26 °C (Scientific American, « exceeds 26 degrees Celsius […] is closed ») : plage dite « 25 à 26 degrés environ, selon les sources ». 2002 : identification de TRPM8 (Scripps : Cell, 8 mars 2002 ; UCSF : « In 2002 » ; références du communiqué Nobel). 2021 : prix Nobel (communiqué du 04/10/2021). Aucun autre nombre.",
+ "images": "à compléter avec film.py (docstring de chaque plan).",
+ "publication": {
+  "titre": "Pourquoi la menthe semble froide ?",
+  "legende": "La menthe n'est pas froide : son menthol ouvre le capteur du froid de ta bouche, sans que la température baisse. LA SCIENCE DANS L'ASSIETTE, épisode 3.\nSources : The Conversation (A. Ghosh, Univ. de Rochester ; C. Stevens, Southern Cross University), Scientific American, Scripps Research, UCSF, Duke University, Nobel Prize (communiqué 2021), Science News ; pomme : Scientific American, University of Wisconsin–Madison.\n#sciencedanslassiette #cuisine #science #menthe #gout #culturegenerale #apprendresurtiktok",
+  "hashtags": [
+   "#sciencedanslassiette",
+   "#cuisine",
+   "#science",
+   "#menthe",
+   "#gout",
+   "#culturegenerale",
+   "#apprendresurtiktok"
+  ],
+  "contenu_ia": true
+ },
+ "prochain": "Pourquoi une pomme coupée brunit, et comment le citron freine ce brunissement (épisode 4, technique de cuisine ; sources lues : Scientific American, L. McLandsborough (« polyphenol oxidase (PPO) enzymes in the chloroplasts rapidly oxidize phenolic compounds » ; « the lower pH that they bring about causes PPO to become less active. ») ; University of Wisconsin–Madison, 20/10/2008 (« As soon as you break the apple cells, you expose (the enzyme) to polyphenols and oxygen »))"
+}
