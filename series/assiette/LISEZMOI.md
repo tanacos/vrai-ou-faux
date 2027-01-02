@@ -137,7 +137,8 @@ que la chaîne forçait entre les mots (mesures et essais : `moteur/VOIX.md`, «
 |---|---|---|---|
 | 1 | `ep01` | Pourquoi la viande bouillie reste grise ? (réaction de Maillard ; tient la promesse du pilote) | 1re version publiée le lundi 28/12/2026 18:00 ; **refait en film le 28/12/2026** (22 plans, voix à 5,7 syllabes/s, conforme, 75,3 s) , programmé pour le jeudi 31/12/2026 18:00 (l'ancienne vidéo est à supprimer par Nathan dans TikTok) |
 | 2 | `ep02` | Pourquoi l'oignon te fait pleurer ? (alliinase, facteur lacrymal, gouttelettes de l'étude Cornell 2025) | 1re version fabriquée le 19/12/2026, programmée pour le lundi 04/01/2027 18:00 ; **refait en film le 28/12/2026** (24 plans, voix à 5,6 syllabes/s, conforme, 71,0 s), a remplacé la 1re version dans Metricool le 28/12/2026 (même date) ; **refait en dessin animé le 01/01/2027** (28 plans, 72,6 s) : voir `journal_assiette.json` pour la version programmée |
-| 3 | à écrire | Pourquoi la menthe semble froide (TRPM8 ; sources lues : communiqué Nobel 2021, The Conversation) | — |
+| 3 | `ep03` | Pourquoi la menthe semble froide ? (menthol, TRPM8 ; un procès, 30 plans, 78,6 s) | fabriqué le 02/01/2027 (conforme), programmé pour le lundi 11/01/2027 18:00 |
+| 4 | à écrire | Pourquoi une pomme coupée brunit, et comment le citron freine ce brunissement (PPO ; sources lues : Scientific American, Univ. of Wisconsin–Madison) | — |
 
 ## Pistes (à vérifier avant écriture)
 
