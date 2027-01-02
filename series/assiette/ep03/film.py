@@ -177,7 +177,7 @@ def neige(img, x0, y0, w, h, t, op=1.0, vit=.16, ech=1.0, n=40):
 
 # ================================================================ LE MYSTÈRE
 class Croque(PlanCuisine):
-    """Un soir d'hiver, dans la cuisine éclairée par la lampe : il neige derrière la fenêtre ; le marmiton porte une feuille de menthe poivrée à sa bouche et la croque. L'ardoise pose la question."""
+    """Un soir, dans la cuisine éclairée par la lampe : le marmiton tient une feuille de menthe poivrée à ses lèvres et la croque. L'ardoise pose la question."""
     debut = 0.0
     nuance = "nuit"
     ecrit = ((0.0, None, ["Pourquoi la menthe", "semble *froide* ?"], 78),)
@@ -193,8 +193,6 @@ class Croque(PlanCuisine):
         img = np.zeros((H, W, 3), np.float32)
         cam = Camera(x=14 - 30 * u, y=4 - 14 * u, z=.03 + .14 * doux(u))
         self.cu.poser(img, cam, t)
-        X, Y0, k0 = cam.point(590, 730, 5.2)                                                          # neige derrière la vitre
-        neige(img, X - 250 * k0, Y0 - 300 * k0, 520 * k0, 620 * k0, t, .85, .12, k0)
         x, y, k = cam.point(690, 1010, 3.2)
         mc = pas(self.tc, self.tc + .10, t)
         fr = pas(self.tf - .1, self.tf + .4, t)
@@ -471,7 +469,7 @@ def bouche_():
 
 
 class Bouche(Plan):
-    """On entre dans sa bouche grande ouverte : un petit thermomètre planté sur la langue, comme un drapeau, garde son niveau ; la bouche ne se refroidit pas (niveau illustratif)."""
+    """On entre dans sa bouche grande ouverte : un petit thermomètre planté sur la langue, comme un drapeau, reste haut, à la température du corps (plus haut que celui de la feuille) : la bouche ne se refroidit pas (niveau illustratif, sans chiffre)."""
     debut, transition = "indice1:et-0.12", ("traversee", .45, dict(cx=540, cy=1000, flash=.04))
 
     def preparer(self):
@@ -487,7 +485,7 @@ class Bouche(Plan):
         k = np.zeros_like(img)
         N.poser(img, self.lg, [[z, 0, 540 - z * 540], [0, z, 1100 - z * 1100 + 20 * math.sin(1.6 * t)]], 1)
         # le thermomètre sur la langue, qui oscille un peu, niveau constant
-        poser_thermo(img, 540, 1240 + 20 * math.sin(1.6 * t), 1.15 * z, .50 + .008 * math.sin(2 * t), .05 * math.sin(2.1 * t), 1)
+        poser_thermo(img, 540, 1240 + 20 * math.sin(1.6 * t), 1.15 * z, .80 + .008 * math.sin(2 * t), .05 * math.sin(2.1 * t), 1)
         a = pas(self.tb - .2, self.tb + .3, t)
         halo(img, 540, 1100, 260, "FFB0A0", .30 * a)
         # dents du haut (qui descendent un peu, la bouche se referme à moitié) et du bas, au bord
@@ -592,7 +590,7 @@ class Nerfs(Plan):
                 poser_sentinelle(img, bx, by + 6, t, .3 + .7 * g - .5 * li, rg, i + 2 * k)
         # la lampe d'interrogatoire descend dans la surface
         if li > .01:
-            lx, ly = 540 + 60 * math.sin(2.4 * w), mix(-300, 320, doux(li))
+            lx, ly = (540 + 60 * math.sin(2.4 * w), mix(-300, 320, doux(li))) if not self.gros else (335 + 30 * math.sin(2.4 * w), mix(300, 650, doux(li)))
             D.faisceau(img, lx, ly + 40, lx, 1100, 80, 700, "FFE8B0", .55 * li, t, 3)
             poser_libre(img, self.lam, lx, ly, 1.2, .1 * math.sin(2.4 * w), 1, ay=.62)
             halo(img, lx, ly + 30, 200, "FFF0B8", .9 * li)
@@ -638,6 +636,21 @@ def porte_(genre="froid", h=420):
     bat = sur(bat, g)
     bat = sur(bat, piece(W_, H_, lambda d: d.rond(60 + w * .80, 60 + h * .62, 11).plein(), "F4D28A", "8A5E26", ombre=(0, 2, 3, .5), relief=.4))   # la serrure
     return cadre, trou, bat
+
+
+def perles_ions(img, X, Y0, t, f):
+    """Par la porte ouverte, de petites perles dorées entrent dans le nerf (des ions : schéma) : c'est ce qui fait partir le message."""
+    for k in range(14):
+        c = (t * .9 + k / 14) % 1
+        x = X + 90 * math.sin(k * 2.3) * (1 - c) + 20 * math.sin(6 * c + k)
+        y = Y0 - 380 + 60 * math.cos(k) + 460 * c
+        halo(img, x, y, 22, OR_, .5 * f * math.sin(math.pi * c))
+        poser_libre(img, _ion(), x, y, .8, 0, f * math.sin(math.pi * c))
+
+
+@functools.lru_cache(maxsize=1)
+def _ion():
+    return piece(40, 40, lambda d: d.rond(20, 20, 10).plein(), "FFE890", "D8A020", bord=("FFFFFF", .8, 2), ombre=(0, 2, 3, .4), relief=.4)
 
 
 def poser_porte(img, x, y, ouv=0.0, ech=1.0, genre="froid", op=1.0, lueur=None):
@@ -704,13 +717,13 @@ def grand_thermo_():
 
 
 class Seuil(Plan):
-    """Une porte et un grand thermomètre : le liquide descend ; quand il passe la bande « 25 à 26 °C » (seuil, selon les sources), le battant s'ouvre et le froid entre en flocons (schéma)."""
+    """Une porte et un grand thermomètre : le liquide descend ; quand il passe la bande « 25 à 26 °C » (seuil, selon les sources), le battant s'ouvre et de petites perles dorées (des ions) entrent dans le nerf ; autour, l'air froid tombe en flocons (schéma)."""
     pres = 0
     debut, transition = "indice2:sous-0.35", ("fondu", .30)
 
     def preparer(self):
         v = self.v
-        self.td, self.ts, self.tsel = v("indice2:descend"), v("indice2:sous"), v("indice2:sources")
+        self.td, self.ts, self.tsel = v("indice2:refroidit"), v("indice2:sous"), v("indice2:sources")
         self.fd, self.mb = membrane_()
         self.th = grand_thermo_()
         self.fl = flocons_()
@@ -725,11 +738,9 @@ class Seuil(Plan):
         v = mix(34, 22, doux(f))                                                                     # de « tiède » à un peu moins de 25 : illustratif, sauf la bande
         ouv = pas(25.6, 24.6, v)
         X, Y0 = 300, 1440
-        if ouv > .01:                                                                                 # le froid s'engouffre par la porte
-            for fl, px, py, z, ph in self.fl[:26]:
-                c = (t * .8 * z + px) % 1
-                poser_libre(img, fl, X - 40 + 300 * (1 - c) + 40 * math.sin(4 * c + ph), Y0 - 420 + 380 * py, .6 * z, ph + t, ouv * math.sin(math.pi * c))
         poser_porte(img, X, Y0, ouv, 1.30, lueur=GLACE)
+        if ouv > .01:                                                                                 # des perles dorées (les ions) passent la porte
+            perles_ions(img, X, Y0, t, ouv)
         yv = self.th.poser(img, 880, 1430, v, t, .92, 1, .35)
         y25, y26 = yv(25), yv(26)
         b = Dessin(W, H)
@@ -927,7 +938,7 @@ class Cle(Plan):
 
 
 class Ouvre(Plan):
-    """La porte bleue s'ouvre grand, mais aucun flocon n'entre : à côté, le thermomètre reste au chaud, au-dessus de la bande du seuil (niveau illustratif ; schéma)."""
+    """La porte bleue s'ouvre grand et les perles dorées (des ions) entrent, comme avec le froid ; mais à côté, le thermomètre reste au chaud, au-dessus de la bande du seuil : aucun froid (niveau illustratif ; schéma)."""
     pres = 0
     debut, transition = "revelation:louvre-0.10", ("fondu", .30)
 
@@ -944,6 +955,8 @@ class Ouvre(Plan):
         o = pas(self.to - .2, self.to + .3, t)
         X, Y0 = 300, 1440
         poser_porte(img, X, Y0, o, 1.30, lueur=GLACE)
+        if o > .01:
+            perles_ions(img, X, Y0, t, o)
         c = math.cos(o * math.pi * .46)
         poser_libre(img, cle_(), X + (120 / 1.45 * 1.30) * c - 1.30 * 138 * (1 - c), Y0 - 232 / 1.45 * 1.30, .65, math.pi, 1, ax=.90, sx=max(c, .3))
         self.me.poser(img, 560, 760 + 10 * math.sin(3 * t), t, .6, .1, regard=(-1, .6))
@@ -1049,7 +1062,7 @@ def poser_neurone(img, x, y, ech, allume, op=1.0):
 
 
 class Annee(Plan):
-    """Vue dans l'oculaire d'un microscope : une cellule nerveuse, grise ; une goutte de menthol (verte, couleur symbolique) tombe, et la cellule s'allume d'or : elle réagit au menthol (schéma de l'essai ; le canal lui-même ne se voit pas au microscope). Au-dessus, les feuilles d'un calendrier tournent (1996, 1997…) jusqu'à « 2002 »."""
+    """Vue dans l'oculaire d'un microscope : une cellule, grise ; une goutte de menthol (verte, couleur symbolique) tombe, et la cellule s'allume d'or : elle réagit au menthol (schéma simplifié de l'essai ; le canal lui-même ne se voit pas au microscope). Au-dessus, les feuilles d'un calendrier tournent (1996, 1997…) jusqu'à « 2002 »."""
     debut, transition = "nobel:debut-0.12", ("page", .50)
 
     def preparer(self):
@@ -1108,7 +1121,7 @@ class Annee(Plan):
 
 
 class Labos(Plan):
-    """Deux laboratoires séparés par un mur, chacun de son côté, « 2002 » aux deux calendriers : sur chaque paillasse, un microscope et un flacon de menthol ; les deux lampes s'allument, et dans les deux bulles au-dessus des lentilles, la même cellule nerveuse s'allume au menthol (aucune personne dessinée ; schéma)."""
+    """Deux laboratoires séparés par un mur, chacun de son côté, « 2002 » aux deux calendriers : sur chaque paillasse, un microscope et un flacon de menthol ; les deux lampes s'allument, et dans les deux bulles au-dessus des lentilles, la même cellule s'allume au menthol (aucune personne dessinée ; schéma simplifié de l'essai)."""
     debut, transition = "nobel:par-0.10", ("fondu", .30)
 
     def preparer(self):
@@ -1301,7 +1314,7 @@ class Capteurs(Plan):
 
 # ================================================================ L'ASTUCE
 class Pretes(Plan):
-    """Sur la paroi du nerf, un moment plus tard : les portes restent entrouvertes, les fausses clés encore dans les serrures ; au-dessus de chacune, une cloche frémit, prête à sonner ; un sablier s'écoule (schéma)."""
+    """Sur la paroi du nerf, un moment plus tard : les portes restent entrouvertes, les fausses clés encore dans les serrures ; au-dessus de chacune, une cloche frémit, prête à sonner (schéma ; aucune durée montrée)."""
     debut, transition = "astuce:debut-0.12", ("traversee", .45, dict(cx=540, cy=900, flash=.04))
 
     def preparer(self):
@@ -1323,11 +1336,6 @@ class Pretes(Plan):
             sw = (.10 + .30 * a) * math.sin((7 + 9 * a) * t + i)
             poser_libre(img, self.cl, X, 880, .5, sw, 1, ay=.1)
             halo(img, X, 960, 90, OR_, .4 * a)
-        if self.sa is not None:
-            try:
-                self.sa.poser(img, 880, 560, w / max(self.t1 - self.t0, 1), t, .5)
-            except TypeError:
-                pass
         schema_(img, t, self.t0 + .2, self.t1, txt=SYMB)
         eclat(img, .84, .34)
         return img
@@ -1397,7 +1405,7 @@ def verre_(h=300, niveau=.55, carafe=False):
 
 
 class Eau(PlanCuisine):
-    """Aussitôt après : il verse de l'eau de la carafe dans un verre et boit. Dans la carafe, un petit thermomètre : l'eau est à peine fraîche (niveau illustratif, sans chiffre)."""
+    """Aussitôt après : il verse de l'eau de la carafe dans un verre et boit. Dans la carafe, un petit thermomètre : l'eau est à peine fraîche, plus bas que la pièce (niveau illustratif, sans chiffre)."""
     debut, transition = "astuce:puis-0.10", ("fondu", .28)
     nuance = "nuit"
 
@@ -1438,7 +1446,7 @@ class Eau(PlanCuisine):
 
 
 class Banquise(Plan):
-    """Gros plan : il a bu et ouvre de grands yeux ; dans sa bulle de pensée, il se voit sur la banquise avec un manchot ; dans le vrai verre, l'eau n'a pas changé et le thermomètre non plus (niveau illustratif)."""
+    """Gros plan : il a bu et ouvre de grands yeux ; dans sa bulle de pensée, il se voit sur la banquise avec un manchot ; dans le vrai verre, un petit thermomètre garde le niveau « à peine fraîche » de la carafe : l'eau n'est pas plus froide (niveau illustratif)."""
     debut, transition = "astuce:et#2-0.10", ("encre", .45, dict(sens="centre", c="BFEAFF"))
 
     def preparer(self):
@@ -1546,7 +1554,7 @@ class Piment(PlanCuisine):
 
 
 class PorteRouge(Plan):
-    """Sur la paroi du nerf, à côté des portes bleues : une autre porte, rouge braise, une flamme sur son battant ; la capsaïcine y glisse sa clé rouge, et la porte de la chaleur qui brûle s'ouvre sur une lueur de braise (TRPV1 ; schéma)."""
+    """Sur un nerf voisin (au loin, un autre nerf et ses portes bleues) : une autre porte, rouge braise, une flamme sur son battant ; la capsaïcine y glisse sa clé rouge, et la porte de la chaleur qui brûle s'ouvre sur une lueur de braise (TRPV1 ; schéma)."""
     debut, transition = "piment:ouvre-0.10", ("traversee", .42, dict(cx=700, cy=1100, flash=.05))
 
     def preparer(self):
@@ -1558,8 +1566,10 @@ class PorteRouge(Plan):
     def image(self, t):
         u = self.u(t)
         img = self.fd.copy()
+        N.poser(img, self.mb, [[.6, 0, -200 - 40 * u], [0, .6, 760 - 90]], .7)                           # au loin, un autre nerf et ses portes bleues
+        for i in range(3):
+            poser_porte(img, 160 + 330 * i - 40 * u, 845, 0, .5, op=.7)
         N.poser(img, self.mb, [[1.15, 0, -300 - 80 * u], [0, 1.15, 1380 - 172]], 1)
-        poser_porte(img, 200 - 40 * u, 1440, 0, 1.0, op=.9)
         X, Y0 = 640 - 40 * u, 1440
         o = pas(self.tb - .3, self.tb + .3, t)
         if o > .01:
@@ -1583,7 +1593,7 @@ class PorteRouge(Plan):
 
 
 class Feu(Plan):
-    """Gros plan : le marmiton vire au rouge, de la fumée lui sort des oreilles et il crache des flammes de papier ; à côté, le thermomètre n'a pas bougé (niveau illustratif) : sa bouche croit prendre feu."""
+    """Gros plan : le marmiton vire au rouge, de la fumée lui sort des oreilles et il crache des flammes de papier ; à côté, le thermomètre de la cuisine n'a pas bougé (niveau illustratif) : c'est une sensation, sa bouche croit prendre feu."""
     debut, transition = "piment:et-0.10", ("lumiere", .35, dict(cx=540, cy=1300, c="FF7A3A"))
 
     def preparer(self):
