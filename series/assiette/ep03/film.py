@@ -1127,6 +1127,7 @@ class Medaille(Plan):
             poser_libre(img, self.pl, X, 1160, .85, 0, 1)
         f = pas(self.tp - .6, self.tp + .3, t) * .3 if not self.zoom else .3 + .7 * pas(self.t0, self.tn + .1, t)
         y = mix(-300, 720, f ** .8 if f < 1 else 1)
+        self._ym = y
         poser_libre(img, self.ru, 540, y - 480, .8, .02 * math.sin(2 * t), 1, ay=0)
         poser_libre(img, self.me, 540, y, .8, .03 * math.sin(1.7 * t), 1)
         halo(img, 540, y, 260, "FFE8A0", .35 * pas(self.tn - .1, self.tn + .3, t))
@@ -1146,11 +1147,15 @@ class Medaille(Plan):
 
     def textes(self, img, t):
         """Les noms, gravés sur les plaques des pupitres, et « 2021 » sur la médaille (ils appartiennent à l'image)."""
+        y = getattr(self, "_ym", -400)
         if self.zoom:
+            u = self.u(t)
+            z = 1.0 + .35 * doux(u)
+            Y.ecrire(img, "2021", 540, 900 + z * (y + 24 - 900), "titre", int(70 * z), "8A5A1A", 1, 0, .2, align=0)
             return
-        f = pas(self.t0 + .2, self.tn + .2, t)
-        self.image_2021(img, mix(-300, 720, ressort(f, 1.3, 5) if f < 1 else 1))
-        for X, (a, b), tq in ((230, ("David", "Julius"), self.tj), (850, ("Ardem", "Patapoutian"), self.tp)):
+        z = 1.0 + .05 * self.u(t)
+        Y.ecrire(img, "2021", 540, 900 + z * (y + 24 - 900), "titre", 70, "8A5A1A", 1, 0, .2, align=0)
+        for X, (a, b), tq in (((230, ("David", "Julius"), self.tj), (850, ("Ardem", "Patapoutian"), self.tp)) if not self.zoom else ()):
             op = pas(tq - .4, tq - .1, t)
             Y.ecrire(img, a, X, 1150, "titre", 34, "3A2410", op, 0, .2, align=0)
             Y.ecrire(img, b, X, 1190, "titre", 34 if len(b) < 9 else 30, "3A2410", op, 0, .2, align=0)
@@ -1161,7 +1166,7 @@ class Medaille(Plan):
 
 class Remise(Medaille):
     """La médaille d'or de papier finit de descendre entre les deux pupitres et se pose sous les confettis ; la caméra s'approche (aucune personne dessinée)."""
-    debut, transition = "nobel:ont-0.10", ("fondu", .26)
+    debut, transition = "nobel:ont-0.35", ("fondu", .26)
 
     def preparer(self):
         super().preparer()
@@ -1190,7 +1195,7 @@ class Capteurs(Plan):
         img = fond([(0, "1A0A14"), (.5, "3A1424"), (1, "0E0508")]).astype(np.float32)
         halo(img, 540, 800, 520, "FFD890", .35)
         poser_libre(img, self.me, 540, 800, .95 + .03 * math.sin(2 * t), .03 * math.sin(1.3 * t), 1)
-        for i, (tx, tq, e) in enumerate(((self.fl, self.tt, .9), (self.fe, self.tt + .2, .9), (self.pl, self.to, .7))):
+        for i, (tx, tq, e) in enumerate(((self.fl, self.tt, 1.1), (self.fe, self.tt + .2, 1.5), (self.pl, self.to, .9))):
             a = .9 * w + TAU * i / 3 - math.pi / 2
             q = pas(tq - .3, tq + .1, t)
             x, y = 540 + 380 * math.cos(a), 800 + 380 * math.sin(a) * .9
@@ -1503,16 +1508,15 @@ class Feu(Plan):
         f = pas(self.t0, self.tf, t)
         N.voile(img, plein(), col("FF6A3A"), .18 * f)
         tr = 3 * math.sin(40 * t) * f
-        en = self.m.poser(img, 470 + tr, 1520, t, 1.0, ouvert=1.0 + .15 * f, regard=(0, -.3), sourcil=.2 + .8 * f, bouche="o" if f > .4 else "moue", teinte=(mix(1, 1.12, f), mix(1, .78, f), mix(1, .70, f)), clin=False)
+        en = self.m.poser(img, 470 + tr, 1520, t, 1.0, ouvert=1.0 + .15 * f, regard=(0, -.3), sourcil=.2 + .8 * f, bouche="o" if f > .4 else "moue", teinte=(mix(1, 1.18, f), mix(1, .70, f), mix(1, .62, f)), clin=False)
         for s_ in (-1, 1):                                                                           # fumée des oreilles
-            ox, oy = en(s_ * 300, -60)
-            C.vapeur(img, ox, oy, 200, 420, t + s_, .7 * f, 4, 5 + s_, "F0F0F0", 44, .9)
-        if f > .3:                                                                                   # il crache des flammes de papier (bouffées de braise)
+            ox, oy = en(s_ * 250, -40)
+            C.vapeur(img, ox, oy, 240, 520, t + s_, .9 * f, 4, 5 + s_, "F4F4F4", 50, 1.1)
+        if f > .3:                                                                                   # un souffle de braise sort de sa bouche
             mx, my = en(0, 80)
             g = (f - .3) / .7
-            halo(img, mx, my + 60, 240, "FF8A3A", .8 * g)
-            self.fl.poser(img, mx, my + 330, t, g, .55)
-            C.vapeur(img, mx + 60, my + 40, 420, 380, t, .6 * g, 4, 17, "FFB07A", 60, 1.2)
+            halo(img, mx, my + 40, 200, "FF8A3A", .7 * g)
+            C.vapeur(img, mx + 120, my - 40, 440, 420, t, .75 * g, 4, 17, "FFB07A", 60, 1.2)
         poser_thermo(img, 900, 1500, .70, .50, .04 * math.sin(2 * t), 1)
         eclat(img, .84, .34)
         return img
@@ -1605,18 +1609,18 @@ class Citron(PlanCuisine):
         self.ma.poser(img, x, y + 3 * math.sin(2 * t), t, .96 * k, ouvert=1.0 * (1 - cw), regard=(mix(-.7, 0, fi), mix(.6, .1, fi)), sourcil=.4, bouche="o" if self.tp < t < self.tc else "sourire" if fi < .5 else "rire", rot=-.03 + .03 * math.sin(1.3 * t), clin=False)
         self.poser_ardoise(img, cam, t)
         self.pb.poser(img, cam, t, torchon=(820, .0))
-        X, Y_, q = cam.point(330, 1206, 2.3)
+        X, Y_, q = cam.point(270, 1206, 2.3)
         poser_libre(img, self.pl, X, Y_ + 60 * q, q, 0, 1)
         b = pas(self.tp, self.tp + 2.2, t)                                                           # la moitié de gauche brunit (accéléré)
-        for dx, br in ((-120, b), (120, .1 * b)):
+        for dx, br in ((-105, b), (105, .1 * b)):
             poser_libre(img, self.P[int(round(br / .85 * 7)) if br <= .85 else 7], X + dx * q, Y_ + 20 * q, .58 * q, .05 * (dx > 0), 1)
         c = pas(self.tc - .4, self.tc + .1, t) * (1 - pas(self.tc + 1.2, self.tc + 1.6, t))         # le citron vient presser quelques gouttes sur l'autre
         if c > .01:
-            poser_libre(img, self.ci, X + 130 * q, Y_ - mix(500, 190, c) * q, .55 * q, -.4 + .2 * math.sin(6 * t) * c, c)
+            poser_libre(img, self.ci, X + 115 * q, Y_ - mix(500, 190, c) * q, .55 * q, -.4 + .2 * math.sin(6 * t) * c, c)
             for i in range(3):
                 g = (t - self.tc - .1 - .18 * i)
                 if 0 < g < .5:
-                    poser_libre(img, goutte(), X + (120 + 14 * i) * q, Y_ + (-150 + 300 * g) * q, .45 * q, 0, 1 - g * 2)
+                    poser_libre(img, goutte(), X + (105 + 14 * i) * q, Y_ + (-150 + 300 * g) * q, .45 * q, 0, 1 - g * 2)
         self.ma.bras(img, x + 150 * k, y + 112 * k, mix(850, 938, fi) + 26 * math.sin(10 * t) * fi, mix(1216, 830, fi), .96 * k, sens=-1)
         self.ma.bras(img, x - 150 * k, y + 108 * k, x - 60 * k, y + 330 * k, .96 * k, sens=1)
         eclat(img, .87, .30)
