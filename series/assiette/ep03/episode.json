@@ -83,10 +83,10 @@
     "This current carrying vital information warns the brain of the temperature fall.",
     "Capsaicin, the chemical that gives hot peppers their zing, directly activates TRP-V1, giving that intense feeling of heat."
    ],
-   "sert_a": "fait central (1er éditeur) : la menthe est à la température de la pièce mais la bouche se sent froide ; le menthol se fixe sur TRPM8 et l'active sans baisse réelle de la température ; nerfs du froid ; message au cerveau ; piment : la capsaïcine active TRPV1, sensation de chaleur intense"
+   "sert_a": "fait central (1er éditeur) : la menthe est à la température de la pièce mais la bouche se sent froide ; le menthol se fixe sur TRPM8 et l'active sans baisse réelle de la température ; nerfs du froid ; message au cerveau ; piment : la capsaïcine active TRPV1, sensation de chaleur intense ; menthol de la menthe poivrée (« peppermint and other mint oils »)"
   },
   {
-   "editeur": "The Conversation (Christopher Stevens, Southern Cross University ; 06/01/2026 ; reprise par ScienceAlert le 07/01/2026)",
+   "editeur": "The Conversation (Christopher Stevens, Southern Cross University ; 06/01/2026)",
    "titre": "Why does mint make water taste so cold? A scientist explains",
    "url": "https://theconversation.com/why-does-mint-make-water-taste-so-cold-a-scientist-explains-267550",
    "extraits": [
@@ -193,7 +193,7 @@
  "images": "à compléter avec film.py (docstring de chaque plan).",
  "publication": {
   "titre": "Pourquoi la menthe semble froide ?",
-  "legende": "La menthe n'est pas froide : son menthol ouvre le capteur du froid de ta bouche, sans que la température baisse. LA SCIENCE DANS L'ASSIETTE, épisode 3.\nSources : The Conversation (A. Ghosh, Univ. de Rochester ; C. Stevens, Southern Cross University), Scientific American, Scripps Research, UCSF, Duke University, Nobel Prize (communiqué 2021), Science News ; pomme : Scientific American, University of Wisconsin–Madison.\n#sciencedanslassiette #cuisine #science #menthe #gout #culturegenerale #apprendresurtiktok",
+  "legende": "La menthe poivrée n'est pas froide : son menthol ouvre le principal capteur du froid de ta bouche, sans que la température baisse. LA SCIENCE DANS L'ASSIETTE, épisode 3.\nSources : The Conversation (A. Ghosh, Univ. de Rochester ; C. Stevens, Southern Cross University), Scientific American, Scripps Research, UCSF, Duke University, Nobel Prize (communiqué 2021), Science News ; pomme : Scientific American, University of Wisconsin–Madison.\n#sciencedanslassiette #cuisine #science #menthe #gout #culturegenerale #apprendresurtiktok",
   "hashtags": [
    "#sciencedanslassiette",
    "#cuisine",
